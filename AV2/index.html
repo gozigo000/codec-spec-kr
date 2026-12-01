@@ -2935,1145 +2935,1144 @@ single OBU with obu_type equal to OBU_REGULAR_TILE_GROUP or OBU_LEADING_TILE_GRO
 <p><dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport="" id="wht">WHT</dfn></p>
 <p>Walsh Hadamard Transform.</p>
 <p class="back-to-toc-wrapper"><a class="back-to-toc" href="#toc">↑ Back to Table of Contents</a></p><h2 class="heading settled" data-level="3" id="symbols"><span class="secno">3. </span><span class="content">Symbols</span><a class="self-link" href="#symbols"></a></h2>
-<p>The specification makes use of a number of constant integers.
-Constants that relate to the semantics of a particular <a data-link-type="dfn" href="#syntax-element" id="ref-for-syntax-element">syntax element</a> are defined in <a href="#syntax_structures_semantics">§ 6 Syntax structures semantics</a>.</p>
-<p>Additional constants are defined below:</p>
+<p data-kr-u="3-p1">이 스펙은 여러 정수 상수를 사용한다. 특정 <a data-link-type="dfn" href="#syntax-element" id="ref-for-syntax-element">신택스 요소</a>의 의미에 관련된 상수는 <a href="#syntax_structures_semantics">§ 6 Syntax structures semantics</a>에 정의되어 있다.</p>
+<p data-kr-u="3-p2">추가 상수는 아래와 같이 정의된다:</p>
 <table class="table table-sm table-bordered table-striped">
-<caption class="has-table-number" id="table-additional-constants"><strong>Table 3.1: </strong>Additional constants used in the specification</caption>
+<caption class="has-table-number" id="table-additional-constants"><!--kr-u:3-t1--><strong>Table 3.1: </strong>스펙에서 쓰는 추가 상수<!--/kr-u--></caption>
 <thead>
 <tr>
-<th>Symbol name
-      <th style="text-align: center">Value
-      <th>Description
+<th><!--kr-u:3-t2-->기호 이름<!--/kr-u-->
+      <th style="text-align: center"><!--kr-u:3-t3-->값<!--/kr-u-->
+      <th><!--kr-u:3-t4-->설명<!--/kr-u-->
     <tbody>
 <tr>
 <td><code>ADST_ADST</code>
 <td style="text-align: center"><code>3</code>
-<td>Inverse transform rows with ADST and columns with ADST
+<td><!--kr-u:3-t7-->행에 ADST, 열에 ADST를 쓰는 역변환<!--/kr-u-->
      <tr>
 <td><code>ADST_DCT</code>
 <td style="text-align: center"><code>1</code>
-<td>Inverse transform rows with DCT and columns with <a data-link-type="dfn" href="#adst" id="ref-for-adst">ADST</a>
+<td><!--kr-u:3-t10-->행에 DCT, 열에 <a data-link-type="dfn" href="#adst" id="ref-for-adst">ADST</a>를 쓰는 역변환<!--/kr-u-->
 <tr>
 <td><code>ADST_FLIPADST</code>
 <td style="text-align: center"><code>7</code>
-<td>Inverse transform rows with <code>FLIPADST</code> and columns with ADST
+<td><!--kr-u:3-t13-->행에 <code>FLIPADST</code>, 열에 ADST를 쓰는 역변환<!--/kr-u-->
      <tr>
 <td><code>AFFINE</code>
 <td style="text-align: center"><code>2</code>
-<td>Warp model is a general affine transform
+<td><!--kr-u:3-t16-->warp 모델이 일반 affine 변환이다<!--/kr-u-->
      <tr>
 <td><code>ANGLE_STEP</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of degrees of step-per-unit increase in <code>AngleDeltaY</code> or <code>AngleDeltaUV</code>.
+<td><!--kr-u:3-t19--><code>AngleDeltaY</code> 또는 <code>AngleDeltaUV</code>가 1 늘 때마다 늘어나는 각도(도 단위).<!--/kr-u-->
      <tr>
 <td><code>BANK_REFS_PER_FRAME</code>
 <td style="text-align: center"><code>9</code>
-<td>Number of parameter banks for motion vectors
+<td><!--kr-u:3-t22-->모션 벡터용 매개변수 뱅크의 수<!--/kr-u-->
      <tr>
 <td><code>BAWP_SCALES_CTX_COUNT</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of contexts for <code>explicit_bawp</code>
+<td><!--kr-u:3-t25--><code>explicit_bawp</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>BLEND_WEIGHT_MAX</code>
 <td style="text-align: center"><code>32</code>
-<td>A blend weight used in smooth intra prediction
+<td><!--kr-u:3-t28-->smooth 인트라 예측에 쓰는 혼합 가중치<!--/kr-u-->
      <tr>
 <td><code>BLOCK_INVALID</code>
 <td style="text-align: center"><code>29</code>
-<td>Sentinel value to mark partition choices that are not allowed
+<td><!--kr-u:3-t31-->허용되지 않는 분할 선택을 표시하는 감시 값<!--/kr-u-->
      <tr>
 <td><code>BLOCK_SIZES</code>
 <td style="text-align: center"><code>29</code>
-<td>Number of different block sizes used
+<td><!--kr-u:3-t34-->쓰이는 서로 다른 블록 크기의 수<!--/kr-u-->
      <tr>
 <td><code>BLOCK_SIZE_GROUPS</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of contexts when decoding <code>y_mode</code>
+<td><!--kr-u:3-t37--><code>y_mode</code> 복호화 시 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>BR_CDF_SIZE</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of values for <code>coeff_br</code>
+<td><!--kr-u:3-t40--><code>coeff_br</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>CCSO_BAND_NUM</code>
 <td style="text-align: center"><code>64</code>
-<td>Maximum number of bands allowed in CCSO
+<td><!--kr-u:3-t43-->CCSO에서 허용되는 밴드의 최대 수<!--/kr-u-->
      <tr>
 <td><code>CCSO_CONTEXT</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of contexts when decoding <code>ccso_blk</code>
+<td><!--kr-u:3-t46--><code>ccso_blk</code> 복호화 시 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>CCSO_INPUT_INTERVAL</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of classes for <a data-link-type="dfn" href="#ccso" id="ref-for-ccso">CCSO</a>
+<td><!--kr-u:3-t49--><a data-link-type="dfn" href="#ccso" id="ref-for-ccso">CCSO</a>용 클래스의 수<!--/kr-u-->
 <tr>
 <td><code>CCSO_LUMA_SIZE_LOG2</code>
 <td style="text-align: center"><code>8</code>
-<td>Base 2 logarithm of size of CCSO <a data-link-type="dfn" href="#blocks" id="ref-for-blocks">blocks</a> (measured in luma samples)
+<td><!--kr-u:3-t52-->CCSO <a data-link-type="dfn" href="#blocks" id="ref-for-blocks">블록</a> 크기의 밑이 2인 로그(루마 샘플 단위)<!--/kr-u-->
      <tr>
 <td><code>CCTX_PREC_BITS</code>
 <td style="text-align: center"><code>8</code>
-<td>Precision bits used during cross component transform
+<td><!--kr-u:3-t55-->교차 성분 변환 중에 쓰는 정밀도 비트<!--/kr-u-->
      <tr>
 <td><code>CCTX_TYPES</code>
 <td style="text-align: center"><code>7</code>
-<td>Number of values for <code>cctx_type</code>
+<td><!--kr-u:3-t58--><code>cctx_type</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>CDEF_ON_SKIP_TXFM_ADAPTIVE</code>
 <td style="text-align: center"><code>2</code>
-<td>Value indicating CDEF has a frame level enabled for whether it is used on skipped transform blocks
+<td><!--kr-u:3-t61-->건너뛴 변환 블록에 CDEF를 쓸지를 정하는 프레임 수준 활성화가 있음을 나타내는 값<!--/kr-u-->
      <tr>
 <td><code>CDEF_ON_SKIP_TXFM_ALWAYS_ON</code>
 <td style="text-align: center"><code>1</code>
-<td>Value indicating CDEF is enabled on skipped transform blocks
+<td><!--kr-u:3-t64-->건너뛴 변환 블록에서 CDEF가 활성화됨을 나타내는 값<!--/kr-u-->
      <tr>
 <td><code>CDEF_ON_SKIP_TXFM_DISABLED</code>
 <td style="text-align: center"><code>0</code>
-<td>Value indicating <a data-link-type="dfn" href="#cdef" id="ref-for-cdef">CDEF</a> is disabled on skipped <a data-link-type="dfn" href="#transform-block" id="ref-for-transform-block①">transform block</a>s
+<td><!--kr-u:3-t67-->건너뛴 <a data-link-type="dfn" href="#transform-block" id="ref-for-transform-block①">변환 블록</a>에서 <a data-link-type="dfn" href="#cdef" id="ref-for-cdef">CDEF</a>가 비활성화됨을 나타내는 값<!--/kr-u-->
      <tr>
 <td><code>CDEF_STRENGTH_INDEX0_CTX</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of contexts for <code>cdef_index0</code>
+<td><!--kr-u:3-t70--><code>cdef_index0</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>CFL_ALPHABET_SIZE</code>
 <td style="text-align: center"><code>8</code>
-<td>Number of values for <code>cfl_alpha_u</code> and <code>cfl_alpha_v</code>
+<td><!--kr-u:3-t73--><code>cfl_alpha_u</code>와 <code>cfl_alpha_v</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>CFL_ALPHA_CONTEXTS</code>
 <td style="text-align: center"><code>6</code>
-<td>Number of contexts for <code>cfl_alpha_u</code> and <code>cfl_alpha_v</code>
+<td><!--kr-u:3-t76--><code>cfl_alpha_u</code>와 <code>cfl_alpha_v</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>CFL_CONTEXTS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of contexts for <code>is_cfl</code>
+<td><!--kr-u:3-t79--><code>is_cfl</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>CFL_JOINT_SIGNS</code>
 <td style="text-align: center"><code>8</code>
-<td>Number of values for <code>cfl_alpha_signs</code>
+<td><!--kr-u:3-t82--><code>cfl_alpha_signs</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>CHROMA_MODE_COUNT</code>
 <td style="text-align: center"><code>8</code>
-<td>Number of values for <code>uv_mode</code>
+<td><!--kr-u:3-t85--><code>uv_mode</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>COEFF_BASE_PH_CONTEXTS</code>
 <td style="text-align: center"><code>5</code>
-<td>Number of contexts for <code>coeff_base</code> when the parity is hidden
+<td><!--kr-u:3-t88-->패리티가 숨겨질 때 <code>coeff_base</code>용 콘텍스트의 수<!--/kr-u-->
      <tr>
 <td><code>COEFF_BASE_RANGE</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of values for <code>coeff_br</code> (<code>coeff_br</code> extends the range of <code>coeff_base</code>)
+<td><!--kr-u:3-t91--><code>coeff_br</code> 값의 수(<code>coeff_br</code>은 <code>coeff_base</code>의 범위를 확장한다)<!--/kr-u-->
      <tr>
 <td><code>COEFF_CDF_Q_CTXS</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of selectable context types for the <code>coeffs( )</code> syntax structure
+<td><!--kr-u:3-t94--><code>coeffs( )</code> 신택스 구조에서 고를 수 있는 콘텍스트 종류의 수<!--/kr-u-->
      <tr>
 <td><code>COMPOUND_MODES</code>
 <td style="text-align: center"><code>7</code>
-<td>Number of values for <code>compound_mode</code>
+<td><!--kr-u:3-t97--><code>compound_mode</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>COMPOUND_MODE_CONTEXTS</code>
 <td style="text-align: center"><code>5</code>
-<td>Number of contexts for <code>compound_mode</code>
+<td><!--kr-u:3-t100--><code>compound_mode</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>COMPOUND_TYPES</code>
 <td style="text-align: center"><code>2</code>
-<td>Number of values for <code>compound_type</code>
+<td><!--kr-u:3-t103--><code>compound_type</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>COMP_GROUP_IDX_CONTEXTS</code>
 <td style="text-align: center"><code>12</code>
-<td>Number of contexts for <code>comp_group_idx</code>
+<td><!--kr-u:3-t106--><code>comp_group_idx</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>COMP_INTER_CONTEXTS</code>
 <td style="text-align: center"><code>5</code>
-<td>Number of contexts for <code>comp_mode</code>
+<td><!--kr-u:3-t109--><code>comp_mode</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>CWP_EQUAL</code>
 <td style="text-align: center"><code>8</code>
-<td>Value for <code>CwpIdx</code> that corresponds to equal weighting for two inter references
+<td><!--kr-u:3-t112-->두 인터 참조에 대한 균등 가중에 해당하는 <code>CwpIdx</code> 값<!--/kr-u-->
      <tr>
 <td><code>DBL_REG_DECIS_LEN</code>
 <td style="text-align: center"><code>9</code>
-<td>Length of <code>Q_First array</code>
+<td><!--kr-u:3-t115--><code>Q_First array</code>의 길이<!--/kr-u-->
 <tr>
 <td><code>DCT_ADST</code>
 <td style="text-align: center"><code>2</code>
-<td>Inverse transform rows with ADST and columns with DCT
+<td><!--kr-u:3-t118-->행에 ADST, 열에 DCT를 쓰는 역변환<!--/kr-u-->
      <tr>
 <td><code>DCT_DCT</code>
 <td style="text-align: center"><code>0</code>
-<td><a data-link-type="dfn" href="#inverse-transform" id="ref-for-inverse-transform">Inverse transform</a> rows with <a data-link-type="dfn" href="#dct" id="ref-for-dct">DCT</a> and columns with DCT
+<td><!--kr-u:3-t121-->행에 <a data-link-type="dfn" href="#dct" id="ref-for-dct">DCT</a>, 열에 DCT를 쓰는 <a data-link-type="dfn" href="#inverse-transform" id="ref-for-inverse-transform">역변환</a><!--/kr-u-->
      <tr>
 <td><code>DCT_FLIPADST</code>
 <td style="text-align: center"><code>5</code>
-<td>Inverse transform rows with <code>FLIPADST</code> and columns with DCT
+<td><!--kr-u:3-t124-->행에 <code>FLIPADST</code>, 열에 DCT를 쓰는 역변환<!--/kr-u-->
      <tr>
 <td><code>DC_SIGN_CONTEXTS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of contexts for <code>dc_sign</code>
+<td><!--kr-u:3-t127--><code>dc_sign</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>DC_SIGN_GROUPS</code>
 <td style="text-align: center"><code>2</code>
-<td>Number of groups of contexts for <code>dc_sign</code> (corresponding to whether the sign is hidden or not)
+<td><!--kr-u:3-t130--><code>dc_sign</code>용 콘텍스트 그룹의 수(부호가 숨겨지는지 여부에 대응한다)<!--/kr-u-->
      <tr>
 <td><code>DECAY_DIST_CAP</code>
 <td style="text-align: center"><code>6</code>
-<td>Maximum distance that can use array <code>Dist_Score_Lookup</code>
+<td><!--kr-u:3-t133-->배열 <code>Dist_Score_Lookup</code>을 쓸 수 있는 최대 거리<!--/kr-u-->
 <tr>
 <td><code>DELTAWARP</code>
 <td style="text-align: center"><code>3</code>
-<td>Use delta warp motion compensation
+<td><!--kr-u:3-t136-->delta warp 모션 보상을 사용한다<!--/kr-u-->
      <tr>
 <td><code>DELTA_DCQUANT_BITS</code>
 <td style="text-align: center"><code>5</code>
-<td>Number of bits for <code>base_y_dc_delta_q</code>, <code>base_uv_dc_delta_q</code>, and <code>base_uv_ac_delta_q</code>
+<td><!--kr-u:3-t139--><code>base_y_dc_delta_q</code>, <code>base_uv_dc_delta_q</code>, <code>base_uv_ac_delta_q</code>용 비트 수<!--/kr-u-->
 <tr>
 <td><code>DELTA_DCQUANT_MAX</code>
 <td style="text-align: center"><code>(1 &lt;&lt; (DELTA_DCQUANT_BITS - 2))</code>
-<td>Maximum value for <code>BaseYDcDeltaQ</code> and <code>BaseUVDcDeltaQ</code>
+<td><!--kr-u:3-t142--><code>BaseYDcDeltaQ</code>와 <code>BaseUVDcDeltaQ</code>의 최댓값<!--/kr-u-->
 <tr>
 <td><code>DELTA_DCQUANT_MIN</code>
 <td style="text-align: center"><code>(DELTA_DCQUANT_MAX - (1 &lt;&lt; DELTA_DCQUANT_BITS) + 1)</code>
-<td>Minimum value for <code>BaseYDcDeltaQ</code> and <code>BaseUVDcDeltaQ</code>
+<td><!--kr-u:3-t145--><code>BaseYDcDeltaQ</code>와 <code>BaseUVDcDeltaQ</code>의 최솟값<!--/kr-u-->
 <tr>
 <td><code>DELTA_Q_SMALL</code>
 <td style="text-align: center"><code>7</code>
-<td>Value indicating alternative encoding of quantizer index delta values
+<td><!--kr-u:3-t148-->양자화기 인덱스 델타 값의 대체 부호화를 나타내는 값<!--/kr-u-->
      <tr>
 <td><code>DF_DELTA_SCALE</code>
 <td style="text-align: center"><code>8</code>
-<td>Scale factor for <code>DfDeltaQ</code>
+<td><!--kr-u:3-t151--><code>DfDeltaQ</code>의 스케일 인자<!--/kr-u-->
 <tr>
 <td><code>DF_SHIFT</code>
 <td style="text-align: center"><code>8</code>
-<td>Shift used in deblocking filter
+<td><!--kr-u:3-t154-->디블로킹 필터에 쓰는 시프트<!--/kr-u-->
      <tr>
 <td><code>DIP_CTXS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of contexts for <code>use_dip</code>
+<td><!--kr-u:3-t157--><code>use_dip</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>DIRECTIONAL_MODES_COUNT</code>
 <td style="text-align: center"><code>56</code>
-<td>Number of directional intra modes
+<td><!--kr-u:3-t160-->방향성 인트라 모드의 수<!--/kr-u-->
      <tr>
 <td><code>DISPLAY_ORDER_HINT_BITS</code>
 <td style="text-align: center"><code>30</code>
-<td>Number of order hint bits
+<td><!--kr-u:3-t163-->order hint 비트 수<!--/kr-u-->
      <tr>
 <td><code>DIST_WEIGHT_BITS</code>
 <td style="text-align: center"><code>6</code>
-<td>Scaling used in scoring reference frames
+<td><!--kr-u:3-t166-->참조 프레임의 점수를 매길 때 쓰는 스케일링<!--/kr-u-->
      <tr>
 <td><code>DIV_LUT_BITS</code>
 <td style="text-align: center"><code>7</code>
-<td>Number of fractional bits for lookup in divisor lookup table
+<td><!--kr-u:3-t169-->제수 룩업 테이블 조회용 분수부 비트 수<!--/kr-u-->
      <tr>
 <td><code>DIV_LUT_NUM</code>
 <td style="text-align: center"><code>129</code>
-<td>Number of entries in divisor lookup table
+<td><!--kr-u:3-t172-->제수 룩업 테이블의 항목 수<!--/kr-u-->
      <tr>
 <td><code>DIV_LUT_PREC_BITS</code>
 <td style="text-align: center"><code>9</code>
-<td>Number of fractional bits of entries in divisor lookup table
+<td><!--kr-u:3-t175-->제수 룩업 테이블 항목의 분수부 비트 수<!--/kr-u-->
      <tr>
 <td><code>DIV_PREC_BITS</code>
 <td style="text-align: center"><code>14</code>
-<td>Number of bits used in <code>get_division_scale_shift</code>
+<td><!--kr-u:3-t178--><code>get_division_scale_shift</code>에 쓰는 비트 수<!--/kr-u-->
 <tr>
 <td><code>DIV_PREC_BITS_POW2</code>
 <td style="text-align: center"><code>8</code>
-<td>Number of regions used in <code>get_division_scale_shift</code>
+<td><!--kr-u:3-t181--><code>get_division_scale_shift</code>에 쓰는 영역의 수<!--/kr-u-->
 <tr>
 <td><code>DIV_SLOT_BITS</code>
 <td style="text-align: center"><code>3</code>
-<td>Base 2 logarithm of regions used in <code>get_division_scale_shift</code>
+<td><!--kr-u:3-t184--><code>get_division_scale_shift</code>에 쓰는 영역의 밑이 2인 로그<!--/kr-u-->
 <tr>
 <td><code>DRL_MODE_CONTEXTS</code>
 <td style="text-align: center"><code>5</code>
-<td>Number of contexts for <code>drl_mode</code>
+<td><!--kr-u:3-t187--><code>drl_mode</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>EC_PROB_SHIFT</code>
 <td style="text-align: center"><code>7</code>
-<td>Number of bits to reduce <a data-link-type="dfn" href="#cdf" id="ref-for-cdf">CDF</a> precision during arithmetic coding
+<td><!--kr-u:3-t190-->산술 부호화 중에 <a data-link-type="dfn" href="#cdf" id="ref-for-cdf">CDF</a> 정밀도를 줄이는 비트 수<!--/kr-u-->
      <tr>
 <td><code>EOB_PLANE_CTXS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of contexts for <a data-link-type="dfn" href="#eob" id="ref-for-eob">EOB</a>-related syntax elements
+<td><!--kr-u:3-t193--><a data-link-type="dfn" href="#eob" id="ref-for-eob">EOB</a> 관련 신택스 요소용 콘텍스트의 수<!--/kr-u-->
      <tr>
 <td><code>EXTENDWARP</code>
 <td style="text-align: center"><code>4</code>
-<td>Use extended warp motion compensation
+<td><!--kr-u:3-t196-->extended warp 모션 보상을 사용한다<!--/kr-u-->
      <tr>
 <td><code>EXT_PARTITION_TYPES</code>
 <td style="text-align: center"><code>10</code>
-<td>Number of partition types
+<td><!--kr-u:3-t199-->분할 타입의 수<!--/kr-u-->
      <tr>
 <td><code>EXT_TX_SIZES</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of size classes (each size class has a different choice of transform types)
+<td><!--kr-u:3-t202-->크기 클래스의 수(크기 클래스마다 고를 수 있는 변환 종류가 다르다)<!--/kr-u-->
      <tr>
 <td><code>EXT_WARP_PHASES</code>
 <td style="text-align: center"><code>64</code>
-<td>Number of phases for extended warp filtering
+<td><!--kr-u:3-t205-->extended warp 필터링용 위상의 수<!--/kr-u-->
      <tr>
 <td><code>EXT_WARP_PHASES_LOG2</code>
 <td style="text-align: center"><code>6</code>
-<td>Base 2 logarithm of number of phases for extended warp filtering
+<td><!--kr-u:3-t208-->extended warp 필터링용 위상 수의 밑이 2인 로그<!--/kr-u-->
      <tr>
 <td><code>EXT_WARP_ROUND_BITS</code>
 <td style="text-align: center"><code>WARPEDMODEL_PREC_BITS - EXT_WARP_PHASES_LOG2</code>
-<td>Difference between bits used for the warp model and bits needed to specify the phase for extended warp filtering
+<td><!--kr-u:3-t211-->warp 모델에 쓰는 비트와 extended warp 필터링의 위상을 지정하는 데 필요한 비트의 차이<!--/kr-u-->
      <tr>
 <td><code>EXT_WARP_TAPS</code>
 <td style="text-align: center"><code>6</code>
-<td>Number of taps in extended warp filtering
+<td><!--kr-u:3-t214-->extended warp 필터링의 탭 수<!--/kr-u-->
      <tr>
 <td><code>FILTER_BITS</code>
 <td style="text-align: center"><code>7</code>
-<td>Number of bits used in Wiener filter coefficients
+<td><!--kr-u:3-t217-->Wiener 필터 계수에 쓰는 비트 수<!--/kr-u-->
      <tr>
 <td><code>FIRST_MODE_COUNT</code>
 <td style="text-align: center"><code>13</code>
-<td>Number of values coded via the first intra mode set
+<td><!--kr-u:3-t220-->첫 번째 인트라 모드 집합으로 부호화되는 값의 수<!--/kr-u-->
      <tr>
 <td><code>FLIPADST_ADST</code>
 <td style="text-align: center"><code>8</code>
-<td>Inverse transform rows with ADST and columns with <code>FLIPADST</code>
+<td><!--kr-u:3-t223-->행에 ADST, 열에 <code>FLIPADST</code>를 쓰는 역변환<!--/kr-u-->
 <tr>
 <td><code>FLIPADST_DCT</code>
 <td style="text-align: center"><code>4</code>
-<td>Inverse transform rows with DCT and columns with <code>FLIPADST</code>
+<td><!--kr-u:3-t226-->행에 DCT, 열에 <code>FLIPADST</code>를 쓰는 역변환<!--/kr-u-->
 <tr>
 <td><code>FLIPADST_FLIPADST</code>
 <td style="text-align: center"><code>6</code>
-<td>Inverse transform rows with <code>FLIPADST</code> and columns with <code>FLIPADST</code>
+<td><!--kr-u:3-t229-->행에 <code>FLIPADST</code>, 열에 <code>FLIPADST</code>를 쓰는 역변환<!--/kr-u-->
 <tr>
 <td><code>FSC_BSIZE_CONTEXTS</code>
 <td style="text-align: center"><code>6</code>
-<td>Number of block size groups in context for <code>fsc_mode</code>
+<td><!--kr-u:3-t232--><code>fsc_mode</code> 콘텍스트의 블록 크기 그룹 수<!--/kr-u-->
 <tr>
 <td><code>FSC_MAX</code>
 <td style="text-align: center"><code>32</code>
-<td>Max width/height for blocks to use forward skip coding
+<td><!--kr-u:3-t235-->forward skip coding을 쓸 블록의 최대 폭/높이<!--/kr-u-->
      <tr>
 <td><code>FSC_MODES</code>
 <td style="text-align: center"><code>2</code>
-<td>Number of values of <code>fsc_mode</code>
+<td><!--kr-u:3-t238--><code>fsc_mode</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>FSC_MODE_CONTEXTS</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of contexts for <code>fsc_mode</code>
+<td><!--kr-u:3-t241--><code>fsc_mode</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>FSC_TX_SIZE_CONTEXTS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of transform size context groups for forward skip coding
+<td><!--kr-u:3-t244-->forward skip coding용 변환 크기 콘텍스트 그룹의 수<!--/kr-u-->
      <tr>
 <td><code>GDF_DIAG0</code>
 <td style="text-align: center"><code>2</code>
-<td>GDF first diagonal direction
+<td><!--kr-u:3-t247-->GDF 첫 번째 대각 방향<!--/kr-u-->
      <tr>
 <td><code>GDF_DIAG1</code>
 <td style="text-align: center"><code>3</code>
-<td>GDF second diagonal direction
+<td><!--kr-u:3-t250-->GDF 두 번째 대각 방향<!--/kr-u-->
      <tr>
 <td><code>GDF_HOR</code>
 <td style="text-align: center"><code>1</code>
-<td>GDF horizontal direction
+<td><!--kr-u:3-t253-->GDF 수평 방향<!--/kr-u-->
      <tr>
 <td><code>GDF_MIN_SIZE</code>
 <td style="text-align: center"><code>128</code>
-<td>Minimum size of GDF blocks when gdf_unit_matches_sb_size is equal to 0
+<td><!--kr-u:3-t256-->gdf_unit_matches_sb_size == 0일 때 GDF 블록의 최소 크기<!--/kr-u-->
      <tr>
 <td><code>GDF_VER</code>
 <td style="text-align: center"><code>0</code>
-<td>GDF vertical direction
+<td><!--kr-u:3-t259-->GDF 수직 방향<!--/kr-u-->
      <tr>
 <td><code>GLOBAL_XLAYER_ID</code>
 <td style="text-align: center"><code>31</code>
-<td>Value for <code>xlayer_id</code> that indicates global scope
+<td><!--kr-u:3-t262-->전역 범위를 나타내는 <code>xlayer_id</code> 값<!--/kr-u-->
      <tr>
 <td><code>GM_ABS_ALPHA_BITS</code>
 <td style="text-align: center"><code>9</code>
-<td>Number of bits encoded for non-translational components of global motion models
+<td><!--kr-u:3-t265-->전역 모션 모델의 비평행 이동 성분에 대해 부호화하는 비트 수<!--/kr-u-->
      <tr>
 <td><code>GM_ABS_TRANS_BITS</code>
 <td style="text-align: center"><code>14</code>
-<td>Number of bits encoded for translational components of global motion models, if part of a ROTZOOM or AFFINE model
+<td><!--kr-u:3-t268-->ROTZOOM 또는 AFFINE 모델의 일부이면, 전역 모션 모델의 평행 이동 성분에 대해 부호화하는 비트 수<!--/kr-u-->
      <tr>
 <td><code>GM_ALPHA_MAX</code>
 <td style="text-align: center"><code>(1 &lt;&lt; GM_ABS_ALPHA_BITS) - 1</code>
-<td>Maximum non-translational value
+<td><!--kr-u:3-t271-->비평행 이동 최댓값<!--/kr-u-->
      <tr>
 <td><code>GM_ALPHA_MIN</code>
 <td style="text-align: center"><code>-GM_ALPHA_MAX</code>
-<td>Minimum non-translational value
+<td><!--kr-u:3-t274-->비평행 이동 최솟값<!--/kr-u-->
      <tr>
 <td><code>GM_ALPHA_PREC_BITS</code>
 <td style="text-align: center"><code>10</code>
-<td>Number of fractional bits for sending non-translational warp model coefficients
+<td><!--kr-u:3-t277-->비평행 이동 warp 모델 계수를 보낼 때의 분수부 비트 수<!--/kr-u-->
      <tr>
 <td><code>GM_ALPHA_PREC_DIFF</code>
 <td style="text-align: center"><code>WARPEDMODEL_PREC_BITS - GM_ALPHA_PREC_BITS</code>
-<td>Difference between warped model and non-translational precision
+<td><!--kr-u:3-t280-->warp 모델 정밀도와 비평행 이동 정밀도의 차이<!--/kr-u-->
      <tr>
 <td><code>GM_TRANS_MAX</code>
 <td style="text-align: center"><code>(1 &lt;&lt; GM_ABS_TRANS_BITS) - 1</code>
-<td>Maximum translational value
+<td><!--kr-u:3-t283-->평행 이동 최댓값<!--/kr-u-->
      <tr>
 <td><code>GM_TRANS_MIN</code>
 <td style="text-align: center"><code>-GM_TRANS_MAX</code>
-<td>Minimum translational value
+<td><!--kr-u:3-t286-->평행 이동 최솟값<!--/kr-u-->
      <tr>
 <td><code>GM_TRANS_ONLY_PREC_DIFF</code>
 <td style="text-align: center"><code>WARPEDMODEL_PREC_BITS - 3</code>
-<td>Difference between warped model and motion vector precision
+<td><!--kr-u:3-t289-->warp 모델 정밀도와 모션 벡터 정밀도의 차이<!--/kr-u-->
      <tr>
 <td><code>GM_TRANS_PREC_BITS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of fractional bits for sending translational warp model coefficients
+<td><!--kr-u:3-t292-->평행 이동 warp 모델 계수를 보낼 때의 분수부 비트 수<!--/kr-u-->
      <tr>
 <td><code>GM_TRANS_PREC_DIFF</code>
 <td style="text-align: center"><code>WARPEDMODEL_PREC_BITS - GM_TRANS_PREC_BITS</code>
-<td>Difference between warped model and translational precision
+<td><!--kr-u:3-t295-->warp 모델 정밀도와 평행 이동 정밀도의 차이<!--/kr-u-->
      <tr>
 <td><code>H_ADST</code>
 <td style="text-align: center"><code>13</code>
-<td>Inverse transform rows with ADST and columns with identity
+<td><!--kr-u:3-t298-->행에 ADST, 열에 identity를 쓰는 역변환<!--/kr-u-->
      <tr>
 <td><code>H_DCT</code>
 <td style="text-align: center"><code>11</code>
-<td>Inverse transform rows with DCT and columns with identity
+<td><!--kr-u:3-t301-->행에 DCT, 열에 identity를 쓰는 역변환<!--/kr-u-->
      <tr>
 <td><code>H_FLIPADST</code>
 <td style="text-align: center"><code>15</code>
-<td>Inverse transform rows with <code>FLIPADST</code> and columns with identity
+<td><!--kr-u:3-t304-->행에 <code>FLIPADST</code>, 열에 identity를 쓰는 역변환<!--/kr-u-->
      <tr>
 <td><code>H_WEDGE_ANGLES</code>
 <td style="text-align: center"><code>10</code>
-<td>Number of wedge angles when <code>wedge_angle_dir</code> is equal to <code>0</code>
+<td><!--kr-u:3-t307--><code>wedge_angle_dir</code> == <code>0</code>일 때 wedge 각도의 수<!--/kr-u-->
 <tr>
 <td><code>IBC_BUFFER_SIZE</code>
 <td style="text-align: center"><code>64</code>
-<td>Size of buffer used in local intra block copy
+<td><!--kr-u:3-t310-->지역 인트라 블록 복사에 쓰는 버퍼의 크기<!--/kr-u-->
      <tr>
 <td><code>IBC_BUFFER_SIZE_LOG2</code>
 <td style="text-align: center"><code>6</code>
-<td>Base 2 logarithm of size of buffer used in local intra block copy
+<td><!--kr-u:3-t313-->지역 인트라 블록 복사에 쓰는 버퍼 크기의 밑이 2인 로그<!--/kr-u-->
      <tr>
 <td><code>IBC_NUM_BUFFERS</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of buffers used in local intra block copy
+<td><!--kr-u:3-t316-->지역 인트라 블록 복사에 쓰는 버퍼의 수<!--/kr-u-->
      <tr>
 <td><code>IBP_WEIGHT_MAX</code>
 <td style="text-align: center"><code>128</code>
-<td>Sum of weights used in IBP
+<td><!--kr-u:3-t319-->IBP에 쓰는 가중치의 합<!--/kr-u-->
      <tr>
 <td><code>IBP_WEIGHT_SHIFT</code>
 <td style="text-align: center"><code>7</code>
-<td>Scaling shift for <a data-link-type="dfn" href="#ibp" id="ref-for-ibp">IBP</a> process
+<td><!--kr-u:3-t322--><a data-link-type="dfn" href="#ibp" id="ref-for-ibp">IBP</a> 프로세스용 스케일링 시프트<!--/kr-u-->
      <tr>
 <td><code>IBP_WEIGHT_SIZE</code>
 <td style="text-align: center"><code>1 &lt;&lt; IBP_WEIGHT_SIZE_LOG2</code>
-<td>Size of weights used in IBP
+<td><!--kr-u:3-t325-->IBP에 쓰는 가중치의 크기<!--/kr-u-->
      <tr>
 <td><code>IBP_WEIGHT_SIZE_LOG2</code>
 <td style="text-align: center"><code>4</code>
-<td>Base 2 logarithm of size of weights used in IBP
+<td><!--kr-u:3-t328-->IBP에 쓰는 가중치 크기의 밑이 2인 로그<!--/kr-u-->
      <tr>
 <td><code>IDENTITY</code>
 <td style="text-align: center"><code>0</code>
-<td>Warp model is just an identity transform
+<td><!--kr-u:3-t331-->warp 모델이 단순한 identity 변환이다<!--/kr-u-->
      <tr>
 <td><code>IDTX</code>
 <td style="text-align: center"><code>9</code>
-<td>Inverse transform rows with identity and columns with identity
+<td><!--kr-u:3-t334-->행에 identity, 열에 identity를 쓰는 역변환<!--/kr-u-->
      <tr>
 <td><code>IDTX_LEVEL_CONTEXTS</code>
 <td style="text-align: center"><code>7</code>
-<td>Number of contexts per transform size group for <code>coeff_br_idtx</code>
+<td><!--kr-u:3-t337-->변환 크기 그룹당 <code>coeff_br_idtx</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>IDTX_SIGN_CONTEXTS</code>
 <td style="text-align: center"><code>9</code>
-<td>Number of contexts per transform size group for <code>idtx_sign</code>
+<td><!--kr-u:3-t340-->변환 크기 그룹당 <code>idtx_sign</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>IDTX_SIG_COEF_CONTEXTS</code>
 <td style="text-align: center"><code>7</code>
-<td>Number of contexts per transform size group for <code>coeff_base_idtx</code>
+<td><!--kr-u:3-t343-->변환 크기 그룹당 <code>coeff_base_idtx</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>INT32MAX</code>
 <td style="text-align: center"><code>(1 &lt;&lt; 31) - 1</code>
-<td>Largest number representable with 32-bit signed integer
+<td><!--kr-u:3-t346-->32비트 부호 있는 정수로 표현할 수 있는 최댓값<!--/kr-u-->
      <tr>
 <td><code>INT32MIN</code>
 <td style="text-align: center"><code>-(1 &lt;&lt; 31)</code>
-<td>Smallest number representable with 32-bit signed integer
+<td><!--kr-u:3-t349-->32비트 부호 있는 정수로 표현할 수 있는 최솟값<!--/kr-u-->
      <tr>
 <td><code>INTERINTRA</code>
 <td style="text-align: center"><code>1</code>
-<td>Use inter intra motion compensation
+<td><!--kr-u:3-t352-->인터-인트라 모션 보상을 사용한다<!--/kr-u-->
      <tr>
 <td><code>INTERINTRA_MODES</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of inter intra modes
+<td><!--kr-u:3-t355-->인터-인트라 모드의 수<!--/kr-u-->
      <tr>
 <td><code>INTERP_FILTERS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of values for <code>interp_filter</code>
+<td><!--kr-u:3-t358--><code>interp_filter</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>INTERP_FILTER_CONTEXTS</code>
 <td style="text-align: center"><code>16</code>
-<td>Number of contexts for <code>interp_filter</code>
+<td><!--kr-u:3-t361--><code>interp_filter</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>INTER_SDP_BSIZE_GROUP</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of contexts for <code>region_type</code>
+<td><!--kr-u:3-t364--><code>region_type</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>INTER_SDP_MAX_BLOCK_SIZE</code>
 <td style="text-align: center"><code>64</code>
-<td>Maximum size for switching partitioning scheme
+<td><!--kr-u:3-t367-->분할 방식을 전환할 수 있는 최대 크기<!--/kr-u-->
      <tr>
 <td><code>INTRABC_CONTEXTS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of contexts for <code>use_intrabc</code>
+<td><!--kr-u:3-t370--><code>use_intrabc</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>INTRABC_DELAY_PIXELS</code>
 <td style="text-align: center"><code>256</code>
-<td>Number of horizontal luma samples before intra <a data-link-type="dfn" href="#blocks" id="ref-for-blocks①">block</a> copy can be used
+<td><!--kr-u:3-t373-->인트라 <a data-link-type="dfn" href="#blocks" id="ref-for-blocks①">블록</a> 복사를 쓸 수 있게 되기 전까지의 수평 루마 샘플의 수<!--/kr-u-->
      <tr>
 <td><code>INTRABC_DELAY_SB64</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of 64 by 64 blocks before intra block copy can be used
+<td><!--kr-u:3-t376-->인트라 블록 복사를 쓸 수 있게 되기 전까지의 64×64 블록의 수<!--/kr-u-->
      <tr>
 <td><code>INTRA_EDGE_KERNELS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of filter kernels for the intra edge filter
+<td><!--kr-u:3-t379-->intra edge filter용 필터 커널의 수<!--/kr-u-->
      <tr>
 <td><code>INTRA_EDGE_TAPS</code>
 <td style="text-align: center"><code>5</code>
-<td>Number of kernel taps for the intra edge filter
+<td><!--kr-u:3-t382-->intra edge filter용 커널 탭의 수<!--/kr-u-->
      <tr>
 <td><code>INTRA_MODES</code>
 <td style="text-align: center"><code>13</code>
-<td>Number of values for <code>y_mode</code>
+<td><!--kr-u:3-t385--><code>y_mode</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>INTRA_MODE_SETS</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of values for <code>y_mode_set</code>
+<td><!--kr-u:3-t388--><code>y_mode_set</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>INTRA_REGION</code>
 <td style="text-align: center"><code>0</code>
-<td>Value for <code>region_type</code> that indicates <a data-link-type="dfn" href="#intra-coding" id="ref-for-intra-coding">intra coding</a>
+<td><!--kr-u:3-t391--><a data-link-type="dfn" href="#intra-coding" id="ref-for-intra-coding">인트라 부호화</a>를 나타내는 <code>region_type</code> 값<!--/kr-u-->
 <tr>
 <td><code>INTRA_TX_TYPES</code>
 <td style="text-align: center"><code>7</code>
-<td>Number of values for <code>intra_tx_type</code>
+<td><!--kr-u:3-t394--><code>intra_tx_type</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>IST_4X4_HEIGHT</code>
 <td style="text-align: center"><code>8</code>
-<td>Height of matrix used in 4x4 secondary transform
+<td><!--kr-u:3-t397-->4x4 2차 변환에 쓰는 행렬의 높이<!--/kr-u-->
      <tr>
 <td><code>IST_4X4_WIDTH</code>
 <td style="text-align: center"><code>16</code>
-<td>Width of matrix used in 4x4 secondary transform
+<td><!--kr-u:3-t400-->4x4 2차 변환에 쓰는 행렬의 폭<!--/kr-u-->
      <tr>
 <td><code>IST_8X8_HEIGHT</code>
 <td style="text-align: center"><code>32</code>
-<td>Height of matrix used in 8x8 secondary transform
+<td><!--kr-u:3-t403-->8x8 2차 변환에 쓰는 행렬의 높이<!--/kr-u-->
      <tr>
 <td><code>IST_8X8_HEIGHT_RED</code>
 <td style="text-align: center"><code>20</code>
-<td>Reduced height of matrix used in special case of 8x8 secondary transform
+<td><!--kr-u:3-t406-->8x8 2차 변환의 특수한 경우에 쓰는 행렬의 축소 높이<!--/kr-u-->
      <tr>
 <td><code>IST_8X8_WIDTH</code>
 <td style="text-align: center"><code>48</code>
-<td>Width of matrix used in 8x8 secondary transform
+<td><!--kr-u:3-t409-->8x8 2차 변환에 쓰는 행렬의 폭<!--/kr-u-->
      <tr>
 <td><code>IST_DIR_SIZE</code>
 <td style="text-align: center"><code>7</code>
-<td>Number of directional groups in secondary transform kernels
+<td><!--kr-u:3-t412-->2차 변환 커널의 방향성 그룹 수<!--/kr-u-->
      <tr>
 <td><code>IST_REDUCE_SET_SIZE_ADST_ADST</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of different sets of secondary transforms for ADST
+<td><!--kr-u:3-t415-->ADST용 서로 다른 2차 변환 집합의 수<!--/kr-u-->
      <tr>
 <td><code>IST_SET_SIZE_4X4</code>
 <td style="text-align: center"><code>14</code>
-<td>Number of different sets of 4x4 secondary transforms
+<td><!--kr-u:3-t418-->서로 다른 4x4 2차 변환 집합의 수<!--/kr-u-->
      <tr>
 <td><code>IST_SET_SIZE_8X8</code>
 <td style="text-align: center"><code>11</code>
-<td>Number of different sets of 8x8 secondary transforms
+<td><!--kr-u:3-t421-->서로 다른 8x8 2차 변환 집합의 수<!--/kr-u-->
      <tr>
 <td><code>IS_INTER_CONTEXTS</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of contexts for <code>is_inter</code>
+<td><!--kr-u:3-t424--><code>is_inter</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>JOINT_AMVD_SCALE_FACTOR_CNT</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of values for <code>jmvd_scale_mode</code> when <code>use_amvd</code> is equal to <code>1</code>
+<td><!--kr-u:3-t427--><code>use_amvd</code> == <code>1</code>일 때 <code>jmvd_scale_mode</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>JOINT_NEWMV_SCALE_FACTOR_CNT</code>
 <td style="text-align: center"><code>5</code>
-<td>Number of values for <code>jmvd_scale_mode</code> when <code>use_amvd</code> is equal to <code>0</code>
+<td><!--kr-u:3-t430--><code>use_amvd</code> == <code>0</code>일 때 <code>jmvd_scale_mode</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>LEAST_SQUARES_SAMPLES_MAX</code>
 <td style="text-align: center"><code>8</code>
-<td>Largest number of samples used when computing a local warp
+<td><!--kr-u:3-t433-->지역 warp 계산 시 쓰는 샘플의 최대 수<!--/kr-u-->
      <tr>
 <td><code>LEVEL_CONTEXTS</code>
 <td style="text-align: center"><code>7</code>
-<td>Number of contexts for <code>coeff_br</code> for high frequency luma coefficients
+<td><!--kr-u:3-t436-->고주파 루마 계수에 대한 <code>coeff_br</code>용 콘텍스트의 수<!--/kr-u-->
      <tr>
 <td><code>LEVEL_CONTEXTS_UV</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of contexts for <code>coeff_br</code> for high frequency chroma coefficients
+<td><!--kr-u:3-t439-->고주파 크로마 계수에 대한 <code>coeff_br</code>용 콘텍스트의 수<!--/kr-u-->
      <tr>
 <td><code>LF_BASE_SYMBOLS</code>
 <td style="text-align: center"><code>6</code>
-<td>Number of values for coeff_base for low frequency coefficients
+<td><!--kr-u:3-t442-->저주파 계수에 대한 coeff_base 값의 수<!--/kr-u-->
      <tr>
 <td><code>LF_LEVEL_CONTEXTS</code>
 <td style="text-align: center"><code>14</code>
-<td>Number of contexts for <code>coeff_br</code> for low frequency luma coefficients
+<td><!--kr-u:3-t445-->저주파 루마 계수에 대한 <code>coeff_br</code>용 콘텍스트의 수<!--/kr-u-->
      <tr>
 <td><code>LF_NUM_BASE_LEVELS</code>
 <td style="text-align: center"><code>LF_BASE_SYMBOLS - 2</code>
-<td>Base level threshold for low frequency coefficients for deciding to read coeff_br
+<td><!--kr-u:3-t448-->coeff_br을 읽을지 정하는, 저주파 계수에 대한 기본 수준 임계값<!--/kr-u-->
      <tr>
 <td><code>LF_SIG_COEF_CONTEXTS</code>
 <td style="text-align: center"><code>LF_SIG_COEF_CONTEXTS_2D + LF_SIG_COEF_CONTEXTS_1D</code>
-<td>Number of contexts for coeff_base for low frequency luma coefficients
+<td><!--kr-u:3-t451-->저주파 루마 계수에 대한 coeff_base용 콘텍스트의 수<!--/kr-u-->
      <tr>
 <td><code>LF_SIG_COEF_CONTEXTS_1D</code>
 <td style="text-align: center"><code>12</code>
-<td>Number of contexts for 1d luma transform class
+<td><!--kr-u:3-t454-->1D 루마 변환 클래스용 콘텍스트의 수<!--/kr-u-->
      <tr>
 <td><code>LF_SIG_COEF_CONTEXTS_1D_UV</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of contexts for 1d chroma transform class
+<td><!--kr-u:3-t457-->1D 크로마 변환 클래스용 콘텍스트의 수<!--/kr-u-->
      <tr>
 <td><code>LF_SIG_COEF_CONTEXTS_2D</code>
 <td style="text-align: center"><code>21</code>
-<td>Number of contexts for 2d luma transform class
+<td><!--kr-u:3-t460-->2D 루마 변환 클래스용 콘텍스트의 수<!--/kr-u-->
      <tr>
 <td><code>LF_SIG_COEF_CONTEXTS_2D_UV</code>
 <td style="text-align: center"><code>8</code>
-<td>Number of contexts for 2d chroma transform class
+<td><!--kr-u:3-t463-->2D 크로마 변환 클래스용 콘텍스트의 수<!--/kr-u-->
      <tr>
 <td><code>LF_SIG_COEF_CONTEXTS_UV</code>
 <td style="text-align: center"><code>LF_SIG_COEF_CONTEXTS_2D_UV + LF_SIG_COEF_CONTEXTS_1D_UV</code>
-<td>Number of contexts for coeff_base for low frequency chroma coefficients
+<td><!--kr-u:3-t466-->저주파 크로마 계수에 대한 coeff_base용 콘텍스트의 수<!--/kr-u-->
      <tr>
 <td><code>LOCALWARP</code>
 <td style="text-align: center"><code>2</code>
-<td>Use local warp motion compensation
+<td><!--kr-u:3-t469-->지역 warp 모션 보상을 사용한다<!--/kr-u-->
      <tr>
 <td><code>LR_BANK_SIZE</code>
 <td style="text-align: center"><code>4</code>
-<td>Size of coefficient cache used for loop restoration
+<td><!--kr-u:3-t472-->루프 복원에 쓰는 계수 캐시의 크기<!--/kr-u-->
      <tr>
 <td><code>LS_MV_MAX</code>
 <td style="text-align: center"><code>256</code>
-<td>Largest motion vector difference to include in local warp computation
+<td><!--kr-u:3-t475-->지역 warp 계산에 포함할 최대 모션 벡터 차이<!--/kr-u-->
      <tr>
 <td><code>MASK_MASTER_SIZE</code>
 <td style="text-align: center"><code>128</code>
-<td>Size of <code>MasterMask</code> array
+<td><!--kr-u:3-t478--><code>MasterMask</code> 배열의 크기<!--/kr-u-->
      <tr>
 <td><code>MAXQ_8_BITS</code>
 <td style="text-align: center"><code>255</code>
-<td>Maximum quantizer when bit depth is 8
+<td><!--kr-u:3-t481-->비트 깊이가 8일 때의 최대 양자화기<!--/kr-u-->
      <tr>
 <td><code>MAXQ_10_BITS</code>
 <td style="text-align: center"><code>MAXQ_8_BITS + 2 * MAXQ_OFFSET</code>
-<td>Maximum quantizer when bit depth is 10
+<td><!--kr-u:3-t484-->비트 깊이가 10일 때의 최대 양자화기<!--/kr-u-->
      <tr>
 <td><code>MAXQ_BITS</code>
 <td style="text-align: center"><code>MAXQ_8_BITS + 4 * MAXQ_OFFSET</code>
-<td>Maximum quantizer irrespective of the bit depth
+<td><!--kr-u:3-t487-->비트 깊이와 관계없는 최대 양자화기<!--/kr-u-->
      <tr>
 <td><code>MAXQ_OFFSET</code>
 <td style="text-align: center"><code>24</code>
-<td>Increase in allowed quantizer for each increase in bit depth
+<td><!--kr-u:3-t490-->비트 깊이가 1비트 늘 때마다 허용되는 양자화기가 늘어나는 양<!--/kr-u-->
      <tr>
 <td><code>MAX_AMVD_INDEX</code>
 <td style="text-align: center"><code>8</code>
-<td>Number of values for <code>amvd_index</code>
+<td><!--kr-u:3-t493--><code>amvd_index</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>MAX_ANGLE_DELTA</code>
 <td style="text-align: center"><code>3</code>
-<td>Maximum magnitude of <code>AngleDeltaY</code> and <code>AngleDeltaUV</code>
+<td><!--kr-u:3-t496--><code>AngleDeltaY</code>와 <code>AngleDeltaUV</code>의 최대 크기<!--/kr-u-->
 <tr>
 <td><code>MAX_ATLAS_COLS</code>
 <td style="text-align: center"><code>64</code>
-<td>Maximum number of <a data-link-type="dfn" href="#atlas" id="ref-for-atlas">Atlas</a> region columns
+<td><!--kr-u:3-t499--><a data-link-type="dfn" href="#atlas" id="ref-for-atlas">Atlas</a> 영역 열의 최대 수<!--/kr-u-->
      <tr>
 <td><code>MAX_ATLAS_ROWS</code>
 <td style="text-align: center"><code>64</code>
-<td>Maximum number of Atlas region rows
+<td><!--kr-u:3-t502-->Atlas 영역 행의 최대 수<!--/kr-u-->
      <tr>
 <td><code>MAX_BASE_BR_RANGE</code>
 <td style="text-align: center"><code>COEFF_BASE_RANGE + NUM_BASE_LEVELS + 1</code>
-<td>The maximum value for <code>coeff_base</code> and <code>coeff_br combined</code>
+<td><!--kr-u:3-t505--><code>coeff_base</code>와 <code>coeff_br combined</code>의 최댓값<!--/kr-u-->
 <tr>
 <td><code>MAX_COL_TRUNCATED_UNARY_VAL</code>
 <td style="text-align: center"><code>2</code>
-<td>Maximum times <code>col_mv_greater</code> can be coded per motion vector
+<td><!--kr-u:3-t508-->모션 벡터당 <code>col_mv_greater</code>를 부호화할 수 있는 최대 횟수<!--/kr-u-->
      <tr>
 <td><code>MAX_CWP_NUM</code>
 <td style="text-align: center"><code>5</code>
-<td>Number of values for <code>CwpIdx</code>
+<td><!--kr-u:3-t511--><code>CwpIdx</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>MAX_DBL_FLT_LEN</code>
 <td style="text-align: center"><code>8</code>
-<td>Maximum distance from edge for samples used in the deblocking filter
+<td><!--kr-u:3-t514-->디블로킹 필터에 쓰는 샘플의, 경계로부터의 최대 거리<!--/kr-u-->
      <tr>
 <td><code>MAX_DR_PR_NUM</code>
 <td style="text-align: center"><code>2</code>
-<td>Used to limit the number of derived motion vector pruning operations
+<td><!--kr-u:3-t517-->유도 모션 벡터 프루닝 연산의 수를 제한하는 데 쓴다<!--/kr-u-->
      <tr>
 <td><code>MAX_DR_STACK_SIZE</code>
 <td style="text-align: center"><code>4</code>
-<td>Maximum number of motion vectors in the derived stack
+<td><!--kr-u:3-t520-->유도 스택에 들어가는 모션 벡터의 최대 수<!--/kr-u-->
      <tr>
 <td><code>MAX_FILM_GRAIN</code>
 <td style="text-align: center"><code>8</code>
-<td>Maximum number of film grain configurations
+<td><!--kr-u:3-t523-->film grain 설정의 최대 수<!--/kr-u-->
      <tr>
 <td><code>MAX_FRAME_DISTANCE</code>
 <td style="text-align: center"><code>31</code>
-<td>Maximum distance when computing weighted prediction
+<td><!--kr-u:3-t526-->가중 예측 계산 시 최대 거리<!--/kr-u-->
      <tr>
 <td><code>MAX_LR_FLEX_SWITCHABLE_BITS</code>
 <td style="text-align: center"><code>3</code>
-<td>Maximum number of loop restoration tools to switch between
+<td><!--kr-u:3-t529-->전환 대상 루프 복원 도구의 최대 수<!--/kr-u-->
      <tr>
 <td><code>MAX_LS_BITS</code>
 <td style="text-align: center"><code>26</code>
-<td>Maximum bits in least squares calculations
+<td><!--kr-u:3-t532-->최소제곱 계산의 최대 비트 수<!--/kr-u-->
      <tr>
 <td><code>MAX_MFH_NUM</code>
 <td style="text-align: center"><code>16</code>
-<td>Maximum number of multi-frame headers
+<td><!--kr-u:3-t535-->multi-frame header의 최대 수<!--/kr-u-->
      <tr>
 <td><code>MAX_NUM_ATLAS_SEGMENTS</code>
 <td style="text-align: center"><code>256</code>
-<td>Maximum number of Atlas segments
+<td><!--kr-u:3-t538-->Atlas segment의 최대 수<!--/kr-u-->
      <tr>
 <td><code>MAX_NUM_MLAYERS</code>
 <td style="text-align: center"><code>8</code>
-<td>Maximum number of <a data-link-type="dfn" href="#embedded-layer" id="ref-for-embedded-layer">embedded layer</a>s
+<td><!--kr-u:3-t541--><a data-link-type="dfn" href="#embedded-layer" id="ref-for-embedded-layer">embedded layer</a>의 최대 수<!--/kr-u-->
      <tr>
 <td><code>MAX_NUM_TLAYERS</code>
 <td style="text-align: center"><code>4</code>
-<td>Maximum number of <a data-link-type="dfn" href="#temporal-layer" id="ref-for-temporal-layer">temporal layer</a>s
+<td><!--kr-u:3-t544--><a data-link-type="dfn" href="#temporal-layer" id="ref-for-temporal-layer">temporal layer</a>의 최대 수<!--/kr-u-->
      <tr>
 <td><code>MAX_PR_NUM</code>
 <td style="text-align: center"><code>16</code>
-<td>Used to limit the number of motion vector pruning operations
+<td><!--kr-u:3-t547-->모션 벡터 프루닝 연산의 수를 제한하는 데 쓴다<!--/kr-u-->
      <tr>
 <td><code>MAX_REF_BV_STACK_SIZE</code>
 <td style="text-align: center"><code>4</code>
-<td>Maximum number of motion vectors in the stack for intra block copy
+<td><!--kr-u:3-t550-->인트라 블록 복사용 스택에 들어가는 모션 벡터의 최대 수<!--/kr-u-->
      <tr>
 <td><code>MAX_REF_MV_STACK_SIZE</code>
 <td style="text-align: center"><code>6</code>
-<td>Maximum number of motion vectors in the stack
+<td><!--kr-u:3-t553-->스택에 들어가는 모션 벡터의 최대 수<!--/kr-u-->
      <tr>
 <td><code>MAX_RMB_SB_HITS</code>
 <td style="text-align: center"><code>64</code>
-<td>Maximum number of accesses to the bank of motion vectors per superblock
+<td><!--kr-u:3-t556-->superblock당 모션 벡터 뱅크 접근의 최대 수<!--/kr-u-->
      <tr>
 <td><code>MAX_SEGMENTS</code>
 <td style="text-align: center"><code>16</code>
-<td>Number of segments allowed in <a data-link-type="dfn" href="#segmentation-map" id="ref-for-segmentation-map">segmentation map</a>
+<td><!--kr-u:3-t559--><a data-link-type="dfn" href="#segmentation-map" id="ref-for-segmentation-map">세그먼테이션 맵</a>에서 허용되는 세그먼트의 수<!--/kr-u-->
 <tr>
 <td><code>MAX_SEQ_NUM</code>
 <td style="text-align: center"><code>16</code>
-<td>Maximum number of <a data-link-type="dfn" href="#sequence" id="ref-for-sequence">sequence</a> headers
+<td><!--kr-u:3-t562--><a data-link-type="dfn" href="#sequence" id="ref-for-sequence">시퀀스</a> 헤더의 최대 수<!--/kr-u-->
      <tr>
 <td><code>MAX_SIDE_TABLE</code>
 <td style="text-align: center"><code>296</code>
-<td>Length of <code>Side_Thresholds</code> array
+<td><!--kr-u:3-t565--><code>Side_Thresholds</code> 배열의 길이<!--/kr-u-->
      <tr>
 <td><code>MAX_TILE_AREA</code>
 <td style="text-align: center"><code>4096 * 2304</code>
-<td>Maximum area of a tile in units of luma samples
+<td><!--kr-u:3-t568-->루마 샘플 단위로 나타낸 타일의 최대 면적<!--/kr-u-->
      <tr>
 <td><code>MAX_TILE_COLS</code>
 <td style="text-align: center"><code>64</code>
-<td>Maximum number of tile columns
+<td><!--kr-u:3-t571-->타일 열의 최대 수<!--/kr-u-->
      <tr>
 <td><code>MAX_TILE_ROWS</code>
 <td style="text-align: center"><code>64</code>
-<td>Maximum number of tile rows
+<td><!--kr-u:3-t574-->타일 행의 최대 수<!--/kr-u-->
      <tr>
 <td><code>MAX_TILE_WIDTH</code>
 <td style="text-align: center"><code>4096</code>
-<td>Maximum width of a <a data-link-type="dfn" href="#tile" id="ref-for-tile">tile</a> in units of luma samples
+<td><!--kr-u:3-t577-->루마 샘플 단위로 나타낸 <a data-link-type="dfn" href="#tile" id="ref-for-tile">타일</a>의 최대 폭<!--/kr-u-->
      <tr>
 <td><code>MAX_WARP_REF_CANDIDATES</code>
 <td style="text-align: center"><code>4</code>
-<td>Maximum number of warp reference candidates
+<td><!--kr-u:3-t580-->warp 참조 후보의 최대 수<!--/kr-u-->
      <tr>
 <td><code>MAX_WARP_SB_HITS</code>
 <td style="text-align: center"><code>64</code>
-<td>Maximum number of accesses to the warp parameter bank per superblock
+<td><!--kr-u:3-t583-->superblock당 warp 매개변수 뱅크 접근의 최대 수<!--/kr-u-->
      <tr>
 <td><code>MFMV_STACK_SIZE</code>
 <td style="text-align: center"><code>4</code>
-<td>Stack size for motion field motion vectors
+<td><!--kr-u:3-t586-->모션 필드 모션 벡터용 스택 크기<!--/kr-u-->
      <tr>
 <td><code>MHCCP_BITS</code>
 <td style="text-align: center"><code>16</code>
-<td>Number of bits used in <a data-link-type="dfn" href="#mhccp" id="ref-for-mhccp">MHCCP</a>
+<td><!--kr-u:3-t589--><a data-link-type="dfn" href="#mhccp" id="ref-for-mhccp">MHCCP</a>에 쓰는 비트 수<!--/kr-u-->
 <tr>
 <td><code>MIXED_REGION</code>
 <td style="text-align: center"><code>1</code>
-<td>Value for region_type that indicates mixed intra coding and <a data-link-type="dfn" href="#inter-coding" id="ref-for-inter-coding">inter coding</a>
+<td><!--kr-u:3-t592-->인트라 부호화와 <a data-link-type="dfn" href="#inter-coding" id="ref-for-inter-coding">인터 부호화</a>의 혼합을 나타내는 region_type 값<!--/kr-u-->
 <tr>
 <td><code>MI_SIZE</code>
 <td style="text-align: center"><code>4</code>
-<td>Smallest size of a <a data-link-type="dfn" href="#mode-info-block" id="ref-for-mode-info-block">mode info block</a> in luma samples
+<td><!--kr-u:3-t595-->루마 샘플 단위로 나타낸 <a data-link-type="dfn" href="#mode-info-block" id="ref-for-mode-info-block">mode info block</a>의 최소 크기<!--/kr-u-->
      <tr>
 <td><code>MI_SIZE_LOG2</code>
 <td style="text-align: center"><code>2</code>
-<td>Base 2 logarithm of smallest size of a mode info block
+<td><!--kr-u:3-t598-->mode info block 최소 크기의 밑이 2인 로그<!--/kr-u-->
      <tr>
 <td><code>MODE_INDEX_COUNT</code>
 <td style="text-align: center"><code>8</code>
-<td>Number of values for <code>y_mode_index</code>
+<td><!--kr-u:3-t601--><code>y_mode_index</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>MODE_OFFSET_COUNT</code>
 <td style="text-align: center"><code>6</code>
-<td>Number of values for <code>y_mode_offset</code>
+<td><!--kr-u:3-t604--><code>y_mode_offset</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>MOTION_MODES</code>
 <td style="text-align: center"><code>5</code>
-<td>Number of values for motion modes
+<td><!--kr-u:3-t607-->모션 모드 값의 수<!--/kr-u-->
      <tr>
 <td><code>MRL_INDEX_CONTEXTS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of contexts for <code>mrl_index</code>
+<td><!--kr-u:3-t610--><code>mrl_index</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>MV_BORDER</code>
 <td style="text-align: center"><code>128</code>
-<td>Value used when clipping motion vectors
+<td><!--kr-u:3-t613-->모션 벡터를 클리핑할 때 쓰는 값<!--/kr-u-->
      <tr>
 <td><code>MV_CONTEXTS</code>
 <td style="text-align: center"><code>2</code>
-<td>Number of contexts for decoding <a data-link-type="dfn" href="#motion-vector" id="ref-for-motion-vector">motion vectors</a> including one for intra block copy
+<td><!--kr-u:3-t616-->인트라 블록 복사용 하나를 포함한, <a data-link-type="dfn" href="#motion-vector" id="ref-for-motion-vector">모션 벡터</a> 복호화용 콘텍스트의 수<!--/kr-u-->
      <tr>
 <td><code>MV_INTRABC_CONTEXT</code>
 <td style="text-align: center"><code>1</code>
-<td>Motion vector context used for intra block copy
+<td><!--kr-u:3-t619-->인트라 블록 복사에 쓰는 모션 벡터 콘텍스트<!--/kr-u-->
      <tr>
 <td><code>MV_IN_USE_BITS</code>
 <td style="text-align: center"><code>16</code>
-<td>Number of bits for motion vectors (not including sign bit)
+<td><!--kr-u:3-t622-->모션 벡터용 비트 수(부호 비트 제외)<!--/kr-u-->
      <tr>
 <td><code>MV_JOINTS</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of values for <code>mv_joint</code>
+<td><!--kr-u:3-t625--><code>mv_joint</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>MV_LOW</code>
 <td style="text-align: center"><code>-(1 &lt;&lt; MV_IN_USE_BITS)</code>
-<td>Exclusive lower bound on motion vectors
+<td><!--kr-u:3-t628-->모션 벡터의 배타적 하한<!--/kr-u-->
      <tr>
 <td><code>MV_REFINE_PREC_BITS</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of bits for motion vectors from optical flow
+<td><!--kr-u:3-t631-->optical flow로 얻은 모션 벡터용 비트 수<!--/kr-u-->
      <tr>
 <td><code>MV_UPP</code>
 <td style="text-align: center"><code>(1 &lt;&lt; MV_IN_USE_BITS)</code>
-<td>Exclusive upper bound on motion vectors
+<td><!--kr-u:3-t634-->모션 벡터의 배타적 상한<!--/kr-u-->
      <tr>
 <td><code>NON_DIRECTIONAL_MODES_COUNT</code>
 <td style="text-align: center"><code>5</code>
-<td>Number of non-directional intra modes
+<td><!--kr-u:3-t637-->비방향성 인트라 모드의 수<!--/kr-u-->
      <tr>
 <td><code>NUM_BASE_LEVELS</code>
 <td style="text-align: center"><code>2</code>
-<td>Number of quantizer base levels
+<td><!--kr-u:3-t640-->양자화기 기본 수준의 수<!--/kr-u-->
      <tr>
 <td><code>NUM_CTX_COL_MV_GTX</code>
 <td style="text-align: center"><code>2</code>
-<td>Number of contexts for <code>col_mv_greater</code>
+<td><!--kr-u:3-t643--><code>col_mv_greater</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>NUM_CTX_COL_MV_INDEX</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of contexts for <code>col_mv_index</code>
+<td><!--kr-u:3-t646--><code>col_mv_index</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>NUM_CUSTOM_QMS</code>
 <td style="text-align: center"><code>15</code>
-<td>Maximum number of quantization matrices that can be present
+<td><!--kr-u:3-t649-->존재할 수 있는 양자화 행렬의 최대 수<!--/kr-u-->
      <tr>
 <td><code>NUM_PARA_COMBINATIONS</code>
 <td style="text-align: center"><code>125</code>
-<td>Number of adaptation rates
+<td><!--kr-u:3-t652-->적응 속도의 수<!--/kr-u-->
      <tr>
 <td><code>NUM_PARA_INTERVALS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of time intervals for computing adaptation rates
+<td><!--kr-u:3-t655-->적응 속도 계산용 시간 구간의 수<!--/kr-u-->
      <tr>
 <td><code>NUM_PC_WIENER_FILTERS</code>
 <td style="text-align: center"><code>64</code>
-<td>Number of filters in pixel-classified Wiener filtering
+<td><!--kr-u:3-t658-->픽셀 분류 Wiener 필터링의 필터 수<!--/kr-u-->
      <tr>
 <td><code>NUM_PC_WIENER_LUT_CLASSES</code>
 <td style="text-align: center"><code>256</code>
-<td>Number of classes in pixel-classified Wiener filtering
+<td><!--kr-u:3-t661-->픽셀 분류 Wiener 필터링의 클래스 수<!--/kr-u-->
      <tr>
 <td><code>NUM_RECT_PARTS</code>
 <td style="text-align: center"><code>2</code>
-<td>Number of types of rectangle
+<td><!--kr-u:3-t664-->직사각형 종류의 수<!--/kr-u-->
      <tr>
 <td><code>NUM_REF_FRAMES</code>
 <td style="text-align: center"><code>16</code>
-<td>Number of frames that can be stored for future <a data-link-type="dfn" href="#reference" id="ref-for-reference">reference</a>
+<td><!--kr-u:3-t667-->이후의 <a data-link-type="dfn" href="#reference" id="ref-for-reference">참조</a>를 위해 저장할 수 있는 프레임의 수<!--/kr-u-->
 <tr>
 <td><code>NUM_REF_SAM_CFL</code>
 <td style="text-align: center"><code>8</code>
-<td>Number of samples used in chroma from luma <a data-link-type="dfn" href="#prediction" id="ref-for-prediction">prediction</a>
+<td><!--kr-u:3-t670-->chroma from luma <a data-link-type="dfn" href="#prediction" id="ref-for-prediction">예측</a>에 쓰는 샘플의 수<!--/kr-u-->
 <tr>
 <td><code>NUM_UNEVEN_4WAY_PARTS</code>
 <td style="text-align: center"><code>2</code>
-<td>Number of uneven partition types
+<td><!--kr-u:3-t673-->불균등 분할 타입의 수<!--/kr-u-->
      <tr>
 <td><code>NUM_WEDGE_DIST</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of distances for the wedge mask process
+<td><!--kr-u:3-t676-->wedge 마스크 프로세스용 거리의 수<!--/kr-u-->
      <tr>
 <td><code>OPFL_GRAD_UNIT</code>
 <td style="text-align: center"><code>16</code>
-<td>Size of unit used in gradient computation
+<td><!--kr-u:3-t679-->기울기 계산에 쓰는 단위의 크기<!--/kr-u-->
      <tr>
 <td><code>OPFL_GRAD_UNIT_LOG2</code>
 <td style="text-align: center"><code>4</code>
-<td>Base 2 logarithm of size of unit used in gradient computation
+<td><!--kr-u:3-t682-->기울기 계산에 쓰는 단위 크기의 밑이 2인 로그<!--/kr-u-->
      <tr>
 <td><code>OPFL_MV_DELTA_LIMIT</code>
 <td style="text-align: center"><code>1 &lt;&lt; MV_REFINE_PREC_BITS</code>
-<td>Maximum adjustment for motion vectors from optical flow
+<td><!--kr-u:3-t685-->optical flow로 얻은 모션 벡터의 최대 조정량<!--/kr-u-->
      <tr>
 <td><code>PALETTE_COLORS</code>
 <td style="text-align: center"><code>8</code>
-<td>Number of values for <code>palette_color</code>
+<td><!--kr-u:3-t688--><code>palette_color</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>PALETTE_COLOR_CONTEXTS</code>
 <td style="text-align: center"><code>5</code>
-<td>Number of values for color contexts
+<td><!--kr-u:3-t691-->색 콘텍스트 값의 수<!--/kr-u-->
      <tr>
 <td><code>PALETTE_MAX_COLOR_CONTEXT_HASH</code>
 <td style="text-align: center"><code>8</code>
-<td>Number of mappings between color context hash and color context
+<td><!--kr-u:3-t694-->색 콘텍스트 해시와 색 콘텍스트 사이 대응의 수<!--/kr-u-->
      <tr>
 <td><code>PALETTE_NUM_NEIGHBORS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of neighbors considered within palette computation
+<td><!--kr-u:3-t697-->팔레트 계산에서 고려하는 이웃의 수<!--/kr-u-->
      <tr>
 <td><code>PALETTE_ROW_FLAG_CONTEXTS</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of values for identity row contexts
+<td><!--kr-u:3-t700-->identity 행 콘텍스트 값의 수<!--/kr-u-->
      <tr>
 <td><code>PALETTE_SIZES</code>
 <td style="text-align: center"><code>7</code>
-<td>Number of values for <code>palette_size</code>
+<td><!--kr-u:3-t703--><code>palette_size</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>PARTITION_CONTEXTS</code>
 <td style="text-align: center"><code>64</code>
-<td>Number of contexts when decoding partition syntax elements
+<td><!--kr-u:3-t706-->분할 신택스 요소 복호화 시 콘텍스트의 수<!--/kr-u-->
      <tr>
 <td><code>PARTITION_STRUCTURE_NUM</code>
 <td style="text-align: center"><code>2</code>
-<td>Maximum number of partitions for a block (luma and chroma can have different partitions)
+<td><!--kr-u:3-t709-->블록 하나에 대한 분할의 최대 수(루마와 크로마는 분할이 다를 수 있다)<!--/kr-u-->
      <tr>
 <td><code>PC_WIENER_COEFFS</code>
 <td style="text-align: center"><code>13</code>
-<td>Number of coefficients in pixel-classified Wiener filtering
+<td><!--kr-u:3-t712-->픽셀 분류 Wiener 필터링의 계수 수<!--/kr-u-->
      <tr>
 <td><code>PC_WIENER_LAG</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of lagging taps in pixel-classified Wiener filtering
+<td><!--kr-u:3-t715-->픽셀 분류 Wiener 필터링의 후행 탭 수<!--/kr-u-->
      <tr>
 <td><code>PC_WIENER_LEAD</code>
 <td style="text-align: center"><code>1</code>
-<td>Number of leading taps in pixel-classified Wiener filtering
+<td><!--kr-u:3-t718-->픽셀 분류 Wiener 필터링의 선행 탭 수<!--/kr-u-->
      <tr>
 <td><code>PC_WIENER_NUM_FEATURES</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of features for pixel-classified Wiener filtering
+<td><!--kr-u:3-t721-->픽셀 분류 Wiener 필터링용 특징의 수<!--/kr-u-->
      <tr>
 <td><code>PC_WIENER_PREC_BITS</code>
 <td style="text-align: center"><code>7</code>
-<td>Bit precision for pixel-classified Wiener filtering
+<td><!--kr-u:3-t724-->픽셀 분류 Wiener 필터링의 비트 정밀도<!--/kr-u-->
      <tr>
 <td><code>PC_WIENER_PREC_FEATURE</code>
 <td style="text-align: center"><code>14</code>
-<td>Bit precision for pixel-classified features
+<td><!--kr-u:3-t727-->픽셀 분류 특징의 비트 정밀도<!--/kr-u-->
      <tr>
 <td><code>PC_WIENER_TAPS</code>
 <td style="text-align: center"><code>PC_WIENER_COEFFS * 2 - 1</code>
-<td>Number of taps in pixel-classified Wiener filtering
+<td><!--kr-u:3-t730-->픽셀 분류 Wiener 필터링의 탭 수<!--/kr-u-->
      <tr>
 <td><code>PHTHRESH</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of non-zero coefficients that will allow the parity to be hidden
+<td><!--kr-u:3-t733-->패리티를 숨길 수 있게 하는 0이 아닌 계수의 수<!--/kr-u-->
      <tr>
 <td><code>PLANE_TYPES</code>
 <td style="text-align: center"><code>2</code>
-<td>Number of different plane types (<a data-link-type="dfn" href="#luma" id="ref-for-luma">luma</a> or <a data-link-type="dfn" href="#chroma" id="ref-for-chroma">chroma</a>)
+<td><!--kr-u:3-t736-->서로 다른 평면 종류의 수(<a data-link-type="dfn" href="#luma" id="ref-for-luma">루마</a> 또는 <a data-link-type="dfn" href="#chroma" id="ref-for-chroma">크로마</a>)<!--/kr-u-->
      <tr>
 <td><code>PRIMARY_REF_CHOOSE</code>
 <td style="text-align: center"><code>8</code>
-<td>Value of <code>primary_ref_frame</code>, indicating that the primary reference frame is chosen automatically from the available reference frames
+<td><!--kr-u:3-t739-->primary 참조 프레임을 이용 가능한 참조 프레임 중에서 자동으로 고름을 나타내는 <code>primary_ref_frame</code>의 값<!--/kr-u-->
      <tr>
 <td><code>PRIMARY_REF_NONE</code>
 <td style="text-align: center"><code>7</code>
-<td>Value of <code>primary_ref_frame</code>, indicating that there is no primary <a data-link-type="dfn" href="#reference-frame" id="ref-for-reference-frame①">reference frame</a>
+<td><!--kr-u:3-t742-->primary <a data-link-type="dfn" href="#reference-frame" id="ref-for-reference-frame①">참조 프레임</a>이 없음을 나타내는 <code>primary_ref_frame</code>의 값<!--/kr-u-->
 <tr>
 <td><code>QUANT_TABLE_BITS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of bits to discard from quantizer before application
+<td><!--kr-u:3-t745-->적용 전에 양자화기에서 버리는 비트 수<!--/kr-u-->
      <tr>
 <td><code>RECT_HORZ</code>
 <td style="text-align: center"><code>0</code>
-<td>Block is split with a horizontal cut
+<td><!--kr-u:3-t748-->블록이 수평 절단으로 분할된다<!--/kr-u-->
      <tr>
 <td><code>RECT_INVALID</code>
 <td style="text-align: center"><code>2</code>
-<td>Block cannot be split into rectangles
+<td><!--kr-u:3-t751-->블록을 직사각형으로 분할할 수 없다<!--/kr-u-->
      <tr>
 <td><code>RECT_VERT</code>
 <td style="text-align: center"><code>1</code>
-<td>Block is split with a vertical cut
+<td><!--kr-u:3-t754-->블록이 수직 절단으로 분할된다<!--/kr-u-->
      <tr>
 <td><code>REFINEMV_CONTEXTS</code>
 <td style="text-align: center"><code>24</code>
-<td>Number of contexts for <code>use_refinemv</code>
+<td><!--kr-u:3-t757--><code>use_refinemv</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>REFMVS_LIMIT</code>
 <td style="text-align: center"><code>( 1 &lt;&lt; 11 ) - 1</code>
-<td>Largest reference MV component that can be saved
+<td><!--kr-u:3-t760-->저장할 수 있는 참조 MV 성분의 최댓값<!--/kr-u-->
      <tr>
 <td><code>REFS_PER_FRAME</code>
 <td style="text-align: center"><code>7</code>
-<td>Number of <a data-link-type="dfn" href="#reference-frame" id="ref-for-reference-frame②">reference frame</a>s that can be used for <a data-link-type="dfn" href="#inter-prediction" id="ref-for-inter-prediction">inter prediction</a>
+<td><!--kr-u:3-t763--><a data-link-type="dfn" href="#inter-prediction" id="ref-for-inter-prediction">인터 예측</a>에 쓸 수 있는 <a data-link-type="dfn" href="#reference-frame" id="ref-for-reference-frame②">참조 프레임</a>의 수<!--/kr-u-->
 <tr>
 <td><code>REF_CONTEXTS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of contexts for <code>single_ref</code>
+<td><!--kr-u:3-t766--><code>single_ref</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>REF_MV_BANK_SIZE</code>
 <td style="text-align: center"><code>4</code>
-<td>Size of the parameter bank for motion vectors
+<td><!--kr-u:3-t769-->모션 벡터용 매개변수 뱅크의 크기<!--/kr-u-->
      <tr>
 <td><code>REF_SCALE_SHIFT</code>
 <td style="text-align: center"><code>14</code>
-<td>Number of bits of precision when scaling reference frames
+<td><!--kr-u:3-t772-->참조 프레임 스케일링 시 정밀도 비트 수<!--/kr-u-->
      <tr>
 <td><code>RESTORATION_TILESIZE_MAX</code>
 <td style="text-align: center"><code>512</code>
-<td>Maximum size of a loop restoration tile
+<td><!--kr-u:3-t775-->루프 복원 타일의 최대 크기<!--/kr-u-->
      <tr>
 <td><code>RESTORE_SWITCHABLE_TYPES</code>
 <td style="text-align: center"><code>RESTORE_SWITCHABLE</code>
-<td>Number of switchable loop restoration types
+<td><!--kr-u:3-t778-->전환 가능한 루프 복원 유형의 수<!--/kr-u-->
      <tr>
 <td><code>RESTRICTED_OH</code>
 <td style="text-align: center"><code>-1</code>
-<td>Sentinel order hint to mark restricted reference frames
+<td><!--kr-u:3-t781-->restricted 참조 프레임을 표시하는 감시용 order hint<!--/kr-u-->
      <tr>
 <td><code>ROTZOOM</code>
 <td style="text-align: center"><code>1</code>
-<td>Warp model is a rotation + symmetric zoom + translation
+<td><!--kr-u:3-t784-->warp 모델이 회전 + 대칭 줌 + 평행 이동이다<!--/kr-u-->
      <tr>
 <td><code>SCALE_SUBPEL_BITS</code>
 <td style="text-align: center"><code>10</code>
-<td>Number of bits of precision when computing inter prediction locations
+<td><!--kr-u:3-t787-->인터 예측 위치 계산 시 정밀도 비트 수<!--/kr-u-->
      <tr>
 <td><code>SECOND_MODE_COUNT</code>
 <td style="text-align: center"><code>16</code>
-<td>Number of values for <code>y_second_mode</code>
+<td><!--kr-u:3-t790--><code>y_second_mode</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>SEGMENT_ID_CONTEXTS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of contexts for <code>segment_id</code>
+<td><!--kr-u:3-t793--><code>segment_id</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>SEGMENT_ID_PREDICTED_CONTEXTS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of contexts for <code>segment_id_predicted</code>
+<td><!--kr-u:3-t796--><code>segment_id_predicted</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>SEG_LVL_ALT_Q</code>
 <td style="text-align: center"><code>0</code>
-<td>Index for quantizer segment feature
+<td><!--kr-u:3-t799-->양자화기 세그먼트 특징의 인덱스<!--/kr-u-->
      <tr>
 <td><code>SEG_LVL_GLOBALMV</code>
 <td style="text-align: center"><code>2</code>
-<td>Index for global <code>mv</code> feature
+<td><!--kr-u:3-t802-->전역 <code>mv</code> 특징의 인덱스<!--/kr-u-->
      <tr>
 <td><code>SEG_LVL_MAX</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of segment features
+<td><!--kr-u:3-t805-->세그먼트 특징의 수<!--/kr-u-->
      <tr>
 <td><code>SEG_LVL_SKIP</code>
 <td style="text-align: center"><code>1</code>
-<td>Index for skip segment feature
+<td><!--kr-u:3-t808-->skip 세그먼트 특징의 인덱스<!--/kr-u-->
      <tr>
 <td><code>SELECT_INTEGER_MV</code>
 <td style="text-align: center"><code>2</code>
-<td>Value that indicates the <code>force_integer_mv</code> <a data-link-type="dfn" href="#syntax-element" id="ref-for-syntax-element①">syntax element</a> is coded
+<td><!--kr-u:3-t811--><code>force_integer_mv</code> <a data-link-type="dfn" href="#syntax-element" id="ref-for-syntax-element①">신택스 요소</a>가 부호화됨을 나타내는 값<!--/kr-u-->
      <tr>
 <td><code>SELECT_SCREEN_CONTENT_TOOLS</code>
 <td style="text-align: center"><code>2</code>
-<td>Value that indicates the <code>allow_screen_content_tools</code> <a data-link-type="dfn" href="#syntax-element" id="ref-for-syntax-element②">syntax element</a> is coded
+<td><!--kr-u:3-t814--><code>allow_screen_content_tools</code> <a data-link-type="dfn" href="#syntax-element" id="ref-for-syntax-element②">신택스 요소</a>가 부호화됨을 나타내는 값<!--/kr-u-->
      <tr>
 <td><code>SIG_COEF_CONTEXTS</code>
 <td style="text-align: center"><code>20</code>
-<td>Number of contexts for <code>coeff_base</code> for luma
+<td><!--kr-u:3-t817-->루마에 대한 <code>coeff_base</code>용 콘텍스트의 수<!--/kr-u-->
      <tr>
 <td><code>SIG_COEF_CONTEXTS_BOB</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of contexts for <code>coeff_base_bob</code>
+<td><!--kr-u:3-t820--><code>coeff_base_bob</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>SIG_COEF_CONTEXTS_EOB</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of contexts for <code>coeff_base_eob</code>
+<td><!--kr-u:3-t823--><code>coeff_base_eob</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>SIG_COEF_CONTEXTS_UV</code>
 <td style="text-align: center"><code>12</code>
-<td>Number of contexts for <code>coeff_base</code> for chroma
+<td><!--kr-u:3-t826-->크로마에 대한 <code>coeff_base</code>용 콘텍스트의 수<!--/kr-u-->
      <tr>
 <td><code>SIG_REF_DIFF_OFFSET_NUM</code>
 <td style="text-align: center"><code>5</code>
-<td>Maximum number of context samples to be used in determining the context index for <code>coeff_base</code> and <code>coeff_base_eob</code>.
+<td><!--kr-u:3-t829--><code>coeff_base</code>와 <code>coeff_base_eob</code>의 콘텍스트 인덱스를 정할 때 쓸 콘텍스트 샘플의 최대 수.<!--/kr-u-->
      <tr>
 <td><code>SIMPLE</code>
 <td style="text-align: center"><code>0</code>
-<td>Use translation or global motion compensation
+<td><!--kr-u:3-t832-->평행 이동 또는 전역 모션 보상을 사용한다<!--/kr-u-->
      <tr>
 <td><code>SINGLE_MODE_CONTEXTS</code>
 <td style="text-align: center"><code>5</code>
-<td>Number of contexts for <code>single_mode</code>
+<td><!--kr-u:3-t835--><code>single_mode</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>SKIP_CONTEXTS</code>
 <td style="text-align: center"><code>6</code>
-<td>Number of contexts for decoding skip
+<td><!--kr-u:3-t838-->skip 복호화용 콘텍스트의 수<!--/kr-u-->
      <tr>
 <td><code>SKIP_MODE_CONTEXTS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of contexts for decoding <code>skip_mode</code>
+<td><!--kr-u:3-t841--><code>skip_mode</code> 복호화용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>SQUARE_SPLIT_CONTEXTS</code>
 <td style="text-align: center"><code>8</code>
-<td>Number of contexts for do_square_split syntax element
+<td><!--kr-u:3-t844-->do_square_split 신택스 요소용 콘텍스트의 수<!--/kr-u-->
      <tr>
 <td><code>STX_TYPES</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of secondary transform types
+<td><!--kr-u:3-t847-->2차 변환 종류의 수<!--/kr-u-->
      <tr>
 <td><code>SUBPEL_BITS</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of bits of precision when choosing an inter prediction filter kernel
+<td><!--kr-u:3-t850-->인터 예측 필터 커널 선택 시 정밀도 비트 수<!--/kr-u-->
      <tr>
 <td><code>SUBPEL_MASK</code>
 <td style="text-align: center"><code>15</code>
@@ -4081,219 +4080,219 @@ Constants that relate to the semantics of a particular <a data-link-type="dfn" h
 <tr>
 <td><code>TIP_CONTEXTS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of contexts for <code>tip_mode</code>
+<td><!--kr-u:3-t856--><code>tip_mode</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>TIP_MFMV_STACK_SIZE</code>
 <td style="text-align: center"><code>3</code>
-<td>Stack size for motion field motion vectors related to <a data-link-type="dfn" href="#tip" id="ref-for-tip">TIP</a>
+<td><!--kr-u:3-t859--><a data-link-type="dfn" href="#tip" id="ref-for-tip">TIP</a> 관련 모션 필드 모션 벡터용 스택 크기<!--/kr-u-->
 <tr>
 <td><code>TOTAL_ANGLE_DELTA_COUNT</code>
 <td style="text-align: center"><code>7</code>
-<td>Number of different angle deltas
+<td><!--kr-u:3-t862-->서로 다른 각도 델타의 수<!--/kr-u-->
      <tr>
 <td><code>TXB_SKIP_CONTEXTS</code>
 <td style="text-align: center"><code>10</code>
-<td>Number of contexts for <code>all_zero</code> per group
+<td><!--kr-u:3-t865-->그룹당 <code>all_zero</code>용 콘텍스트의 수<!--/kr-u-->
      <tr>
 <td><code>TXFM_SPLIT_GROUP</code>
 <td style="text-align: center"><code>9</code>
-<td>Number of groups of transform split types
+<td><!--kr-u:3-t868-->변환 분할 타입 그룹의 수<!--/kr-u-->
      <tr>
 <td><code>TX_CLASS_2D</code>
 <td style="text-align: center"><code>0</code>
-<td>Transform class for transform types performing non-identity transforms in both directions
+<td><!--kr-u:3-t871-->두 방향 모두 identity가 아닌 변환을 하는 변환 종류의 변환 클래스<!--/kr-u-->
      <tr>
 <td><code>TX_CLASS_HORIZ</code>
 <td style="text-align: center"><code>1</code>
-<td>Transform class for transforms performing only a horizontal non-identity transform
+<td><!--kr-u:3-t874-->수평 방향으로만 identity가 아닌 변환을 하는 변환의 변환 클래스<!--/kr-u-->
      <tr>
 <td><code>TX_CLASS_VERT</code>
 <td style="text-align: center"><code>2</code>
-<td>Transform class for transforms performing only a vertical non-identity transform
+<td><!--kr-u:3-t877-->수직 방향으로만 identity가 아닌 변환을 하는 변환의 변환 클래스<!--/kr-u-->
      <tr>
 <td><code>TX_PARTITION_TYPE_NUM</code>
 <td style="text-align: center"><code>7</code>
-<td>Number of contexts for <code>tx_partition_type</code>
+<td><!--kr-u:3-t880--><code>tx_partition_type</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>TX_PARTITION_TYPE_NUM_VERT_AND_HORZ</code>
 <td style="text-align: center"><code>14</code>
-<td>Number of values (not equal to <code>BLOCK_INVALID</code>) in the output range of <code>Size_To_Tx_Type_Group_Vert_And_Horz</code>
+<td><!--kr-u:3-t883--><code>Size_To_Tx_Type_Group_Vert_And_Horz</code>의 출력 범위에 있는 (<code>BLOCK_INVALID</code>가 아닌) 값의 수<!--/kr-u-->
 <tr>
 <td><code>TX_PARTITION_TYPE_NUM_VERT_OR_HORZ</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of values (not equal to <code>BLOCK_INVALID</code>) in the output range of <code>Size_To_Tx_Type_Group_Vert_Or_Horz</code>
+<td><!--kr-u:3-t886--><code>Size_To_Tx_Type_Group_Vert_Or_Horz</code>의 출력 범위에 있는 (<code>BLOCK_INVALID</code>가 아닌) 값의 수<!--/kr-u-->
 <tr>
 <td><code>TX_SET_TYPES_INTER</code>
 <td style="text-align: center"><code>9</code>
-<td>Number of inter transform set types
+<td><!--kr-u:3-t889-->인터 변환 집합 종류의 수<!--/kr-u-->
      <tr>
 <td><code>TX_SET_TYPES_INTRA</code>
 <td style="text-align: center"><code>7</code>
-<td>Number of intra transform set types
+<td><!--kr-u:3-t892-->인트라 변환 집합 종류의 수<!--/kr-u-->
      <tr>
 <td><code>TX_SIZES</code>
 <td style="text-align: center"><code>5</code>
-<td>Number of square transform sizes
+<td><!--kr-u:3-t895-->정사각형 변환 크기의 수<!--/kr-u-->
      <tr>
 <td><code>TX_SIZES_ALL</code>
 <td style="text-align: center"><code>25</code>
-<td>Number of transform sizes (including non-square sizes)
+<td><!--kr-u:3-t898-->변환 크기의 수(비정사각형 크기 포함)<!--/kr-u-->
      <tr>
 <td><code>TX_TYPES</code>
 <td style="text-align: center"><code>16</code>
-<td>Number of inverse transform types
+<td><!--kr-u:3-t901-->역변환 종류의 수<!--/kr-u-->
      <tr>
 <td><code>UV_INTRA_MODES_CFL_ALLOWED</code>
 <td style="text-align: center"><code>14</code>
-<td>Number of values for <code>uv_mode</code> when chroma from luma is allowed
+<td><!--kr-u:3-t904-->chroma from luma가 허용될 때 <code>uv_mode</code> 값의 수<!--/kr-u-->
      <tr>
 <td><code>UV_INTRA_MODES_CFL_NOT_ALLOWED</code>
 <td style="text-align: center"><code>13</code>
-<td>Number of values for <code>uv_mode</code> when chroma from luma is not allowed
+<td><!--kr-u:3-t907-->chroma from luma가 허용되지 않을 때 <code>uv_mode</code> 값의 수<!--/kr-u-->
      <tr>
 <td><code>UV_MODE_CONTEXTS</code>
 <td style="text-align: center"><code>2</code>
-<td>Number of contexts for <code>uv_mode</code>
+<td><!--kr-u:3-t910--><code>uv_mode</code>용 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>V_ADST</code>
 <td style="text-align: center"><code>12</code>
-<td>Inverse transform rows with identity and columns with ADST
+<td><!--kr-u:3-t913-->행에 identity, 열에 ADST를 쓰는 역변환<!--/kr-u-->
      <tr>
 <td><code>V_DCT</code>
 <td style="text-align: center"><code>10</code>
-<td>Inverse transform rows with identity and columns with DCT
+<td><!--kr-u:3-t916-->행에 identity, 열에 DCT를 쓰는 역변환<!--/kr-u-->
      <tr>
 <td><code>V_FLIPADST</code>
 <td style="text-align: center"><code>14</code>
-<td>Inverse transform rows with identity and columns with <code>FLIPADST</code>
+<td><!--kr-u:3-t919-->행에 identity, 열에 <code>FLIPADST</code>를 쓰는 역변환<!--/kr-u-->
 <tr>
 <td><code>V_TXB_SKIP_CONTEXTS</code>
 <td style="text-align: center"><code>12</code>
-<td>Number of contexts for <code>all_zero</code> for the V plane
+<td><!--kr-u:3-t922-->V 평면에 대한 <code>all_zero</code>용 콘텍스트의 수<!--/kr-u-->
      <tr>
 <td><code>WAIP_WH_RATIO_2_THRES</code>
 <td style="text-align: center"><code>61</code>
-<td>Threshold used in <a data-link-type="dfn" href="#waip" id="ref-for-waip">WAIP</a>
+<td><!--kr-u:3-t925--><a data-link-type="dfn" href="#waip" id="ref-for-waip">WAIP</a>에 쓰는 임계값<!--/kr-u-->
 <tr>
 <td><code>WAIP_WH_RATIO_4_THRES</code>
 <td style="text-align: center"><code>73</code>
-<td>Threshold used in WAIP
+<td><!--kr-u:3-t928-->WAIP에 쓰는 임계값<!--/kr-u-->
      <tr>
 <td><code>WAIP_WH_RATIO_8_THRES</code>
 <td style="text-align: center"><code>82</code>
-<td>Threshold used in WAIP
+<td><!--kr-u:3-t928-->WAIP에 쓰는 임계값<!--/kr-u-->
      <tr>
 <td><code>WAIP_WH_RATIO_16_THRES</code>
 <td style="text-align: center"><code>86</code>
-<td>Threshold used in WAIP
+<td><!--kr-u:3-t928-->WAIP에 쓰는 임계값<!--/kr-u-->
      <tr>
 <td><code>WARPEDDIFF_PREC_BITS</code>
 <td style="text-align: center"><code>10</code>
-<td>Number of extra bits of precision in warped filtering
+<td><!--kr-u:3-t937-->warp 필터링의 추가 정밀도 비트 수<!--/kr-u-->
      <tr>
 <td><code>WARPEDMODEL_PREC_BITS</code>
 <td style="text-align: center"><code>16</code>
-<td>Internal precision of warped motion models
+<td><!--kr-u:3-t940-->warp 모션 모델의 내부 정밀도<!--/kr-u-->
      <tr>
 <td><code>WARPEDMODEL_TRANS_CLAMP</code>
 <td style="text-align: center"><code>1 &lt;&lt; 27</code>
-<td>Clamping value used for translation components of warp
+<td><!--kr-u:3-t943-->warp의 평행 이동 성분에 쓰는 클램프 값<!--/kr-u-->
      <tr>
 <td><code>WARPEDPIXEL_PREC_SHIFTS</code>
 <td style="text-align: center"><code>1 &lt;&lt; 6</code>
-<td>Number of phases used in warped filtering
+<td><!--kr-u:3-t946-->warp 필터링에 쓰는 위상의 수<!--/kr-u-->
      <tr>
 <td><code>WARPMV_MODE_CONTEXT</code>
 <td style="text-align: center"><code>5</code>
-<td>Number of contexts when decoding <code>is_warp</code>
+<td><!--kr-u:3-t949--><code>is_warp</code> 복호화 시 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>WARP_CAUSAL_MODE_CTX</code>
 <td style="text-align: center"><code>4</code>
-<td>Number of contexts when decoding <code>use_local_warp</code>
+<td><!--kr-u:3-t952--><code>use_local_warp</code> 복호화 시 콘텍스트의 수<!--/kr-u-->
 <tr>
 <td><code>WARP_DELTA_NUM_SYMBOLS_HIGH</code>
 <td style="text-align: center"><code>8</code>
-<td>Number of values for <code>warp_delta_param_high</code>
+<td><!--kr-u:3-t955--><code>warp_delta_param_high</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>WARP_DELTA_NUM_SYMBOLS_LOW</code>
 <td style="text-align: center"><code>8</code>
-<td>Number of values for <code>warp_delta_param_low</code>
+<td><!--kr-u:3-t958--><code>warp_delta_param_low</code> 값의 수<!--/kr-u-->
 <tr>
 <td><code>WARP_DELTA_STEP_BITS</code>
 <td style="text-align: center"><code>10</code>
-<td>Shift to apply to <code>warp_delta_param</code>
+<td><!--kr-u:3-t961--><code>warp_delta_param</code>에 적용할 시프트<!--/kr-u-->
 <tr>
 <td><code>WARP_PARAM_BANK_SIZE</code>
 <td style="text-align: center"><code>4</code>
-<td>Size of the parameter bank for warp
+<td><!--kr-u:3-t964-->warp용 매개변수 뱅크의 크기<!--/kr-u-->
      <tr>
 <td><code>WARP_PARAM_REDUCE_BITS</code>
 <td style="text-align: center"><code>6</code>
-<td>Rounding bitwidth for the parameters to the shear process
+<td><!--kr-u:3-t967-->shear 프로세스에 넘기는 매개변수의 반올림 비트 폭<!--/kr-u-->
      <tr>
 <td><code>WEDGE_ANGLES</code>
 <td style="text-align: center"><code>20</code>
-<td>Number of angles for the wedge mask process
+<td><!--kr-u:3-t970-->wedge 마스크 프로세스용 각도의 수<!--/kr-u-->
      <tr>
 <td><code>WEDGE_BLD_LUT_SIZE</code>
 <td style="text-align: center"><code>32</code>
-<td>Size of table lookup in the wedge mask process
+<td><!--kr-u:3-t973-->wedge 마스크 프로세스의 룩업 테이블 크기<!--/kr-u-->
      <tr>
 <td><code>WEDGE_BOUNDARY_SHARP</code>
 <td style="text-align: center"><code>0</code>
-<td>Value indicating a sharp boundary
+<td><!--kr-u:3-t976-->날카로운 경계를 나타내는 값<!--/kr-u-->
      <tr>
 <td><code>WEDGE_BOUNDARY_SMOOTH</code>
 <td style="text-align: center"><code>1</code>
-<td>Value indicating a smooth boundary
+<td><!--kr-u:3-t979-->부드러운 경계를 나타내는 값<!--/kr-u-->
      <tr>
 <td><code>WEDGE_BOUNDARY_TYPES</code>
 <td style="text-align: center"><code>2</code>
-<td>Number of different boundary types
+<td><!--kr-u:3-t982-->서로 다른 경계 종류의 수<!--/kr-u-->
      <tr>
 <td><code>WEDGE_TYPES</code>
 <td style="text-align: center"><code>68</code>
-<td>Number of types of wedge
+<td><!--kr-u:3-t985-->wedge 종류의 수<!--/kr-u-->
      <tr>
 <td><code>WIENER_COEFFS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of Wiener filter coefficients to read
+<td><!--kr-u:3-t988-->읽을 Wiener 필터 계수의 수<!--/kr-u-->
      <tr>
 <td><code>WIENER_NS_CHROMA_COEFFS</code>
 <td style="text-align: center"><code>18</code>
-<td>Number of chroma non-separable Wiener filter coefficients
+<td><!--kr-u:3-t991-->크로마 비분리 Wiener 필터 계수의 수<!--/kr-u-->
      <tr>
 <td><code>WIENER_NS_CLASSES</code>
 <td style="text-align: center"><code>16</code>
-<td>Number of classes of non-separable Wiener filter coefficients
+<td><!--kr-u:3-t994-->비분리 Wiener 필터 계수의 클래스 수<!--/kr-u-->
      <tr>
 <td><code>WIENER_NS_LUMA_COEFFS</code>
 <td style="text-align: center"><code>16</code>
-<td>Number of luma non-separable Wiener filter coefficients
+<td><!--kr-u:3-t997-->루마 비분리 Wiener 필터 계수의 수<!--/kr-u-->
      <tr>
 <td><code>WIENER_NS_PLANES</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of planes of non-separable Wiener filter coefficients
+<td><!--kr-u:3-t1000-->비분리 Wiener 필터 계수의 평면 수<!--/kr-u-->
      <tr>
 <td><code>WIENER_NS_PREC_BITS</code>
 <td style="text-align: center"><code>7</code>
-<td>Number of bits used in non-separable Wiener filter coefficients
+<td><!--kr-u:3-t1003-->비분리 Wiener 필터 계수에 쓰는 비트 수<!--/kr-u-->
      <tr>
 <td><code>WIENER_NS_SHORT_COEFFS</code>
 <td style="text-align: center"><code>6</code>
-<td>Number of short non-separable Wiener filter coefficients
+<td><!--kr-u:3-t1006-->짧은 비분리 Wiener 필터 계수의 수<!--/kr-u-->
      <tr>
 <td><code>WIENER_NS_TAPS_UV</code>
 <td style="text-align: center"><code>12</code>
-<td>Number of chroma non-separable Wiener filter taps
+<td><!--kr-u:3-t1009-->크로마 비분리 Wiener 필터 탭의 수<!--/kr-u-->
      <tr>
 <td><code>WIENER_NS_TAPS_Y</code>
 <td style="text-align: center"><code>32</code>
-<td>Number of luma non-separable Wiener filter taps
+<td><!--kr-u:3-t1012-->루마 비분리 Wiener 필터 탭의 수<!--/kr-u-->
      <tr>
 <td><code>Y_MODE_CONTEXTS</code>
 <td style="text-align: center"><code>3</code>
-<td>Number of contexts for <code>y_mode_index</code> and <code>y_second_mode</code>
+<td><!--kr-u:3-t1015--><code>y_mode_index</code>와 <code>y_second_mode</code>용 콘텍스트의 수<!--/kr-u-->
 </td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></tbody></th></th></th></tr></thead></table>
 <p class="back-to-toc-wrapper"><a class="back-to-toc" href="#toc">↑ Back to Table of Contents</a></p><h2 class="heading settled" data-level="4" id="conventions"><span class="secno">4. </span><span class="content">Conventions</span><a class="self-link" href="#conventions"></a></h2>
 <h3 class="heading settled" data-level="4.1" id="conventions-general"><span class="secno">4.1. </span><span class="content">General</span><a class="self-link" href="#conventions-general"></a></h3>
@@ -39742,7 +39741,7 @@ wiener_ns_uv_sym equal to 0 specifies that the chroma filter is asymmetric and a
 <p data-kr-u="7.2-p17">use_bru == 1이면, <code>bru_region_valid()</code> == 1인 것은 비트스트림 적합성 요건이다.</p>
 </li></li></li></li></li></li></ol>
 </li></li></li></ul>
-<p data-kr-u="7.2-p18">film_grain_model과 film_grain_config에서 읽을 수 있는 모든 신택스 요소는 NUM_REF_FRAMES로 색인되는 메모리 영역에 저장하는 것이 좋다(이는 <a href="#reference_frame_update_process">§ 7.23 Reference frame update process</a> 절에 규정된 save_grain_params 함수를 NUM_REF_FRAMES를 입력으로 하여 호출하는 것과 같다). (이 저장이 필요한 이유는 참조 프레임 갱신 프로세스가 이전 프레임을 다시 불러와 film grain을 적용하게 할 수 있기 때문이다.)</p>
+<p data-kr-u="7.2-p18">film_grain_model과 film_grain_config에서 읽을 수 있는 모든 신택스 요소는 NUM_REF_FRAMES로 색인되는 메모리 영역에 저장한다(이는 <a href="#reference_frame_update_process">§ 7.23 Reference frame update process</a> 절에 규정된 save_grain_params 함수를 NUM_REF_FRAMES를 입력으로 하여 호출하는 것과 같다). (이 저장이 필요한 이유는 참조 프레임 갱신 프로세스가 이전 프레임을 다시 불러와 film grain을 적용하게 할 수 있기 때문이다.)</p>
 <p data-kr-u="7.2-p19"><a href="#reference_frame_update_process">§ 7.23 Reference frame update process</a>에 규정된 참조 프레임 갱신 프로세스를 호출한다(이 프로세스는 현재 프레임 상태를 참조 프레임에 저장하며, 프레임이 출력되게 할 수 있다).</p>
 <p data-kr-u="7.2-p20">출력할 프레임은 다음과 같이 정한다:</p>
 <ul>
@@ -48969,7 +48968,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.21.2-p30">filmGrainPresent == 1이면, 함수 load_grain_params를 NUM_REF_FRAMES를 입력으로 하여 호출한다.</p>
 </li></li></li></li></li></li></li></li></li></li></li></ul>
-<p data-kr-u="7.21.2-p31">함수 load_grain_params(idx)는 film_grain_model과 film_grain_config 둘 다에서 읽은 모든 신택스 요소를 idx로 색인되는 메모리 영역에 저장된 값으로 설정하는 것이 좋음을 나타낸다.</p>
+<p data-kr-u="7.21.2-p31">함수 load_grain_params(idx)는 film_grain_model과 film_grain_config 둘 다에서 읽은 모든 신택스 요소를 idx로 색인되는 메모리 영역에 저장된 값으로 설정함을 나타낸다.</p>
 <p data-kr-u="7.21.2-p32">이 프로세스의 출력은 변수 bitDepth, w, h, subX, subY, filmGrainPresent, numPlanes이다.</p>
 <h4 class="heading settled" data-level="7.21.3" id="output_successive_frames_process"><span class="secno">7.21.3. </span><span class="content">Output successive frames process</span><a class="self-link" href="#output_successive_frames_process"></a></h4>
 <p data-kr-u="7.21.3-p1">이 프로세스의 입력은 현재 프레임의 order hint(embedded layer를 위한 추가 비트를 포함함)를 지정하는 변수 orderHint이다.</p>
@@ -49818,7 +49817,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.23-p53">init_coeff_cdfs와 init_non_coeff_cdfs의 의미에서 언급된 각 CDF 배열의 사본을 ctx로 색인되는 메모리 영역에 저장한다.</p>
 </li></ul>
-<p data-kr-u="7.23-p54">save_grain_params( i )는 film_grain_model과 film_grain_config 둘 다에서 읽을 수 있는 모든 신택스 요소를 i로 색인되는 메모리 영역에 저장하는 것이 좋음을 나타내는 함수 호출이다.</p>
+<p data-kr-u="7.23-p54">save_grain_params( i )는 film_grain_model과 film_grain_config 둘 다에서 읽을 수 있는 모든 신택스 요소를 i로 색인되는 메모리 영역에 저장함을 나타내는 함수 호출이다.</p>
 <p data-kr-u="7.23-p55">save_ccso_params( i, plane )은 특정 변수와 배열을 i와 plane으로 색인되는 메모리 영역에 저장함을 나타내는 함수 호출이다:</p>
 <ul>
 <li data-md="">
