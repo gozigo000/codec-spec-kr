@@ -6,11 +6,27 @@
  * 스타일시트의 규칙을 그대로 받는다.
  */
 
-#kr-bi-toggle {
+/* 화면 오른쪽 위의 버튼 줄 — 왼쪽부터 한/영 전환, 영문 병기, 호출 관계. 화면이 좁아 한 줄에 들지 않으면 오른쪽 끝을 맞춘 채
+ * 다음 줄로 넘긴다(버튼끼리 겹치거나 화면 밖으로 나가지 않게). 줄 자체는 클릭을 받지 않아 버튼 사이 틈의 본문을 누를 수 있다. */
+#kr-bar {
 	position: fixed;
 	top: 10px;
 	right: 14px;
 	z-index: 2147483000;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	align-items: flex-start;
+	gap: 6px;
+	max-width: calc(100vw - 28px);
+	pointer-events: none;
+}
+#kr-bar > * { pointer-events: auto; }
+
+#kr-bi-toggle,
+#kr-lang-toggle,
+#kr-callh-toggle {
+	flex: none;
 	margin: 0;
 	padding: 6px 12px;
 	font-family: inherit;
@@ -24,11 +40,42 @@
 	box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
 	cursor: pointer;
 }
-#kr-bi-toggle:hover { background: #edf2f7; }
-#kr-bi-toggle[aria-pressed="true"] {
+#kr-bi-toggle:hover,
+#kr-lang-toggle:hover,
+#kr-callh-toggle:hover { background: #edf2f7; }
+#kr-bi-toggle[aria-pressed="true"],
+#kr-callh-toggle[aria-pressed="true"] {
 	color: #fff;
 	background: #2b6cb0;
 	border-color: #2c5282;
+}
+/* 영어 원문을 보는 동안의 영문 병기 버튼 — 흐리게 두고 누를 수 없음을 보인다. */
+#kr-bi-toggle:disabled,
+#kr-bi-toggle:disabled:hover {
+	color: #a0aec0;
+	background: #f7fafc;
+	border-color: #e2e8f0;
+	box-shadow: none;
+	cursor: default;
+}
+
+/* 한/영 전환 — "한 | 영" 가운데 지금 보이는 언어 쪽을 칠한다. */
+#kr-lang-toggle {
+	display: inline-flex;
+	padding: 0;
+	overflow: hidden;
+}
+#kr-lang-toggle .kr-lang-opt {
+	padding: 6px 10px;
+	color: #718096;
+	font-weight: 400;
+}
+#kr-lang-toggle .kr-lang-opt + .kr-lang-opt { border-left: 1px solid #cbd5e0; }
+#kr-lang-toggle:not(.kr-lang-en) .kr-lang-ko,
+#kr-lang-toggle.kr-lang-en .kr-lang-en {
+	color: #fff;
+	font-weight: 600;
+	background: #2b6cb0;
 }
 #kr-bi-toggle .kr-bi-mode {
 	display: none;
@@ -132,7 +179,7 @@
 }
 
 @media print {
-	#kr-bi-toggle, #kr-bi-layer { display: none !important; }
+	#kr-bar, #kr-bi-toggle, #kr-bi-layer { display: none !important; }
 }
 
 /* 번역된 단위 안의 식별자 색 — 코드 블록의 식별자 색(c-[n])과 같다. bilingual.js가 구간을 kr-ident 하이라이트로 등록한다. */
@@ -223,6 +270,282 @@
 
 @media print {
 	#kr-def-layer { display: none !important; }
+}
+
+/* 식별자 찾기 — 막대는 화면에 고정되어 버튼 줄 바로 아래 오른쪽에 뜬다(top은 bilingual.js가 버튼 줄 아래로 맞춤).
+ * 출현은 바탕색만 칠한다 — 식별자 글자색(kr-ident)과 함께 보이게 하기 위함이다. */
+#kr-find {
+	position: fixed;
+	top: 48px;
+	right: 14px;
+	z-index: 2147483000;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	box-sizing: border-box;
+	max-width: calc(100vw - 28px);
+	padding: 4px 4px 4px 6px;
+	font-family: inherit;
+	font-size: 13px;
+	line-height: 1.2;
+	color: #2d3748;
+	background: #f7fafc;
+	border: 1px solid #cbd5e0;
+	border-radius: 6px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, .16);
+}
+#kr-find .kr-find-input {
+	flex: 1 1 auto;
+	width: 14em;
+	min-width: 5em;
+	margin: 0;
+	padding: 3px 6px;
+	font-family: "Fira Code", "Source Code Pro", Consolas, Monaco, "Courier New", monospace;
+	font-size: 13px;
+	color: inherit;
+	background: #fff;
+	border: 1px solid #cbd5e0;
+	border-radius: 4px;
+}
+#kr-find .kr-find-input:focus { outline: 2px solid rgba(49, 130, 206, .5); outline-offset: 0; }
+#kr-find .kr-find-count {
+	flex: none;
+	min-width: 4.5em;
+	text-align: center;
+	color: #4a5568;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+#kr-find.kr-find-none .kr-find-count { color: #c53030; }
+#kr-find button {
+	flex: none;
+	margin: 0;
+	padding: 0 6px;
+	font: inherit;
+	font-size: 15px;
+	line-height: 24px;
+	color: #4a5568;
+	background: transparent;
+	border: 0;
+	border-radius: 4px;
+	cursor: pointer;
+}
+#kr-find button.kr-find-close { font-size: 19px; }
+#kr-find button:hover { color: #1a202c; background: rgba(0, 0, 0, .08); }
+::highlight(kr-find) { background-color: rgba(255, 221, 87, .45); }
+::highlight(kr-find-cur) { background-color: rgba(255, 150, 30, .75); }
+@media print {
+	#kr-find { display: none !important; }
+	::highlight(kr-find),
+	::highlight(kr-find-cur) { background-color: transparent; }
+}
+
+/* 호출 관계 — 넓은 화면은 본문 칼럼 오른쪽 여백에, 좁은 화면은 화면 아래에 붙는 띠로 화면에 고정된다(위치·폭·높이 상한은
+ * bilingual.js가 정함). body 끝에 붙고 position: fixed라 본문 배치를 바꾸지 않는다. z-index는 식별자 정의 팝업 층(40)보다
+ * 낮아 팝업이 패널 위에 뜬다. */
+#kr-callh {
+	position: fixed;
+	z-index: 30;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	font-family: inherit;
+	font-size: 13px;
+	line-height: 1.35;
+	text-align: left;
+	color: var(--text, #1a202c);
+	background: var(--bg, #fff);
+	border: 1px solid #cbd5e0;
+	border-radius: 6px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, .14);
+}
+#kr-callh.kr-ch-sheet {
+	border-radius: 8px 8px 0 0;
+	border-bottom: 0;
+	box-shadow: 0 -4px 16px rgba(0, 0, 0, .16);
+}
+#kr-callh.kr-ch-folded .kr-ch-hold,
+#kr-callh.kr-ch-folded .kr-ch-scroll { display: none; }
+.kr-ch-head {
+	flex: none;
+	display: flex;
+	align-items: flex-start;
+	gap: 4px;
+	padding: 6px 6px 6px 10px;
+	background: rgba(128, 128, 128, .08);
+	border-bottom: 1px solid rgba(128, 128, 128, .3);
+	border-radius: 6px 6px 0 0;
+}
+#kr-callh.kr-ch-folded .kr-ch-head { border-bottom: 0; }
+.kr-ch-cur {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.kr-ch-cap {
+	display: block;
+	font-size: 11px;
+	color: #718096;
+}
+a.kr-ch-title {
+	font-size: 14px;
+	font-weight: 600;
+	color: inherit;
+	text-decoration: none;
+	border: 0;
+}
+a.kr-ch-title[href]:hover { text-decoration: underline; }
+.kr-ch-no {
+	margin-right: .15em;
+	color: #2b6cb0;
+	font-variant-numeric: tabular-nums;
+}
+.kr-ch-btn {
+	flex: none;
+	margin: 0;
+	padding: 2px 7px;
+	font: inherit;
+	font-size: 12px;
+	line-height: 18px;
+	color: #4a5568;
+	background: transparent;
+	border: 1px solid #cbd5e0;
+	border-radius: 4px;
+	cursor: pointer;
+}
+.kr-ch-btn:hover { background: rgba(0, 0, 0, .06); }
+.kr-ch-btn[aria-pressed="true"] {
+	color: #fff;
+	background: #2b6cb0;
+	border-color: #2c5282;
+}
+.kr-ch-btn[hidden] { display: none; }
+.kr-ch-hold {
+	flex: none;
+	padding: 4px 10px;
+	font-size: 12px;
+	color: #975a16;
+	background: rgba(236, 201, 75, .18);
+	border-bottom: 1px solid rgba(128, 128, 128, .2);
+}
+.kr-ch-hold[hidden] { display: none; }
+.kr-ch-scroll {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding: 4px 6px 8px;
+}
+.kr-ch-gh {
+	margin: 8px 4px 2px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #4a5568;
+}
+.kr-ch-gc {
+	margin-left: .5em;
+	font-weight: 400;
+	color: #718096;
+}
+.kr-ch-empty,
+.kr-ch-note {
+	margin: 2px 4px 6px 22px;
+	color: #718096;
+}
+.kr-ch-note { margin-left: 4px; }
+ul.kr-ch-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+ul.kr-ch-list ul.kr-ch-list { margin-left: 14px; }
+.kr-ch-list li { margin: 0; padding: 0; }
+.kr-ch-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 4px;
+	padding: 2px 2px;
+	border-radius: 4px;
+}
+.kr-ch-row:hover { background: rgba(49, 130, 206, .08); }
+.kr-ch-tw {
+	flex: none;
+	width: 16px;
+	height: 18px;
+	margin: 0;
+	padding: 0;
+	font: inherit;
+	font-size: 12px;
+	line-height: 18px;
+	text-align: center;
+	color: #4a5568;
+	background: transparent;
+	border: 0;
+	border-radius: 3px;
+}
+button.kr-ch-tw { cursor: pointer; }
+button.kr-ch-tw::before { content: "▸"; }
+button.kr-ch-tw[aria-expanded="true"]::before { content: "▾"; }
+button.kr-ch-tw:hover { background: rgba(0, 0, 0, .08); }
+a.kr-ch-lbl {
+	flex: 1 1 auto;
+	min-width: 0;
+	color: inherit;
+	text-decoration: none;
+	border: 0;
+	overflow-wrap: anywhere;
+}
+a.kr-ch-lbl:hover { text-decoration: underline; }
+.kr-ch-ref > .kr-ch-row a.kr-ch-lbl { opacity: .6; }
+.kr-ch-tag {
+	flex: none;
+	margin-top: 1px;
+	padding: 0 4px;
+	font-size: 11px;
+	line-height: 16px;
+	color: #718096;
+	border: 1px solid #cbd5e0;
+	border-radius: 3px;
+	white-space: nowrap;
+}
+.kr-ch-tag.kr-ch-amb { color: #b7791f; border-color: #ecc94b; }
+.kr-ch-tag.kr-ch-cyc { color: #805ad5; border-color: #d6bcfa; }
+.kr-ch-n {
+	flex: none;
+	min-width: 2.4em;
+	margin: 0;
+	padding: 0 4px;
+	font: inherit;
+	font-size: 11px;
+	line-height: 18px;
+	color: #2b6cb0;
+	background: rgba(49, 130, 206, .08);
+	border: 1px solid rgba(49, 130, 206, .3);
+	border-radius: 9px;
+	cursor: pointer;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.kr-ch-ref .kr-ch-n { color: #718096; background: transparent; border-color: #cbd5e0; }
+.kr-ch-n:hover { background: rgba(49, 130, 206, .18); }
+button.kr-ch-up {
+	display: block;
+	margin: 4px;
+	padding: 3px 8px;
+	font: inherit;
+	text-align: left;
+	color: #2b6cb0;
+	background: transparent;
+	border: 1px solid rgba(49, 130, 206, .35);
+	border-radius: 4px;
+	cursor: pointer;
+}
+button.kr-ch-up:hover { background: rgba(49, 130, 206, .08); }
+/* 호출 자리로 이동한 코드 속 함수 이름 — 바탕색만 칠한다(bilingual.js가 kr-callh-site 하이라이트로 등록). */
+::highlight(kr-callh-site) { background-color: rgba(255, 150, 30, .55); }
+@media print {
+	#kr-callh, #kr-callh-toggle { display: none !important; }
+	::highlight(kr-callh-site) { background-color: transparent; }
 }
 
 /* 목차 접기 — 단추는 번호 칸(.secno) 왼쪽의 여백 위에 떠 있어 목차 글자의 자리를 바꾸지 않는다. */

@@ -1,3 +1,221 @@
+/* 한/영 전환 — 번역된 단위의 내용을 한글 번역문과 영어 원문 사이에서 바꾼다(코덱 공용).
+ *
+ * 입력은 영문 병기와 같다(window.KR_EN, 단위 표지). 단위마다 내용 노드만 바꾸고 표지(data-kr-u 속성, kr-u 주석)는
+ *   그대로 둔다. 한글 노드와 영어 노드는 처음 만든 것을 보관해 두고 오가므로, 되돌리면 한글 본문이 같은 노드 그대로
+ *   돌아온다. 영어 노드는 처음 영어로 바꿀 때 KR_EN의 원문 HTML로 만든다(id 속성도 그대로 둠 — 한글 노드가 문서에서
+ *   빠지므로 겹치지 않고, 앵커 링크가 두 상태 모두에서 동작함). 번역되지 않은 곳은 어느 상태든 그대로다.
+ * 문서 언어 — 영어 상태에서는 <html lang="en">(원문의 값), 한글 상태에서는 "ko". 글꼴 대체와 줄바꿈 규칙이 lang을 따른다.
+ *   버튼으로 바꿀 때는 바뀐 내용이 화면에 그려진 다음 차례에 lang을 바꾼다(아래 setLangAttrLater).
+ * 위치 유지 — 바꾸기 직전에 화면 안에서 시작하는 첫 블록(번역 단위, 아니면 그 자리의 블록 요소)을 잡아 두고, 바꾼 뒤 그
+ *   블록이 같은 자리에 오도록 스크롤을 고친다. 화면 위쪽 절반에 그런 블록이 없으면 화면 맨 위에 걸친 블록을 잡고, 블록
+ *   안에서 화면 맨 위가 가리키던 비율을 지킨다. 브라우저의 자체 스크롤 고정(overflow-anchor)은 그동안 끈다(두 보정이
+ *   겹치지 않게). 모든 단위를 한 번에 바꾼다(화면 근처만 먼저 바꾸면 나머지를 바꿀 때 문서 높이가 뒤늦게 변해 화면이 튐).
+ * 상태는 localStorage에 기억하고, 영어 상태로 열면 스크립트가 실행되는 즉시(본문을 그리기 전에) 바꾼다.
+ * 다른 장치에는 바꾼 뒤 문서에 kr-lang 이벤트(detail.lang)로 알린다 — 영문 병기는 영어 상태 동안 쉬고, 식별자 색은 다시
+ *   칠하고, 식별자 정의 팝업은 닫고 색인을 다시 만든다. 현재 상태는 window.KR_LANG.lang('ko'·'en'), 확인용으로 단위 수
+ *   (units)와 마지막 전환에 걸린 시간(lastMs, 위치 보정까지)도 둔다.
+ * 버튼 — 화면 오른쪽 위 버튼 줄(#kr-bar)의 왼쪽 끝. "한 | 영" 가운데 지금 보이는 언어 쪽이 칠해진다.
+ */
+(function () {
+	'use strict';
+	var EN = window.KR_EN;
+	var doc = document, body = doc.body, de = doc.documentElement;
+	var state = window.KR_LANG = { lang: 'ko', units: 0, lastMs: 0 };
+	if (!EN || !body) return;
+
+	var STORE_KEY = 'kr-lang';
+	var LANG_ATTR = { ko: 'ko', en: 'en' };  // 상태별 <html lang>(en은 원문 HTML의 값)
+	var SKIP_AT = '#kr-bar, #toc, #kr-bi-layer, #kr-def-layer, #kr-callh, .dfn-panel, .ref-hint';  // 위치 기준으로 삼지 않는 떠 있는 것
+	var units = null, btn = null, anchorTimer = 0, anchorPrev = '';
+
+	function readStore() { try { return localStorage.getItem(STORE_KEY) === 'en' ? 'en' : 'ko'; } catch (e) { return 'ko'; } }
+	function writeStore(v) { try { localStorage.setItem(STORE_KEY, v); } catch (e) { /* 저장 불가 — 무시 */ } }
+	function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+	function slice(list) { return Array.prototype.slice.call(list); }
+
+	// 번역 단위 — 문단 {el}, 맨 텍스트 {open, close}(같은 부모 아래의 주석 짝)
+	function collect() {
+		var list = [], els = doc.querySelectorAll('[data-kr-u]'), i, id;
+		for (i = 0; i < els.length; i++) {
+			id = els[i].getAttribute('data-kr-u');
+			if (EN[id] != null) list.push({ id: id, el: els[i], ko: null, en: null });
+		}
+		var w = doc.createTreeWalker(body, NodeFilter.SHOW_COMMENT, null), c, open = null;
+		while ((c = w.nextNode())) {
+			if (c.data.lastIndexOf('kr-u:', 0) === 0) {
+				open = c;
+			} else if (c.data === '/kr-u' && open) {
+				id = open.data.slice(5);
+				if (EN[id] != null && open.parentNode === c.parentNode) list.push({ id: id, open: open, close: c, ko: null, en: null });
+				open = null;
+			}
+		}
+		state.units = list.length;
+		return list;
+	}
+
+	function current(u) {
+		if (u.el) return slice(u.el.childNodes);
+		var out = [];
+		for (var n = u.open.nextSibling; n && n !== u.close; n = n.nextSibling) out.push(n);
+		return out;
+	}
+
+	var parser = null;
+	function parse(html) {
+		if (!parser) parser = doc.createElement('div');
+		parser.innerHTML = html;
+		var out = slice(parser.childNodes);
+		parser.textContent = '';
+		return out;
+	}
+
+	// 단위 하나를 바꾼다. 지금 내용은 나가는 언어 쪽에 보관한다(페이지가 그동안 단 속성까지 그대로 돌아오게).
+	// 맨 텍스트는 새 내용을 여는 주석 바로 뒤에 넣은 다음 옛 내용을 떼어, 주석 사이를 잡은 다른 장치의 Range가 새 내용을 품게 한다.
+	function swap(u, to) {
+		var cur = current(u), next;
+		u[to === 'en' ? 'ko' : 'en'] = cur;
+		next = to === 'en' ? (u.en || parse(EN[u.id])) : u.ko;
+		if (!next) return;
+		if (u.el) {
+			if (u.el.replaceChildren) u.el.replaceChildren.apply(u.el, next);
+			else { u.el.textContent = ''; for (var i = 0; i < next.length; i++) u.el.appendChild(next[i]); }
+		} else {
+			var f = doc.createDocumentFragment(), k;
+			for (k = 0; k < next.length; k++) f.appendChild(next[k]);
+			u.open.parentNode.insertBefore(f, u.open.nextSibling);
+			for (k = 0; k < cur.length; k++) if (cur[k].parentNode) cur[k].parentNode.removeChild(cur[k]);
+		}
+	}
+
+	// ------------------------------------------------------------ 위치 유지
+
+	function holdsUnit(el) {
+		if (el.querySelector('[data-kr-u]')) return true;
+		for (var i = 0; i < units.length; i++) if (units[i].open && el.contains(units[i].open)) return true;
+		return false;
+	}
+
+	// 위치 기준 블록 — 본문 칼럼 가운데를 위에서부터 짚어 내려가며, 화면 안에서 시작하는 첫 블록(읽던 문단)을 고른다. 화면
+	// 위쪽 절반 안에 그런 블록이 없으면(긴 블록 하나가 덮음) 화면 맨 위에 걸친 블록을 고르고 그 안의 비율을 지킨다.
+	function findAnchor() {
+		var vw = de.clientWidth, vh = window.innerHeight, br = body.getBoundingClientRect();
+		var x = Math.round(clamp((Math.max(br.left, 0) + Math.min(br.right, vw)) / 2, 1, vw - 2));
+		var first = null;
+		for (var y = 2; y < vh * 0.5; y += 12) {
+			var el = doc.elementFromPoint(x, y);
+			if (!el || el === body || el === de || el.closest(SKIP_AT)) continue;
+			var n = el.closest('[data-kr-u]');
+			if (!n) {
+				for (n = el; n && n !== body; n = n.parentElement) {
+					var d = getComputedStyle(n).display;
+					if (d !== 'contents' && d.indexOf('inline') !== 0) break;
+				}
+				if (!n || n === body) continue;
+				// 번역 단위를 품은 큰 덩어리(절 내용 div 등)는 바꾸면 높이가 크게 변해 기준이 못 된다 — 아래를 더 짚는다.
+				if (n.getBoundingClientRect().height > vh / 2 && holdsUnit(n)) continue;
+			}
+			var r = n.getBoundingClientRect();
+			if (!r.height) continue;
+			var a = { el: n, top: r.top, h: r.height };
+			if (r.top >= 0) return a;
+			if (!first) first = a;
+			y = Math.max(y, Math.floor(r.bottom));  // 걸친 블록의 아래로 건너뛴다
+		}
+		return first;
+	}
+
+	function keepAnchor(a) {
+		var r = a.el.getBoundingClientRect();
+		var want = a.top < 0 && r.height ? a.top / a.h * r.height : a.top;
+		var d = Math.round(r.top - want);
+		if (d) window.scrollTo({ left: window.pageXOffset, top: window.pageYOffset + d, behavior: 'instant' });
+	}
+
+	// ------------------------------------------------------------ 전환
+
+	function typeset() {
+		var mj = window.MathJax, hosts = [];
+		if (!mj || typeof mj.typesetPromise !== 'function') return;
+		for (var i = 0; i < units.length; i++) {
+			var u = units[i], host = u.el || u.open.parentNode;
+			if (/\\\(|\\\[|\$\$/.test(u.el ? host.textContent : current(u).map(function (n) { return n.textContent; }).join(''))) hosts.push(host);
+		}
+		if (hosts.length) mj.typesetPromise(hosts).then(null, function () { /* 수식 처리 실패 — 글자 그대로 둠 */ });
+	}
+
+	// 문서 뿌리의 lang을 바꾸면 문서 전체의 스타일을 다시 계산하고 글자를 다시 배치한다(이 문서에서 0.5초쯤). 글꼴을 이름으로
+	// 정해 두어 높이·글자 모양은 바뀌지 않으므로, 바꾼 내용이 화면에 그려진 다음 차례에 바꿔 전환이 바로 보이게 한다.
+	var langTimer = 0;
+	function setLangAttrLater() {
+		clearTimeout(langTimer);
+		requestAnimationFrame(function () {
+			langTimer = setTimeout(function () {
+				if (de.getAttribute('lang') !== LANG_ATTR[state.lang]) de.setAttribute('lang', LANG_ATTR[state.lang]);
+			}, 0);
+		});
+	}
+
+	function setLang(lang, keepView) {
+		if (lang === state.lang) return;
+		var t0 = performance.now();
+		if (!units) units = collect();
+		var a = keepView ? findAnchor() : null;
+		if (!anchorTimer) anchorPrev = de.style.overflowAnchor;
+		de.style.overflowAnchor = 'none';
+		for (var i = 0; i < units.length; i++) swap(units[i], lang);
+		state.lang = lang;
+		if (keepView) setLangAttrLater(); else de.setAttribute('lang', LANG_ATTR[lang]);
+		paintButton();
+		doc.dispatchEvent(new CustomEvent('kr-lang', { detail: { lang: lang } }));
+		if (a) keepAnchor(a);
+		typeset();
+		state.lastMs = Math.round((performance.now() - t0) * 10) / 10;
+		clearTimeout(anchorTimer);
+		anchorTimer = setTimeout(function () {
+			anchorTimer = 0;
+			de.style.overflowAnchor = anchorPrev;
+			if (!de.getAttribute('style')) de.removeAttribute('style');
+		}, 300);
+	}
+
+	function bar() {
+		var b = doc.getElementById('kr-bar');
+		if (!b) {
+			b = doc.createElement('div');
+			b.id = 'kr-bar';
+			body.appendChild(b);
+		}
+		return b;
+	}
+
+	function paintButton() {
+		var en = state.lang === 'en';
+		btn.classList.toggle('kr-lang-en', en);
+		var t = en ? '한/영 전환 — 지금은 영어 원문입니다. 누르면 한글 번역으로 바꿉니다'
+			: '한/영 전환 — 지금은 한글 번역입니다. 누르면 영어 원문으로 바꿉니다';
+		btn.title = t;
+		btn.setAttribute('aria-label', t);
+	}
+
+	function init() {
+		btn = doc.createElement('button');
+		btn.type = 'button';
+		btn.id = 'kr-lang-toggle';
+		btn.innerHTML = '<span class="kr-lang-opt kr-lang-ko" lang="ko">한</span><span class="kr-lang-opt kr-lang-en" lang="ko">영</span>';
+		btn.addEventListener('click', function () {
+			var to = state.lang === 'en' ? 'ko' : 'en';
+			writeStore(to);
+			setLang(to, true);
+		});
+		bar().insertBefore(btn, bar().firstChild);
+		paintButton();
+		if (readStore() === 'en') setLang('en', window.pageYOffset > 0);
+	}
+
+	init();
+})();
+
 /* 번역본 영문 병기 — 한글 번역 단위 옆(오른쪽 여백)에 대응하는 영문 원문을 띄운다(코덱 공용).
  *
  * 입력
@@ -76,7 +294,7 @@
 					r.setEndBefore(c);
 					var host = r.commonAncestorContainer;
 					if (host.nodeType !== 1) host = host.parentNode;
-					list.push({ id: id, node: open, el: null, range: r, target: host });
+					list.push({ id: id, node: open, close: c, el: null, range: r, target: host });
 				}
 				open = null;
 			}
@@ -633,11 +851,57 @@
 		if (layer && layer.parentNode) layer.remove();
 	}
 
+	// 호출 관계 패널과 오른쪽 여백을 나눠 쓰므로 둘 가운데 하나만 켠다 — 켤 때 kr-bi-on으로 알리고, 호출 관계가 켜졌다는
+	// kr-callh-on을 받으면 끄고 기억한 상태도 끈다(영어 상태에서 쉬는 동안이면 한글로 돌아와도 되살리지 않음).
 	function setOn(v) {
 		on = v;
 		btn.setAttribute('aria-pressed', v ? 'true' : 'false');
 		writeStore(v);
 		if (v) connect(); else disconnect();
+		if (v) doc.dispatchEvent(new CustomEvent('kr-bi-on'));
+	}
+
+	// 한/영 전환의 영어 상태 — 본문이 이미 원문이라 영문 상자가 뜻이 없다. 버튼을 막고 상자를 걷되 기억한 상태는 그대로
+	// 두었다가, 한글로 돌아오면 이전 상태(켜짐·꺼짐)를 되살린다.
+	var TITLE = '영문 병기 — 한글 문단 옆에 영문 원문을 보입니다';
+	var suspended = false, resumeOn = false;
+
+	function suspend(v) {
+		if (v === suspended) return;
+		suspended = v;
+		btn.disabled = v;
+		if (v) {
+			resumeOn = on;
+			if (on) {
+				on = false;
+				btn.setAttribute('aria-pressed', 'false');
+				disconnect();
+			}
+			btn.title = '영문 병기 — 영어 원문을 보는 동안은 쓰지 않습니다';
+			return;
+		}
+		btn.title = TITLE;
+		// 맨 텍스트 단위의 Range를 주석 짝 사이로 다시 맞춘다(내용이 바뀐 뒤라 확실히 하려고).
+		if (units) {
+			for (var i = 0; i < units.length; i++) {
+				var u = units[i];
+				if (u.range && u.close && u.close.parentNode) {
+					u.range.setStartAfter(u.node);
+					u.range.setEndBefore(u.close);
+				}
+			}
+		}
+		if (resumeOn) setOn(true);
+	}
+
+	function toolbar() {
+		var b = doc.getElementById('kr-bar');
+		if (!b) {
+			b = doc.createElement('div');
+			b.id = 'kr-bar';
+			body.appendChild(b);
+		}
+		return b;
 	}
 
 	function init() {
@@ -645,16 +909,26 @@
 		btn.type = 'button';
 		btn.id = 'kr-bi-toggle';
 		btn.setAttribute('aria-pressed', 'false');
-		btn.title = '영문 병기 — 한글 문단 옆에 영문 원문을 보입니다';
+		btn.title = TITLE;
 		btn.innerHTML = '영문 병기<span class="kr-bi-mode">가리키면 표시</span>';
-		btn.addEventListener('click', function () { setOn(!on); });
-		body.appendChild(btn);
+		btn.addEventListener('click', function () { if (!suspended) setOn(!on); });
+		toolbar().appendChild(btn);
 		doc.addEventListener('pointermove', onPointerMove, { passive: true });
 		doc.addEventListener('click', onClick);
 		doc.addEventListener('keydown', onKey);
 		doc.addEventListener('kr-def-open', function () { defOpen = true; hidePop(); });
 		doc.addEventListener('kr-def-close', function () { defOpen = false; });
-		if (readStore()) setOn(true);
+		doc.addEventListener('kr-lang', function (e) { suspend(e.detail.lang === 'en'); });
+		doc.addEventListener('kr-callh-on', function () {
+			resumeOn = false;
+			if (on) setOn(false); else writeStore(false);
+		});
+		if (window.KR_LANG && window.KR_LANG.lang === 'en') {
+			suspend(true);
+			resumeOn = readStore();
+		} else if (readStore()) {
+			setOn(true);
+		}
 	}
 
 	init();
@@ -669,6 +943,8 @@
  *        둔 용어의 낱말(window.KR_KEEP — spec_kr.py build가 용어집에서 뽑아 영문 데이터 파일에 적음)은 뺀다
  *        (mode info의 mode, atlas segment의 segment 등).
  * 영어로 둔 용어(film grain, temporal unit …)와 약어(OBU, TIP …)는 칠하지 않는다.
+ * 한/영 전환의 영어 상태에서는 꼴로 알 수 있는 낱말만 칠한다(코드 집합에만 기대는 낱말은 영어 문장의 일반 낱말과 겹침).
+ *   전환할 때마다 문서의 번역 단위를 다시 칠한다.
  * CSS Custom Highlight API(`CSS.highlights`)로 칠한다 — 글자 구간(Range)에 색만 입히므로 본문 DOM과 배치가
  * 그대로다. 색은 bilingual.css의 `::highlight(kr-ident)`. 링크 글자와 Note 머리(.marker)는 제 색을 두려고 뺀다.
  * 이 API가 없는 브라우저에서는 칠하지 않는다.
@@ -694,23 +970,30 @@
 		}
 	}
 	var keep = new Set(window.KR_KEEP || []);
+	// 한/영 전환의 영어 상태 — 원문 문장의 흔한 영어 낱말(count, mode, plane …)이 코드 식별자 집합과 겹치므로 꼴로 알 수 있는
+	// 낱말만 칠하고, 대문자 약어의 복수형(OBUs, MVs)은 꼴에 걸려도 코드 식별자가 아니면 칠하지 않는다.
+	var PLURAL = /^[A-Z][A-Z0-9]*s$/;
+	var en = !!(window.KR_LANG && window.KR_LANG.lang === 'en');
 
 	function isIdent(w) {
-		if (SHAPE.test(w)) return true;
-		return codeNames.has(w) && !keep.has(w);
+		if (SHAPE.test(w)) return !(en && PLURAL.test(w) && !codeNames.has(w));
+		return !en && codeNames.has(w) && !keep.has(w);
 	}
+
+	// 글자 구간 — StaticRange를 쓴다. 문서는 살아 있는 Range를 모두 들고 있다가 DOM이 바뀔 때마다 하나하나 고치므로, 수천 개를
+	// 등록해 두면 한/영 전환처럼 노드를 많이 바꾸는 일이 몇 배 느려진다. 칠한 글자 노드는 바뀌지 않고, 내용이 바뀌면 다시 칠한다.
+	var mkRange = typeof StaticRange === 'function'
+		? function (t, a, b) { return new StaticRange({ startContainer: t, startOffset: a, endContainer: t, endOffset: b }); }
+		: function (t, a, b) { var r = doc.createRange(); r.setStart(t, a); r.setEnd(t, b); return r; };
 
 	function paintText(t) {
 		var p = t.parentNode;
 		if (!p || p.nodeType !== 1 || p.closest(SKIP)) return;
-		var s = t.data, m, r;
+		var s = t.data, m;
 		WORD.lastIndex = 0;
 		while ((m = WORD.exec(s))) {
 			if (!/^[A-Za-z_]/.test(m[0]) || !isIdent(m[0])) continue;
-			r = doc.createRange();
-			r.setStart(t, m.index);
-			r.setEnd(t, m.index + m[0].length);
-			hl.add(r);
+			hl.add(mkRange(t, m.index, m.index + m[0].length));
 		}
 	}
 
@@ -729,16 +1012,28 @@
 		}
 	}
 
-	var els = doc.querySelectorAll('[data-kr-u]');
-	for (i = 0; i < els.length; i++) paintElement(els[i]);
-	var cw = doc.createTreeWalker(body, NodeFilter.SHOW_COMMENT, null), c, open = null;
-	while ((c = cw.nextNode())) {
-		if (c.data.lastIndexOf('kr-u:', 0) === 0) open = c;
-		else if (c.data === '/kr-u' && open) { paintBetween(open, c); open = null; }
+	// 문서의 번역 단위를 모두 칠한다 — 한/영 전환으로 내용 노드가 바뀌면 옛 Range는 뜻을 잃으므로 비우고 다시 칠한다.
+	function paintAll() {
+		hl.clear();
+		var els = doc.querySelectorAll('[data-kr-u]'), j;
+		for (j = 0; j < els.length; j++) paintElement(els[j]);
+		var cw = doc.createTreeWalker(body, NodeFilter.SHOW_COMMENT, null), c, open = null;
+		while ((c = cw.nextNode())) {
+			if (c.data.lastIndexOf('kr-u:', 0) === 0) open = c;
+			else if (c.data === '/kr-u' && open) { paintBetween(open, c); open = null; }
+		}
 	}
+
+	paintAll();
 	CSS.highlights.set('kr-ident', hl);
-	// 식별자 정의 팝업이 복제한 번역 단위를 같은 규칙으로 칠할 때 쓴다.
-	window.KR_IDENT = { isIdent: isIdent, highlight: hl, skip: SKIP };
+	doc.addEventListener('kr-lang', function (e) { en = e.detail.lang === 'en'; paintAll(); });
+	// 식별자 정의 팝업이 복제한 번역 단위를 같은 규칙으로 칠할 때 쓴다(지금 상태의 언어 규칙을 따름).
+	// 식별자 찾기는 언어와 무관한 판별(꼴, 코드 식별자)도 따로 쓴다.
+	window.KR_IDENT = {
+		isIdent: isIdent, highlight: hl, skip: SKIP, range: mkRange,
+		shape: function (w) { return SHAPE.test(w); },
+		code: function (w) { return codeNames.has(w) && !keep.has(w); }
+	};
 })();
 
 /* 목차 접기 — 하위 항목이 있는 목차 줄의 번호 왼쪽에 접기 단추를 달아 하위 목차를 접고 편다.
@@ -853,6 +1148,8 @@
  *              모두 정의되는 이름이다. 이름 뒤의 첨자·인자(lr_tools_disable[ i ], load_cdfs( ctx ))는 떼고 색인한다.
  *   정의 블록  정의 문단부터 다음 정의 문단·제목·소제목 문단(<p><strong>식별자가 아닌 말</strong>…) 앞까지.
  *              뒤따르는 조건 문단·표·목록·Note·코드가 모두 그 정의에 딸린다.
+ *   항목 정의  목록 항목의 첫 자식이 정의 문단이면(<li><p><strong>ops_xlayer_map</strong> …) 그 li 하나가 정의 블록이다.
+ *              팝업에는 그 목록을 얕게 복제해 그 항목만 넣어 싣는다(표지·들여쓰기·번호가 원래 자리와 같음).
  *   값 표      표의 이름 칸(머리가 "Name…"·"Label"인 칸)에 든 대문자 상수(UV_CFL_PRED, NEWMV …)와, 어느 칸이든 칸 전체가
  *              밑줄 든 대문자 상수인 것(MAXQ_10_BITS)은 그 표를 가진 블록으로 색인한다. 첫 머리 칸이 X이고 "Name of X"
  *              머리 칸이 있는 표는 그 블록을 X의 정의로도 단다(다른 절에서 이어지는 YMode 값 표 등). 정의 블록 밖의 표는
@@ -864,6 +1161,8 @@
  *   번역문·영어 원문·코드 블록·인라인 code·표 어디서나 같다. 링크·단추·목차·영문 병기 상자를 누른 경우, 글자를 끌어 고른
  *   경우, 이중 클릭, 6장의 정의 문단에서 그 이름 자체를 누른 경우, 3장 상수 표의 이름 칸을 누른 경우는 띄우지 않는다.
  *   팝업 안의 식별자를 누르면 같은 팝업이 그 정의로 바뀌고, 머리줄의 뒤로 단추로 앞 정의로 돌아간다.
+ *   식별자 위의 한 번 클릭은 CLICK_WAIT 동안 두 번째 클릭을 기다렸다가 팝업을 띄운다(더블클릭은 식별자 찾기). 끌어 고르기는
+ *   누른 자리에서 포인터가 움직였을 때만 보므로, 더블클릭으로 고른 낱말 위를 다시 누르면 팝업이 뜬다.
  * 표시 — 마우스가 색인된 식별자 위에 있을 때만 그 낱말에 옅은 바탕(CSS Custom Highlight kr-def-hot, 색은 bilingual.css)을
  *   깔고 커서를 손가락으로 바꾼다. 늘 붙는 밑줄 장식은 두지 않는다 — 번역문 한 줄에 정의 있는 식별자가 대여섯 개씩 나와
  *   장식이 문단을 덮고, 이름 속 밑줄 문자(UV_CFL_PRED의 _)와 겹쳐 이름을 잘못 읽게 하며, 식별자는 이미 식별자 색으로
@@ -884,7 +1183,9 @@
  * 영문 병기와의 관계 — 식별자를 누른 클릭은 이벤트에 krDef 표지를 달아 영문 병기의 좁은 화면 상자가 같은 클릭으로 뜨지
  *   않게 하고(정의 팝업 우선), 팝업이 열리고 닫힐 때 kr-def-open·kr-def-close 이벤트로 알려 열린 동안은 가리키기로도
  *   영문 상자를 띄우지 않게 한다.
- * 확인용으로 window.KR_DEF에 색인 크기(이름·블록·3장 상수 행 수)·구축 시간과 이름 조회 has(name)를 둔다.
+ * 한/영 전환 — 전환하면 팝업을 닫고 색인을 버린 뒤 한가할 때 지금 언어의 DOM으로 다시 만든다. 그래서 팝업은 늘 지금
+ *   보이는 언어의 정의를 싣는다. 표 머리 칸이 번역된 칸이면 이름 칸·"Name of X" 판정은 원문 글자로 한다(언어와 무관).
+ * 확인용으로 window.KR_DEF에 색인 크기(이름·블록·3장 상수 행 수·목록 항목 정의 수)·구축 시간과 이름 조회 has(name)를 둔다.
  */
 (function () {
 	'use strict';
@@ -899,24 +1200,27 @@
 	var MAX_H = 0.7;       // 팝업 높이 상한 = 화면 높이 × 이 값
 	var MIN_H = 140;       // 위아래 어느 쪽에도 자리가 모자랄 때 팝업 높이 하한
 	var PAD_X = 14;        // 팝업 내용의 좌우 여백(bilingual.css .kr-def-scroll과 같게)
+	var CLICK_WAIT = 230;  // 식별자 위 한 번 클릭 뒤 두 번째 클릭(더블클릭 = 찾기)을 기다리는 시간(ms)
 	var IDENT = /^[A-Za-z_][A-Za-z0-9_]*$/;
 	var WORD_CH = /[A-Za-z0-9_]/;
 	var CONST_HEAD = /^([A-Z][A-Z0-9_]*)(?![A-Za-z0-9_])/;  // 이름 칸 글자의 앞머리 대문자 상수(NONE (this block …) → NONE)
 	var CONST_ALL = /^[A-Z][A-Z0-9]*_[A-Z0-9_]*$/;          // 칸 전체가 밑줄 든 대문자 상수
 	// 누르거나 가리켜도 식별자로 보지 않는 곳 — 링크·조작부·목차·영문 병기 상자·다른 떠 있는 상자·팝업 머리줄
-	var IGNORE = 'a, button, input, select, textarea, summary, label, #toc, #kr-bi-toggle, #kr-bi-layer, ' +
+	var IGNORE = 'a, button, input, select, textarea, summary, label, #toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, ' +
 		'.dfn-panel, .ref-hint, .table-modal-overlay, .kr-def-head';
+	var EN = window.KR_EN || {};
 	var KI = window.KR_IDENT || null;  // 식별자 색 장치(없는 브라우저에서는 복제본을 칠하지 않음)
 	var HL = !!(window.CSS && CSS.highlights && typeof Highlight === 'function');
 
 	var index = null;            // 이름 → [정의 블록 {head, els, names, row(3장 상수 행일 때)}]
 	var starts = new Map();      // 정의 문단·3장 이름 칸 → 그 자리가 정의하는 이름들
-	var stat = { names: 0, blocks: 0, symbols: 0, buildMs: 0 };
+	var stat = { names: 0, blocks: 0, symbols: 0, items: 0, buildMs: 0 };
 	var hlHot = null, hotRange = null;
 	var layer = null, pop = null, scroller = null, nameEl = null, countEl = null, goEl = null, backBtn = null;
 	var cur = null, anchor = null, stack = [], cloneRanges = [];
 	var hoverEl = null, hoverPrev = '', hoverHad = false, moveFrame = 0, lastMove = null;
 	var flashTimer = 0, flashed = [];
+	var pending = 0, shownAt = 0;  // 기다리는 한 번 클릭의 타이머, 팝업을 띄운 시각
 
 	function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
@@ -970,12 +1274,30 @@
 
 	function cellText(c) { return c.textContent.replace(/\s+/g, ' ').trim(); }
 
+	// 머리 칸 글자 — 번역된 칸이면 원문 글자로 본다. 머리말("Name…"·"Name of X")로 이름 칸을 찾는 규칙이 한글 번역문과
+	// 영어 원문 어느 쪽이 보이든 같게 맞게 하기 위함이다.
+	var enCell = null;
+	function headCellText(c) {
+		var id = null, p = c.querySelector('[data-kr-u]');
+		if (p) id = p.getAttribute('data-kr-u');
+		else {
+			var w = doc.createTreeWalker(c, NodeFilter.SHOW_COMMENT, null), m;
+			while ((m = w.nextNode())) if (m.data.lastIndexOf('kr-u:', 0) === 0) { id = m.data.slice(5); break; }
+		}
+		if (id == null || EN[id] == null) return cellText(c);
+		if (!enCell) enCell = doc.createElement('div');
+		enCell.innerHTML = EN[id];
+		var s = cellText(enCell);
+		enCell.textContent = '';
+		return s;
+	}
+
 	function tableNames(t, block) {
 		var hr = (t.tHead && t.tHead.rows[0]) || t.rows[0];
 		if (!hr) return;
 		var heads = [], nameCols = [], i, k;
 		for (i = 0; i < hr.cells.length; i++) {
-			heads.push(cellText(hr.cells[i]));
+			heads.push(headCellText(hr.cells[i]));
 			if (/^(name|label)\b/i.test(heads[i])) nameCols.push(i);
 		}
 		var x = normName(heads[0] || '');
@@ -1004,7 +1326,7 @@
 				var t = ts[j], hr = t.tHead && t.tHead.rows[0], col = 0;
 				if (!hr || !t.tBodies.length) continue;
 				for (k = 0; k < hr.cells.length; k++) {
-					if (/^(symbol\s+)?name\b/i.test(cellText(hr.cells[k]))) { col = k; break; }
+					if (/^(symbol\s+)?name\b/i.test(headCellText(hr.cells[k]))) { col = k; break; }
 				}
 				for (var b = 0; b < t.tBodies.length; b++) {
 					var rows = t.tBodies[b].rows;
@@ -1021,16 +1343,39 @@
 		return n;
 	}
 
+	// 목록 항목 안의 정의 문단(<li><p><strong>ops_xlayer_map</strong> …) — 항목마다 그 li 하나를 정의 블록으로 삼는다.
+	// 목록 자체는 지금까지처럼 앞 정의 블록에 딸리거나 홀로 남고, 항목의 이름만 따로 색인된다.
+	function itemDefs(list, head) {
+		var lis = list.querySelectorAll('li'), n = 0;
+		for (var i = 0; i < lis.length; i++) {
+			var p = lis[i].firstElementChild;
+			if (!p || p.tagName !== 'P' || starts.has(p)) continue;
+			var names = defNames(p);
+			if (!names || !names.length) continue;
+			var block = { head: head, els: [lis[i]], names: names, list: lis[i].parentElement };
+			starts.set(p, names);
+			for (var k = 0; k < names.length; k++) add(names[k], block);
+			n++;
+		}
+		return n;
+	}
+
 	function build() {
 		if (index) return;
 		var t0 = performance.now();
 		index = new Map();
 		var blocks = stat.symbols = symbolRows();  // 3장이 6장보다 앞이므로 먼저 색인해 이름별 블록이 문서 순서로 놓이게 한다
 		var els = chapterBlocks(CHAPTER), head = null, block = null, free = null, tables = [];
+		stat.items = 0;
 		for (var i = 0; i < els.length; i++) {
 			var el = els[i], tag = el.tagName;
 			if (/^H[1-6]$/.test(tag)) { head = el; block = null; free = null; continue; }
 			if (tag === 'BUTTON' || tag === 'SCRIPT' || tag === 'STYLE' || el.classList.contains('back-to-toc-wrapper')) continue;
+			if (tag === 'UL' || tag === 'OL') {
+				var ni = itemDefs(el, head);
+				stat.items += ni;
+				blocks += ni;
+			}
 			if (tag === 'P') {
 				var names = defNames(el);
 				if (names && names.length) {
@@ -1094,9 +1439,7 @@
 		while ((m = re.exec(s))) {
 			var w = m[0];
 			if (!/^[A-Za-z_]/.test(w) || !KI.isIdent(w)) continue;
-			var r = doc.createRange();
-			r.setStart(t, m.index);
-			r.setEnd(t, m.index + w.length);
+			var r = KI.range(t, m.index, m.index + w.length);
 			KI.highlight.add(r);
 			cloneRanges.push(r);
 		}
@@ -1167,9 +1510,13 @@
 		return !!(names && names.indexOf(h.word) >= 0);
 	}
 
-	function selecting() {
+	// 글자를 끌어 고르는 중인가 — 고른 글자가 있고 누른 자리에서 포인터가 움직였을 때만 본다. 더블클릭으로 고른 낱말(식별자
+	// 찾기)이 남아 있어도 그 위를 다시 한 번 누르면 팝업이 뜨게 하기 위함이다.
+	var downAt = null;
+	function selecting(e) {
 		var sel = window.getSelection && window.getSelection();
-		return !!(sel && !sel.isCollapsed && String(sel));
+		if (!(sel && !sel.isCollapsed && String(sel))) return false;
+		return !downAt || Math.abs(e.clientX - downAt.x) + Math.abs(e.clientY - downAt.y) > 4;
 	}
 
 	// ------------------------------------------------------------ 팝업
@@ -1239,8 +1586,12 @@
 		return no && ti ? no.textContent.trim() + ' ' + ti.textContent.trim() : d.head.textContent.trim();
 	}
 
-	// 6장 본문 칼럼 폭 — 정의 블록 요소의 폭(접혀 보이지 않으면 body 내용 폭)
+	// 6장 본문 칼럼 폭 — 정의 블록 요소의 폭(목록 항목이면 그 목록의 폭, 접혀 보이지 않으면 body 내용 폭)
 	function columnWidth(d) {
+		if (d.list) {
+			var lw = d.list.getBoundingClientRect().width;
+			if (lw) return lw;
+		}
 		for (var i = 0; i < d.els.length; i++) {
 			var w = d.els[i].getBoundingClientRect().width;
 			if (w) return w;
@@ -1290,6 +1641,25 @@
 		return copy;
 	}
 
+	// 목록 항목 정의의 복제 — 그 목록을 얕게 복제해 항목 하나만 넣는다(표지·들여쓰기가 원래 자리와 같게). 번호 목록은 원래
+	// 항목의 번호에서 시작하게 한다.
+	function itemList(d) {
+		var li = d.els[0], list = d.list.cloneNode(false);
+		if (d.list.tagName === 'OL') {
+			var n = parseInt(d.list.getAttribute('start'), 10);
+			if (isNaN(n)) n = 1;
+			for (var c = d.list.firstElementChild; c && c !== li; c = c.nextElementSibling) {
+				if (c.tagName !== 'LI') continue;
+				var v = parseInt(c.getAttribute('value'), 10);
+				n = (isNaN(v) ? n : v) + 1;
+			}
+			list.removeAttribute('reversed');
+			list.setAttribute('start', String(n));
+		}
+		list.appendChild(li.cloneNode(true));
+		return list;
+	}
+
 	function clearClones() {
 		for (var i = 0; i < cloneRanges.length; i++) KI.highlight.delete(cloneRanges[i]);
 		cloneRanges = [];
@@ -1333,11 +1703,14 @@
 			content.className = 'kr-def-content';
 			content.style.width = w + 'px';
 			if (d.row) content.appendChild(rowTable(d));
+			else if (d.list) content.appendChild(itemList(d));
 			else for (var k = 0; k < d.els.length; k++) content.appendChild(d.els[k].cloneNode(true));
 			item.appendChild(content);
 			scroller.appendChild(item);
 			cleanClone(content);
 		}
+		// 식별자 찾기가 팝업 안의 출현을 다시 세도록 알린다(내용은 바로 다음 배치 뒤에 자리를 잡음).
+		setTimeout(function () { doc.dispatchEvent(new CustomEvent('kr-def-render')); }, 0);
 	}
 
 	// 누른 낱말(문서 좌표 anchor) 아래, 자리가 없으면 위에 놓는다.
@@ -1372,11 +1745,13 @@
 
 	function isOpen() { return !!(layer && layer.parentNode); }
 
-	function show(name, rect) {
+	// at — 누른 낱말의 문서 좌표 {left, top, bottom}
+	function show(name, at) {
 		ensurePop();
 		var was = isOpen();
 		stack = [];
-		anchor = { left: rect.left + window.pageXOffset, top: rect.top + window.pageYOffset, bottom: rect.bottom + window.pageYOffset };
+		anchor = at;
+		shownAt = Date.now();
 		pop.style.visibility = 'hidden';
 		if (!was) body.appendChild(layer);
 		render(name);
@@ -1450,20 +1825,38 @@
 
 	// ------------------------------------------------------------ 이벤트
 
+	function cancelPending() {
+		clearTimeout(pending);
+		pending = 0;
+	}
+
 	// 문서 캡처 단계 — 영문 병기(문서 거품 단계)보다 먼저 보고 맡은 클릭에 krDef 표지를 단다.
+	// 식별자 위의 한 번 클릭은 CLICK_WAIT 동안 두 번째 클릭을 기다렸다가 팝업을 띄운다 — 더블클릭은 식별자 찾기가 맡으므로
+	// 그때 팝업이 떴다 사라지지 않게 한다.
 	function onClick(e) {
-		if (e.button !== 0 || e.detail > 1) return;
+		if (e.button !== 0) return;
 		var t = e.target;
 		if (!t || t.nodeType !== 1) return;
+		if (e.detail > 1) {  // 더블클릭의 두 번째 클릭
+			if (pending) { cancelPending(); e.krDef = true; }
+			return;
+		}
+		if (t.closest('#kr-find')) return;                          // 찾기 막대
 		var open = isOpen(), inPop = open && pop.contains(t);
 		if (inPop && t.closest('a, button, .kr-def-head')) return;  // 팝업의 조작부·링크는 팝업이 처리
-		if (selecting()) return;                                     // 글자를 끌어 고름
+		if (selecting(e)) return;                                    // 글자를 끌어 고름
 		var h = t.closest(IGNORE) ? null : hitWord(e.clientX, e.clientY);
 		if (h && !inPop && isDefSite(h)) h = null;
+		cancelPending();
 		if (h) {
 			e.krDef = true;
-			if (!inPop) show(h.word, h.rect);
-			else if (h.word !== cur.name) go(h.word);
+			var word = h.word, sx = window.pageXOffset, sy = window.pageYOffset;
+			var at = { left: h.rect.left + sx, top: h.rect.top + sy, bottom: h.rect.bottom + sy };
+			pending = setTimeout(function () {
+				pending = 0;
+				if (!inPop) show(word, at);
+				else if (isOpen() && word !== cur.name) go(word);
+			}, CLICK_WAIT);
 			return;
 		}
 		if (open && !inPop) hide();
@@ -1511,6 +1904,7 @@
 	}
 
 	doc.addEventListener('click', onClick, true);
+	doc.addEventListener('mousedown', function (e) { downAt = { x: e.clientX, y: e.clientY }; }, true);
 	doc.addEventListener('pointermove', onMove, { passive: true });
 	doc.addEventListener('keydown', onKey);
 	// 포인터가 창을 떠나거나 휠로 글자가 포인터 밑에서 움직이면 가리킨 표시를 뗀다(다음 움직임에서 다시 잡음).
@@ -1521,5 +1915,1467 @@
 		if (window.requestIdleCallback) requestIdleCallback(init, { timeout: 3000 });
 		else setTimeout(init, 200);
 	}
+	// 한/영 전환 — 정의 문단의 꼴(머리말·strong)이 언어마다 달라 색인을 버리고 한가할 때 지금 언어로 다시 만든다(그 전에
+	// 누르면 그때 만듦). 열려 있던 팝업은 닫는다(복제본과 그 식별자 색이 옛 언어임).
+	// 식별자 찾기가 더블클릭을 맡음 — 기다리던 한 번 클릭을 버리고, 느린 더블클릭의 첫 클릭이 방금 띄운 팝업은 닫는다.
+	doc.addEventListener('kr-find-open', function (e) {
+		cancelPending();
+		var t = e.detail && e.detail.target;
+		if (isOpen() && !(t && pop.contains(t)) && Date.now() - shownAt < 700) hide();
+	});
+	doc.addEventListener('kr-lang', function () {
+		cancelPending();
+		hide();
+		unflash();
+		setHover(null);
+		index = null;
+		starts = new Map();
+		idle();
+	});
 	if (doc.readyState === 'complete') idle(); else window.addEventListener('load', idle);
+})();
+
+/* 식별자 찾기 — 식별자를 더블클릭하면 문서 전체에서 그 식별자의 출현을 모두 칠하고, 찾기 막대로 하나씩 오간다.
+ *
+ * 브라우저의 찾기 막대(Ctrl+F)는 스크립트로 열거나 검색어를 넣을 수 없어 같은 일을 하는 막대를 따로 둔다. Ctrl+F는 가로채지 않는다.
+ * 더블클릭 — 누른 자리의 낱말([A-Za-z0-9_] 연속)이 식별자일 때만 찾는다. 식별자는 꼴(밑줄·대소문자 섞임·글자+숫자),
+ *   식별자 정의 색인에 있는 이름, 코드 식별자 집합의 낱말(코드 블록·인라인 code 안이거나, 한글 상태의 번역 단위 안일 때 —
+ *   영어 문장의 일반 낱말과 겹치므로)이다. 그 밖의 낱말은 브라우저의 낱말 선택만 일어난다. 낱말 선택은 그대로 둔다(바로 복사할
+ *   수 있게). 누른 그 출현이 "현재"가 된다. 정의 팝업은 한 번 클릭을 잠시 기다렸다 띄우므로 더블클릭 때는 뜨지 않는다.
+ * 일치 — 식별자 꼴의 검색어는 낱말 단위·대소문자 구분(mode는 mode_info·YMode 안에서 잡지 않음). 막대에 직접 넣은 검색어가
+ *   식별자 꼴이 아니면(한글·공백·기호가 섞임) 부분 문자열·대소문자 무시로 찾는다. 텍스트 노드 하나 안에서만 맞춘다.
+ * 범위 — body의 텍스트 전부(번역문·원문·코드·표·열린 정의 팝업). 목차, 장치 자신(버튼 줄·찾기 막대·영문 병기 상자), 문서의
+ *   단추·떠 있는 안내 상자·스크립트·hidden 요소·수식의 보조 MathML은 뺀다. 좁은 화면에서 접힌 장(div.section-content)과 닫힌
+ *   details는 세고, 그 안의 출현으로 이동할 때 편다.
+ * 칠하기 — CSS Custom Highlight(kr-find 전체, kr-find-cur 현재 — 바탕색만 주어 식별자 글자색과 함께 보임). StaticRange라 본문
+ *   DOM·배치가 그대로다. 출현은 MAX개까지 세고 넘으면 "N+"로 보인다. 칠하는 출현은 현재 위치 앞뒤 PAINT개까지이며 현재가 그
+ *   범위의 가장자리에 가까워지면 다시 칠한다(수만 개를 한꺼번에 칠하면 Highlight 갱신이 느려짐).
+ * 이동 — 다음·이전(끝에서 처음으로 돌아감). 출현이 화면 밖이거나 막대 아래 가장자리에 있으면 화면 가운데로 스크롤한다(가로로
+ *   넘치는 코드 블록·팝업 내용 칸도 안에서 스크롤). 키: 막대가 열려 있을 때 Enter·F3 = 다음, Shift+Enter·Shift+F3 = 이전,
+ *   Esc = 닫기(정의 팝업이 열려 있으면 Esc는 팝업만 닫음). 검색어 칸에서 Enter는 바뀐 검색어면 새로 찾고, 같으면 다음.
+ * 다시 찾기 — 한/영 전환(kr-lang), 정의 팝업 열고 닫기·내용 바뀜(kr-def-render·kr-def-close) 때 같은 검색어로 다시 찾는다.
+ *   현재 출현이 남아 있으면 그대로, 전환 때는 화면 맨 위 뒤의 첫 출현이 현재가 된다(스크롤하지 않음).
+ * 이 API(Highlight·StaticRange)가 없는 브라우저에서는 기능을 끈다. 확인용으로 window.KR_FIND에 마지막 찾기의 시간·개수를 둔다.
+ */
+(function () {
+	'use strict';
+	var doc = document, body = doc.body, de = doc.documentElement;
+	var KI = window.KR_IDENT;
+	if (!body || !KI || !window.CSS || !CSS.highlights || typeof Highlight !== 'function' || typeof StaticRange !== 'function' ||
+		!(doc.caretPositionFromPoint || doc.caretRangeFromPoint)) return;
+
+	var MAX = 20000;   // 세는 출현 상한
+	var PAINT = 4000;  // 한 번에 칠하는 출현 수 상한(현재 위치 앞뒤로)
+	var EDGE = 14;     // 화면 가장자리 여백
+	var GAP = 6;       // 버튼 줄과 막대 사이
+	var IDENT = /^[A-Za-z_][A-Za-z0-9_]*$/;
+	var WORD_CH = /[A-Za-z0-9_]/;
+	var EXCLUDE = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, script, style, noscript, template, button, ' +
+		'.dfn-panel, .ref-hint, [hidden], mjx-assistive-mml';
+	// 더블클릭해도 찾지 않는 곳 — 링크(첫 클릭이 이동함)·조작부·목차·장치
+	var NO_DBL = 'a, button, input, select, textarea, label, #toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, .kr-def-head';
+
+	var hlAll = new Highlight(), hlCur = new Highlight();
+	hlCur.priority = 1;
+	CSS.highlights.set('kr-find', hlAll);
+	CSS.highlights.set('kr-find-cur', hlCur);
+
+	var bar = null, input = null, countEl = null;
+	var term = '', exact = true, matches = [], capped = false, cur = -1, from = 0, to = 0;
+	var defOpen = false, refreshTimer = 0;
+	var stat = window.KR_FIND = { ms: 0, count: 0, capped: false, term: '' };
+
+	function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+	function isOpen() { return !!(bar && bar.parentNode); }
+	function mk(m) { return new StaticRange({ startContainer: m.node, startOffset: m.start, endContainer: m.node, endOffset: m.end }); }
+
+	// ------------------------------------------------------------ 찾기
+
+	// 찾을 텍스트 노드(문서 순서). 요소마다 선택자를 맞춰 보는 걸러내기 콜백은 이 문서(요소 10만여 개)에서 0.1초 넘게 걸려,
+	// 뺄 요소를 querySelectorAll로 한 번에 모으고 텍스트 노드의 부모 사슬을 요소별로 한 번만 따져 기억한다.
+	function textNodes() {
+		var ex = new Set(body.querySelectorAll(EXCLUDE)), memo = new Map(), out = [], t, p;
+		memo.set(body, false);
+		function skipped(el) {
+			var v = memo.get(el);
+			if (v === undefined) {
+				v = ex.has(el) || !el.parentElement || skipped(el.parentElement);
+				memo.set(el, v);
+			}
+			return v;
+		}
+		var w = doc.createTreeWalker(body, NodeFilter.SHOW_TEXT, null);
+		while ((t = w.nextNode())) {
+			p = t.parentElement;
+			if (p && !skipped(p)) out.push(t);
+		}
+		return out;
+	}
+
+	function collect(q, ex) {
+		var list = [], nodes = textNodes(), i, m, s;
+		var re = ex ? new RegExp('(?<![A-Za-z0-9_])' + q + '(?![A-Za-z0-9_])', 'g')
+			: new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+		capped = false;
+		for (i = 0; i < nodes.length; i++) {
+			s = nodes[i].data;
+			if (ex && s.indexOf(q) < 0) continue;
+			re.lastIndex = 0;
+			while ((m = re.exec(s))) {
+				if (list.length >= MAX) { capped = true; return list; }
+				list.push({ node: nodes[i], start: m.index, end: m.index + m[0].length });
+			}
+		}
+		return list;
+	}
+
+	// 문서 순서에서 출현 m이 기준 자리 ref {node, off}와 같거나 뒤인가
+	function atOrAfter(m, ref) {
+		if (m.node === ref.node) return m.start >= ref.off;
+		return !!(ref.node.compareDocumentPosition(m.node) & Node.DOCUMENT_POSITION_FOLLOWING);
+	}
+
+	function firstFrom(ref) {
+		var lo = 0, hi = matches.length;
+		while (lo < hi) {
+			var mid = (lo + hi) >> 1;
+			if (atOrAfter(matches[mid], ref)) hi = mid; else lo = mid + 1;
+		}
+		return lo < matches.length ? lo : 0;
+	}
+
+	function caretAt(x, y) {
+		if (doc.caretPositionFromPoint) {
+			var cp = doc.caretPositionFromPoint(x, y);
+			return cp && { node: cp.offsetNode, off: cp.offset };
+		}
+		var cr = doc.caretRangeFromPoint(x, y);
+		return cr && { node: cr.startContainer, off: cr.startOffset };
+	}
+
+	// 화면 맨 위(막대 아래)의 문서 자리 — 본문 칼럼 가운데를 짚는다.
+	function viewRef() {
+		var br = body.getBoundingClientRect(), vw = de.clientWidth;
+		var x = Math.round(clamp((Math.max(br.left, 0) + Math.min(br.right, vw)) / 2, 1, vw - 2));
+		for (var y = barBottom() + GAP; y < window.innerHeight; y += 16) {
+			var c = caretAt(x, y);
+			if (c && c.node && c.node !== body && c.node !== de && !(c.node.nodeType === 1 && c.node.closest('#kr-bar, #kr-find'))) return c;
+		}
+		return null;
+	}
+
+	function setCount() {
+		if (!countEl) return;
+		countEl.textContent = matches.length ? (cur + 1) + '/' + matches.length + (capped ? '+' : '') : (term ? '없음' : '');
+		countEl.title = capped ? '출현이 ' + MAX + '개를 넘어 그 뒤는 세지 않았습니다' : '';
+		bar.classList.toggle('kr-find-none', !!term && !matches.length);
+	}
+
+	// 칠할 범위 [from, to) — 현재 위치가 가장자리 1/4 안으로 들어오면 현재를 가운데로 다시 잡는다.
+	function paint(force) {
+		var n = matches.length;
+		if (force || n > PAINT && (cur < from + PAINT / 4 && from > 0 || cur >= to - PAINT / 4 && to < n)) {
+			hlAll.clear();
+			from = n > PAINT ? clamp(cur - (PAINT >> 1), 0, n - PAINT) : 0;
+			to = Math.min(n, from + PAINT);
+			for (var i = from; i < to; i++) hlAll.add(mk(matches[i]));
+		}
+		hlCur.clear();
+		if (cur >= 0) hlCur.add(mk(matches[cur]));
+		setCount();
+	}
+
+	// q를 찾는다. at = 현재로 삼을 자리 {node, off}(없으면 화면 맨 위 뒤의 첫 출현)
+	function search(q, ex, at) {
+		var t0 = performance.now();
+		term = q;
+		exact = ex;
+		matches = q ? collect(q, ex) : [];
+		cur = -1;
+		if (matches.length) {
+			var ref = at || viewRef();
+			cur = ref ? firstFrom(ref) : 0;
+		}
+		paint(true);
+		stat.ms = Math.round((performance.now() - t0) * 10) / 10;
+		stat.count = matches.length;
+		stat.capped = capped;
+		stat.term = q;
+	}
+
+	// 같은 검색어로 다시 찾는다 — 현재 출현이 남아 있으면 그것, 없으면 useView면 화면 맨 위 뒤, 아니면 같은 차례 근처.
+	function refresh(useView) {
+		if (!isOpen() || !term) return;
+		var old = cur >= 0 ? matches[cur] : null, oldIdx = cur;
+		search(term, exact, old && old.node.isConnected ? { node: old.node, off: old.start } : null);
+		if (!old || old.node.isConnected || useView || !matches.length) return;
+		cur = clamp(oldIdx, 0, matches.length - 1);
+		paint(true);
+	}
+
+	function later(useView) {
+		clearTimeout(refreshTimer);
+		refreshTimer = setTimeout(function () { refresh(useView); }, 0);
+	}
+
+	// ------------------------------------------------------------ 이동
+
+	function barBottom() {
+		return bar && bar.parentNode ? bar.getBoundingClientRect().bottom : 0;
+	}
+
+	// 출현을 보이게 한다 — 접힌 곳을 펴고, 안쪽 스크롤 상자와 창을 스크롤한다.
+	function reveal(m) {
+		var el = m.node.parentElement;
+		if (!el) return;
+		for (var d = el.closest('details:not([open])'); d; d = d.parentElement && d.parentElement.closest('details:not([open])')) d.open = true;
+		var sc = el.closest('.section-content.collapsed');  // 좁은 화면에서 접힌 장
+		if (sc) {
+			var tb = doc.querySelector('button.section-toggle[data-section="' + sc.id + '"]');
+			if (tb) tb.click(); else sc.classList.remove('collapsed');
+		}
+		var r = doc.createRange();
+		r.setStart(m.node, m.start);
+		r.setEnd(m.node, m.end);
+		var q = r.getBoundingClientRect();
+		if (!q.width && !q.height) return;  // 보이지 않는 자리
+		for (var p = el; p && p !== body && p !== de; p = p.parentElement) {
+			var cs = getComputedStyle(p), pr = null;
+			if (/auto|scroll/.test(cs.overflowX) && p.scrollWidth > p.clientWidth) {
+				pr = p.getBoundingClientRect();
+				if (q.left < pr.left || q.right > pr.left + p.clientWidth) p.scrollLeft += q.left + q.width / 2 - pr.left - p.clientWidth / 2;
+			}
+			if (/auto|scroll/.test(cs.overflowY) && p.scrollHeight > p.clientHeight) {
+				pr = pr || p.getBoundingClientRect();
+				if (q.top < pr.top || q.bottom > pr.top + p.clientHeight) p.scrollTop += q.top + q.height / 2 - pr.top - p.clientHeight / 2;
+			}
+			if (pr) q = r.getBoundingClientRect();
+		}
+		var vh = window.innerHeight, vw = de.clientWidth;
+		var dy = q.top < barBottom() + GAP || q.bottom > vh - GAP ? q.top + q.height / 2 - vh / 2 : 0;
+		var dx = q.left < 0 || q.right > vw ? q.left + q.width / 2 - vw / 2 : 0;
+		if (dx || dy) window.scrollTo({ left: window.pageXOffset + dx, top: window.pageYOffset + dy, behavior: 'instant' });
+	}
+
+	function step(d) {
+		if (!matches.length) return;
+		if (!matches[cur] || !matches[cur].node.isConnected) refresh(false);
+		if (!matches.length) return;
+		cur = (cur + d + matches.length) % matches.length;
+		var sel = window.getSelection && window.getSelection();
+		if (sel && !sel.isCollapsed && !(input && input === doc.activeElement)) sel.removeAllRanges();  // 더블클릭 때 고른 낱말
+		paint(false);
+		reveal(matches[cur]);
+	}
+
+	// ------------------------------------------------------------ 막대
+
+	function button(cls, text, title, fn) {
+		var b = doc.createElement('button');
+		b.type = 'button';
+		b.className = cls;
+		b.textContent = text;
+		b.title = title;
+		b.setAttribute('aria-label', title);
+		b.addEventListener('click', fn);
+		return b;
+	}
+
+	function place() {
+		var b = doc.getElementById('kr-bar');
+		var top = b && b.getBoundingClientRect().height ? b.getBoundingClientRect().bottom + GAP : EDGE;
+		bar.style.top = Math.round(top) + 'px';
+	}
+
+	function open() {
+		if (!bar) {
+			bar = doc.createElement('div');
+			bar.id = 'kr-find';
+			bar.setAttribute('role', 'search');
+			input = doc.createElement('input');
+			input.type = 'text';
+			input.className = 'kr-find-input';
+			input.spellcheck = false;
+			input.autocomplete = 'off';
+			input.setAttribute('aria-label', '찾을 말 — 식별자는 낱말 단위·대소문자 구분, 그 밖의 말은 부분 일치·대소문자 무시');
+			input.title = input.getAttribute('aria-label');
+			countEl = doc.createElement('span');
+			countEl.className = 'kr-find-count';
+			countEl.setAttribute('aria-live', 'polite');
+			bar.appendChild(input);
+			bar.appendChild(countEl);
+			bar.appendChild(button('kr-find-prev', '↑', '이전 (Shift+Enter, Shift+F3)', function () { step(-1); }));
+			bar.appendChild(button('kr-find-next', '↓', '다음 (Enter, F3)', function () { step(1); }));
+			bar.appendChild(button('kr-find-close', '×', '닫기 (Esc)', close));
+			input.addEventListener('keydown', function (e) {
+				if (e.isComposing) return;
+				if (e.key === 'Enter') {
+					e.preventDefault();
+					var v = input.value.trim();
+					if (v !== term) {
+						search(v, IDENT.test(v), null);
+						if (cur >= 0) reveal(matches[cur]);
+					} else {
+						step(e.shiftKey ? -1 : 1);
+					}
+				} else if (e.key === 'Escape') {
+					e.preventDefault();
+					close();
+				}
+			});
+		}
+		if (!bar.parentNode) body.appendChild(bar);
+		place();
+	}
+
+	// 막대를 닫으면 kr-find-close로 알린다(막대 아래로 비켜 있던 호출 관계 패널이 다시 올라옴).
+	function close() {
+		if (!isOpen()) return;
+		clearTimeout(refreshTimer);
+		if (input === doc.activeElement) input.blur();
+		bar.remove();
+		hlAll.clear();
+		hlCur.clear();
+		matches = [];
+		term = '';
+		cur = -1;
+		doc.dispatchEvent(new CustomEvent('kr-find-close'));
+	}
+
+	// ------------------------------------------------------------ 더블클릭
+
+	// 텍스트 노드가 번역 단위 안인가 — 문단 단위이거나, 같은 부모 아래 앞쪽의 가장 가까운 단위 주석이 여는 주석임
+	function inUnit(t) {
+		if (t.parentNode.closest('[data-kr-u]')) return true;
+		for (var n = t; n && n !== body; n = n.parentNode) {
+			for (var s = n.previousSibling; s; s = s.previousSibling) {
+				if (s.nodeType !== 8) continue;
+				if (s.data === '/kr-u') break;
+				if (s.data.lastIndexOf('kr-u:', 0) === 0) return true;
+			}
+		}
+		return false;
+	}
+
+	function isIdentWord(w, t) {
+		if (!IDENT.test(w)) return false;
+		if (KI.shape(w)) return true;
+		if (window.KR_DEF && window.KR_DEF.has && window.KR_DEF.has(w)) return true;
+		if (!KI.code(w)) return false;
+		if (t.parentNode.closest('pre, code')) return true;
+		return !(window.KR_LANG && window.KR_LANG.lang === 'en') && inUnit(t);
+	}
+
+	function onDblClick(e) {
+		if (e.button !== 0) return;
+		var t = e.target;
+		if (!t || t.nodeType !== 1 || t.closest(NO_DBL)) return;
+		var c = caretAt(e.clientX, e.clientY);
+		if (!c || !c.node || c.node.nodeType !== 3) return;
+		var s = c.node.data, a = c.off, b = c.off;
+		while (a > 0 && WORD_CH.test(s.charAt(a - 1))) a--;
+		while (b < s.length && WORD_CH.test(s.charAt(b))) b++;
+		if (a === b) return;
+		var w = s.slice(a, b);
+		var r = doc.createRange();
+		r.setStart(c.node, a);
+		r.setEnd(c.node, b);
+		var q = r.getBoundingClientRect();
+		if (e.clientX < q.left - 2 || e.clientX > q.right + 2 || e.clientY < q.top - 2 || e.clientY > q.bottom + 2) return;
+		if (!isIdentWord(w, c.node)) return;
+		doc.dispatchEvent(new CustomEvent('kr-find-open', { detail: { target: t } }));
+		open();
+		input.value = w;
+		search(w, true, { node: c.node, off: a });
+	}
+
+	doc.addEventListener('dblclick', onDblClick);
+	doc.addEventListener('keydown', function (e) {
+		if (!isOpen()) return;
+		if (e.key === 'F3') {
+			e.preventDefault();
+			step(e.shiftKey ? -1 : 1);
+			return;
+		}
+		if (e.target === input || e.ctrlKey || e.altKey || e.metaKey) return;
+		if (e.key === 'Escape') {
+			if (!defOpen) close();
+		} else if (e.key === 'Enter') {
+			var a = doc.activeElement;
+			if (a && a !== body && a !== de && a.closest('a, button, input, select, textarea, [contenteditable]')) return;
+			e.preventDefault();
+			step(e.shiftKey ? -1 : 1);
+		}
+	}, true);
+	doc.addEventListener('kr-lang', function () { later(true); });
+	doc.addEventListener('kr-def-open', function () { defOpen = true; });
+	doc.addEventListener('kr-def-render', function () { later(false); });
+	doc.addEventListener('kr-def-close', function () { defOpen = false; later(false); });
+	window.addEventListener('resize', function () { if (isOpen()) place(); });
+})();
+
+/* 호출 관계 — 지금 보고 있는 절을 호출하는 절(들어오는 호출)과 그 절이 호출하는 절(나가는 호출)을 본문 오른쪽 여백의 패널에
+ * 보인다(코덱 공용). 스펙의 프로세스 절은 프로그래밍의 함수처럼 다른 절을 부르므로, 편집기의 호출 계층 보기와 같은 일을 절
+ * 단위로 한다.
+ *
+ * 그래프 — 노드는 번호 있는 절 제목(data-level). 요소가 속한 절은 문서 순서상 그 앞의 가장 가까운 제목이고, 번호 없는 제목
+ *   (머리말·Index·References) 뒤의 요소는 어느 절에도 속하지 않는다. 처음 켤 때(켜진 채 열면 한가할 때) 한 번 만든다.
+ *   링크 간선    본문의 a[href^="#"]가 다른 절 제목을 가리키면 소속 절 → 대상 절. 그 링크가 든 문장에 호출 표지(invoke·
+ *                invocation·is called·call to/of·function call·calling)가 있으면 호출, 없으면 참조다. 번역 단위의 문장은
+ *                영문 병기 데이터(KR_EN)의 원문으로 판정하므로 한/영 전환 상태와 무관하게 같은 그래프가 나온다(화면 글자로
+ *                판정하는 곳에서는 한국어 표지 "호출"·"시작된다"도 본다).
+ *   방향 뒤집기  "This process is triggered by a call to f … in § N"처럼 링크가 부르는 쪽을 가리키는 문장은 대상 절 → 소속 절
+ *                참조로, "f is invoked at the start of § N"·"called at the end of § N"·"invoked during § N"은 대상 절 →
+ *                소속 절 호출로 단다.
+ *   함수 대응    "The function call to f indicates that the X process specified in § N is invoked", "f is a function call that
+ *                indicates/invokes … § N", "When (the function) f is called, … § N … is invoked", "the call to f invokes …
+ *                § N", "f( i ) denotes an invocation of … § N", "This function call invokes …"(앞 문장의 call to f), "When
+ *                this function is called, …"(앞 문장의 f)는 f → § N이다. 이런 문장의 링크는 함수 설명이라 참조로 센다(호출은
+ *                코드의 f( 가 셈). "This process is triggered/invoked … call to f"와 "f is invoked at the start of § N"류는
+ *                그 문장이 든 절이 f의 절이고, 코드 블록·신택스 테이블의 "f( … ) {" 줄은 f를 그 절에서 정의한다. 이것들이
+ *                없을 때만 "f is a function call that …"·"The function f( … ) indicates/returns …"를 설명하는 절을 f의 절로
+ *                본다. 한 이름이 어떤 절과 그 상위 절에 함께 대응하면 하위 절만 둔다. 코드에 f( 꼴로 나오지 않는 이름과
+ *                4장(표기 규약 — 수학 함수·서술자)은 대응에서 뺀다.
+ *   함수 간선    코드 블록(pre)·신택스 테이블 칸에서 대응이 있는 이름이 f( 꼴로 나오면 그 코드의 절 → f의 절 호출. 정의 줄과
+ *                같은 절 안의 호출은 뺀다. 한 이름이 여러 절에 대응하면 모두 간선으로 넣고 "모호"를 단다.
+ * 패널 — 머리줄은 지금 보고 있는 절(화면 위에서 화면 높이 × BASE 지점을 지난 마지막 절 제목 — 스크롤을 따라감)과 단추(참조
+ *   보임, 고정). 그 아래 "이 절을 호출하는 절"·"이 절이 호출하는 절" 두 묶음이 있고, 항목은 번호·제목과 자리 수(×N)다.
+ *   호출이 있는 항목이 먼저, 참조만 있는 항목은 흐린 글자에 "참조" 표지를 달고 뒤에 둔다. 항목 글자를 누르면 그 절로 가고,
+ *   ×N을 누르면 그 호출 자리(링크, 또는 코드의 함수 이름)로 차례로 가서 잠시 짚는다. 호출 자리를 보는 동안은 절을 따라가지
+ *   않고 사람이 스크롤하면 다시 따라간다. ▸로 한 단계씩 더 펼치고, 이미 위에 나온 절은 "순환"을 달고 펼치지 않는다.
+ * 자리 — 넓은 화면은 본문 칼럼 오른쪽 여백에 화면 고정(position: fixed), 여백이 MIN_W보다 좁으면 화면 아래에 붙는 접이식
+ *   띠다. body 끝에 붙고 흐름 밖이라 본문 배치가 바뀌지 않는다. 영문 병기와 같은 여백을 쓰므로 둘 가운데 하나만 켠다(켤 때
+ *   kr-callh-on으로 알리고, 영문 병기가 켜지면 kr-bi-on을 받아 끔).
+ * 성능 — 절 제목 위치를 재어 두고 스크롤 때는 이분 탐색만 한다(rAF로 묶음). 본문 크기·창 크기·body class·한/영 전환으로
+ *   배치가 바뀌면 다시 잰다. 패널은 절이 바뀔 때만 다시 그린다.
+ * 확인용으로 window.KR_CALLH에 그래프 크기·구축 시간, 마지막 스크롤 처리(tickMs)·다시 그리기(renderMs) 시간, 간선 목록
+ * edges(), 함수 대응 fns(), 상태 state()를 둔다.
+ */
+(function () {
+	'use strict';
+	var doc = document, body = doc.body, de = doc.documentElement;
+	if (!body || !doc.createRange || typeof Map !== 'function' || !('content' in doc.createElement('template'))) return;
+
+	var STORE_KEY = 'kr-callh';        // 켜짐·꺼짐
+	var STORE_REF = 'kr-callh-ref';    // 참조만 있는 항목을 보임(기본 보임)
+	var STORE_FOLD = 'kr-callh-fold';  // 화면 아래 띠를 접음
+	var GAP = 16;          // 본문 칼럼 오른쪽 끝과 패널 사이
+	var EDGE = 12;         // 화면 가장자리 여백
+	var MAX_W = 460;       // 여백 패널 폭 상한
+	var MIN_W = 220;       // 여백이 이보다 좁으면 화면 아래 띠
+	var SHEET_H = 0.42;    // 띠 높이 상한 = 화면 높이 × 이 값
+	var SHEET_W = 760;     // 띠 폭 상한(오른쪽 끝에 맞춤 — 항목 글자와 ×N이 멀어지지 않게, 왼쪽 목차 사이드바의 단추를 덮지 않게)
+	var BASE = 0.2;        // 지금 보고 있는 절의 기준선 = 화면 위에서 화면 높이 × 이 값
+	var SITE_AT = 0.3;     // 호출 자리로 갈 때 그 자리를 놓는 높이 = 화면 높이 × 이 값
+	var FLASH_MS = 1800;   // 이동한 자리를 짚어 두는 시간
+	var EN = window.KR_EN || {};
+	var HL = !!(window.CSS && CSS.highlights && typeof Highlight === 'function');
+	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh';
+	var BLOCK = 'p, li, td, th, dd, dt, figcaption, caption, blockquote';
+	var BLOCK_TAG = /^(?:P|LI|TD|TH|DD|DT|DIV|FIGCAPTION|CAPTION|BLOCKQUOTE|SECTION|BODY|UL|OL|TABLE|TR|PRE)$/;
+	var NO_FN = /^4(?:\.|$)/;  // 함수 대응에서 빼는 장(표기 규약)
+	var KEYWORD = /^(?:if|for|while|switch|else|do|return|sizeof)$/;
+	var DEF_LINE = /^[ \t]*([A-Za-z_][A-Za-z0-9_]*)[ \t]*\([^()]*\)\s*\{[ \t]*$/gm;  // 인자 목록이 여러 줄이어도 됨
+	var CALL_TOK = /\b([A-Za-z_][A-Za-z0-9_]*)\s*\(/g;
+	var CALL_EN = /\binvok|\binvocation\b|\bis\s+called\b|\bcalls?\s+(?:to|of)\b|\bfunction\s+calls?\b|\bcalling\b/i;
+	var CALL_KO = /호출|시작된다/;
+	var WORDS = /invok|call|trigger|function|denotes|호출/i;  // 링크가 없는 글 가운데 함수 대응 문형을 볼 것
+	var HREF = /href="#([^"]+)"/g;
+
+	// 함수 대응 문형 — 공백 자리는 줄바꿈을 포함한 공백 연속으로 맞춘다.
+	var NAME = '([A-Za-z_][A-Za-z0-9_]*)', ARGS = '(?:\\s*\\([^()]*\\))?';
+	function rx(src, flags) { return new RegExp(src.replace(/ /g, '\\s+'), flags); }
+	var P_CALL_OF = rx('\\bcalls? (?:to|of) (?:the function )?' + NAME + '(?:\\s*\\(\\s*\\))? (?:indicates?|invokes?|specifies)\\b', 'g');
+	var P_WHEN = rx('\\bWhen (?:the function |the )?' + NAME + ARGS + '(?: function)? is (?:called|invoked)\\b', 'g');
+	var P_INVOKES = rx('\\b' + NAME + ' invokes\\b', 'g');
+	var P_THIS_CALL = rx('\\bThis function call invokes\\b', 'g');
+	var P_THIS_FN = rx('\\bWhen this function is (?:called|invoked)\\b', 'g');
+	var P_DENOTES = rx('\\b' + NAME + ARGS + ' denotes an invocation of\\b', 'g');
+	var P_SUBJECT = rx('^\\s*' + NAME + ARGS + ' is a function call\\b', '');
+	var P_SUBJECT2 = rx('^\\s*The function ' + NAME + ARGS + ' (?:indicates|returns)\\b', '');
+	var P_PROCESS = rx('^\\s*(?:This process|The [A-Za-z0-9 ]+? process) is (?:triggered|invoked)\\b', '');
+	var P_PROCESS_FN = rx('(?:\\bcalls? (?:to|of)|\\bthe function) (?:the function )?' + NAME, '');
+	var P_AT = rx('\\b' + NAME + ARGS + '(?: function)? is (?:invoked|called) (?:at the (?:start|end|beginning) of|during)\\b', 'g');
+	var P_LAST_CALL = rx('\\bcalls? (?:to|of) (?:the function )?' + NAME, 'g');
+	var P_CALLED_FROM = /\btriggered\b|\bcalled\s+from\b/i;
+	var P_THIS_SUB = /\bthis\s+sub-?section\b/i;
+	var P_DECL = /\b(?:indicates|invokes|specified\s+in|defined\s+in)\b/i;
+	var SENT_END = /[.;](?=\s+[A-Z§(])/g;
+
+	var G = null;  // 그래프
+	var stat = window.KR_CALLH = { nodes: 0, pairs: 0, callPairs: 0, sites: { call: 0, ref: 0, decl: 0, fn: 0 }, fnCount: 0, ambiguous: 0, buildMs: 0 };
+	var on = false, pinned = false, hold = false, showRef = true, folded = false, narrow = false;
+	var btn = null, panel = null, headTitle = null, refBtn = null, pinBtn = null, foldBtn = null, holdEl = null, scroller = null;
+	var rootIdx = -1, shownIdx = -2;
+	var pos = null, posDirty = true, frame = 0, lastX = 0, buildTimer = 0;
+	var ro = null, mo = null;
+	var flashTimer = 0, flashed = [], hlSite = null;
+
+	function px(v) { return parseFloat(v) || 0; }
+	function readFlag(key, def) { try { var v = localStorage.getItem(key); return v == null ? def : v === 'on'; } catch (e) { return def; } }
+	function writeFlag(key, v) { try { localStorage.setItem(key, v ? 'on' : 'off'); } catch (e) { /* 저장 불가 — 무시 */ } }
+	function hashId(href) { try { return decodeURIComponent(href.slice(1)); } catch (e) { return href.slice(1); } }
+	function el(tag, cls) { var e = doc.createElement(tag); if (cls) e.className = cls; return e; }
+
+	// ------------------------------------------------------------ 그래프
+
+	function secno(h) {
+		var s = h.querySelector('.secno');
+		return s ? s.textContent.trim().replace(/\.$/, '') : '';
+	}
+
+	function titleOf(h) {
+		var c = h.querySelector('.content');
+		return (c ? c.textContent : h.textContent).replace(/\s+/g, ' ').trim();
+	}
+
+	// 요소 n이 속한 절(번호 없는 제목 뒤나 첫 제목 앞이면 null) — 제목 목록을 문서 순서로 이분 탐색
+	function secOf(n) {
+		var H = G.heads, lo = 0, hi = H.length - 1, best = -1;
+		while (lo <= hi) {
+			var mid = (lo + hi) >> 1, h = H[mid].el;
+			if (h === n || (h.compareDocumentPosition(n) & 4)) { best = mid; lo = mid + 1; } else hi = mid - 1;
+		}
+		return best < 0 ? null : H[best].node;
+	}
+
+	// 화면의 노드가 번역 단위 안인가 — 문단 단위이거나, 같은 블록 안 앞쪽의 가장 가까운 단위 주석이 여는 주석임
+	function inUnit(n) {
+		if (n.closest('[data-kr-u]')) return true;
+		for (var x = n; x && x.nodeType === 1 && !BLOCK_TAG.test(x.tagName); x = x.parentNode) {
+			for (var s = x.previousSibling; s; s = s.previousSibling) {
+				if (s.nodeType !== 8) continue;
+				if (s.data === '/kr-u') return false;
+				if (s.data.lastIndexOf('kr-u:', 0) === 0) return true;
+			}
+		}
+		return false;
+	}
+
+	function mapFn(f, node, strong) {
+		if (!f || !node || KEYWORD.test(f)) return;
+		var m = strong ? G.strong : G.weak, set = m.get(f);
+		if (!set) m.set(f, set = new Set());
+		set.add(node.i);
+	}
+
+	function addSite(a, b, site) {
+		if (!a || !b || a === b) return;
+		var key = a.i * 65536 + b.i, p = G.pairs.get(key);
+		if (!p) {
+			p = { src: a, dst: b, calls: 0, refs: 0, rev: 0, amb: false, sites: [], kinds: { call: 0, ref: 0, decl: 0, fn: 0 }, order: null };
+			G.pairs.set(key, p);
+			G.out[a.i].push(p);
+			G.inn[b.i].push(p);
+		}
+		p.sites.push(site);
+		p.kinds[site.kind]++;
+		if (site.rev) p.rev++;
+		if (site.kind === 'call' || site.kind === 'fn') p.calls++; else p.refs++;
+		if (site.amb) p.amb = true;
+	}
+
+	function lastCall(text) {
+		var m, f = null;
+		P_LAST_CALL.lastIndex = 0;
+		while ((m = P_LAST_CALL.exec(text))) f = m[1];
+		return f;
+	}
+
+	function hits(re, text, list, pick, tag) {
+		var m;
+		re.lastIndex = 0;
+		while ((m = re.exec(text))) {
+			var f = pick(m);
+			if (f) list.push({ f: f, at: m.index + m[0].length, tag: tag || '' });
+		}
+	}
+
+	// 문장 하나 — 링크(anchors, 이 문장 안의 것)의 종류를 정하고 함수 대응을 모은다. 링크 위치는 글 전체 기준(off = 문장 시작).
+	// 돌려주는 subject는 "f is a function call …"이 링크 없이 끝나 다음 문장(When this function is called …)이 이을 수 있는 f.
+	function sentence(st, off, anchors, prev, src) {
+		var done = [], rev = false, i, m, q, list = [];
+		function next(p) {
+			for (var k = 0; k < anchors.length; k++) if (!done[k] && anchors[k].start - off >= p) return k;
+			return -1;
+		}
+		function set(k, kind, r) { done[k] = true; anchors[k].kind = kind; anchors[k].rev = !!r; }
+		var res = { subject: null, usedPrev: false };
+		// f is invoked at the start of / called at the end of / invoked during § N — § N이 f(이 절)를 부른다
+		P_AT.lastIndex = 0;
+		while ((m = P_AT.exec(st))) {
+			if (!/_|[a-z][A-Z]/.test(m[1])) continue;
+			mapFn(m[1], src, true);
+			q = next(m.index + m[0].length);
+			if (q >= 0) set(q, 'call', true);
+			rev = true;
+		}
+		// This process is triggered/invoked … call to f … (in § N) — 이 절이 f의 절, 링크는 부르는 쪽
+		var pm = P_PROCESS.test(st) ? P_PROCESS_FN.exec(st) : null;
+		if (pm) mapFn(pm[1], src, true);
+		if (pm || P_CALLED_FROM.test(st)) {
+			for (i = 0; i < anchors.length; i++) if (!done[i]) set(i, 'decl', true);
+			rev = true;
+		}
+		// 함수 설명 — f가 뜻하는 절은 뒤따르는 링크(링크가 없고 this sub-section이면 이 절)
+		hits(P_CALL_OF, st, list, function (x) { return x[1]; });
+		hits(P_WHEN, st, list, function (x) { return x[1] === 'this' ? null : x[1]; });
+		hits(P_INVOKES, st, list, function (x) {
+			return /_/.test(x[1]) || /(?:call\s+(?:to|of)|function\s+call)\s+$/.test(st.slice(0, x.index)) ? x[1] : null;
+		});
+		hits(P_DENOTES, st, list, function (x) { return x[1]; });
+		hits(P_THIS_CALL, st, list, function () { return prev ? lastCall(prev.text) : null; });
+		hits(P_THIS_FN, st, list, function () { return prev && prev.subject; }, 'prev');
+		list.sort(function (a, b) { return a.at - b.at; });
+		for (i = 0; i < list.length; i++) {
+			q = next(list[i].at);
+			if (q >= 0) {
+				set(q, 'decl');
+				mapFn(list[i].f, anchors[q].tgt, true);
+				if (list[i].tag) res.usedPrev = true;
+			} else if (P_THIS_SUB.test(st)) {
+				mapFn(list[i].f, src, true);
+			}
+		}
+		// f is a function call … / The function f indicates … — 이 문장에 링크가 있으면 그 절, 없으면 다음 문장이 잇거나 이 절
+		m = P_SUBJECT.exec(st) || P_SUBJECT2.exec(st);
+		if (m) {
+			q = P_DECL.test(st) ? next(m.index + m[0].length) : -1;
+			if (q >= 0) {
+				set(q, 'decl');
+				mapFn(m[1], anchors[q].tgt, true);
+			} else {
+				res.subject = m[1];
+			}
+		}
+		// 나머지 링크 — 호출 표지가 있으면 호출, 없으면 참조(방향을 뒤집은 문장의 다른 링크는 참조)
+		var call = !rev && (CALL_EN.test(st) || CALL_KO.test(st));
+		for (i = 0; i < anchors.length; i++) if (!done[i]) set(i, call ? 'call' : 'ref');
+		return res;
+	}
+
+	// 글 덩어리 하나(번역 단위의 원문 조각, 또는 화면의 블록) — 글자와 절 제목 링크의 자리를 모아 문장마다 판정한다.
+	// unit이 있으면 번역 단위이고 링크 자리는 (단위, href, 같은 href 중 순번)으로 남긴다(한/영 전환으로 노드가 바뀌어도 찾게).
+	function analyze(root, src, unit) {
+		var uid = unit || null;
+		var text = '', spans = [], seen = {}, i, m;
+		(function walk(n) {
+			for (var c = n.firstChild; c; c = c.nextSibling) {
+				if (c.nodeType === 3) { text += c.data; continue; }
+				if (c.nodeType !== 1) continue;
+				var tag = c.tagName;
+				if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'MJX-ASSISTIVE-MML') continue;
+				var href = tag === 'A' ? c.getAttribute('href') || '' : '';
+				var tgt = href.charAt(0) === '#' ? G.byId.get(hashId(href)) : null;
+				if (!tgt) { walk(c); continue; }
+				var k = seen[href] = (seen[href] || 0) + 1, s = text.length;
+				walk(c);
+				if (tgt !== src && (uid || !inUnit(c))) spans.push({ start: s, end: text.length, tgt: tgt, a: uid ? null : c, h: href, k: k - 1 });
+			}
+		})(root);
+		if (!spans.length && !WORDS.test(text)) return;
+		var bounds = [0];
+		SENT_END.lastIndex = 0;
+		while ((m = SENT_END.exec(text))) {
+			var b = m.index + 1, inside = false;
+			for (i = 0; i < spans.length && !inside; i++) inside = spans[i].start < b && b < spans[i].end;
+			if (!inside) bounds.push(b);
+		}
+		bounds.push(text.length);
+		var j = 0, prev = null, subjects = [];
+		for (var s0 = 0; s0 + 1 < bounds.length; s0++) {
+			var a0 = bounds[s0], a1 = bounds[s0 + 1], inS = [];
+			while (j < spans.length && spans[j].start < a1) inS.push(spans[j++]);
+			var st = text.slice(a0, a1), r = sentence(st, a0, inS, prev, src);
+			if (r.usedPrev && subjects.length) subjects.pop();
+			if (r.subject) subjects.push(r.subject);
+			prev = { text: st, subject: r.subject };
+		}
+		for (i = 0; i < subjects.length; i++) G.weakSrc.push([subjects[i], src]);
+		for (i = 0; i < spans.length; i++) {
+			var sp = spans[i], site = { kind: sp.kind, rev: sp.rev, a: sp.a, u: uid, h: sp.h, k: sp.k };
+			if (sp.rev) addSite(sp.tgt, src, site); else addSite(src, sp.tgt, site);
+		}
+	}
+
+	var tpl = null;
+	function fragment(html) {
+		if (!tpl) tpl = doc.createElement('template');
+		tpl.innerHTML = html;  // template 안은 비활성 문서라 이미지·스크립트를 읽지 않는다
+		return tpl.content;
+	}
+
+	function hasHeadLink(html) {
+		var m;
+		HREF.lastIndex = 0;
+		while ((m = HREF.exec(html))) if (G.byId.has(hashId('#' + m[1]))) return true;
+		return false;
+	}
+
+	function build() {
+		if (G) return;
+		var t0 = performance.now(), i, k, m;
+		G = { nodes: [], heads: [], byId: new Map(), byLevel: new Map(), pairs: new Map(), out: [], inn: [],
+			units: [], strong: new Map(), weak: new Map(), weakSrc: [], fns: new Map(), fnUse: new Map() };
+		var hs = body.querySelectorAll('h2[id], h3[id], h4[id], h5[id], h6[id]');
+		for (i = 0; i < hs.length; i++) {
+			var h = hs[i], lv = h.getAttribute('data-level');
+			if (h.closest(SKIP)) continue;
+			if (!lv) { G.heads.push({ el: h, node: null }); continue; }
+			var node = { i: G.nodes.length, el: h, id: h.id, level: lv, no: secno(h), title: titleOf(h) };
+			G.nodes.push(node);
+			G.byId.set(h.id, node);
+			G.byLevel.set(lv, node);
+			G.heads.push({ el: h, node: node });
+			G.out.push([]);
+			G.inn.push([]);
+		}
+
+		// 번역 단위 — 원문(KR_EN)으로 판정한다. 원문이 같은 단위는 id를 함께 쓰므로 단위는 자리(요소·주석 짝)로 구별한다.
+		var us = body.querySelectorAll('[data-kr-u]');
+		for (i = 0; i < us.length; i++) {
+			var id = us[i].getAttribute('data-kr-u');
+			if (EN[id] != null) G.units.push({ id: id, el: us[i] });
+		}
+		var cw = doc.createTreeWalker(body, NodeFilter.SHOW_COMMENT, null), c, open = null;
+		while ((c = cw.nextNode())) {
+			if (c.data.lastIndexOf('kr-u:', 0) === 0) open = c;
+			else if (c.data === '/kr-u' && open) {
+				id = open.data.slice(5);
+				if (open.parentNode === c.parentNode && EN[id] != null) G.units.push({ id: id, open: open, close: c });
+				open = null;
+			}
+		}
+		for (i = 0; i < G.units.length; i++) {
+			var u = G.units[i], html = EN[u.id];
+			if (!WORDS.test(html) && !hasHeadLink(html)) continue;
+			var usrc = secOf(u.el || u.open);
+			if (usrc && !(u.el || u.open.parentNode).closest(SKIP)) analyze(fragment(html), usrc, u);
+		}
+
+		// 번역 단위 밖 — 화면 글자(번역하지 않은 절은 원문 그대로)로 판정한다.
+		var conts = new Set(), as = body.querySelectorAll('a[href^="#"]');
+		for (i = 0; i < as.length; i++) {
+			var a = as[i];
+			if (!G.byId.has(hashId(a.getAttribute('href')))) continue;
+			if (a.closest('h1, h2, h3, h4, h5, h6') || a.closest(SKIP) || inUnit(a)) continue;
+			conts.add(a.closest(BLOCK) || a.parentElement);
+		}
+		var ps = body.querySelectorAll('p:not([data-kr-u])');
+		for (i = 0; i < ps.length; i++) {
+			if (!conts.has(ps[i]) && WORDS.test(ps[i].textContent) && !ps[i].closest(SKIP)) conts.add(ps[i]);
+		}
+		conts.forEach(function (box) {
+			var src = secOf(box);
+			if (src) analyze(box, src, null);
+		});
+
+		// 코드 — 코드 블록과 신택스 테이블 칸(머리 칸 th.sdl-syntax-name이 "f( ) {"로 신택스 구조를 정의). "f( … ) {" 줄은 정의다.
+		var codes = [], pres = body.querySelectorAll('pre'), tabs = body.querySelectorAll('table.sdl-syntax-table');
+		for (i = 0; i < pres.length; i++) {
+			if (pres[i].closest(SKIP)) continue;
+			var ps2 = secOf(pres[i]);
+			if (ps2) codes.push({ el: pres[i], src: ps2 });
+		}
+		for (i = 0; i < tabs.length; i++) {
+			var ts = secOf(tabs[i]), cells = tabs[i].querySelectorAll('th.sdl-syntax-name, td.sdl-code');
+			if (!ts) continue;
+			for (k = 0; k < cells.length; k++) codes.push({ el: cells[k], src: ts });
+		}
+		var inCode = new Set();  // 코드에 f( 꼴로 나오는 이름
+		for (i = 0; i < codes.length; i++) {
+			var cd = codes[i], text = cd.el.textContent;
+			cd.text = text;
+			cd.defs = [];
+			DEF_LINE.lastIndex = 0;
+			while ((m = DEF_LINE.exec(text))) {
+				if (KEYWORD.test(m[1])) continue;
+				mapFn(m[1], cd.src, true);
+				cd.defs.push(m.index + m[0].indexOf(m[1]));
+			}
+			CALL_TOK.lastIndex = 0;
+			while ((m = CALL_TOK.exec(text))) inCode.add(m[1]);
+		}
+
+		// 함수 → 절 — 문형·정의가 정한 대응, 없으면 함수 설명 문장의 절. 상위 절과 하위 절에 함께 대응하면 하위 절만 둔다.
+		// 코드에 나오지 않는 이름(문형이 잘못 잡은 낱말 포함)은 간선을 만들지 못하므로 버린다.
+		for (i = 0; i < G.weakSrc.length; i++) mapFn(G.weakSrc[i][0], G.weakSrc[i][1], false);
+		var all = new Map();
+		G.strong.forEach(function (set, f) { all.set(f, set); });
+		G.weak.forEach(function (set, f) { if (!all.has(f)) all.set(f, set); });
+		all.forEach(function (set, f) {
+			if (!inCode.has(f)) return;
+			var list = [];
+			set.forEach(function (n) { if (!NO_FN.test(G.nodes[n].level)) list.push(G.nodes[n]); });
+			list = list.filter(function (x) {
+				return !list.some(function (y) { return y !== x && y.level.indexOf(x.level + '.') === 0; });
+			});
+			if (list.length) G.fns.set(f, list);
+		});
+
+		// 함수 간선 — 코드에서 f( 꼴로 부름
+		for (i = 0; i < codes.length; i++) {
+			cd = codes[i];
+			CALL_TOK.lastIndex = 0;
+			while ((m = CALL_TOK.exec(cd.text))) {
+				var targets = G.fns.get(m[1]);
+				if (!targets || cd.defs.indexOf(m.index) >= 0) continue;
+				for (k = 0; k < targets.length; k++) {
+					if (targets[k] === cd.src) continue;
+					addSite(cd.src, targets[k], { kind: 'fn', el: cd.el, off: m.index, len: m[1].length, f: m[1], amb: targets.length > 1 });
+					G.fnUse.set(m[1], (G.fnUse.get(m[1]) || 0) + 1);
+				}
+			}
+		}
+
+		for (i = 0; i < G.nodes.length; i++) {
+			G.out[i].sort(function (x, y) { return x.dst.i - y.dst.i; });
+			G.inn[i].sort(function (x, y) { return x.src.i - y.src.i; });
+		}
+		stat.nodes = G.nodes.length;
+		stat.pairs = G.pairs.size;
+		stat.callPairs = 0;
+		stat.sites = { call: 0, ref: 0, decl: 0, fn: 0 };
+		G.pairs.forEach(function (p) {
+			if (p.calls) stat.callPairs++;
+			for (var key in p.kinds) stat.sites[key] += p.kinds[key];
+		});
+		stat.fnCount = G.fns.size;
+		stat.ambiguous = 0;
+		G.fns.forEach(function (list) { if (list.length > 1) stat.ambiguous++; });
+		stat.buildMs = Math.round((performance.now() - t0) * 10) / 10;
+	}
+
+	// ------------------------------------------------------------ 호출 자리
+
+	// 링크 자리 — 번역 단위 안이면 지금 화면의 단위 내용에서 같은 href의 그 순번 링크를 찾는다.
+	function unitAnchors(u) {
+		var out = [], n;
+		function take(x) {
+			if (x.nodeType !== 1) return;
+			if (x.tagName === 'A') out.push(x);
+			var inner = x.getElementsByTagName('a');
+			for (var i = 0; i < inner.length; i++) out.push(inner[i]);
+		}
+		if (u.el) take(u.el);
+		else for (n = u.open.nextSibling; n && n !== u.close; n = n.nextSibling) take(n);
+		return out;
+	}
+
+	function resolve(s) {
+		if (s.el) return { el: s.el, range: textRange(s.el, s.off, s.len) };
+		if (s.a) return { el: s.a, range: null };
+		var u = s.u;
+		if (!u) return null;
+		var list = unitAnchors(u).filter(function (x) { return x.getAttribute('href') === s.h; });
+		return { el: list[s.k] || u.el || u.open.parentNode, range: null };
+	}
+
+	// 요소 안 글자 [off, off + len)의 Range
+	function textRange(root, off, len) {
+		var w = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), t, at = 0, r = doc.createRange(), started = false;
+		while ((t = w.nextNode())) {
+			var n = t.data.length;
+			if (!started && off < at + n) { r.setStart(t, off - at); started = true; }
+			if (started && off + len <= at + n) { r.setEnd(t, off + len - at); return r; }
+			at += n;
+		}
+		return null;
+	}
+
+	function host(s) {
+		if (s.el || s.a) return s.el || s.a;
+		return s.u ? s.u.el || s.u.open : body;
+	}
+
+	// 짝의 자리 목록 — 호출이 있으면 호출 자리만, 없으면 참조 자리. 문서 순서.
+	function siteOrder(p) {
+		if (p.order) return p.order;
+		var list = p.sites.filter(function (s) { return !p.calls || s.kind === 'call' || s.kind === 'fn'; });
+		list.sort(function (a, b) {
+			var x = host(a), y = host(b);
+			if (x === y) return (a.off || a.k || 0) - (b.off || b.k || 0);
+			return x.compareDocumentPosition(y) & 4 ? -1 : 1;
+		});
+		return (p.order = list);
+	}
+
+	// 접힌 곳(좁은 화면에서 접힌 장, 닫힌 details)을 편다.
+	function reveal(x) {
+		var e = x.nodeType === 1 ? x : x.parentElement;
+		if (!e) return;
+		for (var d = e.closest('details:not([open])'); d; d = d.parentElement && d.parentElement.closest('details:not([open])')) d.open = true;
+		var sc = e.closest('.section-content.collapsed');
+		if (sc) {
+			var tb = doc.querySelector('button.section-toggle[data-section="' + sc.id + '"]');
+			if (tb) tb.click(); else sc.classList.remove('collapsed');
+		}
+	}
+
+	function unflash() {
+		clearTimeout(flashTimer);
+		for (var i = 0; i < flashed.length; i++) {
+			var f = flashed[i];
+			f[0].style.outline = f[1];
+			f[0].style.outlineOffset = f[2];
+			if (!f[3] && !f[0].getAttribute('style')) f[0].removeAttribute('style');
+		}
+		flashed = [];
+		if (hlSite) hlSite.clear();
+	}
+
+	// 자리를 잠시 짚는다 — 링크·신택스 테이블 칸은 테두리(outline은 배치에 영향이 없음), 코드 블록 안 이름은 바탕색.
+	function flash(r) {
+		unflash();
+		var named = !!(r.range && HL);
+		if (named) {
+			if (!hlSite) {
+				hlSite = new Highlight();
+				CSS.highlights.set('kr-callh-site', hlSite);
+			}
+			hlSite.add(r.range);
+		}
+		if (!named || r.el.tagName !== 'PRE') {  // 코드 블록 전체에 테두리를 두르면 짚는 자리가 흐려진다
+			var x = r.el;
+			flashed.push([x, x.style.outline, x.style.outlineOffset, x.hasAttribute('style')]);
+			x.style.outline = '2px solid rgba(214, 120, 0, .75)';
+			x.style.outlineOffset = '2px';
+		}
+		flashTimer = setTimeout(unflash, FLASH_MS);
+	}
+
+	// 가로로 넘치는 상자(코드 블록 등) 안이면 그 안에서 자리를 보이게 가로 스크롤한다.
+	function scrollInside(r) {
+		var q = r.range ? r.range.getBoundingClientRect() : r.el.getBoundingClientRect();
+		for (var p = r.el.nodeType === 1 ? r.el : r.el.parentElement; p && p !== body && p !== de; p = p.parentElement) {
+			if (/auto|scroll/.test(getComputedStyle(p).overflowX) && p.scrollWidth > p.clientWidth) {
+				var pr = p.getBoundingClientRect();
+				if (q.left < pr.left || q.right > pr.left + p.clientWidth) p.scrollLeft += q.left + q.width / 2 - pr.left - p.clientWidth / 2;
+			}
+		}
+	}
+
+	function setHold(v) {
+		hold = v;
+		if (holdEl) holdEl.hidden = !v;
+		if (!v) schedule();
+	}
+
+	function jumpSite(s) {
+		var r = resolve(s);
+		if (!r || !r.el.isConnected) return;
+		reveal(r.el);
+		setHold(true);
+		scrollInside(r);
+		var q = r.range ? r.range.getBoundingClientRect() : r.el.getBoundingClientRect();
+		var sec = secOf(r.el);
+		if (sec && history.pushState) {
+			try { history.pushState(null, '', '#' + sec.id); } catch (e) { /* 주소 갱신 불가 — 스크롤만 함 */ }
+		}
+		window.scrollTo({ left: window.pageXOffset, top: window.pageYOffset + q.top - Math.round(window.innerHeight * SITE_AT), behavior: 'instant' });
+		flash(r);
+	}
+
+	function goSection(node) {
+		reveal(node.el);
+		setHold(false);
+		unflash();
+		var h = '#' + node.id;
+		if (location.hash === h) node.el.scrollIntoView({ block: 'start' });
+		else location.hash = h;
+	}
+
+	// ------------------------------------------------------------ 지금 보고 있는 절
+
+	function measure() {
+		posDirty = false;
+		var sy = window.pageYOffset, list = [];
+		for (var i = 0; i < G.heads.length; i++) {
+			var r = G.heads[i].el.getBoundingClientRect();
+			if (!r.width && !r.height) continue;  // 접혀 보이지 않는 제목
+			list.push({ top: r.top + sy, node: G.heads[i].node });
+		}
+		pos = list;
+	}
+
+	function currentNode() {
+		if (posDirty || !pos) measure();
+		var y = window.pageYOffset + window.innerHeight * BASE, lo = 0, hi = pos.length - 1, best = -1;
+		while (lo <= hi) {
+			var mid = (lo + hi) >> 1;
+			if (pos[mid].top <= y) { best = mid; lo = mid + 1; } else hi = mid - 1;
+		}
+		return best < 0 ? null : pos[best].node;
+	}
+
+	function tick() {
+		frame = 0;
+		if (!on) return;
+		var t0 = performance.now();
+		if (window.pageXOffset !== lastX) place();
+		if (!G) return;
+		if (!pinned && !hold) {
+			var n = currentNode();
+			rootIdx = n ? n.i : -1;
+		}
+		var t1 = performance.now();
+		stat.tickMs = Math.round((t1 - t0) * 100) / 100;
+		if (rootIdx !== shownIdx) {
+			render();
+			stat.renderMs = Math.round((performance.now() - t1) * 100) / 100;
+		}
+	}
+
+	function schedule() {
+		if (on && !frame) frame = requestAnimationFrame(tick);
+	}
+
+	function relayout() {
+		posDirty = true;
+		if (!on) return;
+		place();
+		schedule();
+	}
+
+	// ------------------------------------------------------------ 패널
+
+	function button(cls, text, title) {
+		var b = el('button', cls);
+		b.type = 'button';
+		b.textContent = text;
+		b.title = title;
+		b.setAttribute('aria-label', title);
+		return b;
+	}
+
+	function label(node, into) {
+		if (node.no) {
+			var s = el('span', 'kr-ch-no');
+			s.textContent = node.no;
+			into.appendChild(s);
+			into.appendChild(doc.createTextNode(' '));
+		}
+		into.appendChild(doc.createTextNode(node.title));
+	}
+
+	function ensurePanel() {
+		if (panel) return;
+		panel = el('div');
+		panel.id = 'kr-callh';
+		panel.setAttribute('role', 'complementary');
+		panel.setAttribute('aria-label', '호출 관계');
+		var head = el('div', 'kr-ch-head'), cur = el('div', 'kr-ch-cur'), cap = el('span', 'kr-ch-cap');
+		cap.textContent = '호출 관계';
+		headTitle = el('a', 'kr-ch-title');
+		headTitle.lang = 'en';
+		cur.appendChild(cap);
+		cur.appendChild(headTitle);
+		refBtn = button('kr-ch-btn kr-ch-refbtn', '참조', '참조만 있는 절(호출 표지가 없는 링크)도 흐린 글자로 보입니다');
+		pinBtn = button('kr-ch-btn kr-ch-pinbtn', '고정', '지금 절에 고정 — 스크롤해도 바꾸지 않습니다');
+		foldBtn = button('kr-ch-btn kr-ch-foldbtn', '▾', '접기 (Esc)');
+		head.appendChild(cur);
+		head.appendChild(refBtn);
+		head.appendChild(pinBtn);
+		head.appendChild(foldBtn);
+		holdEl = el('div', 'kr-ch-hold');
+		holdEl.textContent = '호출 자리를 보는 동안은 절을 따라가지 않습니다 — 스크롤하면 다시 따라갑니다.';
+		holdEl.hidden = true;
+		scroller = el('div', 'kr-ch-scroll');
+		panel.appendChild(head);
+		panel.appendChild(holdEl);
+		panel.appendChild(scroller);
+		panel.addEventListener('click', onPanelClick);
+	}
+
+	function paintButtons() {
+		if (!panel) return;
+		refBtn.setAttribute('aria-pressed', showRef ? 'true' : 'false');
+		pinBtn.setAttribute('aria-pressed', pinned ? 'true' : 'false');
+		foldBtn.hidden = !narrow;
+		foldBtn.textContent = folded ? '▴' : '▾';
+		foldBtn.title = folded ? '펴기' : '접기 (Esc)';
+		foldBtn.setAttribute('aria-label', foldBtn.title);
+		foldBtn.setAttribute('aria-expanded', folded ? 'false' : 'true');
+	}
+
+	function topLine() {
+		var t = EDGE, r, b = doc.getElementById('kr-bar'), f = doc.getElementById('kr-find');
+		if (b && (r = b.getBoundingClientRect()).height) t = Math.max(t, r.bottom + 8);
+		if (f && f.isConnected && (r = f.getBoundingClientRect()).height) t = Math.max(t, r.bottom + 8);
+		return Math.round(t);
+	}
+
+	// 넓은 화면은 본문 칼럼 오른쪽 여백(버튼 줄·찾기 막대 아래), 좁으면 화면 아래 띠.
+	function place() {
+		if (!panel || !panel.parentNode) return;
+		lastX = window.pageXOffset;
+		var bs = getComputedStyle(body), br = body.getBoundingClientRect();
+		var colRight = br.right - px(bs.paddingRight) - px(bs.borderRightWidth);
+		var vw = de.clientWidth, vh = window.innerHeight;
+		var left = Math.round(colRight + GAP), w = Math.min(MAX_W, Math.floor(vw - EDGE - left));
+		narrow = w < MIN_W;
+		panel.classList.toggle('kr-ch-sheet', narrow);
+		panel.classList.toggle('kr-ch-side', !narrow);
+		panel.classList.toggle('kr-ch-folded', narrow && folded);
+		var s = panel.style;
+		if (narrow) {
+			s.left = Math.max(EDGE, vw - EDGE - SHEET_W) + 'px';
+			s.right = EDGE + 'px';
+			s.width = '';
+			s.top = '';
+			s.bottom = '0px';
+			s.maxHeight = Math.round(vh * SHEET_H) + 'px';
+		} else {
+			var top = topLine();
+			s.left = left + 'px';
+			s.right = '';
+			s.width = w + 'px';
+			s.top = top + 'px';
+			s.bottom = '';
+			s.maxHeight = Math.max(120, vh - top - EDGE) + 'px';
+		}
+		paintButtons();
+	}
+
+	function note(text) {
+		var n = el('div', 'kr-ch-note');
+		n.textContent = text;
+		scroller.appendChild(n);
+		return n;
+	}
+
+	function visible(pairs) {
+		var calls = [], refs = [];
+		for (var i = 0; i < pairs.length; i++) {
+			if (pairs[i].calls) calls.push(pairs[i]);
+			else if (showRef) refs.push(pairs[i]);
+		}
+		return calls.concat(refs);
+	}
+
+	function tag(row, text, cls, title) {
+		var t = el('span', 'kr-ch-tag ' + cls);
+		t.textContent = text;
+		t.title = title;
+		row.appendChild(t);
+	}
+
+	function item(p, dir, path) {
+		var other = dir === 'in' ? p.src : p.dst;
+		var li = el('li', 'kr-ch-item' + (p.calls ? '' : ' kr-ch-ref'));
+		li._pair = p;
+		li._dir = dir;
+		li._path = path;
+		li._k = -1;
+		var row = el('div', 'kr-ch-row');
+		var cyc = path.indexOf(other.i) >= 0;
+		var kids = !cyc && visible(dir === 'in' ? G.inn[other.i] : G.out[other.i]).length > 0;
+		var tw = el(kids ? 'button' : 'span', 'kr-ch-tw');
+		if (kids) {
+			tw.type = 'button';
+			tw.setAttribute('aria-expanded', 'false');
+			tw.title = dir === 'in' ? '이 절을 호출하는 절 펼치기' : '이 절이 호출하는 절 펼치기';
+			tw.setAttribute('aria-label', tw.title);
+		}
+		row.appendChild(tw);
+		var a = el('a', 'kr-ch-lbl');
+		a.href = '#' + other.id;
+		a.lang = 'en';
+		a.title = '이 절로 이동';
+		label(other, a);
+		row.appendChild(a);
+		if (cyc) tag(row, '순환', 'kr-ch-cyc', '이미 위에 나온 절입니다 — 더 펼치지 않습니다');
+		if (!p.calls) tag(row, '참조', 'kr-ch-reftag', '호출 표지 없이 가리키는 링크(설명·참조)만 있습니다');
+		if (p.amb) tag(row, '모호', 'kr-ch-amb', '여러 절에 대응하는 함수 이름으로 단 간선이 들어 있습니다');
+		var n = p.calls || p.refs;
+		row.appendChild(button('kr-ch-n', '×' + n, (p.calls ? '호출 자리 ' : '참조 자리 ') + n + '곳 — 누를 때마다 다음 자리로 이동'));
+		li.appendChild(row);
+		return li;
+	}
+
+	function items(pairs, dir, path) {
+		var list = visible(pairs);
+		if (!list.length) return null;
+		var ul = el('ul', 'kr-ch-list');
+		for (var i = 0; i < list.length; i++) ul.appendChild(item(list[i], dir, path));
+		return ul;
+	}
+
+	function group(dir, n) {
+		var pairs = dir === 'in' ? G.inn[n.i] : G.out[n.i], calls = 0, refs = 0, i;
+		for (i = 0; i < pairs.length; i++) if (pairs[i].calls) calls++; else refs++;
+		var g = el('div', 'kr-ch-group kr-ch-' + dir), h = el('div', 'kr-ch-gh'), c = el('span', 'kr-ch-gc');
+		h.textContent = dir === 'in' ? '이 절을 호출하는 절' : '이 절이 호출하는 절';
+		c.textContent = calls + (refs ? ' · 참조 ' + refs : '');
+		h.appendChild(c);
+		g.appendChild(h);
+		var ul = items(pairs, dir, [n.i]);
+		if (ul) g.appendChild(ul);
+		else {
+			var e = el('div', 'kr-ch-empty');
+			e.textContent = pairs.length ? '참조만 있음 — "참조" 단추로 봅니다' : '없음';
+			g.appendChild(e);
+		}
+		scroller.appendChild(g);
+	}
+
+	function related(n) { return G.inn[n.i].length + G.out[n.i].length > 0; }
+
+	function render() {
+		shownIdx = rootIdx;
+		var n = G && rootIdx >= 0 ? G.nodes[rootIdx] : null;
+		headTitle.textContent = '';
+		scroller.textContent = '';
+		scroller.scrollTop = 0;
+		if (n) {
+			headTitle.href = '#' + n.id;
+			headTitle.title = '이 절의 제목으로 이동';
+			label(n, headTitle);
+		} else {
+			headTitle.removeAttribute('href');
+			headTitle.removeAttribute('title');
+			headTitle.textContent = G ? '번호 있는 절 밖' : '';
+		}
+		if (!G) { note('호출 관계를 모으는 중입니다…'); return; }
+		if (!n) { note('본문의 번호 있는 절로 가면 그 절의 호출 관계를 보입니다.'); return; }
+		if (!related(n)) {
+			note('이 절에는 다른 절과의 호출·참조 관계가 없습니다.');
+			var parts = n.level.split('.');
+			for (var k = parts.length - 1; k > 0; k--) {
+				var up = G.byLevel.get(parts.slice(0, k).join('.'));
+				if (up && related(up)) {
+					var b = button('kr-ch-up', '', '상위 절에 고정해 그 관계를 봅니다');
+					b.appendChild(doc.createTextNode('상위 절 '));
+					var s = el('span');
+					s.lang = 'en';
+					label(up, s);
+					b.appendChild(s);
+					b.appendChild(doc.createTextNode('의 관계 보기'));
+					b.setAttribute('data-i', String(up.i));
+					scroller.appendChild(b);
+					break;
+				}
+			}
+			return;
+		}
+		group('in', n);
+		group('out', n);
+	}
+
+	function setPinned(v) {
+		pinned = v;
+		paintButtons();
+		if (!v) {
+			setHold(false);
+			schedule();
+		}
+	}
+
+	function toggleItem(li, tw) {
+		var openNow = tw.getAttribute('aria-expanded') === 'true';
+		var sub = li.querySelector(':scope > .kr-ch-list');
+		if (openNow) {
+			if (sub) sub.remove();
+			tw.setAttribute('aria-expanded', 'false');
+			return;
+		}
+		var p = li._pair, other = li._dir === 'in' ? p.src : p.dst;
+		var ul = items(li._dir === 'in' ? G.inn[other.i] : G.out[other.i], li._dir, li._path.concat(other.i));
+		if (ul) li.appendChild(ul);
+		tw.setAttribute('aria-expanded', 'true');
+	}
+
+	function onPanelClick(e) {
+		var t = e.target;
+		if (!t || t.nodeType !== 1) return;
+		if (t.closest('.kr-ch-refbtn')) {
+			showRef = !showRef;
+			writeFlag(STORE_REF, showRef);
+			paintButtons();
+			render();
+			return;
+		}
+		if (t.closest('.kr-ch-pinbtn')) { setPinned(!pinned); return; }
+		if (t.closest('.kr-ch-foldbtn')) {
+			folded = !folded;
+			writeFlag(STORE_FOLD, folded);
+			place();
+			return;
+		}
+		var up = t.closest('.kr-ch-up');
+		if (up) {
+			rootIdx = +up.getAttribute('data-i');
+			setPinned(true);
+			render();
+			return;
+		}
+		if (t.closest('.kr-ch-title')) {
+			e.preventDefault();
+			if (G && rootIdx >= 0) goSection(G.nodes[rootIdx]);
+			return;
+		}
+		var li = t.closest('.kr-ch-item');
+		if (!li) return;
+		var tw = t.closest('.kr-ch-tw');
+		if (tw) {
+			if (tw.tagName === 'BUTTON') toggleItem(li, tw);
+			return;
+		}
+		if (t.closest('.kr-ch-lbl')) {
+			e.preventDefault();
+			goSection(li._dir === 'in' ? li._pair.src : li._pair.dst);
+			return;
+		}
+		var nb = t.closest('.kr-ch-n');
+		if (nb) {
+			var order = siteOrder(li._pair);
+			if (!order.length) return;
+			li._k = (li._k + 1) % order.length;
+			nb.textContent = (li._k + 1) + '/' + order.length;
+			jumpSite(order[li._k]);
+		}
+	}
+
+	// 사람이 스크롤하면(휠·터치·키·스크롤 막대·주소 이동) 호출 자리 보기를 끝내고 다시 절을 따라간다.
+	var NAV_KEY = /^(?:PageUp|PageDown|ArrowUp|ArrowDown|Home|End| |Spacebar)$/;
+	function release(e) {
+		if (!hold) return;
+		var t = e.target;
+		if (e.type === 'keydown' && (!NAV_KEY.test(e.key) || (t && t.closest && t.closest('input, textarea, select, [contenteditable]')))) return;
+		if (e.type === 'pointerdown' && t !== de && t !== doc) return;
+		if ((e.type === 'wheel' || e.type === 'touchmove') && panel && t && t.nodeType === 1 && panel.contains(t)) return;
+		setHold(false);
+	}
+
+	function onEsc(e) {
+		if (e.key !== 'Escape' || !on || !narrow || folded) return;
+		// 정의 팝업·찾기 막대가 열려 있으면 그쪽이 Esc를 맡는다(이 처리는 그보다 먼저 불리므로 열린 상태를 그대로 봄).
+		var dl = doc.getElementById('kr-def-layer'), fb = doc.getElementById('kr-find');
+		if ((dl && dl.isConnected) || (fb && fb.isConnected)) return;
+		folded = true;
+		writeFlag(STORE_FOLD, true);
+		place();
+	}
+
+	// ------------------------------------------------------------ 켜기·끄기
+
+	function onScroll() { schedule(); }
+	function onResize() { relayout(); }
+	function onHash() { setHold(false); }
+	function onLang() { posDirty = true; unflash(); relayout(); }
+
+	function buildNow() {
+		buildTimer = 0;
+		if (!on) return;
+		build();
+		posDirty = true;
+		shownIdx = -2;
+		schedule();
+	}
+
+	function connect(lazy) {
+		ensurePanel();
+		body.appendChild(panel);
+		place();
+		shownIdx = -2;
+		if (!G) {
+			render();
+			if (lazy) {
+				if (window.requestIdleCallback) buildTimer = requestIdleCallback(buildNow, { timeout: 2000 });
+				else buildTimer = setTimeout(buildNow, 200);
+			} else {
+				buildNow();
+			}
+		}
+		if (window.ResizeObserver) {
+			ro = new ResizeObserver(relayout);
+			ro.observe(body);
+		}
+		mo = new MutationObserver(relayout);
+		mo.observe(body, { attributes: true, attributeFilter: ['class', 'style'] });
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onResize);
+		window.addEventListener('hashchange', onHash);
+		schedule();
+	}
+
+	function disconnect() {
+		if (frame) { cancelAnimationFrame(frame); frame = 0; }
+		if (ro) ro.disconnect();
+		if (mo) mo.disconnect();
+		ro = mo = null;
+		window.removeEventListener('scroll', onScroll);
+		window.removeEventListener('resize', onResize);
+		window.removeEventListener('hashchange', onHash);
+		unflash();
+		setHold(false);
+		if (panel && panel.parentNode) panel.remove();
+	}
+
+	function setOn(v, lazy) {
+		if (v === on) return;
+		on = v;
+		btn.setAttribute('aria-pressed', v ? 'true' : 'false');
+		writeFlag(STORE_KEY, v);
+		if (v) {
+			doc.dispatchEvent(new CustomEvent('kr-callh-on'));
+			connect(lazy);
+		} else {
+			disconnect();
+		}
+	}
+
+	function toolbar() {
+		var b = doc.getElementById('kr-bar');
+		if (!b) {
+			b = doc.createElement('div');
+			b.id = 'kr-bar';
+			body.appendChild(b);
+		}
+		return b;
+	}
+
+	function init() {
+		btn = doc.createElement('button');
+		btn.type = 'button';
+		btn.id = 'kr-callh-toggle';
+		btn.setAttribute('aria-pressed', 'false');
+		btn.textContent = '호출 관계';
+		btn.title = '호출 관계 — 지금 보고 있는 절을 호출하는 절과 그 절이 호출하는 절을 보입니다';
+		btn.addEventListener('click', function () { setOn(!on, false); });
+		toolbar().appendChild(btn);
+		showRef = readFlag(STORE_REF, true);
+		folded = readFlag(STORE_FOLD, false);
+		doc.addEventListener('kr-bi-on', function () { if (on) setOn(false); });
+		doc.addEventListener('kr-lang', onLang);
+		doc.addEventListener('kr-find-open', function () { if (on) setTimeout(place, 0); });
+		doc.addEventListener('kr-find-close', function () { if (on) place(); });
+		window.addEventListener('keydown', onEsc, true);
+		window.addEventListener('keydown', release, true);
+		window.addEventListener('wheel', release, { passive: true, capture: true });
+		window.addEventListener('touchmove', release, { passive: true, capture: true });
+		doc.addEventListener('pointerdown', release, true);
+		stat.edges = function () {
+			build();
+			var out = [];
+			G.pairs.forEach(function (p) {
+				out.push({ src: p.src.level, dst: p.dst.level, calls: p.calls, refs: p.refs, rev: p.rev, kinds: p.kinds, amb: p.amb });
+			});
+			return out;
+		};
+		stat.fns = function () {
+			build();
+			var out = {};
+			G.fns.forEach(function (list, f) { out[f] = { to: list.map(function (n) { return n.level; }), calls: G.fnUse.get(f) || 0 }; });
+			return out;
+		};
+		stat.rebuild = function () { G = null; pos = null; posDirty = true; build(); shownIdx = -2; schedule(); return stat.buildMs; };
+		stat.state = function () {
+			return { on: on, narrow: narrow, pinned: pinned, hold: hold, folded: folded, showRef: showRef,
+				root: G && rootIdx >= 0 ? G.nodes[rootIdx].level : null };
+		};
+		if (readFlag(STORE_KEY, false)) setOn(true, true);
+	}
+
+	init();
 })();
