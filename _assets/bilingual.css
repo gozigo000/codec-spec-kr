@@ -1,0 +1,258 @@
+/* 번역본 영문 병기 — bilingual.js가 만드는 버튼·영문 상자·떠 있는 상자의 모양(코덱 공용).
+ *
+ * 본문 흐름에 들어가는 요소는 없다. 버튼은 position: fixed, 영문 상자와 떠 있는 상자는 body 끝의
+ * 층(#kr-bi-layer, position: absolute, 크기 0) 안에 문서 좌표로 놓인다 — 영문을 켜고 꺼도 한글 본문의
+ * 자리와 크기가 바뀌지 않게 하기 위함이다. 글꼴은 본문 계열을 물려받고, code 등 고정폭 요소는 원본
+ * 스타일시트의 규칙을 그대로 받는다.
+ */
+
+#kr-bi-toggle {
+	position: fixed;
+	top: 10px;
+	right: 14px;
+	z-index: 2147483000;
+	margin: 0;
+	padding: 6px 12px;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.2;
+	color: #2d3748;
+	background: #f7fafc;
+	border: 1px solid #cbd5e0;
+	border-radius: 6px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+	cursor: pointer;
+}
+#kr-bi-toggle:hover { background: #edf2f7; }
+#kr-bi-toggle[aria-pressed="true"] {
+	color: #fff;
+	background: #2b6cb0;
+	border-color: #2c5282;
+}
+#kr-bi-toggle .kr-bi-mode {
+	display: none;
+	margin-left: .5em;
+	font-weight: 400;
+	opacity: .85;
+}
+#kr-bi-toggle.kr-narrow[aria-pressed="true"] .kr-bi-mode { display: inline; }
+
+#kr-bi-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 0;
+	height: 0;
+	overflow: visible;
+	z-index: 2;
+}
+
+/* 여백의 영문 상자 — 위치·폭·글자 크기는 bilingual.js가 단위마다 정한다. */
+.kr-en {
+	position: absolute;
+	box-sizing: border-box;
+	overflow: hidden;
+	margin: 0;
+	padding: 0 0 0 8px;
+	border-left: 2px solid rgba(128, 128, 128, .35);
+	line-height: 1.35;
+	text-align: left;
+	hyphens: auto;
+	overflow-wrap: anywhere;
+	color: var(--text, #000);
+	opacity: .68;
+}
+.kr-en .kr-en-part + .kr-en-part {
+	margin-top: .35em;
+	padding-top: .35em;
+	border-top: 1px dotted rgba(128, 128, 128, .45);
+}
+/* 목록 표지 — 폭·내어쓰기는 bilingual.js가 목록마다 em으로 정한다(상자 글자 크기를 따라 줄어듦). */
+.kr-en-part.kr-li * { text-indent: 0; }
+.kr-en-mark {
+	display: inline-block;
+	white-space: nowrap;
+	font-style: normal;
+	font-weight: normal;
+}
+.kr-en.kr-hot {
+	opacity: .95;
+	border-left-color: #3182ce;
+}
+/* 하한 글자 크기에서도 넘쳐 잘린 상자 — 아래쪽을 흐리게 해 잘렸음을 보인다. */
+.kr-en.kr-clip { cursor: zoom-in; }
+.kr-en.kr-clip::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 1.4em;
+	background: linear-gradient(rgba(255, 255, 255, 0), var(--bg, #fff));
+	pointer-events: none;
+}
+/* 펼친 상자(잘린 상자에 마우스를 올리거나 누름) — 다른 것 위에 떠서 읽을 수 있는 크기로 보인다. */
+.kr-en.kr-open {
+	z-index: 5;
+	overflow: auto;
+	padding: 8px 12px;
+	opacity: 1;
+	background: var(--bg, #fff);
+	border: 1px solid #a0aec0;
+	border-left: 3px solid #3182ce;
+	border-radius: 4px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+	cursor: auto;
+}
+.kr-en.kr-open::after { content: none; }
+
+/* 좁은 화면에서 한글 단위를 가리키거나 누르면 뜨는 상자 */
+.kr-pop {
+	position: absolute;
+	z-index: 6;
+	box-sizing: border-box;
+	overflow: auto;
+	padding: 8px 12px;
+	line-height: 1.4;
+	text-align: left;
+	hyphens: auto;
+	overflow-wrap: anywhere;
+	color: var(--text, #000);
+	background: var(--bg, #fff);
+	border: 1px solid #a0aec0;
+	border-left: 3px solid #3182ce;
+	border-radius: 4px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+}
+.kr-pop .kr-en-part + .kr-en-part {
+	margin-top: .35em;
+	padding-top: .35em;
+	border-top: 1px dotted rgba(128, 128, 128, .45);
+}
+
+@media print {
+	#kr-bi-toggle, #kr-bi-layer { display: none !important; }
+}
+
+/* 번역된 단위 안의 식별자 색 — 코드 블록의 식별자 색(c-[n])과 같다. bilingual.js가 구간을 kr-ident 하이라이트로 등록한다. */
+::highlight(kr-ident) { color: #0077aa; }
+
+/* 식별자 정의 팝업 — bilingual.js가 body 끝의 층(크기 0) 안에 문서 좌표로 띄운다. 위치·폭·높이 상한은 스크립트가 정한다.
+ * 정의 내용(.kr-def-content 안 복제본)에는 글꼴·글자 크기·줄 간격·색을 주지 않는다 — body에서 물려받고 원본 스타일시트의
+ * 규칙을 그대로 받아 6장 원래 자리와 같은 모습이 되게 하기 위함이다. 머리줄·절 제목 줄만 이 파일이 꾸민다. */
+#kr-def-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 0;
+	height: 0;
+	overflow: visible;
+	z-index: 40;
+}
+.kr-def-pop {
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	text-align: left;
+	color: var(--text, #000);
+	background: var(--bg, #fff);
+	border: 1px solid #a0aec0;
+	border-radius: 6px;
+	box-shadow: 0 6px 24px rgba(0, 0, 0, .22);
+}
+.kr-def-head {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 5px 8px 5px 10px;
+	font-size: 13px;
+	line-height: 1.3;
+	background: rgba(128, 128, 128, .08);
+	border-bottom: 1px solid rgba(128, 128, 128, .3);
+	border-radius: 6px 6px 0 0;
+}
+.kr-def-head .kr-def-name { font-size: 14px; font-weight: 600; }
+.kr-def-count { color: #718096; }
+.kr-def-fill { flex: 1 1 auto; }
+.kr-def-head a.kr-def-go { white-space: nowrap; }
+.kr-def-back,
+.kr-def-close {
+	flex: none;
+	margin: 0;
+	padding: 0 6px;
+	font: inherit;
+	font-size: 16px;
+	line-height: 22px;
+	color: #4a5568;
+	background: transparent;
+	border: 0;
+	border-radius: 4px;
+	cursor: pointer;
+}
+.kr-def-close { font-size: 20px; }
+.kr-def-back:hover,
+.kr-def-close:hover { color: #1a202c; background: rgba(0, 0, 0, .08); }
+.kr-def-back[hidden] { display: none; }
+/* 내용 칸 — 좌우 여백은 bilingual.js의 PAD_X와 같다. 세로 스크롤 막대 자리를 늘 비워 두어 내용 폭이 흔들리지 않게 한다. */
+.kr-def-scroll {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: auto;
+	scrollbar-gutter: stable;
+	padding: 0 14px 10px;
+}
+.kr-def-item + .kr-def-item {
+	margin-top: 10px;
+	border-top: 1px dashed rgba(128, 128, 128, .45);
+}
+.kr-def-src {
+	margin: 8px 0 0;
+	font-size: 12px;
+	line-height: 1.3;
+	color: #718096;
+}
+.kr-def-src a.kr-def-jump { margin-left: 1em; white-space: nowrap; }
+.kr-def-content > :first-child { margin-top: .5em; }
+.kr-def-content > :last-child { margin-bottom: 0; }
+
+/* 마우스가 가리킨, 정의 팝업이 있는 식별자 — 옅은 바탕(bilingual.js가 그 낱말을 kr-def-hot 하이라이트로 등록) */
+::highlight(kr-def-hot) { background-color: rgba(0, 119, 170, .14); }
+
+@media print {
+	#kr-def-layer { display: none !important; }
+}
+
+/* 목차 접기 — 단추는 번호 칸(.secno) 왼쪽의 여백 위에 떠 있어 목차 글자의 자리를 바꾸지 않는다. */
+#toc .kr-toc-host { position: relative; }
+#toc .kr-toc-tw {
+	position: absolute;
+	top: -2px;
+	left: -1.25rem;
+	width: 1.1rem;
+	height: 20px;
+	margin: 0;
+	padding: 0;
+	font: inherit;
+	font-size: 20px;
+	font-weight: 400;
+	line-height: 20px;
+	text-align: center;
+	color: #4a5568;
+	background: transparent;
+	border: 0;
+	border-radius: 3px;
+	cursor: pointer;
+}
+#toc .kr-toc-tw::before { content: "▾"; }
+#toc li.kr-toc-closed > a .kr-toc-tw::before { content: "▸"; }
+#toc .kr-toc-tw:hover { color: #1a202c; background: rgba(0, 0, 0, .07); }
+#toc li.kr-toc-closed > ol,
+#toc li.kr-toc-closed > ul { display: none; }
+@media print {
+	#toc .kr-toc-tw { display: none; }
+	#toc li.kr-toc-closed > ol,
+	#toc li.kr-toc-closed > ul { display: block; }
+}
