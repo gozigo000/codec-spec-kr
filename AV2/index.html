@@ -36213,7 +36213,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="6.17.2-p115"><strong>disable_cdf_update</strong> == 1은 심볼 복호화 프로세스의 CDF 갱신이 비활성화되며 이 프레임을 복호화하는 동안 CDF가 수정되어서는 안 됨을 지정한다. disable_cdf_update == 0은 CDF 갱신이 활성화되며 복호화 중에 CDF가 수정될 수 있음을 지정한다.</p>
 <p data-kr-u="6.17.2-p116"><strong>qm_index</strong>는 qm_y, qm_u, qm_v 배열에서 어느 항목이 특정 세그먼트의 양자화 행렬 수준을 주는지를 지정한다.</p>
 <p data-kr-u="6.17.2-p117">qm_index &lt;= pic_qm_num_minus_1인 것은 비트스트림 적합성 요건이다.</p>
-<p data-kr-u="6.17.2-p118"><strong>allow_tcq</strong> == 1은 이 프레임에 대해 격자 부호화 양자화(<a data-link-type="dfn" href="#tcq" id="ref-for-tcq③">TCQ</a>)가 활성화됨을 지정한다. allow_tcq == 0은 이 프레임에 대해 TCQ가 비활성화됨을 지정한다.</p>
+<p data-kr-u="6.17.2-p118"><strong>allow_tcq</strong> == 1은 이 프레임에 대해 trellis 부호화 양자화(<a data-link-type="dfn" href="#tcq" id="ref-for-tcq③">TCQ</a>)가 활성화됨을 지정한다. allow_tcq == 0은 이 프레임에 대해 TCQ가 비활성화됨을 지정한다.</p>
 <p data-kr-u="6.17.2-p119"><strong>motion_field_estimation</strong>은 <a href="#motion_field_estimation_process">§ 7.9 Motion field estimation process</a>의 모션 필드 추정 프로세스를 호출함을 나타내는 함수 호출이다.</p>
 <p data-kr-u="6.17.2-p120"><strong>setup_tip_motion_field</strong>는 <a href="#setup_tip_motion_field_process">§ 7.10 Setup TIP motion field process</a>의 <a data-link-type="dfn" href="#tip" id="ref-for-tip①⑧">TIP</a> 모션 필드 설정 프로세스를 호출함을 나타내는 함수 호출이다.</p>
 <p data-kr-u="6.17.2-p121"><strong>fill_tpl_mvs_sample_gap</strong>은 <a href="#fill_tpl_mvs_sample_gap_process">§ 7.10.5 Fill temporal motion vectors sample gap process</a>에 규정된 시간 모션 벡터 샘플 갭 채우기 프로세스를 호출함을 나타내는 함수 호출이다.</p>
