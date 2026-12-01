@@ -41767,7 +41767,7 @@ wiener_ns_uv_sym equal to 0 specifies that the chroma filter is asymmetric and a
 </pre>
 <p data-kr-u="7.12.2-p14">변수 bw4(블록의 폭을 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_Wide[ MiSize ]로 설정한다.</p>
 <p data-kr-u="7.12.2-p15">변수 bh4(블록의 높이를 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_High[ MiSize ]로 설정한다.</p>
-<p data-kr-u="7.12.2-p16">변수 useTemporal(시간 스캔 프로세스를 사용하는지를 지정함), useTemporalFirst(시간 스캔을 다른 예측 단계보다 먼저 하는지를 지정함), isSbBorder(블록이 superblock의 상단 가장자리에 있는지를 지정함)는 다음과 같이 규정된다:</p>
+<p data-kr-u="7.12.2-p16">변수 useTemporal(시간 스캔 프로세스를 사용하는지를 지정함), useTemporalFirst(시간 스캔을 다른 예측 단계보다 먼저 하는지를 지정함), isSbBorder(블록이 superblock의 상단 경계에 있는지를 지정함)는 다음과 같이 규정된다:</p>
 <pre class="language-c highlight"><c- n="">useTemporal</c-> <c- o="">=</c-> <c- p="">(</c-> <c- n="">use_ref_frame_mvs</c-> <c- o="">==</c-> <c- mi="">1</c-> <c- o="">&amp;&amp;</c-> <c- o="">!</c-><c- n="">use_intrabc</c-> <c- o="">&amp;&amp;</c-> 
                 <c- n="">RefFrame</c-><c- p="">[</c-> <c- mi="">0</c-> <c- p="">]</c-> <c- o="">!=</c-> <c- n="">TIP_FRAME</c-> <c- o="">&amp;&amp;</c-> 
                 <c- p="">(</c-> <c- n="">skip_mode</c-> <c- o="">||</c-> <c- n="">RefFrame</c-><c- p="">[</c-> <c- mi="">0</c-> <c- p="">]</c-> <c- o="">!=</c-> <c- n="">RefFrame</c-><c- p="">[</c-> <c- mi="">1</c-> <c- p="">]</c-> <c- p="">)</c-> <c- p="">)</c->
@@ -47380,13 +47380,10 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 </pre>
 <h3 class="heading settled" data-level="7.17" id="deblocking_filter_process"><span class="secno">7.17. </span><span class="content">Deblocking filter process</span><a class="self-link" href="#deblocking_filter_process"></a></h3>
 <h4 class="heading settled" data-level="7.17.1" id="deblocking_filter_process_general"><span class="secno">7.17.1. </span><span class="content">General</span><a class="self-link" href="#deblocking_filter_process_general"></a></h4>
-<p>Input to this process is the array CurrFrame of reconstructed samples.</p>
-<p>Output from this process is a modified array CurrFrame containing deblocked
-samples.</p>
-<p>The purpose of the deblocking filter is to eliminate (or at least reduce) visually
-objectionable artifacts associated with the semi-independence of the coding of
-super blocks and their constituent sub-blocks.</p>
-<p>The deblocking filter is applied on all vertical boundaries followed by all horizontal boundaries as follows:</p>
+<p data-kr-u="7.16-p1">이 프로세스의 입력은 복원 샘플의 배열 CurrFrame이다.</p>
+<p data-kr-u="7.16-p2">이 프로세스의 출력은 디블로킹된 샘플을 담은, 수정된 배열 CurrFrame이다.</p>
+<p data-kr-u="7.17.1-p3">디블로킹 필터의 목적은 superblock과 그것을 이루는 서브블록의 부호화가 반쯤 독립적이라는 점과 관련된, 시각적으로 거슬리는 아티팩트를 없애는(또는 적어도 줄이는) 것이다.</p>
+<p data-kr-u="7.17.1-p4">디블로킹 필터를 다음과 같이 모든 수직 경계에 적용한 뒤 모든 수평 경계에 적용한다:</p>
 <pre class="language-c highlight"><c- k="">for</c-> <c- p="">(</c-> <c- n="">plane</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">plane</c-> <c- o="">&lt;</c-> <c- n="">NumPlanes</c-><c- p="">;</c-> <c- n="">plane</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- k="">for</c-> <c- p="">(</c-> <c- n="">pass</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">pass</c-> <c- o="">&lt;</c-> <c- mi="">2</c-><c- p="">;</c-> <c- n="">pass</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
         <c- k="">if</c-> <c- p="">(</c-><c- n="">apply_deblocking_filter</c-><c- p="">[</c-><c- n="">plane</c-><c- o="">==</c-><c- mi="">0</c-> <c- o="">?</c-> <c- n="">pass</c-> <c- o="">:</c-> <c- n="">plane</c-> <c- o="">+</c-> <c- mi="">1</c-><c- p="">])</c-> <c- p="">{</c->
@@ -47399,80 +47396,75 @@ super blocks and their constituent sub-blocks.</p>
     <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p>When the function deblocking_filter_edge is called, the edge deblocking filter process specified
-in <a href="#edge_deblocking_filter_process">§ 7.17.2 Edge deblocking filter process</a> is invoked with the variables plane, pass, row, and col as inputs.</p>
-<p class="note" role="note"><span class="marker">Note:</span> The deblocking filter is an integral part of the decoding process, in that
-the results of deblocking filtering are used in the prediction of subsequent frames.</p>
-<p class="note" role="note"><span class="marker">Note:</span> The deblocking filtering is designed so that any order of filtering for the edges
-will give identical results, provided that the vertical boundaries are filtered before
-the horizontal boundaries.</p>
+<p data-kr-u="7.17.1-p5">함수 deblocking_filter_edge가 호출되면, <a href="#edge_deblocking_filter_process">§ 7.17.2 Edge deblocking filter process</a>에 규정된 경계 디블로킹 필터 프로세스를 변수 plane, pass, row, col을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.17.1-p6" class="note" role="note"><span class="marker">참고:</span> 디블로킹 필터링의 결과가 이후 프레임의 예측에 쓰인다는 점에서, 디블로킹 필터는 복호화 프로세스의 필수적인 부분이다.</p>
+<p data-kr-u="7.17.1-p7" class="note" role="note"><span class="marker">참고:</span> 디블로킹 필터링은, 수직 경계를 수평 경계보다 먼저 필터링하기만 하면 경계를 어떤 순서로 필터링하더라도 같은 결과가 나오도록 설계되어 있다.</p>
 <h4 class="heading settled" data-level="7.17.2" id="edge_deblocking_filter_process"><span class="secno">7.17.2. </span><span class="content">Edge deblocking filter process</span><a class="self-link" href="#edge_deblocking_filter_process"></a></h4>
-<p>The inputs to this process are:</p>
+<p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p>a variable plane specifying whether the process is filtering Y, U, or V samples,</p>
+<p data-kr-u="7.15.4-p3">이 프로세스가 Y, U, V 샘플 중 어느 것을 필터링하는지를 지정하는 변수 plane,</p>
 <li data-md="">
-<p>a variable pass specifying the direction of the edges. pass equal to 0 means the process is filtering vertical block boundaries, and pass equal to 1 means the process is filtering horizontal block boundaries,</p>
+<p data-kr-u="7.17.2-p3">경계의 방향을 지정하는 변수 pass. pass == 0은 이 프로세스가 수직 블록 경계를 필터링함을 뜻하고, pass == 1은 이 프로세스가 수평 블록 경계를 필터링함을 뜻한다,</p>
 <li data-md="">
-<p>variables row and col specifying the location of the edge in units of 4x4 blocks in the luma plane.</p>
+<p data-kr-u="7.17.2-p4">루마 평면에서 경계의 위치를 4x4 블록 단위로 지정하는 변수 row와 col.</p>
 </li></li></li></ul>
-<p>The outputs of this process are modified values in the array CurrFrame.</p>
-<p>The variable sbShift is set equal to Mi_Width_Log2[SbSize].</p>
-<p>The variable sbX (the superblock X position) is set equal to <code>(col &gt;&gt; sbShift)</code>.</p>
-<p>The variable sbY (the superblock Y position) is set equal to <code>(row &gt;&gt; sbShift)</code>.</p>
-<p>If use_bru is equal to 1 and <code>BruModes[sbY &lt;&lt; sbShift][sbX &lt;&lt; sbShift]</code> is not equal to BRU_ACTIVE, this process terminates immediately.</p>
-<p>The variables subX and subY describing the subsampling of the current plane are derived as follows:</p>
+<p data-kr-u="7.17.2-p5">이 프로세스의 출력은 배열 CurrFrame의 수정된 값이다.</p>
+<p data-kr-u="7.17.2-p6">변수 sbShift = Mi_Width_Log2[SbSize]로 설정한다.</p>
+<p data-kr-u="7.17.2-p7">변수 sbX(superblock의 X 위치) = <code>(col &gt;&gt; sbShift)</code>로 설정한다.</p>
+<p data-kr-u="7.17.2-p8">변수 sbY(superblock의 Y 위치) = <code>(row &gt;&gt; sbShift)</code>로 설정한다.</p>
+<p data-kr-u="7.17.2-p9">use_bru == 1이고 <code>BruModes[sbY &lt;&lt; sbShift][sbX &lt;&lt; sbShift]</code> != BRU_ACTIVE이면, 이 프로세스는 즉시 종료한다.</p>
+<p data-kr-u="7.13.3.30-p6">현재 평면의 서브샘플링을 나타내는 변수 subX와 subY를 다음과 같이 유도한다:</p>
 <ul>
 <li data-md="">
-<p>If plane is equal to 0, subX and subY are set equal to 0.</p>
+<p data-kr-u="7.13.3.30-p7">plane == 0이면, subX = 0, subY = 0으로 설정한다.</p>
 <li data-md="">
-<p>Otherwise (plane is not equal to 0), subX is set equal to SubsamplingX and subY is set equal to SubsamplingY.</p>
+<p data-kr-u="7.13.3.30-p8">그렇지 않으면(plane != 0), subX = SubsamplingX, subY = SubsamplingY로 설정한다.</p>
 </li></li></ul>
-<p>The variables dx and dy are derived as follows:</p>
+<p data-kr-u="7.17.2-p13">변수 dx와 dy를 다음과 같이 유도한다:</p>
 <ul>
 <li data-md="">
-<p>If pass is equal to 0, then dx is set equal to 1, dy is set equal to 0.</p>
+<p data-kr-u="7.17.2-p14">pass == 0이면, dx = 1, dy = 0으로 설정한다.</p>
 <li data-md="">
-<p>Otherwise (pass is equal to 1), dy is set equal to 1, dx is set equal to 0.</p>
+<p data-kr-u="7.17.2-p15">그렇지 않으면(pass == 1), dy = 1, dx = 0으로 설정한다.</p>
 </li></li></ul>
-<p>dx and dy specify the offset between the samples to be filtered.</p>
-<p>The variable x is set equal to col * MI_SIZE.</p>
-<p>The variable y is set equal to row * MI_SIZE.</p>
-<p>x and y contain the location in luma coordinates.</p>
-<p>The variable sbEdge (equal to 1 if this is a horizontal edge on the 64x64 grid or a vertical tile edge) is computed as follows:</p>
+<p data-kr-u="7.17.2-p16">dx와 dy는 필터링할 샘플 사이의 오프셋을 지정한다.</p>
+<p data-kr-u="7.17.2-p17">변수 x = col * MI_SIZE로 설정한다.</p>
+<p data-kr-u="7.17.2-p18">변수 y = row * MI_SIZE로 설정한다.</p>
+<p data-kr-u="7.17.2-p19">x와 y는 루마 좌표에서의 위치를 담는다.</p>
+<p data-kr-u="7.17.2-p20">변수 sbEdge(이 경계가 64x64 격자 위의 수평 경계이거나 수직 타일 경계이면 1)를 다음과 같이 계산한다:</p>
 <pre class="language-c highlight"><c- n="">tileVertEdge</c-> <c- o="">=</c-> <c- p="">(</c-><c- n="">pass</c-> <c- o="">==</c-> <c- mi="">0</c-> <c- o="">&amp;&amp;</c-> <c- n="">MiColStartGrid</c-><c- p="">[</c-> <c- n="">row</c-> <c- p="">][</c-> <c- n="">col</c-> <c- p="">]</c-> <c- o="">==</c-> <c- n="">col</c-><c- p="">)</c->
 <c- n="">tileHorzEdge</c-> <c- o="">=</c-> <c- p="">(</c-><c- n="">pass</c-> <c- o="">==</c-> <c- mi="">1</c-> <c- o="">&amp;&amp;</c-> <c- n="">MiRowStartGrid</c-><c- p="">[</c-> <c- n="">row</c-> <c- p="">][</c-> <c- n="">col</c-> <c- p="">]</c-> <c- o="">==</c-> <c- n="">row</c-><c- p="">)</c->
 <c- n="">horz64Edge</c-> <c- o="">=</c-> <c- p="">(</c-><c- n="">pass</c-> <c- o="">==</c-> <c- mi="">1</c-> <c- o="">&amp;&amp;</c-> <c- p="">(</c-> <c- n="">y</c-> <c- o="">%</c-> <c- mi="">64</c-> <c- p="">)</c-> <c- o="">==</c-> <c- mi="">0</c-><c- p="">)</c->
 <c- n="">sbEdge</c-> <c- o="">=</c-> <c- n="">horz64Edge</c-> <c- o="">||</c-> <c- n="">tileVertEdge</c->
 </pre>
-<p>If disable_loopfilters_across_tiles is equal to 1 and tileVertEdge is equal to 1, then this process immediately returns and no filtering is applied to this edge.</p>
-<p>If disable_loopfilters_across_tiles is equal to 1 and tileHorzEdge is equal to 1, then this process immediately returns and no filtering is applied to this edge.</p>
-<p>The variable onScreen is derived as follows:</p>
+<p data-kr-u="7.17.2-p21">disable_loopfilters_across_tiles == 1이고 tileVertEdge == 1이면, 이 프로세스는 즉시 종료하며 이 경계에는 필터링을 적용하지 않는다.</p>
+<p data-kr-u="7.17.2-p22">disable_loopfilters_across_tiles == 1이고 tileHorzEdge == 1이면, 이 프로세스는 즉시 종료하며 이 경계에는 필터링을 적용하지 않는다.</p>
+<p data-kr-u="7.17.2-p23">변수 onScreen을 다음과 같이 유도한다:</p>
 <ul>
 <li data-md="">
-<p>If pass is equal to 0 and x is equal to 0, onScreen is set equal to 0.</p>
+<p data-kr-u="7.17.2-p24">pass == 0이고 x == 0이면, onScreen = 0으로 설정한다.</p>
 <li data-md="">
-<p>Otherwise, if pass is equal to 1 and y is equal to 0, onScreen is set equal to 0.</p>
+<p data-kr-u="7.17.2-p25">그렇지 않고 pass == 1이고 y == 0이면, onScreen = 0으로 설정한다.</p>
 <li data-md="">
-<p>Otherwise, onScreen is set equal to 1.</p>
+<p data-kr-u="7.17.2-p26">그렇지 않으면, onScreen = 1로 설정한다.</p>
 </li></li></li></ul>
-<p>If onScreen is equal to 0, then this process immediately returns and no filtering is applied to this edge.</p>
-<p>The variables xP and yP (containing the location in the current plane) are derived as follows:</p>
+<p data-kr-u="7.17.2-p27">onScreen == 0이면, 이 프로세스는 즉시 종료하며 이 경계에는 필터링을 적용하지 않는다.</p>
+<p data-kr-u="7.17.2-p28">변수 xP와 yP(현재 평면에서의 위치를 담음)를 다음과 같이 유도한다:</p>
 <ul>
 <li data-md="">
-<p>Set xP equal to <code>x &gt;&gt; subX</code>.</p>
+<p data-kr-u="7.17.2-p29">xP = <code>x &gt;&gt; subX</code>로 설정한다.</p>
 <li data-md="">
-<p>Set yP equal to <code>y &gt;&gt; subY</code>.</p>
+<p data-kr-u="7.17.2-p30">yP = <code>y &gt;&gt; subY</code>로 설정한다.</p>
 </li></li></ul>
-<p>The variables prevRow and prevCol (containing the location of the <a data-link-type="dfn" href="#mode-info-block" id="ref-for-mode-info-block①">mode info block</a> on the other side of the boundary) are derived as follows:</p>
+<p data-kr-u="7.17.2-p31">변수 prevRow와 prevCol(경계 반대편에 있는 <a data-link-type="dfn" href="#mode-info-block" id="ref-for-mode-info-block①">mode info block</a>의 위치를 담음)을 다음과 같이 유도한다:</p>
 <ul>
 <li data-md="">
-<p>Set prevRow equal to <code>row - ( dy &lt;&lt; subY )</code>.</p>
+<p data-kr-u="7.17.2-p32">prevRow = <code>row - ( dy &lt;&lt; subY )</code>로 설정한다.</p>
 <li data-md="">
-<p>Set prevCol equal to <code>col - ( dx &lt;&lt; subX )</code>.</p>
+<p data-kr-u="7.17.2-p33">prevCol = <code>col - ( dx &lt;&lt; subX )</code>로 설정한다.</p>
 </li></li></ul>
-<p>The variable isSubPuEdge (equal to 1 if the edge is treated as a subblock edge)
-is computed by comparing the locations of the subblock as follows:</p>
+<p data-kr-u="7.17.2-p34">변수 isSubPuEdge(이 경계를 서브블록 경계로 취급하면 1)를 다음과 같이 서브블록의 위치를 비교하여 계산한다:</p>
 <pre class="language-c highlight"><c- n="">subPuColBase</c-> <c- o="">=</c-> <c- n="">SubPuColBase</c-><c- p="">[</c-> <c- n="">plane</c-> <c- o="">&gt;</c-> <c- mi="">0</c-> <c- p="">][</c-> <c- n="">row</c-> <c- p="">][</c-> <c- n="">col</c-> <c- p="">]</c->
 <c- n="">subPuRowBase</c-> <c- o="">=</c-> <c- n="">SubPuRowBase</c-><c- p="">[</c-> <c- n="">plane</c-> <c- o="">&gt;</c-> <c- mi="">0</c-> <c- p="">][</c-> <c- n="">row</c-> <c- p="">][</c-> <c- n="">col</c-> <c- p="">]</c->
 <c- n="">prevSubPuColBase</c-> <c- o="">=</c-> <c- n="">SubPuColBase</c-><c- p="">[</c-> <c- n="">plane</c-> <c- o="">&gt;</c-> <c- mi="">0</c-> <c- p="">][</c-> <c- n="">prevRow</c-> <c- p="">][</c-> <c- n="">prevCol</c-> <c- p="">]</c->
@@ -47480,64 +47472,63 @@ is computed by comparing the locations of the subblock as follows:</p>
 <c- n="">isSubPuEdge</c-> <c- o="">=</c-> <c- n="">allow_df_sub_pu</c-> <c- o="">&amp;&amp;</c-> <c- p="">(</c-> <c- n="">subPuColBase</c-> <c- o="">!=</c-> <c- n="">prevSubPuColBase</c-> <c- o="">||</c-> 
                                    <c- n="">subPuRowBase</c-> <c- o="">!=</c-> <c- n="">prevSubPuRowBase</c-> <c- p="">)</c->
 </pre>
-<p>Set the variable subPuSize (giving the size of the subblocks used in this block)
-equal to SubPuSize[ plane &gt; 0 ][ row ][ col ].</p>
-<p>Set the variable currLossless equal to <code>LosslessArray[ ( plane &gt; 0 ) ? ChromaSegmentIds[ row ][ col ] : SegmentIds[ row ][ col ] ]</code>.</p>
-<p>Set the variable prevLossless equal to <code>LosslessArray[ ( plane &gt; 0 ) ? ChromaSegmentIds[ prevRow ][ prevCol ] : SegmentIds[ prevRow ][ prevCol ] ]</code>.</p>
-<p>Set the variable MiSize equal to MiSizes[ plane &gt; 0 ][ row ][ col ].</p>
-<p>Set the variable baseRow equal to MiRowBase[ plane &gt; 0 ][ row ][ col ].</p>
-<p>Set the variable baseCol equal to MiColBase[ plane &gt; 0 ][ row ][ col ].</p>
-<p>Set the variable baseY equal to (baseRow * MI_SIZE) &gt;&gt; subY.</p>
-<p>Set the variable baseX equal to (baseCol * MI_SIZE) &gt;&gt; subX.</p>
-<p>Set the variable txSz equal to <code>DeblockingTxSizes[ plane ][ row &gt;&gt; subY ][ col &gt;&gt; subX ]</code>.</p>
-<p>Set the variable prevSubPuSize equal to SubPuSize[ plane &gt; 0 ][ prevRow ][ prevCol ].</p>
-<p>Set the variable prevTxSz equal to <code>DeblockingTxSizes[ plane ][ prevRow &gt;&gt; subY ][ prevCol &gt;&gt; subX ]</code>.</p>
-<p>Set the variable txColBase equal to <code>TxColBase[ plane ][ row &gt;&gt; subY ][ col &gt;&gt; subX ]</code>.</p>
-<p>Set the variable txRowBase equal to <code>TxRowBase[ plane ][ row &gt;&gt; subY ][ col &gt;&gt; subX ]</code>.</p>
-<p>Set the variable prevTxColBase equal to <code>TxColBase[ plane ][ prevRow &gt;&gt; subY ][ prevCol &gt;&gt; subX ]</code>.</p>
-<p>Set the variable prevTxRowBase equal to <code>TxRowBase[ plane ][ prevRow &gt;&gt; subY ][ prevCol &gt;&gt; subX ]</code>.</p>
-<p>If plane is greater than 0, the chroma information is held in the bottom-right mode info so the variables are adjusted as follows:</p>
+<p data-kr-u="7.17.2-p35">변수 subPuSize(이 블록에 쓰인 서브블록의 크기를 줌) = SubPuSize[ plane &gt; 0 ][ row ][ col ]로 설정한다.</p>
+<p data-kr-u="7.17.2-p36">변수 currLossless = <code>LosslessArray[ ( plane &gt; 0 ) ? ChromaSegmentIds[ row ][ col ] : SegmentIds[ row ][ col ] ]</code>로 설정한다.</p>
+<p data-kr-u="7.17.2-p37">변수 prevLossless = <code>LosslessArray[ ( plane &gt; 0 ) ? ChromaSegmentIds[ prevRow ][ prevCol ] : SegmentIds[ prevRow ][ prevCol ] ]</code>로 설정한다.</p>
+<p data-kr-u="7.17.2-p38">변수 MiSize = MiSizes[ plane &gt; 0 ][ row ][ col ]로 설정한다.</p>
+<p data-kr-u="7.17.2-p39">변수 baseRow = MiRowBase[ plane &gt; 0 ][ row ][ col ]로 설정한다.</p>
+<p data-kr-u="7.17.2-p40">변수 baseCol = MiColBase[ plane &gt; 0 ][ row ][ col ]로 설정한다.</p>
+<p data-kr-u="7.17.2-p41">변수 baseY = (baseRow * MI_SIZE) &gt;&gt; subY로 설정한다.</p>
+<p data-kr-u="7.17.2-p42">변수 baseX = (baseCol * MI_SIZE) &gt;&gt; subX로 설정한다.</p>
+<p data-kr-u="7.17.2-p43">변수 txSz = <code>DeblockingTxSizes[ plane ][ row &gt;&gt; subY ][ col &gt;&gt; subX ]</code>로 설정한다.</p>
+<p data-kr-u="7.17.2-p44">변수 prevSubPuSize = SubPuSize[ plane &gt; 0 ][ prevRow ][ prevCol ]로 설정한다.</p>
+<p data-kr-u="7.17.2-p45">변수 prevTxSz = <code>DeblockingTxSizes[ plane ][ prevRow &gt;&gt; subY ][ prevCol &gt;&gt; subX ]</code>로 설정한다.</p>
+<p data-kr-u="7.17.2-p46">변수 txColBase = <code>TxColBase[ plane ][ row &gt;&gt; subY ][ col &gt;&gt; subX ]</code>로 설정한다.</p>
+<p data-kr-u="7.17.2-p47">변수 txRowBase = <code>TxRowBase[ plane ][ row &gt;&gt; subY ][ col &gt;&gt; subX ]</code>로 설정한다.</p>
+<p data-kr-u="7.17.2-p48">변수 prevTxColBase = <code>TxColBase[ plane ][ prevRow &gt;&gt; subY ][ prevCol &gt;&gt; subX ]</code>로 설정한다.</p>
+<p data-kr-u="7.17.2-p49">변수 prevTxRowBase = <code>TxRowBase[ plane ][ prevRow &gt;&gt; subY ][ prevCol &gt;&gt; subX ]</code>로 설정한다.</p>
+<p data-kr-u="7.17.2-p50">plane &gt; 0이면, 크로마 정보가 우하단 mode info에 들어 있으므로 변수를 다음과 같이 조정한다:</p>
 <ul>
 <li data-md="">
-<p>row is set equal to baseRow + Num_4x4_Blocks_High[ MiSize ] - 1.</p>
+<p data-kr-u="7.17.2-p51">row = baseRow + Num_4x4_Blocks_High[ MiSize ] - 1로 설정한다.</p>
 <li data-md="">
-<p>col is set equal to baseCol + Num_4x4_Blocks_Wide[ MiSize ] - 1.</p>
+<p data-kr-u="7.17.2-p52">col = baseCol + Num_4x4_Blocks_Wide[ MiSize ] - 1로 설정한다.</p>
 </li></li></ul>
-<p>Set the variable skip equal to Skips[ row ][ col ].</p>
-<p>If plane is greater than 0, the variables are modified as follows:</p>
+<p data-kr-u="7.17.2-p53">변수 skip = Skips[ row ][ col ]로 설정한다.</p>
+<p data-kr-u="7.17.2-p54">plane &gt; 0이면, 변수를 다음과 같이 수정한다:</p>
 <pre class="language-c highlight"><c- k="">if</c-> <c- p="">(</c-> <c- n="">RegionTypes</c-><c- p="">[</c-> <c- n="">row</c-> <c- p="">][</c-> <c- n="">col</c-> <c- p="">]</c-> <c- o="">==</c-> <c- n="">INTRA_REGION</c-> <c- o="">||</c-> 
       <c- p="">(</c-><c- n="">FrameIsIntra</c-> <c- o="">&amp;&amp;</c-> <c- n="">enable_sdp</c-><c- p="">))</c-> <c- p="">{</c->
     <c- n="">skip</c-> <c- o="">=</c-> <c- mi="">0</c->
 <c- p="">}</c->
 </pre>
-<p>The variable xR is set equal to xP - baseX.</p>
-<p>The variable yR is set equal to yP - baseY.</p>
-<p>The variable isBlockEdge (equal to 1 if the samples cross a prediction block edge) is derived as follows:</p>
+<p data-kr-u="7.17.2-p55">변수 xR = xP - baseX로 설정한다.</p>
+<p data-kr-u="7.17.2-p56">변수 yR = yP - baseY로 설정한다.</p>
+<p data-kr-u="7.17.2-p57">변수 isBlockEdge(샘플이 예측 블록 경계를 가로지르면 1)를 다음과 같이 유도한다:</p>
 <ul>
 <li data-md="">
-<p>If pass is equal to 0 and xR is equal to 0, isBlockEdge is set equal to 1.</p>
+<p data-kr-u="7.17.2-p58">pass == 0이고 xR == 0이면, isBlockEdge = 1로 설정한다.</p>
 <li data-md="">
-<p>Otherwise, if pass is equal to 1 and yR is equal to 0, isBlockEdge is set equal to 1.</p>
+<p data-kr-u="7.17.2-p59">그렇지 않고 pass == 1이고 yR == 0이면, isBlockEdge = 1로 설정한다.</p>
 <li data-md="">
-<p>Otherwise, isBlockEdge is set equal to 0.</p>
+<p data-kr-u="7.17.2-p60">그렇지 않으면, isBlockEdge = 0으로 설정한다.</p>
 </li></li></li></ul>
-<p>The variable isTxEdge (equal to 1 if the samples cross a transform block edge) is derived as follows:</p>
+<p data-kr-u="7.17.2-p61">변수 isTxEdge(샘플이 변환 블록 경계를 가로지르면 1)를 다음과 같이 유도한다:</p>
 <ul>
 <li data-md="">
-<p>If txColBase is not equal to prevTxColBase, isTxEdge is set equal to 1.</p>
+<p data-kr-u="7.17.2-p62">txColBase != prevTxColBase이면, isTxEdge = 1로 설정한다.</p>
 <li data-md="">
-<p>Otherwise, if txRowBase is not equal to prevTxRowBase, isTxEdge is set equal to 1.</p>
+<p data-kr-u="7.17.2-p63">그렇지 않고 txRowBase != prevTxRowBase이면, isTxEdge = 1로 설정한다.</p>
 <li data-md="">
-<p>Otherwise, isTxEdge is set equal to 0.</p>
+<p data-kr-u="7.17.2-p64">그렇지 않으면, isTxEdge = 0으로 설정한다.</p>
 </li></li></li></ul>
-<p>If isSubPuEdge is equal to 1, the variables txSz, prevTxSz, and isSubPuEdge are modified as follows:</p>
+<p data-kr-u="7.17.2-p65">isSubPuEdge == 1이면, 변수 txSz, prevTxSz, isSubPuEdge를 다음과 같이 수정한다:</p>
 <pre class="language-c highlight"><c- p="">(</c-><c- n="">txSz</c-><c- p="">,</c-><c- n="">isSubPuEdge</c-><c- p="">)</c-> <c- o="">=</c-> <c- n="">filt_max_size</c-><c- p="">(</c-> <c- n="">pass</c-><c- p="">,</c-> <c- n="">isTxEdge</c-><c- p="">,</c-> <c- n="">txSz</c-><c- p="">,</c-> <c- n="">subPuSize</c-> <c- p="">)</c-> 
 <c- p="">(</c-><c- n="">prevTxSz</c-><c- p="">,</c-><c- n="">_</c-><c- p="">)</c-> <c- o="">=</c-> <c- n="">filt_max_size</c-><c- p="">(</c-> <c- n="">pass</c-><c- p="">,</c-> <c- n="">isTxEdge</c-><c- p="">,</c-> <c- n="">prevTxSz</c-><c- p="">,</c-> <c- n="">prevSubPuSize</c-> <c- p="">)</c-> 
 <c- k="">if</c-> <c- p="">(</c-> <c- n="">isBlockEdge</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- n="">isSubPuEdge</c-> <c- o="">=</c-> <c- mi="">0</c->
 <c- p="">}</c->
 </pre>
-<p>where the function filt_max_size is specified as:</p>
+<p data-kr-u="7.17.2-p66">여기서 함수 filt_max_size는 다음과 같이 규정된다:</p>
 <pre class="language-c highlight"><c- n="">filt_max_size</c-><c- p="">(</c-> <c- n="">pass</c-><c- p="">,</c-> <c- n="">isTxEdge</c-><c- p="">,</c-> <c- n="">txSz</c-><c- p="">,</c-> <c- n="">subPuSize</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- n="">isSubPuEdge</c-> <c- o="">=</c-> <c- mi="">1</c->
     <c- k="">if</c-> <c- p="">(</c-> <c- n="">pass</c-> <c- o="">==</c-> <c- mi="">0</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -47567,30 +47558,22 @@ equal to SubPuSize[ plane &gt; 0 ][ row ][ col ].</p>
     <c- k="">return</c-> <c- p="">(</c-><c- n="">txSz</c-><c- p="">,</c-> <c- n="">isSubPuEdge</c-><c- p="">)</c->
 <c- p="">}</c->
 </pre>
-<p>The adaptive filter strength process specified in <a href="#adaptive_filter_strength_process">§ 7.17.5 Adaptive filter strength process</a> is invoked with
-the inputs row, col, plane, and pass, and the output assigned to the variables
-currQ and currSide.</p>
-<p>The adaptive filter strength process specified in <a href="#adaptive_filter_strength_process">§ 7.17.5 Adaptive filter strength process</a> is invoked with
-the inputs prevRow, prevCol, plane, and pass, and the output assigned to the variables
-prevQ and prevSide.</p>
-<p>The variable applyFilter (equal to 1 if the samples are filtered) is
-derived as follows:</p>
+<p data-kr-u="7.17.2-p67"><a href="#adaptive_filter_strength_process">§ 7.17.5 Adaptive filter strength process</a>에 규정된 적응 필터 세기 프로세스를 row, col, plane, pass를 입력으로 하여 호출하고, 그 출력을 변수 currQ와 currSide에 할당한다.</p>
+<p data-kr-u="7.17.2-p68"><a href="#adaptive_filter_strength_process">§ 7.17.5 Adaptive filter strength process</a>에 규정된 적응 필터 세기 프로세스를 prevRow, prevCol, plane, pass를 입력으로 하여 호출하고, 그 출력을 변수 prevQ와 prevSide에 할당한다.</p>
+<p data-kr-u="7.17.2-p69">변수 applyFilter(샘플을 필터링하면 1)를 다음과 같이 유도한다:</p>
 <ul>
 <li data-md="">
-<p>If isTxEdge is equal to 0 and isSubPuEdge is equal to 0, applyFilter is set equal to 0.</p>
+<p data-kr-u="7.17.2-p70">isTxEdge == 0이고 isSubPuEdge == 0이면, applyFilter = 0으로 설정한다.</p>
 <li data-md="">
-<p>Otherwise, if (currQ != 0 &amp;&amp; currSide != 0) is equal to 0 and (prevQ != 0 &amp;&amp; prevSide != 0) is equal to 0, applyFilter is set equal to 0.</p>
+<p data-kr-u="7.17.2-p71">그렇지 않고 (currQ != 0 &amp;&amp; currSide != 0) == 0이고 (prevQ != 0 &amp;&amp; prevSide != 0) == 0이면, applyFilter = 0으로 설정한다.</p>
 <li data-md="">
-<p>Otherwise, if isBlockEdge is equal to 1 or skip is equal to 0 or isSubPuEdge is equal to 1, applyFilter is set equal to 1.</p>
+<p data-kr-u="7.17.2-p72">그렇지 않고 isBlockEdge == 1이거나 skip == 0이거나 isSubPuEdge == 1이면, applyFilter = 1로 설정한다.</p>
 <li data-md="">
-<p>Otherwise, applyFilter is set equal to 0.</p>
+<p data-kr-u="7.17.2-p73">그렇지 않으면, applyFilter = 0으로 설정한다.</p>
 </li></li></li></li></ul>
-<p>If applyFilter is equal to 0, this process terminates immediately.</p>
-<p>The filter size process specified in <a href="#filter_size_process">§ 7.17.4 Filter size process</a> is invoked with the inputs
-txSz, prevTxSz, and pass, and the output assigned to
-the variable filterSize (containing the maximum filter size that can be
-used).</p>
-<p>The variable filterSize is clipped at the edge of the screen as follows:</p>
+<p data-kr-u="7.17.2-p74">applyFilter == 0이면, 이 프로세스는 즉시 종료한다.</p>
+<p data-kr-u="7.17.2-p75"><a href="#filter_size_process">§ 7.17.4 Filter size process</a>에 규정된 필터 크기 프로세스를 txSz, prevTxSz, pass를 입력으로 하여 호출하고, 그 출력을 변수 filterSize(사용할 수 있는 최대 필터 크기를 담음)에 할당한다.</p>
+<p data-kr-u="7.17.2-p76">변수 filterSize를 다음과 같이 화면 경계에서 클리핑한다:</p>
 <pre class="language-c highlight"><c- n="">planeWidth</c-> <c- o="">=</c-> <c- n="">MiCols</c-> <c- o="">*</c-> <c- n="">MI_SIZE</c-> <c- o="">&gt;&gt;</c-> <c- n="">subX</c->
 <c- n="">planeHeight</c-> <c- o="">=</c-> <c- n="">MiRows</c-> <c- o="">*</c-> <c- n="">MI_SIZE</c-> <c- o="">&gt;&gt;</c-> <c- n="">subY</c->
 <c- k="">if</c-> <c- p="">(</c-> <c- n="">plane</c-> <c- o="">==</c-> <c- mi="">0</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -47603,7 +47586,7 @@ used).</p>
     <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p>The variables qThr and side are set as follows:</p>
+<p data-kr-u="7.17.2-p77">변수 qThr와 side를 다음과 같이 설정한다:</p>
 <pre class="language-c highlight"><c- k="">if</c-> <c- p="">(</c-> <c- n="">currQ</c-> <c- o="">&amp;&amp;</c-> <c- n="">prevQ</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- n="">qThr</c-> <c- o="">=</c-> <c- p="">(</c-><c- n="">currQ</c-> <c- o="">+</c-> <c- n="">prevQ</c-> <c- o="">+</c-> <c- mi="">1</c-><c- p="">)</c-> <c- o="">&gt;&gt;</c-> <c- mi="">1</c->
 <c- p="">}</c-> <c- k="">else</c-> <c- p="">{</c->
@@ -47619,30 +47602,23 @@ used).</p>
     <c- n="">side</c-> <c- o="">=</c-> <c- n="">side</c-> <c- o="">&gt;&gt;</c-> <c- mi="">3</c->
 <c- p="">}</c->
 </pre>
-<p>If prevLossless is equal to 1 and currLossless is equal to 1, this process terminates immediately.</p>
-<p>The filter maximum width process specified in <a href="#filter_maximum_width_process">§ 7.17.3 Filter maximum width process</a> is invoked with
-plane, filterSize, and sbEdge as inputs, and the outputs are assigned to maxWidthPos and maxWidthNeg.</p>
-<p>The filter choice process specified in <a href="#filter_choice_process">§ 7.17.7.2 Filter choice process</a> is invoked with
-xP, yP, plane, qThr, side, dx, dy, maxWidthNeg, maxWidthPos, MI_SIZE as inputs, and the output
-is assigned to width.</p>
-<p>If width is equal to 0, this process terminates immediately.</p>
-<p>For the variable i taking values from 0 to MI_SIZE - 1,
-the sample filtering process specified in <a href="#sample_filtering_process">§ 7.17.7 Sample filtering process</a> is invoked
-with the input variable x set equal to xP + dy * i,
-the input variable y set equal to yP + dx * i,
-and the variables plane, qThr, dx, dy, Min(width,maxWidthNeg), Min(width,maxWidthPos), prevLossless, and currLossless as inputs.</p>
-<p class="note" role="note"><span class="marker">Note:</span> the vector (dx,dy) represents the direction of the filter, while (dy,dx) represents the direction of the boundary.</p>
+<p data-kr-u="7.17.2-p78">prevLossless == 1이고 currLossless == 1이면, 이 프로세스는 즉시 종료한다.</p>
+<p data-kr-u="7.17.2-p79"><a href="#filter_maximum_width_process">§ 7.17.3 Filter maximum width process</a>에 규정된 필터 최대 폭 프로세스를 plane, filterSize, sbEdge를 입력으로 하여 호출하고, 그 출력을 maxWidthPos와 maxWidthNeg에 할당한다.</p>
+<p data-kr-u="7.17.2-p80"><a href="#filter_choice_process">§ 7.17.7.2 Filter choice process</a>에 규정된 필터 선택 프로세스를 xP, yP, plane, qThr, side, dx, dy, maxWidthNeg, maxWidthPos, MI_SIZE를 입력으로 하여 호출하고, 그 출력을 width에 할당한다.</p>
+<p data-kr-u="7.17.2-p81">width == 0이면, 이 프로세스는 즉시 종료한다.</p>
+<p data-kr-u="7.17.2-p82">0부터 MI_SIZE - 1까지의 값을 취하는 변수 i에 대해, <a href="#sample_filtering_process">§ 7.17.7 Sample filtering process</a>에 규정된 샘플 필터링 프로세스를 입력 변수 x = xP + dy * i, 입력 변수 y = yP + dx * i, 그리고 변수 plane, qThr, dx, dy, Min(width,maxWidthNeg), Min(width,maxWidthPos), prevLossless, currLossless를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.17.2-p83" class="note" role="note"><span class="marker">참고:</span> 벡터 (dx,dy)는 필터의 방향을 나타내고, (dy,dx)는 경계의 방향을 나타낸다.</p>
 <h4 class="heading settled" data-level="7.17.3" id="filter_maximum_width_process"><span class="secno">7.17.3. </span><span class="content">Filter maximum width process</span><a class="self-link" href="#filter_maximum_width_process"></a></h4>
-<p>The inputs to this process are:</p>
+<p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p>a variable plane specifying whether the process is filtering Y, U or V samples,</p>
+<p data-kr-u="7.17.3-p2">이 프로세스가 Y, U, V 샘플 중 어느 것을 필터링하는지를 지정하는 변수 plane,</p>
 <li data-md="">
-<p>a variable filterSize specifying the maximum filter size that can be used,</p>
+<p data-kr-u="7.17.3-p3">사용할 수 있는 최대 필터 크기를 지정하는 변수 filterSize,</p>
 <li data-md="">
-<p>a variable sbEdge specifying if the edge is at a block boundary.</p>
+<p data-kr-u="7.17.3-p4">이 경계가 블록 경계에 있는지를 지정하는 변수 sbEdge.</p>
 </li></li></li></ul>
-<p>The variables maxWidthPos and maxWidthNeg are computed as follows:</p>
+<p data-kr-u="7.17.3-p5">변수 maxWidthPos와 maxWidthNeg를 다음과 같이 계산한다:</p>
 <pre class="language-c highlight"><c- k="">if</c-> <c- p="">(</c-><c- n="">filterSize</c-> <c- o="">&lt;=</c-> <c- mi="">4</c-><c- p="">)</c-> <c- p="">{</c->
     <c- n="">maxWidthPos</c-> <c- o="">=</c-> <c- mi="">1</c->
 <c- p="">}</c-> <c- k="">else</c-> <c- k="">if</c-> <c- p="">(</c-><c- n="">filterSize</c-> <c- o="">==</c-> <c- mi="">8</c-><c- p="">)</c-> <c- p="">{</c->
@@ -47658,73 +47634,73 @@ and the variables plane, qThr, dx, dy, Min(width,maxWidthNeg), Min(width,maxWidt
     <c- n="">maxWidthNeg</c-> <c- o="">=</c-> <c- n="">maxWidthPos</c->
 <c- p="">}</c->
 </pre>
-<p>The outputs of this process are the variables maxWidthPos and maxWidthNeg.</p>
+<p data-kr-u="7.17.3-p6">이 프로세스의 출력은 변수 maxWidthPos와 maxWidthNeg이다.</p>
 <h4 class="heading settled" data-level="7.17.4" id="filter_size_process"><span class="secno">7.17.4. </span><span class="content">Filter size process</span><a class="self-link" href="#filter_size_process"></a></h4>
-<p>The inputs to this process are:</p>
+<p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p>a variable txSz specifying the size of the transform block,</p>
+<p data-kr-u="7.14.6-p4">변환 블록의 크기를 지정하는 변수 txSz,</p>
 <li data-md="">
-<p>a variable prevTxSz specifying the size of the transform block on the other side of the boundary,</p>
+<p data-kr-u="7.17.4-p3">경계 반대편에 있는 변환 블록의 크기를 지정하는 변수 prevTxSz,</p>
 <li data-md="">
-<p>a variable pass specifying the direction of the edges.</p>
+<p data-kr-u="7.17.4-p4">경계의 방향을 지정하는 변수 pass.</p>
 </li></li></li></ul>
-<p>The output of this process is the variable filterSize containing the maximum filter size that can be used in samples.</p>
-<p>The output variable filterSize is derived as follows:</p>
+<p data-kr-u="7.17.4-p5">이 프로세스의 출력은 사용할 수 있는 최대 필터 크기를 샘플 단위로 담은 변수 filterSize이다.</p>
+<p data-kr-u="7.17.4-p6">출력 변수 filterSize를 다음과 같이 유도한다:</p>
 <ul>
 <li data-md="">
-<p>If pass is equal to 0, filterSize is set equal to Min( Tx_Width[ prevTxSz ], Tx_Width[ txSz ] ).</p>
+<p data-kr-u="7.17.4-p7">pass == 0이면, filterSize = Min( Tx_Width[ prevTxSz ], Tx_Width[ txSz ] )로 설정한다.</p>
 <li data-md="">
-<p>Otherwise (pass is equal to 1), filterSize is set equal to Min( Tx_Height[ prevTxSz ], Tx_Height[ txSz ] ).</p>
+<p data-kr-u="7.17.4-p8">그렇지 않으면(pass == 1), filterSize = Min( Tx_Height[ prevTxSz ], Tx_Height[ txSz ] )로 설정한다.</p>
 </li></li></ul>
 <h4 class="heading settled" data-level="7.17.5" id="adaptive_filter_strength_process"><span class="secno">7.17.5. </span><span class="content">Adaptive filter strength process</span><a class="self-link" href="#adaptive_filter_strength_process"></a></h4>
-<p>The inputs to this process are:</p>
+<p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p>variables row and col specifying the luma location in units of 4x4 blocks,</p>
+<p data-kr-u="7.17.5-p2">루마 위치를 4x4 블록 단위로 지정하는 변수 row와 col,</p>
 <li data-md="">
-<p>the variable plane specifying whether the process is filtering Y, U or V samples,</p>
+<p data-kr-u="7.17.5-p3">이 프로세스가 Y, U, V 샘플 중 어느 것을 필터링하는지를 지정하는 변수 plane,</p>
 <li data-md="">
-<p>the variable pass specifying the direction of the edge being filtered. pass equal to 0 means the process is filtering vertical block boundaries, and pass equal to 1 means the process is filtering horizontal block boundaries.</p>
+<p data-kr-u="7.17.5-p4">필터링하는 경계의 방향을 지정하는 변수 pass. pass == 0은 이 프로세스가 수직 블록 경계를 필터링함을 뜻하고, pass == 1은 이 프로세스가 수평 블록 경계를 필터링함을 뜻한다.</p>
 </li></li></li></ul>
-<p>The outputs of this process are the variables qThr and side.</p>
-<p>The variable segment is set as follows:</p>
+<p data-kr-u="7.17.5-p5">이 프로세스의 출력은 변수 qThr와 side이다.</p>
+<p data-kr-u="7.17.5-p6">변수 segment를 다음과 같이 설정한다:</p>
 <ul>
 <li data-md="">
-<p>If plane is equal to 0, segment is set equal to SegmentIds[ row ][ col ].</p>
+<p data-kr-u="7.17.5-p7">plane == 0이면, segment = SegmentIds[ row ][ col ]로 설정한다.</p>
 <li data-md="">
-<p>Otherwise (plane is greater than 0), segment is set equal to ChromaSegmentIds[ row ][ col ].</p>
+<p data-kr-u="7.17.5-p8">그렇지 않으면(plane &gt; 0), segment = ChromaSegmentIds[ row ][ col ]로 설정한다.</p>
 </li></li></ul>
-<p>The variable qindex is set as follows:</p>
+<p data-kr-u="7.17.5-p9">변수 qindex를 다음과 같이 설정한다:</p>
 <ul>
 <li data-md="">
-<p>If plane is equal to 0, qindex is set equal to LumaQIndex[ row ][ col ].</p>
+<p data-kr-u="7.17.5-p10">plane == 0이면, qindex = LumaQIndex[ row ][ col ]로 설정한다.</p>
 <li data-md="">
-<p>Otherwise (plane is greater than 0), qindex is set equal to ChromaQIndex[ row ][ col ].</p>
+<p data-kr-u="7.17.5-p11">그렇지 않으면(plane &gt; 0), qindex = ChromaQIndex[ row ][ col ]로 설정한다.</p>
 </li></li></ul>
-<p>The adaptive filter strength selection process specified in <a href="#adaptive_filter_strength_selection_process">§ 7.17.6 Adaptive filter strength selection process</a> is invoked with qindex, segment, plane, and pass as inputs, and the output is assigned to lvl.</p>
-<p>The output variables are derived as follows:</p>
+<p data-kr-u="7.17.5-p12"><a href="#adaptive_filter_strength_selection_process">§ 7.17.6 Adaptive filter strength selection process</a>에 규정된 적응 필터 세기 선택 프로세스를 qindex, segment, plane, pass를 입력으로 하여 호출하고, 그 출력을 lvl에 할당한다.</p>
+<p data-kr-u="7.17.5-p13">출력 변수를 다음과 같이 유도한다:</p>
 <pre class="language-c highlight"><c- n="">qThr</c-> <c- o="">=</c-> <c- n="">Round2</c-><c- p="">(</c-> <c- n="">get_q</c-><c- p="">(</c-> <c- n="">lvl</c-> <c- p="">,</c-> <c- mi="">0</c-> <c- p="">),</c-> <c- n="">QUANT_TABLE_BITS</c-> <c- p="">)</c-> <c- o="">&gt;&gt;</c-> <c- mi="">6</c->
 <c- n="">qInd</c-> <c- o="">=</c-> <c- n="">Clip3</c-><c- p="">(</c-> <c- mi="">0</c-><c- p="">,</c-> <c- n="">MAX_SIDE_TABLE</c-> <c- o="">-</c-> <c- mi="">1</c-><c- p="">,</c-> <c- n="">lvl</c-> <c- o="">-</c-> <c- mi="">24</c-> <c- o="">*</c-> <c- p="">(</c-><c- n="">BitDepth</c-> <c- o="">-</c-> <c- mi="">8</c-><c- p="">)</c-> <c- p="">)</c->
 <c- n="">side</c-> <c- o="">=</c-> <c- n="">Max</c-><c- p="">(</c-> <c- n="">Side_Thresholds</c-><c- p="">[</c-> <c- n="">qInd</c-> <c- p="">]</c-> <c- o="">+</c-> <c- p="">(</c-><c- mi="">1</c-> <c- o="">&lt;&lt;</c-> <c- p="">(</c-><c- mi="">12</c-> <c- o="">-</c-> <c- n="">BitDepth</c-><c- p="">)),</c-> <c- mi="">0</c-> <c- p="">)</c-> <c- o="">&gt;&gt;</c->
        <c- p="">(</c-> <c- mi="">13</c-> <c- o="">-</c-> <c- n="">BitDepth</c-> <c- p="">)</c->
 </pre>
 <h4 class="heading settled" data-level="7.17.6" id="adaptive_filter_strength_selection_process"><span class="secno">7.17.6. </span><span class="content">Adaptive filter strength selection process</span><a class="self-link" href="#adaptive_filter_strength_selection_process"></a></h4>
-<p>The inputs to this process are:</p>
+<p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p>the variable qindex specifying a value derived from the quantizer used for the block,</p>
+<p data-kr-u="7.17.6-p2">블록에 쓰인 양자화기로부터 유도한 값을 지정하는 변수 qindex,</p>
 <li data-md="">
-<p>the variable segment specifying the current segment id,</p>
+<p data-kr-u="7.17.6-p3">현재 세그먼트 id를 지정하는 변수 segment,</p>
 <li data-md="">
-<p>the variable plane specifying whether the process is filtering Y, U or V samples,</p>
+<p data-kr-u="7.17.5-p3">이 프로세스가 Y, U, V 샘플 중 어느 것을 필터링하는지를 지정하는 변수 plane,</p>
 <li data-md="">
-<p>the variable pass specifying the direction of the edge being filtered. pass equal to 0 means the process is filtering vertical block boundaries, and pass equal to 1 means the process is filtering horizontal block boundaries.</p>
+<p data-kr-u="7.17.5-p4">필터링하는 경계의 방향을 지정하는 변수 pass. pass == 0은 이 프로세스가 수직 블록 경계를 필터링함을 뜻하고, pass == 1은 이 프로세스가 수평 블록 경계를 필터링함을 뜻한다.</p>
 </li></li></li></li></ul>
-<p>The output of this process is the variable lvlSeg containing the filter strength level.</p>
-<p>The variable i is set equal to ( plane == 0 ) ? pass : ( plane + 1 ).</p>
-<p>The variable CurrentQIndex is set equal to qindex (CurrentQIndex is used by the get_qindex function).</p>
-<p>The variable lvlSeg is set as follows:</p>
+<p data-kr-u="7.17.6-p6">이 프로세스의 출력은 필터 세기 수준을 담은 변수 lvlSeg이다.</p>
+<p data-kr-u="7.17.6-p7">변수 i = ( plane == 0 ) ? pass : ( plane + 1 )로 설정한다.</p>
+<p data-kr-u="7.17.6-p8">변수 CurrentQIndex = qindex로 설정한다(CurrentQIndex는 get_qindex 함수가 사용한다).</p>
+<p data-kr-u="7.17.6-p9">변수 lvlSeg를 다음과 같이 설정한다:</p>
 <pre class="language-c highlight"><c- n="">qindex2</c-> <c- o="">=</c-> <c- n="">get_qindex</c-><c- p="">(</c-> <c- mi="">0</c-><c- p="">,</c-> <c- n="">segment</c-> <c- p="">)</c->
 <c- k="">if</c-> <c- p="">(</c-><c- n="">plane</c-> <c- o="">==</c-> <c- mi="">1</c-><c- p="">)</c-> <c- p="">{</c->
     <c- n="">delta</c-> <c- o="">=</c-> <c- n="">DeltaQUAc</c-> <c- o="">+</c-> <c- n="">BaseUVAcDeltaQ</c->
@@ -47736,7 +47712,7 @@ and the variables plane, qThr, dx, dy, Min(width,maxWidthNeg), Min(width,maxWidt
 <c- n="">qc</c-> <c- o="">=</c-> <c- n="">q_clamped</c-><c- p="">(</c-><c- n="">qindex2</c-><c- p="">,</c-> <c- n="">delta</c-><c- p="">)</c->
 <c- n="">lvlSeg</c-> <c- o="">=</c-> <c- n="">qc</c-> <c- o="">+</c-> <c- n="">DF_DELTA_SCALE</c-> <c- o="">*</c-> <c- n="">DfDeltaQ</c-><c- p="">[</c-> <c- n="">i</c-> <c- p="">]</c->
 </pre>
-<p>Where the function q_clamped is defined as:</p>
+<p data-kr-u="7.17.6-p10">여기서 함수 q_clamped는 다음과 같이 정의된다:</p>
 <pre class="language-c highlight"><c- n="">q_clamped</c-><c- p="">(</c->  <c- n="">qindex</c-><c- p="">,</c-> <c- n="">delta</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- k="">if</c-> <c- p="">(</c-> <c- n="">qindex</c-> <c- o="">==</c-> <c- mi="">0</c-> <c- o="">&amp;&amp;</c-> <c- n="">delta</c-> <c- o="">&lt;=</c-> <c- mi="">0</c-> <c- p="">)</c-> <c- p="">{</c->
         <c- k="">return</c-> <c- mi="">0</c->
@@ -47746,28 +47722,28 @@ and the variables plane, qThr, dx, dy, Min(width,maxWidthNeg), Min(width,maxWidt
 </pre>
 <h4 class="heading settled" data-level="7.17.7" id="sample_filtering_process"><span class="secno">7.17.7. </span><span class="content">Sample filtering process</span><a class="self-link" href="#sample_filtering_process"></a></h4>
 <h5 class="heading settled" data-level="7.17.7.1" id="sample_filtering_process_general"><span class="secno">7.17.7.1. </span><span class="content">General</span><a class="self-link" href="#sample_filtering_process_general"></a></h5>
-<p>The inputs to this process are:</p>
+<p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p>variables x and y specifying the location within CurrFrame[ plane ],</p>
+<p data-kr-u="7.17.7.1-p2">CurrFrame[ plane ] 안의 위치를 지정하는 변수 x와 y,</p>
 <li data-md="">
-<p>a variable plane specifying whether the block is the Y, U or V plane,</p>
+<p data-kr-u="7.17.7.1-p3">블록이 Y, U, V 평면 중 어느 것인지를 지정하는 변수 plane,</p>
 <li data-md="">
-<p>a variable qThr specifying a threshold used during the filtering operation,</p>
+<p data-kr-u="7.17.7.1-p4">필터링 연산 중에 쓰이는 임계값을 지정하는 변수 qThr,</p>
 <li data-md="">
-<p>variables dx and dy specifying the direction perpendicular to the edge being filtered,</p>
+<p data-kr-u="7.17.7.1-p5">필터링하는 경계에 수직인 방향을 지정하는 변수 dx와 dy,</p>
 <li data-md="">
-<p>a variable maxWidthNeg specifying the maximum number of samples allowed to be modified for negative offsets,</p>
+<p data-kr-u="7.17.7.1-p6">음의 오프셋 쪽에서 수정이 허용되는 샘플의 최대 수를 지정하는 변수 maxWidthNeg,</p>
 <li data-md="">
-<p>a variable maxWidthPos specifying the maximum number of samples allowed to be modified for positive offsets,</p>
+<p data-kr-u="7.17.7.1-p7">양의 오프셋 쪽에서 수정이 허용되는 샘플의 최대 수를 지정하는 변수 maxWidthPos,</p>
 <li data-md="">
-<p>a variable prevLossless specifying if the previous samples are in a lossless segment,</p>
+<p data-kr-u="7.17.7.1-p8">이전 샘플이 무손실 세그먼트에 있는지를 지정하는 변수 prevLossless,</p>
 <li data-md="">
-<p>a variable currLossless specifying if the current samples are in a lossless segment.</p>
+<p data-kr-u="7.17.7.1-p9">현재 샘플이 무손실 세그먼트에 있는지를 지정하는 변수 currLossless.</p>
 </li></li></li></li></li></li></li></li></ul>
-<p>The outputs of this process are modified values in the array CurrFrame.</p>
-<p>The width is set equal to Max(maxWidthNeg, maxWidthPos).</p>
-<p>The samples are filtered as follows:</p>
+<p data-kr-u="7.17.2-p5">이 프로세스의 출력은 배열 CurrFrame의 수정된 값이다.</p>
+<p data-kr-u="7.17.7.1-p11">폭(width) = Max(maxWidthNeg, maxWidthPos)로 설정한다.</p>
+<p data-kr-u="7.13.2.8-p25">샘플을 다음과 같이 필터링한다:</p>
 <pre class="language-c highlight"><c- n="">q0</c-> <c- o="">=</c-> <c- n="">CurrFrame</c-><c- p="">[</c-> <c- n="">plane</c-> <c- p="">][</c-> <c- n="">y</c-> <c- p="">][</c-> <c- n="">x</c-> <c- p="">]</c->
 <c- n="">q1</c-> <c- o="">=</c-> <c- n="">CurrFrame</c-><c- p="">[</c-> <c- n="">plane</c-> <c- p="">][</c-> <c- n="">y</c-> <c- o="">+</c-> <c- n="">dy</c->     <c- p="">][</c-> <c- n="">x</c-> <c- o="">+</c-> <c- n="">dx</c->     <c- p="">]</c->
 <c- n="">p0</c-> <c- o="">=</c-> <c- n="">CurrFrame</c-><c- p="">[</c-> <c- n="">plane</c-> <c- p="">][</c-> <c- n="">y</c-> <c- o="">-</c-> <c- n="">dy</c->     <c- p="">][</c-> <c- n="">x</c-> <c- o="">-</c-> <c- n="">dx</c->     <c- p="">]</c->
@@ -47797,28 +47773,28 @@ and the variables plane, qThr, dx, dy, Min(width,maxWidthNeg), Min(width,maxWidt
 <c- p="">}</c->
 </pre>
 <h5 class="heading settled" data-level="7.17.7.2" id="filter_choice_process"><span class="secno">7.17.7.2. </span><span class="content">Filter choice process</span><a class="self-link" href="#filter_choice_process"></a></h5>
-<p>The inputs to this process are:</p>
+<p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p>variables x and y specifying the location within CurrFrame[ plane ],</p>
+<p data-kr-u="7.17.7.1-p2">CurrFrame[ plane ] 안의 위치를 지정하는 변수 x와 y,</p>
 <li data-md="">
-<p>a variable plane specifying whether the block is the Y, U or V plane,</p>
+<p data-kr-u="7.17.7.1-p3">블록이 Y, U, V 평면 중 어느 것인지를 지정하는 변수 plane,</p>
 <li data-md="">
-<p>variables qThr and sideThr that specify thresholds used during the filtering operation,</p>
+<p data-kr-u="7.17.7.2-p4">필터링 연산 중에 쓰이는 임계값을 지정하는 변수 qThr와 sideThr,</p>
 <li data-md="">
-<p>variables dx and dy specifying the direction perpendicular to the edge being filtered,</p>
+<p data-kr-u="7.17.7.1-p5">필터링하는 경계에 수직인 방향을 지정하는 변수 dx와 dy,</p>
 <li data-md="">
-<p>a variable maxWidthNeg specifying the maximum number of samples allowed to be modified for negative offsets,</p>
+<p data-kr-u="7.17.7.1-p6">음의 오프셋 쪽에서 수정이 허용되는 샘플의 최대 수를 지정하는 변수 maxWidthNeg,</p>
 <li data-md="">
-<p>a variable maxWidthPos specifying the maximum number of samples allowed to be modified for positive offsets,</p>
+<p data-kr-u="7.17.7.1-p7">양의 오프셋 쪽에서 수정이 허용되는 샘플의 최대 수를 지정하는 변수 maxWidthPos,</p>
 <li data-md="">
-<p>a variable count specifying the length of the edge.</p>
+<p data-kr-u="7.17.7.2-p8">경계의 길이를 지정하는 변수 count.</p>
 </li></li></li></li></li></li></li></ul>
-<p>The output from this process is the chosen filter width.</p>
-<p>If qThr is equal to 0 or sideThr is equal to 0, the process terminates immediately with 0 as output.</p>
-<p>The variable maxSamplesPos is set equal to Clip3(3, 8, maxWidthPos + 1).</p>
-<p>The variable maxSamplesNeg is set equal to Clip3(3, 8, maxWidthNeg + 1).</p>
-<p>Arrays s and t containing samples for indices from -maxSamplesNeg to maxSamplesPos - 1 are prepared as follows:</p>
+<p data-kr-u="7.17.7.2-p9">이 프로세스의 출력은 선택된 필터 폭이다.</p>
+<p data-kr-u="7.17.7.2-p10">qThr == 0이거나 sideThr == 0이면, 이 프로세스는 0을 출력으로 하여 즉시 종료한다.</p>
+<p data-kr-u="7.17.7.2-p11">변수 maxSamplesPos = Clip3(3, 8, maxWidthPos + 1)로 설정한다.</p>
+<p data-kr-u="7.17.7.2-p12">변수 maxSamplesNeg = Clip3(3, 8, maxWidthNeg + 1)로 설정한다.</p>
+<p data-kr-u="7.17.7.2-p13">인덱스 -maxSamplesNeg부터 maxSamplesPos - 1까지의 샘플을 담는 배열 s와 t를 다음과 같이 준비한다:</p>
 <pre class="language-c highlight"><c- n="">x2</c-> <c- o="">=</c-> <c- n="">x</c-> <c- o="">+</c-> <c- p="">(</c-><c- n="">count</c-> <c- o="">-</c-> <c- mi="">1</c-><c- p="">)</c-> <c- o="">*</c-> <c- n="">dy</c->
 <c- n="">y2</c-> <c- o="">=</c-> <c- n="">y</c-> <c- o="">+</c-> <c- p="">(</c-><c- n="">count</c-> <c- o="">-</c-> <c- mi="">1</c-><c- p="">)</c-> <c- o="">*</c-> <c- n="">dx</c->
 <c- k="">for</c-> <c- p="">(</c-><c- n="">dist</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">dist</c-> <c- o="">&lt;</c-> <c- n="">maxSamplesPos</c-><c- p="">;</c-> <c- n="">dist</c-><c- o="">++</c-><c- p="">)</c-> <c- p="">{</c->
@@ -47834,7 +47810,7 @@ and the variables plane, qThr, dx, dy, Min(width,maxWidthNeg), Min(width,maxWidt
                           <c- p="">[</c-> <c- n="">x2</c-> <c- o="">-</c-> <c- p="">(</c-><c- n="">dist</c-> <c- o="">+</c-> <c- mi="">1</c-><c- p="">)</c-> <c- o="">*</c-> <c- n="">dx</c-> <c- p="">]</c->
 <c- p="">}</c->
 </pre>
-<p>An array secondDeriv containing the estimated second derivative of the samples for indices from -2 to 1 is prepared as follows:</p>
+<p data-kr-u="7.17.7.2-p14">인덱스 -2부터 1까지에 대해 샘플의 2차 도함수 추정값을 담는 배열 secondDeriv를 다음과 같이 준비한다:</p>
 <pre class="language-c highlight"><c- k="">for</c-> <c- p="">(</c-><c- n="">dist</c-> <c- o="">=</c-> <c- mi="">-2</c-><c- p="">;</c-> <c- n="">dist</c-> <c- o="">&lt;</c-> <c- mi="">2</c-><c- p="">;</c-> <c- n="">dist</c-><c- o="">++</c-><c- p="">)</c-> <c- p="">{</c->
     <c- n="">p0</c-> <c- o="">=</c-> <c- n="">s</c-><c- p="">[</c-><c- n="">dist</c-> <c- o="">-</c-> <c- mi="">1</c-><c- p="">]</c->
     <c- n="">q0</c-> <c- o="">=</c-> <c- n="">s</c-><c- p="">[</c-><c- n="">dist</c-><c- p="">]</c->
@@ -47847,7 +47823,7 @@ and the variables plane, qThr, dx, dy, Min(width,maxWidthNeg), Min(width,maxWidt
     <c- n="">secondDeriv</c-><c- p="">[</c-><c- n="">dist</c-><c- p="">]</c-> <c- o="">=</c-> <c- p="">(</c-><c- n="">derivS</c-> <c- o="">+</c-> <c- n="">derivT</c-> <c- o="">+</c-> <c- mi="">1</c-><c- p="">)</c-> <c- o="">&gt;&gt;</c-> <c- mi="">1</c->
 <c- p="">}</c->
 </pre>
-<p>The width to return is calculated as follows:</p>
+<p data-kr-u="7.17.7.2-p15">반환할 폭을 다음과 같이 계산한다:</p>
 <pre class="language-c highlight"><c- k="">if</c-> <c- p="">(</c-><c- n="">secondDeriv</c-><c- p="">[</c-><c- mi="">-2</c-><c- p="">]</c-> <c- o="">&gt;</c-> <c- n="">sideThr</c-> <c- o="">||</c-> <c- n="">secondDeriv</c-><c- p="">[</c-><c- mi="">1</c-><c- p="">]</c-> <c- o="">&gt;</c-> <c- n="">sideThr</c-><c- p="">)</c-> <c- k="">return</c-> <c- mi="">0</c->
 <c- k="">if</c-> <c- p="">(</c-><c- n="">maxWidthPos</c-> <c- o="">==</c-> <c- mi="">1</c-><c- p="">)</c-> <c- k="">return</c-> <c- mi="">1</c->
 
@@ -48319,16 +48295,12 @@ and the variables plane, qThr, dx, dy, Min(width,maxWidthNeg), Min(width,maxWidt
 <c- p="">}</c->
 </pre>
 <h3 class="heading settled" data-level="7.20" id="loop_restoration_process"><span class="secno">7.20. </span><span class="content">Loop restoration process</span><a class="self-link" href="#loop_restoration_process"></a></h3>
-<p>Input to this process are the arrays CurrFrame (of reconstructed samples) and CdefFrame (of deringed samples).</p>
-<p>Output from this process is the array LrFrame of loop restored samples.</p>
-<p class="note" role="note"><span class="marker">Note:</span> Although this process loops over 4x4 blocks,
-loop restoration is designed to work in stripes 64 luma samples high without needing additional line buffers.
-Samples within the current stripe are fetched from CdefFrame.
-Samples outside the current stripe are fetched from CurrFrame (these samples will be deblocked, but will not have CDEF and CCSO filtering applied).</p>
-<p>The array LrFrame is set equal to a copy of CdefFrame.  (The contents of LrFrame will later be overwritten for blocks that require restoration filtering.)</p>
-<p>If UsesLr is equal to 0 and gdf_frame_enable is equal to 0,
-then the process returns immediately after performing this copy.</p>
-<p>Otherwise, loop restoration is applied as follows:</p>
+<p data-kr-u="7.20-p1">이 프로세스의 입력은 배열 CurrFrame(복원 샘플)과 CdefFrame(디링잉된 샘플)이다.</p>
+<p data-kr-u="7.20-p2">이 프로세스의 출력은 루프 복원을 거친 샘플의 배열 LrFrame이다.</p>
+<p data-kr-u="7.20-p3" class="note" role="note"><span class="marker">참고:</span> 이 프로세스는 4x4 블록 단위로 반복하지만, 루프 복원은 추가 줄 버퍼 없이 높이 64 루마 샘플의 stripe 단위로 동작하도록 설계되어 있다. 현재 stripe 안의 샘플은 CdefFrame에서 가져온다. 현재 stripe 밖의 샘플은 CurrFrame에서 가져온다(이 샘플은 디블로킹은 되어 있지만 CDEF와 CCSO 필터링은 적용되지 않은 상태다).</p>
+<p data-kr-u="7.20-p4">배열 LrFrame = CdefFrame의 사본으로 설정한다. (복원 필터링이 필요한 블록에 대해서는 LrFrame의 내용이 나중에 덮어쓰인다.)</p>
+<p data-kr-u="7.20-p5">UsesLr == 0이고 gdf_frame_enable == 0이면, 이 프로세스는 이 복사를 수행한 뒤 즉시 종료한다.</p>
+<p data-kr-u="7.20-p6">그렇지 않으면, 루프 복원을 다음과 같이 적용한다:</p>
 <pre class="language-c highlight"><c- k="">for</c-> <c- p="">(</c-> <c- n="">plane</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">plane</c-> <c- o="">&lt;</c-> <c- n="">NumPlanes</c-><c- p="">;</c-> <c- n="">plane</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
   <c- k="">for</c-> <c- p="">(</c-> <c- n="">y</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">y</c-> <c- o="">&lt;</c-> <c- n="">MiRows</c-> <c- o="">*</c-> <c- n="">MI_SIZE</c-><c- p="">;</c-> <c- n="">y</c-> <c- o="">+=</c-> <c- n="">MI_SIZE</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- k="">for</c-> <c- p="">(</c-> <c- n="">x</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">x</c-> <c- o="">&lt;</c-> <c- n="">MiCols</c-> <c- o="">*</c-> <c- n="">MI_SIZE</c-><c- p="">;</c-> <c- n="">x</c-> <c- o="">+=</c-> <c- n="">MI_SIZE</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -48342,67 +48314,64 @@ then the process returns immediately after performing this copy.</p>
   <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p>When loop_restore_block is called, the loop restore block process in <a href="#loop_restore_block_process">§ 7.20.1 Loop restore block process</a> is invoked with plane, row, and col as inputs.</p>
+<p data-kr-u="7.20-p7">loop_restore_block이 호출되면, <a href="#loop_restore_block_process">§ 7.20.1 Loop restore block process</a>의 루프 복원 블록 프로세스를 plane, row, col을 입력으로 하여 호출한다.</p>
 <h4 class="heading settled" data-level="7.20.1" id="loop_restore_block_process"><span class="secno">7.20.1. </span><span class="content">Loop restore block process</span><a class="self-link" href="#loop_restore_block_process"></a></h4>
-<p>The inputs to this process are:</p>
+<p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p>a variable plane specifying whether the process is filtering Y, U, or V samples,</p>
+<p data-kr-u="7.15.4-p3">이 프로세스가 Y, U, V 샘플 중 어느 것을 필터링하는지를 지정하는 변수 plane,</p>
 <li data-md="">
-<p>variables row and col specifying the location of the block in units of 4x4 blocks in the upscaled luma plane.</p>
+<p data-kr-u="7.20.1-p3">업스케일된 루마 평면에서 블록의 위치를 4x4 블록 단위로 지정하는 변수 row와 col.</p>
 </li></li></ul>
-<p>The output of this process are samples in LrFrame[ plane ].</p>
-<p>The variable unitSize (specifying the size of restoration units in units of samples in the current plane) is set as follows:</p>
+<p data-kr-u="7.20.1-p4">이 프로세스의 출력은 LrFrame[ plane ]의 샘플이다.</p>
+<p data-kr-u="7.20.1-p5">변수 unitSize(복원 단위의 크기를 현재 평면의 샘플 단위로 지정함)를 다음과 같이 설정한다:</p>
 <ul>
 <li data-md="">
-<p>If FrameRestorationType[ plane ] is equal to RESTORE_NONE, unitSize is set equal to RESTORATION_TILESIZE_MAX.</p>
+<p data-kr-u="7.20.1-p6">FrameRestorationType[ plane ] == RESTORE_NONE이면, unitSize = RESTORATION_TILESIZE_MAX로 설정한다.</p>
 <li data-md="">
-<p>Otherwise (FrameRestorationType[ plane ] is not equal to RESTORE_NONE), unitSize is set equal to LoopRestorationSize[ plane ].</p>
+<p data-kr-u="7.20.1-p7">그렇지 않으면(FrameRestorationType[ plane ] != RESTORE_NONE), unitSize = LoopRestorationSize[ plane ]으로 설정한다.</p>
 </li></li></ul>
-<p>The variables subX and subY are set equal to the subsampling for the current plane as follows:</p>
+<p data-kr-u="7.13.3.17-p13">변수 subX와 subY를 다음과 같이 현재 평면의 서브샘플링 값으로 설정한다:</p>
 <ul>
 <li data-md="">
-<p>If plane is equal to 0, subX is set equal to 0 and subY is set equal to 0.</p>
+<p data-kr-u="7.13.3.17-p14">plane == 0이면, subX = 0, subY = 0으로 설정한다.</p>
 <li data-md="">
-<p>Otherwise, subX is set equal to SubsamplingX and subY is set equal to SubsamplingY.</p>
+<p data-kr-u="7.13.3.17-p15">그렇지 않으면, subX = SubsamplingX, subY = SubsamplingY로 설정한다.</p>
 </li></li></ul>
-<p>If plane is equal to 0 and LosslessArray[SegmentIds[ row ][ col ]] is equal to 1, this process terminates immediately.</p>
-<p>If plane is greater than 0 and LosslessArray[ChromaSegmentIds[ row ][ col ]] is equal to 1, this process terminates immediately.</p>
-<p>The variable x is set equal to <code>col * MI_SIZE &gt;&gt; subX</code>.</p>
-<p>The variable y is set equal to <code>row * MI_SIZE &gt;&gt; subY</code>.</p>
-<p>(Variables x and y represent the position of the block in samples relative to the top-left corner of the current plane.)</p>
-<p>The variable MiColStart is set equal to MiColStartGrid[ row ][ col ].</p>
-<p>The variable MiColEnd is set equal to MiColEndGrid[ row ][ col ].</p>
-<p>The variable MiRowStart is set equal to MiRowStartGrid[ row ][ col ].</p>
-<p>The variable MiRowEnd is set equal to MiRowEndGrid[ row ][ col ].</p>
-<p>The variable lrRowOffset is set equal to <code>(MiRowStart * MI_SIZE &gt;&gt; subY) / unitSize</code>.</p>
-<p>The variable lrColOffset is set equal to <code>(MiColStart * MI_SIZE &gt;&gt; subX) / unitSize</code>.</p>
-<p>The variable sbShift is set equal to Mi_Width_Log2[ SbSize ].</p>
-<p>The variable stripeRow (specifying the row of the start of the stripe in units of 4x4 blocks) is set equal to <code>Min( MiRowEnd - 1, ((row + 2) &gt;&gt; 4) &lt;&lt; 4 )</code>.</p>
-<p>If use_bru is equal to 1 and <code>BruModes[ (stripeRow &gt;&gt; sbShift) &lt;&lt; sbShift ][ (col &gt;&gt; sbShift) &lt;&lt; sbShift ]</code> is not equal to BRU_ACTIVE,
-this process terminates immediately.</p>
-<p>The variable col is set equal to col - MiColStart.</p>
-<p>The variable row is set equal to row - MiRowStart.</p>
-<p>The variable miCols is set equal to MiColEnd - MiColStart.</p>
-<p>The variable miRows is set equal to MiRowEnd - MiRowStart.</p>
-<p>The variable lumaY is set equal to row * MI_SIZE.</p>
-<p>The variable stripeNum (specifying the zero-based index of the current stripe) is set equal to (lumaY + 8) / 64.</p>
-<p class="note" role="note"><span class="marker">Note:</span> The stripes are offset upwards by 8 luma samples to make pipelined implementations more efficient.
-When a row of superblocks has been received, enough rows of deblocked output can be produced to allow loop restoration of the corresponding stripes.</p>
-<p>The variable unitRows (specifying the number of restoration units down the frame) is set equal to <code>count_units_in_frame( unitSize, miRows * MI_SIZE &gt;&gt; subY )</code>.</p>
-<p>The variable unitCols (specifying the number of restoration units across the frame) is set equal to <code>count_units_in_frame( unitSize, miCols * MI_SIZE &gt;&gt; subX )</code>.</p>
-<p class="note" role="note"><span class="marker">Note:</span> The number of restoration units in a frame can be different for chroma and luma.</p>
-<p>The variable unitRow (specifying the vertical index of the current loop restoration unit) is set equal to <code>lrRowOffset + Min( unitRows - 1, ( ( row * MI_SIZE + 8) &gt;&gt; subY ) / unitSize )</code>.</p>
-<p>The variable unitCol (specifying the horizontal index of the current loop restoration unit) is set equal to <code>lrColOffset + Min( unitCols - 1, ( col * MI_SIZE &gt;&gt; subX ) / unitSize )</code>.</p>
-<p>The horizontal extent of the space allowed for filtering is specified as follows:</p>
-<p>The variable w is set equal to <code>MI_SIZE &gt;&gt; subX</code>.</p>
-<p>The variable h is set equal to <code>MI_SIZE &gt;&gt; subY</code>.</p>
-<p>(Variables w and h represent the size of the block in samples.)</p>
-<p class="note" role="note"><span class="marker">Note:</span> Although the filter is described as operating on small blocks, the output will be the same
-if larger blocks are used - provided all contained samples belong to the same loop restoration unit.</p>
-<p>The variable unclippedStripeStartY is set equal to MiRowStart * MI_SIZE + stripeNum * 64 - 8.</p>
-<p>The variable unclippedStripeEndY is set equal to unclippedStripeStartY + 64.</p>
-<p>The variables representing which luma pixels are allowed to be accessed are set as follows:</p>
+<p data-kr-u="7.20.1-p11">plane == 0이고 LosslessArray[SegmentIds[ row ][ col ]] == 1이면, 이 프로세스는 즉시 종료한다.</p>
+<p data-kr-u="7.20.1-p12">plane &gt; 0이고 LosslessArray[ChromaSegmentIds[ row ][ col ]] == 1이면, 이 프로세스는 즉시 종료한다.</p>
+<p data-kr-u="7.20.1-p13">변수 x = <code>col * MI_SIZE &gt;&gt; subX</code>로 설정한다.</p>
+<p data-kr-u="7.20.1-p14">변수 y = <code>row * MI_SIZE &gt;&gt; subY</code>로 설정한다.</p>
+<p data-kr-u="7.20.1-p15">(변수 x와 y는 현재 평면의 좌상단 모서리를 기준으로 한 블록의 위치를 샘플 단위로 나타낸다.)</p>
+<p data-kr-u="7.20.1-p16">변수 MiColStart = MiColStartGrid[ row ][ col ]로 설정한다.</p>
+<p data-kr-u="7.20.1-p17">변수 MiColEnd = MiColEndGrid[ row ][ col ]로 설정한다.</p>
+<p data-kr-u="7.20.1-p18">변수 MiRowStart = MiRowStartGrid[ row ][ col ]로 설정한다.</p>
+<p data-kr-u="7.20.1-p19">변수 MiRowEnd = MiRowEndGrid[ row ][ col ]로 설정한다.</p>
+<p data-kr-u="7.20.1-p20">변수 lrRowOffset = <code>(MiRowStart * MI_SIZE &gt;&gt; subY) / unitSize</code>로 설정한다.</p>
+<p data-kr-u="7.20.1-p21">변수 lrColOffset = <code>(MiColStart * MI_SIZE &gt;&gt; subX) / unitSize</code>로 설정한다.</p>
+<p data-kr-u="7.20.1-p22">변수 sbShift = Mi_Width_Log2[ SbSize ]로 설정한다.</p>
+<p data-kr-u="7.20.1-p23">변수 stripeRow(stripe가 시작하는 행을 4x4 블록 단위로 지정함) = <code>Min( MiRowEnd - 1, ((row + 2) &gt;&gt; 4) &lt;&lt; 4 )</code>로 설정한다.</p>
+<p data-kr-u="7.20.1-p24">use_bru == 1이고 <code>BruModes[ (stripeRow &gt;&gt; sbShift) &lt;&lt; sbShift ][ (col &gt;&gt; sbShift) &lt;&lt; sbShift ]</code> != BRU_ACTIVE이면, 이 프로세스는 즉시 종료한다.</p>
+<p data-kr-u="7.20.1-p25">변수 col = col - MiColStart로 설정한다.</p>
+<p data-kr-u="7.20.1-p26">변수 row = row - MiRowStart로 설정한다.</p>
+<p data-kr-u="7.20.1-p27">변수 miCols = MiColEnd - MiColStart로 설정한다.</p>
+<p data-kr-u="7.20.1-p28">변수 miRows = MiRowEnd - MiRowStart로 설정한다.</p>
+<p data-kr-u="7.20.1-p29">변수 lumaY = row * MI_SIZE로 설정한다.</p>
+<p data-kr-u="7.20.1-p30">변수 stripeNum(현재 stripe의, 0부터 시작하는 인덱스를 지정함) = (lumaY + 8) / 64로 설정한다.</p>
+<p data-kr-u="7.20.1-p31" class="note" role="note"><span class="marker">참고:</span> stripe는 파이프라인 구현을 더 효율적으로 만들기 위해 8 루마 샘플만큼 위로 옮겨져 있다. superblock 한 행을 받으면, 대응하는 stripe의 루프 복원을 할 수 있을 만큼의 디블로킹된 출력 행을 만들 수 있다.</p>
+<p data-kr-u="7.20.1-p32">변수 unitRows(프레임 세로 방향의 복원 단위 수를 지정함) = <code>count_units_in_frame( unitSize, miRows * MI_SIZE &gt;&gt; subY )</code>로 설정한다.</p>
+<p data-kr-u="7.20.1-p33">변수 unitCols(프레임 가로 방향의 복원 단위 수를 지정함) = <code>count_units_in_frame( unitSize, miCols * MI_SIZE &gt;&gt; subX )</code>로 설정한다.</p>
+<p data-kr-u="7.20.1-p34" class="note" role="note"><span class="marker">참고:</span> 한 프레임의 복원 단위 수는 크로마와 루마에서 다를 수 있다.</p>
+<p data-kr-u="7.20.1-p35">변수 unitRow(현재 루프 복원 단위의 세로 인덱스를 지정함) = <code>lrRowOffset + Min( unitRows - 1, ( ( row * MI_SIZE + 8) &gt;&gt; subY ) / unitSize )</code>로 설정한다.</p>
+<p data-kr-u="7.20.1-p36">변수 unitCol(현재 루프 복원 단위의 가로 인덱스를 지정함) = <code>lrColOffset + Min( unitCols - 1, ( col * MI_SIZE &gt;&gt; subX ) / unitSize )</code>로 설정한다.</p>
+<p data-kr-u="7.20.1-p37">필터링에 허용되는 공간의 가로 범위는 다음과 같이 규정된다:</p>
+<p data-kr-u="7.20.1-p38">변수 w = <code>MI_SIZE &gt;&gt; subX</code>로 설정한다.</p>
+<p data-kr-u="7.20.1-p39">변수 h = <code>MI_SIZE &gt;&gt; subY</code>로 설정한다.</p>
+<p data-kr-u="7.20.1-p40">(변수 w와 h는 블록의 크기를 샘플 단위로 나타낸다.)</p>
+<p data-kr-u="7.20.1-p41" class="note" role="note"><span class="marker">참고:</span> 필터는 작은 블록에서 동작하는 것으로 기술되어 있지만, 더 큰 블록을 쓰더라도 그 안의 모든 샘플이 같은 루프 복원 단위에 속하기만 하면 출력은 같다.</p>
+<p data-kr-u="7.20.1-p42">변수 unclippedStripeStartY = MiRowStart * MI_SIZE + stripeNum * 64 - 8로 설정한다.</p>
+<p data-kr-u="7.20.1-p43">변수 unclippedStripeEndY = unclippedStripeStartY + 64로 설정한다.</p>
+<p data-kr-u="7.20.1-p44">어느 루마 픽셀에 접근할 수 있는지를 나타내는 변수를 다음과 같이 설정한다:</p>
 <pre class="language-c highlight"><c- k="">if</c-> <c- p="">(</c-> <c- n="">disable_loopfilters_across_tiles</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- n="">LumaStartX</c-> <c- o="">=</c-> <c- n="">MiColStart</c-> <c- o="">*</c-> <c- n="">MI_SIZE</c->
     <c- n="">LumaEndX</c-> <c- o="">=</c-> <c- n="">MiColEnd</c-> <c- o="">*</c-> <c- n="">MI_SIZE</c-> <c- o="">-</c-> <c- mi="">1</c->
@@ -48417,29 +48386,29 @@ if larger blocks are used - provided all contained samples belong to the same lo
 <c- n="">LumaStripeStartY</c-> <c- o="">=</c-> <c- n="">Max</c-><c- p="">(</c-> <c- n="">LumaStartY</c-><c- p="">,</c-> <c- n="">unclippedStripeStartY</c-><c- p="">)</c->
 <c- n="">LumaStripeEndY</c-> <c- o="">=</c-> <c- n="">Min</c-><c- p="">(</c-> <c- n="">LumaEndY</c-><c- p="">,</c-> <c- n="">unclippedStripeEndY</c-> <c- o="">-</c-> <c- mi="">1</c-><c- p="">)</c->
 </pre>
-<p>The variable rType (specifying the loop restoration type) is set as follows:</p>
+<p data-kr-u="7.20.1-p45">변수 rType(루프 복원 유형을 지정함)을 다음과 같이 설정한다:</p>
 <ul>
 <li data-md="">
-<p>If FrameRestorationType[ plane ] is equal to RESTORE_NONE, rType is set equal to RESTORE_NONE.</p>
+<p data-kr-u="7.20.1-p46">FrameRestorationType[ plane ] == RESTORE_NONE이면, rType = RESTORE_NONE으로 설정한다.</p>
 <li data-md="">
-<p>Otherwise (FrameRestorationType[ plane ] is not equal to RESTORE_NONE), rType is set equal to LrType[ plane ][ unitRow ][ unitCol ].</p>
+<p data-kr-u="7.20.1-p47">그렇지 않으면(FrameRestorationType[ plane ] != RESTORE_NONE), rType = LrType[ plane ][ unitRow ][ unitCol ]로 설정한다.</p>
 </li></li></ul>
-<p>The filter to be used depends on rType as follows:</p>
+<p data-kr-u="7.20.1-p48">사용할 필터는 다음과 같이 rType에 따라 정해진다:</p>
 <ul>
 <li data-md="">
-<p>If rType is equal to RESTORE_WIENER_NONSEP, the following ordered steps apply:</p>
+<p data-kr-u="7.20.1-p49">rType == RESTORE_WIENER_NONSEP이면, 다음 순서의 단계가 적용된다:</p>
 <ol>
 <li data-md="">
-<p>If frame_filters_on[ plane ] is equal to 1 and plane is equal to 0 and NumFilterClasses is greater than 1, the pixel-classified Wiener filter process specified in <a href="#pc_wiener_filter_process">§ 7.20.4 Pixel classified Wiener filter process</a> is invoked with x, y, w, h, 1 as inputs.</p>
+<p data-kr-u="7.20.1-p50">frame_filters_on[ plane ] == 1이고 plane == 0이고 NumFilterClasses &gt; 1이면, <a href="#pc_wiener_filter_process">§ 7.20.4 Pixel classified Wiener filter process</a>에 규정된 픽셀 분류 Wiener 필터 프로세스를 x, y, w, h, 1을 입력으로 하여 호출한다.</p>
 <li data-md="">
-<p>The non-separable Wiener filter process specified in <a href="#ns_wiener_filter_process">§ 7.20.3 Non-separable Wiener filter process</a> is invoked with plane, unitRow, unitCol, x, y, w, and h as inputs.</p>
+<p data-kr-u="7.20.1-p51"><a href="#ns_wiener_filter_process">§ 7.20.3 Non-separable Wiener filter process</a>에 규정된 비분리 Wiener 필터 프로세스를 plane, unitRow, unitCol, x, y, w, h를 입력으로 하여 호출한다.</p>
 </li></li></ol>
 <li data-md="">
-<p>Otherwise, if rType is equal to RESTORE_PC_WIENER, the pixel-classified Wiener filter process specified in <a href="#pc_wiener_filter_process">§ 7.20.4 Pixel classified Wiener filter process</a> is invoked with x, y, w, h, 0 as inputs.</p>
+<p data-kr-u="7.20.1-p52">그렇지 않고 rType == RESTORE_PC_WIENER이면, <a href="#pc_wiener_filter_process">§ 7.20.4 Pixel classified Wiener filter process</a>에 규정된 픽셀 분류 Wiener 필터 프로세스를 x, y, w, h, 0을 입력으로 하여 호출한다.</p>
 <li data-md="">
-<p>Otherwise (rType is equal to RESTORE_NONE), no filtering is applied.</p>
+<p data-kr-u="7.20.1-p53">그렇지 않으면(rType == RESTORE_NONE), 필터링을 적용하지 않는다.</p>
 </li></li></li></ul>
-<p>The guided detail filter is conditionally applied on this block as follows:</p>
+<p data-kr-u="7.20.1-p54">다음과 같이 조건에 따라 이 블록에 guided detail filter를 적용한다:</p>
 <pre class="language-c highlight"><c- k="">if</c-> <c- p="">(</c-> <c- n="">plane</c-> <c- o="">==</c-> <c- mi="">0</c-> <c- o="">&amp;&amp;</c-> <c- n="">gdf_frame_enable</c-> <c- o="">&amp;&amp;</c->
      <c- p="">(</c-> <c- n="">gdf_per_block</c-> <c- o="">==</c-> <c- mi="">0</c-> <c- o="">||</c-> 
        <c- n="">GdfBlks</c-><c- p="">[</c-><c- n="">stripeRow</c-> <c- o="">*</c-> <c- n="">MI_SIZE</c-> <c- o="">/</c-> <c- n="">GdfBlkSize</c-><c- p="">][</c-><c- n="">x</c-> <c- o="">/</c-> <c- n="">GdfBlkSize</c-><c- p="">]</c-> <c- p="">)</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -48471,20 +48440,18 @@ if larger blocks are used - provided all contained samples belong to the same lo
     <c- n="">apply_gdf_filter</c-><c- p="">(</c-><c- n="">x</c-><c- p="">,</c-><c- n="">y</c-><c- p="">,</c-><c- n="">qpIdx</c-><c- p="">,</c-><c- n="">refDstIdx</c-><c- p="">,</c-><c- mi="">4</c-><c- p="">,</c-><c- mi="">4</c-><c- p="">,</c-><c- n="">unclippedStripeEndY</c-><c- p="">)</c->
 <c- p="">}</c->
 </pre>
-<p>The function call to apply_gdf_filter indicates that the apply GDF filter process
-specified in <a href="#apply_gdf_filter_process">§ 7.20.5 Apply GDF filter process</a> is invoked.</p>
+<p data-kr-u="7.20.1-p55">apply_gdf_filter 함수 호출은 <a href="#apply_gdf_filter_process">§ 7.20.5 Apply GDF filter process</a>에 규정된 GDF 필터 적용 프로세스를 호출함을 나타낸다.</p>
 <h4 class="heading settled" data-level="7.20.2" id="get_source_sample_process"><span class="secno">7.20.2. </span><span class="content">Get source sample process</span><a class="self-link" href="#get_source_sample_process"></a></h4>
-<p>The inputs to this process are:</p>
+<p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p>a variable plane specifying whether the process is filtering Y, U, or V samples,</p>
+<p data-kr-u="7.15.4-p3">이 프로세스가 Y, U, V 샘플 중 어느 것을 필터링하는지를 지정하는 변수 plane,</p>
 <li data-md="">
-<p>variables x and y specifying the location in the current plane in units of samples.</p>
+<p data-kr-u="7.20.2-p3">현재 평면에서의 위치를 샘플 단위로 지정하는 변수 x와 y.</p>
 </li></li></ul>
-<p>This process makes sure samples are taken from within the allowed extent for loop restoration filtering.</p>
-<p>Samples within the current stripe are taken after CDEF and CCSO filtering has been applied, samples outside the current stripe
-are taken before CDEF and CCSO filtering.</p>
-<p>The sample to return is specified as follows:</p>
+<p data-kr-u="7.20.2-p4">이 프로세스는 샘플을 루프 복원 필터링에 허용된 범위 안에서 가져오도록 보장한다.</p>
+<p data-kr-u="7.20.2-p5">현재 stripe 안의 샘플은 CDEF와 CCSO 필터링이 적용된 뒤의 것을 가져오고, 현재 stripe 밖의 샘플은 CDEF와 CCSO 필터링 전의 것을 가져온다.</p>
+<p data-kr-u="7.20.2-p6">반환할 샘플은 다음과 같이 규정된다:</p>
 <pre class="language-c highlight"><c- n="">subX</c-> <c- o="">=</c-> <c- p="">(</c-><c- n="">plane</c-> <c- o="">==</c-> <c- mi="">0</c-><c- p="">)</c-> <c- o="">?</c-> <c- mi="">0</c-> <c- o="">:</c-> <c- n="">SubsamplingX</c->
 <c- n="">subY</c-> <c- o="">=</c-> <c- p="">(</c-><c- n="">plane</c-> <c- o="">==</c-> <c- mi="">0</c-><c- p="">)</c-> <c- o="">?</c-> <c- mi="">0</c-> <c- o="">:</c-> <c- n="">SubsamplingY</c->
 <c- n="">x</c-> <c- o="">=</c-> <c- n="">Clip3</c-><c- p="">(</c-> <c- n="">LumaStartX</c-> <c- o="">&gt;&gt;</c-> <c- n="">subX</c-><c- p="">,</c-> <c- n="">LumaEndX</c-> <c- o="">&gt;&gt;</c-> <c- n="">subX</c-><c- p="">,</c-> <c- n="">x</c-> <c- p="">)</c->
@@ -48501,26 +48468,23 @@ are taken before CDEF and CCSO filtering.</p>
     <c- k="">return</c-> <c- n="">CdefFrame</c-><c- p="">[</c-> <c- n="">plane</c-> <c- p="">][</c-> <c- n="">y</c-> <c- p="">][</c-> <c- n="">x</c-> <c- p="">]</c->
 <c- p="">}</c->
 </pre>
-<p class="note" role="note"><span class="marker">Note:</span> This process can be called for samples on the lines above and lines below the current stripe.
-However, the coordinates are cropped such that only two lines above and below the stripe need to be fetched.
-In other words, requests for the third line (above or below) are given a copy of the second line.</p>
+<p data-kr-u="7.20.2-p7" class="note" role="note"><span class="marker">참고:</span> 이 프로세스는 현재 stripe의 상단에 있는 줄과 하단에 있는 줄의 샘플에 대해서도 호출될 수 있다. 그러나 좌표를 잘라 내므로 stripe 바깥 상단과 하단의 두 줄씩만 가져오면 된다. 다시 말해 (상단 또는 하단의) 셋째 줄에 대한 요청에는 둘째 줄의 사본이 주어진다.</p>
 <h4 class="heading settled" data-level="7.20.3" id="ns_wiener_filter_process"><span class="secno">7.20.3. </span><span class="content">Non-separable Wiener filter process</span><a class="self-link" href="#ns_wiener_filter_process"></a></h4>
-<p>The inputs to this process are:</p>
+<p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p>a variable plane specifying whether the process is filtering Y, U, or V samples,</p>
+<p data-kr-u="7.15.4-p3">이 프로세스가 Y, U, V 샘플 중 어느 것을 필터링하는지를 지정하는 변수 plane,</p>
 <li data-md="">
-<p>variables unitRow and unitCol specifying the position of the loop restoration unit,</p>
+<p data-kr-u="7.20.3-p3">루프 복원 단위의 위치를 지정하는 변수 unitRow와 unitCol,</p>
 <li data-md="">
-<p>variables x and y specifying the position of the block in samples relative to the top-left corner of the current plane,</p>
+<p data-kr-u="7.20.3-p4">현재 평면의 좌상단 모서리를 기준으로 한 블록의 위치를 샘플 단위로 지정하는 변수 x와 y,</p>
 <li data-md="">
-<p>variables w and h specifying the size of the block in samples.</p>
+<p data-kr-u="7.20.3-p5">블록의 크기를 샘플 단위로 지정하는 변수 w와 h.</p>
 </li></li></li></li></ul>
-<p>The output from this process are modified samples in LrFrame.</p>
-<p>For luma this process applies a non-separable filter to the luma samples.</p>
-<p>For chroma this process applies a non-separable filter to the chroma samples
-that includes taps from both chroma and luma samples.</p>
-<p>The filtering is applied as follows:</p>
+<p data-kr-u="7.20.3-p6">이 프로세스의 출력은 LrFrame의 수정된 샘플이다.</p>
+<p data-kr-u="7.20.3-p7">루마에 대해 이 프로세스는 루마 샘플에 비분리 필터를 적용한다.</p>
+<p data-kr-u="7.20.3-p8">크로마에 대해 이 프로세스는 크로마 샘플에 비분리 필터를 적용하며, 이 필터는 크로마 샘플과 루마 샘플 양쪽의 탭을 포함한다.</p>
+<p data-kr-u="7.13.3.18-p20">필터링을 다음과 같이 적용한다:</p>
 <pre class="language-c highlight"><c- k="">if</c-> <c- p="">(</c-><c- n="">plane</c-><c- o="">==</c-><c- mi="">0</c-><c- p="">)</c-> <c- p="">{</c->
     <c- n="">nTaps</c-> <c- o="">=</c-> <c- n="">WIENER_NS_TAPS_Y</c->
     <c- n="">config</c-> <c- o="">=</c-> <c- n="">Wiener_Ns_Config_Y</c->
@@ -48571,9 +48535,8 @@ that includes taps from both chroma and luma samples.</p>
     <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p>The function calls to get_source_sample indicate that the get source sample process
-specified in <a href="#get_source_sample_process">§ 7.20.2 Get source sample process</a> is invoked.</p>
-<p>The constant tables Wiener_Ns_Config_Y and Wiener_Ns_Config_Uv are defined as:</p>
+<p data-kr-u="7.20.3-p10">get_source_sample 함수 호출은 <a href="#get_source_sample_process">§ 7.20.2 Get source sample process</a>에 규정된 소스 샘플 구하기 프로세스를 호출함을 나타낸다.</p>
+<p data-kr-u="7.20.3-p11">상수 테이블 Wiener_Ns_Config_Y와 Wiener_Ns_Config_Uv는 다음과 같이 정의된다:</p>
 <pre class="language-c highlight"><c- n="">Wiener_Ns_Config_Y</c-><c- p="">[</c-><c- n="">WIENER_NS_TAPS_Y</c-><c- p="">][</c-><c- mi="">3</c-><c- p="">]</c-> <c- o="">=</c-> <c- p="">{</c->
     <c- p="">{</c-> <c- mi="">1</c-><c- p="">,</c-> <c- mi="">0</c-><c- p="">,</c-> <c- mi="">0</c-> <c- p="">},</c->  <c- p="">{</c-> <c- mi="">-1</c-><c- p="">,</c-> <c- mi="">0</c-><c- p="">,</c-> <c- mi="">0</c-> <c- p="">},</c->  <c- p="">{</c-> <c- mi="">0</c-><c- p="">,</c-> <c- mi="">1</c-><c- p="">,</c-> <c- mi="">1</c-> <c- p="">},</c->   <c- p="">{</c-> <c- mi="">0</c-><c- p="">,</c-> <c- mi="">-1</c-><c- p="">,</c-> <c- mi="">1</c-> <c- p="">},</c->  <c- p="">{</c-> <c- mi="">2</c-><c- p="">,</c-> <c- mi="">0</c-><c- p="">,</c-> <c- mi="">2</c-> <c- p="">},</c->
     <c- p="">{</c-> <c- mi="">-2</c-><c- p="">,</c-> <c- mi="">0</c-><c- p="">,</c-> <c- mi="">2</c-> <c- p="">},</c-> <c- p="">{</c-> <c- mi="">0</c-><c- p="">,</c-> <c- mi="">2</c-><c- p="">,</c-> <c- mi="">3</c-> <c- p="">},</c->   <c- p="">{</c-> <c- mi="">0</c-><c- p="">,</c-> <c- mi="">-2</c-><c- p="">,</c-> <c- mi="">3</c-> <c- p="">},</c->  <c- p="">{</c-> <c- mi="">1</c-><c- p="">,</c-> <c- mi="">1</c-><c- p="">,</c-> <c- mi="">4</c-> <c- p="">},</c->   <c- p="">{</c-> <c- mi="">-1</c-><c- p="">,</c-> <c- mi="">-1</c-><c- p="">,</c-> <c- mi="">4</c-> <c- p="">},</c->
@@ -48590,7 +48553,7 @@ specified in <a href="#get_source_sample_process">§ 7.20.2 Get source sample 
     <c- p="">{</c-> <c- mi="">2</c-><c- p="">,</c-> <c- mi="">0</c-><c- p="">,</c-> <c- mi="">4</c-> <c- p="">},</c-> <c- p="">{</c-> <c- mi="">-2</c-><c- p="">,</c-> <c- mi="">0</c-><c- p="">,</c-> <c- mi="">4</c-> <c- p="">},</c->  <c- p="">{</c-> <c- mi="">0</c-><c- p="">,</c-> <c- mi="">2</c-><c- p="">,</c-> <c- mi="">5</c-> <c- p="">},</c->  <c- p="">{</c-> <c- mi="">0</c-><c- p="">,</c-> <c- mi="">-2</c-><c- p="">,</c-> <c- mi="">5</c-> <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p>The function get_luma_sample gets a filtered sample from luma as follows:</p>
+<p data-kr-u="7.20.3-p12">함수 get_luma_sample은 다음과 같이 루마로부터 필터링된 샘플을 구한다:</p>
 <pre class="language-c highlight"><c- n="">get_luma_sample</c-><c- p="">(</c-><c- n="">x</c-><c- p="">,</c-> <c- n="">y</c-><c- p="">)</c-> <c- p="">{</c->
     <c- n="">subX</c-> <c- o="">=</c-> <c- n="">SubsamplingX</c->
     <c- n="">subY</c-> <c- o="">=</c-> <c- n="">SubsamplingY</c->
@@ -48618,7 +48581,7 @@ specified in <a href="#get_source_sample_process">§ 7.20.2 Get source sample 
     <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p>The constant table Wiener_Filters_420 is specified as:</p>
+<p data-kr-u="7.20.3-p13">상수 테이블 Wiener_Filters_420은 다음과 같이 규정된다:</p>
 <pre>Wiener_Filters_420[2][2][2] = {
     {
         {1, 1},
@@ -48630,27 +48593,27 @@ specified in <a href="#get_source_sample_process">§ 7.20.2 Get source sample 
     }
 }
 </pre>
-<p>The function get_luma_source_sample gets a sample from the luma stripe as follows:</p>
+<p data-kr-u="7.20.3-p14">함수 get_luma_source_sample은 다음과 같이 루마 stripe에서 샘플을 구한다:</p>
 <pre class="language-c highlight"><c- n="">get_luma_source_sample</c-><c- p="">(</c-> <c- n="">x</c-><c- p="">,</c-> <c- n="">y</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- k="">return</c-> <c- n="">get_source_sample</c-><c- p="">(</c-> <c- mi="">0</c-><c- p="">,</c-> <c- n="">x</c-><c- p="">,</c-> <c- n="">y</c-> <c- p="">)</c->
 <c- p="">}</c->
 </pre>
 <h4 class="heading settled" data-level="7.20.4" id="pc_wiener_filter_process"><span class="secno">7.20.4. </span><span class="content">Pixel classified Wiener filter process</span><a class="self-link" href="#pc_wiener_filter_process"></a></h4>
-<p>The inputs to this process are:</p>
+<p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p>variables x and y specifying the position of the block in samples relative to the top-left corner of the current plane,</p>
+<p data-kr-u="7.20.3-p4">현재 평면의 좌상단 모서리를 기준으로 한 블록의 위치를 샘플 단위로 지정하는 변수 x와 y,</p>
 <li data-md="">
-<p>variables w and h specifying the size of the block in samples,</p>
+<p data-kr-u="7.20.4-p3">블록의 크기를 샘플 단위로 지정하는 변수 w와 h,</p>
 <li data-md="">
-<p>a variable skipFilter specifying whether to only apply the pixel classification.</p>
+<p data-kr-u="7.20.4-p4">픽셀 분류만 적용할지를 지정하는 변수 skipFilter.</p>
 </li></li></li></ul>
-<p>The output from this process are modified luma samples in LrFrame.</p>
-<p>The variable BlockStartX (containing the start x location rounded to units of 64 by 64 luma samples) is set equal to <code>(x &gt;&gt; 6) &lt;&lt; 6</code>.</p>
-<p>The variable BlockEndX (containing the last on-screen x location in the current 64x64) is set equal to <code>Min(MiColEnd * MI_SIZE - 1, BlockStartX + 63)</code>.</p>
-<p>The variable qindex is set equal to base_q_idx.</p>
-<p>The variable index is set equal to get_filter_set_index(qindex).</p>
-<p>The variable cls (representing the pixel class) is computed as follows:</p>
+<p data-kr-u="7.20.4-p5">이 프로세스의 출력은 LrFrame의 수정된 루마 샘플이다.</p>
+<p data-kr-u="7.20.4-p6">변수 BlockStartX(64×64 루마 샘플 단위로 맞춘 시작 x 위치를 담음) = <code>(x &gt;&gt; 6) &lt;&lt; 6</code>으로 설정한다.</p>
+<p data-kr-u="7.20.4-p7">변수 BlockEndX(현재 64x64 안에서 화면 안에 있는 마지막 x 위치를 담음) = <code>Min(MiColEnd * MI_SIZE - 1, BlockStartX + 63)</code>으로 설정한다.</p>
+<p data-kr-u="7.20.4-p8">변수 qindex = base_q_idx로 설정한다.</p>
+<p data-kr-u="7.20.4-p9">변수 index = get_filter_set_index(qindex)로 설정한다.</p>
+<p data-kr-u="7.20.4-p10">변수 cls(픽셀 클래스를 나타냄)를 다음과 같이 계산한다:</p>
 <pre class="language-c highlight"><c- p="">(</c-><c- n="">f</c-><c- p="">,</c-> <c- n="">tskip</c-><c- p="">)</c-> <c- o="">=</c-> <c- n="">get_box_features</c-><c- p="">(</c-> <c- n="">x</c-><c- p="">,</c-> <c- n="">y</c-> <c- p="">)</c->
 <c- n="">lutInput</c-> <c- o="">=</c-> <c- mi="">0</c->
 <c- k="">for</c-> <c- p="">(</c-><c- n="">i</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">&lt;</c-> <c- n="">PC_WIENER_NUM_FEATURES</c-><c- p="">;</c-> <c- n="">i</c-><c- o="">++</c-><c- p="">)</c-> <c- p="">{</c->
@@ -48661,8 +48624,8 @@ specified in <a href="#get_source_sample_process">§ 7.20.2 Get source sample 
 <c- p="">}</c->
 <c- n="">cls</c-> <c- o="">=</c-> <c- n="">Pc_Wiener_Lut_To_Class</c-><c- p="">[</c-> <c- n="">lutInput</c-> <c- p="">]</c->
 </pre>
-<p>If skipFilter is equal to 1, the class is saved by setting <code>FilterClass[ y &gt;&gt; 2 ][ x &gt;&gt; 2 ]</code> equal to cls, and the process immediately terminates.</p>
-<p>Otherwise (skipFilter is equal to 0), the filtering is applied as follows:</p>
+<p data-kr-u="7.20.4-p11">skipFilter == 1이면, <code>FilterClass[ y &gt;&gt; 2 ][ x &gt;&gt; 2 ]</code> = cls로 설정하여 클래스를 저장하고, 이 프로세스는 즉시 종료한다.</p>
+<p data-kr-u="7.20.4-p12">그렇지 않으면(skipFilter == 0), 필터링을 다음과 같이 적용한다:</p>
 <pre class="language-c highlight"><c- n="">filt</c-> <c- o="">=</c-> <c- n="">Pc_Wiener_Sub_Classify</c-><c- p="">[</c-> <c- n="">index</c-> <c- p="">][</c-> <c- n="">cls</c-> <c- p="">]</c->
 <c- k="">for</c-> <c- p="">(</c-> <c- n="">r2</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">r2</c-> <c- o="">&lt;</c-> <c- n="">h</c-><c- p="">;</c-> <c- n="">r2</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- k="">for</c-> <c- p="">(</c-> <c- n="">c2</c-> <c- o="">=</c-><c- mi="">0</c-><c- p="">;</c-> <c- n="">c2</c-> <c- o="">&lt;</c-> <c- n="">w</c-><c- p="">;</c-> <c- n="">c2</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -48677,7 +48640,7 @@ specified in <a href="#get_source_sample_process">§ 7.20.2 Get source sample 
     <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p>The functions get_pc_wiener_sample, get_box_features, and get_qval_given_tskip are defined as follows:</p>
+<p data-kr-u="7.20.4-p13">함수 get_pc_wiener_sample, get_box_features, get_qval_given_tskip은 다음과 같이 정의된다:</p>
 <pre class="language-c highlight"><c- n="">Pc_Wiener_Config</c-><c- p="">[</c-> <c- n="">PC_WIENER_TAPS</c-> <c- p="">][</c-> <c- mi="">2</c-> <c- p="">]</c-> <c- o="">=</c-> <c- p="">{</c->
     <c- p="">{</c->  <c- mi="">1</c-><c- p="">,</c->  <c- mi="">0</c-> <c- p="">},</c-> <c- p="">{</c-> <c- mi="">-1</c-><c- p="">,</c->  <c- mi="">0</c-> <c- p="">},</c-> <c- p="">{</c->  <c- mi="">0</c-><c- p="">,</c->  <c- mi="">1</c-> <c- p="">},</c-> <c- p="">{</c->  <c- mi="">0</c-><c- p="">,</c-> <c- mi="">-1</c-> <c- p="">},</c-> <c- p="">{</c->  <c- mi="">2</c-><c- p="">,</c->  <c- mi="">0</c-> <c- p="">},</c->
     <c- p="">{</c-> <c- mi="">-2</c-><c- p="">,</c->  <c- mi="">0</c-> <c- p="">},</c-> <c- p="">{</c->  <c- mi="">0</c-><c- p="">,</c->  <c- mi="">2</c-> <c- p="">},</c-> <c- p="">{</c->  <c- mi="">0</c-><c- p="">,</c-> <c- mi="">-2</c-> <c- p="">},</c-> <c- p="">{</c->  <c- mi="">1</c-><c- p="">,</c->  <c- mi="">1</c-> <c- p="">},</c-> <c- p="">{</c-> <c- mi="">-1</c-><c- p="">,</c-> <c- mi="">-1</c-> <c- p="">},</c->
@@ -48774,20 +48737,20 @@ specified in <a href="#get_source_sample_process">§ 7.20.2 Get source sample 
     <c- k="">return</c-> <c- mi="">255</c-> <c- o="">*</c-> <c- p="">(</c-> <c- n="">Mode_Offsets</c-><c- p="">[</c-> <c- n="">i</c-> <c- p="">]</c-> <c- o="">+</c-> <c- n="">Round2Signed</c-><c- p="">(</c-><c- n="">qval</c-><c- p="">,</c-> <c- n="">qstepShift</c-><c- p="">)</c-> <c- p="">)</c->
 <c- p="">}</c->
 </pre>
-<p class="note" role="note"><span class="marker">Note:</span> Pc_Wiener_Normalizer[ 0 ] is equal to 0, so the value of the first feature does not influence the decoding process.</p>
+<p data-kr-u="7.20.4-p14" class="note" role="note"><span class="marker">참고:</span> Pc_Wiener_Normalizer[ 0 ] == 0이므로, 첫 번째 특징의 값은 복호화 프로세스에 영향을 주지 않는다.</p>
 <h4 class="heading settled" data-level="7.20.5" id="apply_gdf_filter_process"><span class="secno">7.20.5. </span><span class="content">Apply GDF filter process</span><a class="self-link" href="#apply_gdf_filter_process"></a></h4>
-<p>The inputs to this process are:</p>
+<p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p>variables x and y specifying the location of the top-left luma sample in a GDF unit,</p>
+<p data-kr-u="7.20.5-p2">GDF 단위 안의 좌상단 루마 샘플의 위치를 지정하는 변수 x와 y,</p>
 <li data-md="">
-<p>variables qpIdx and refDstIdx specifying which set of tables are active,</p>
+<p data-kr-u="7.20.5-p3">어느 테이블 집합이 활성인지를 지정하는 변수 qpIdx와 refDstIdx,</p>
 <li data-md="">
-<p>variables w and h specifying the size of the GDF unit,</p>
+<p data-kr-u="7.20.5-p4">GDF 단위의 크기를 지정하는 변수 w와 h,</p>
 <li data-md="">
-<p>a variable stripeEndY specifying the unclipped end of the current 64 pixel high stripe.</p>
+<p data-kr-u="7.20.5-p5">높이 64 픽셀인 현재 stripe의, 클리핑되지 않은 끝을 지정하는 변수 stripeEndY.</p>
 </li></li></li></li></ul>
-<p>The curvature in different directions is estimated in the array grad as follows:</p>
+<p data-kr-u="7.20.5-p6">여러 방향의 곡률을 다음과 같이 추정하여 배열 grad에 둔다:</p>
 <pre class="language-c highlight"><c- k="">for</c-><c- p="">(</c-> <c- n="">i</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">&lt;</c-> <c- n="">h</c-> <c- o="">+</c-> <c- mi="">2</c-><c- p="">;</c-> <c- n="">i</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- k="">for</c-><c- p="">(</c-> <c- n="">j</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">j</c-> <c- o="">&lt;</c-> <c- n="">w</c-> <c- o="">+</c-> <c- mi="">2</c-><c- p="">;</c-> <c- n="">j</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
         <c- k="">for</c-><c- p="">(</c-> <c- n="">d</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">d</c-> <c- o="">&lt;</c-> <c- mi="">4</c-><c- p="">;</c-> <c- n="">d</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -48812,13 +48775,12 @@ specified in <a href="#get_source_sample_process">§ 7.20.2 Get source sample 
     <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p>where the function get_gdf_sample (which gets a sample from the current stripe
-with reflection at the stripe end) is specified as:</p>
+<p data-kr-u="7.20.5-p7">여기서 함수 get_gdf_sample(stripe 끝에서 반사하여 현재 stripe에서 샘플을 구함)은 다음과 같이 규정된다:</p>
 <pre class="language-c highlight"><c- n="">get_gdf_sample</c-><c- p="">(</c-> <c- n="">x</c-><c- p="">,</c-> <c- n="">y</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- k="">return</c-> <c- n="">get_luma_source_sample</c-><c- p="">(</c-><c- n="">x</c-><c- p="">,</c-><c- n="">y</c-><c- p="">)</c->
 <c- p="">}</c->
 </pre>
-<p>The array gdfCls (containing the filter class for each sample) is derived as follows:</p>
+<p data-kr-u="7.20.5-p8">배열 gdfCls(샘플마다의 필터 클래스를 담음)를 다음과 같이 유도한다:</p>
 <pre class="language-c highlight"><c- k="">for</c-> <c- p="">(</c-> <c- n="">i</c-> <c- o="">=</c-> <c- p="">(</c-><c- n="">h</c-> <c- o="">&gt;&gt;</c-> <c- mi="">1</c-><c- p="">)</c-> <c- o="">-</c-> <c- mi="">1</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">&gt;=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">i</c-><c- o="">--</c-><c- p="">)</c-> <c- p="">{</c->
     <c- k="">for</c-><c- p="">(</c-> <c- n="">j</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">j</c-> <c- o="">&lt;</c-> <c- n="">w</c-> <c- o="">&gt;&gt;</c-> <c- mi="">1</c-> <c- p="">;</c-><c- n="">j</c-><c- o="">++</c-><c- p="">)</c-> <c- p="">{</c->
         <c- k="">for</c-><c- p="">(</c-> <c- n="">d</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">d</c-> <c- o="">&lt;</c-> <c- mi="">4</c-><c- p="">;</c-> <c- n="">d</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -48830,7 +48792,7 @@ with reflection at the stripe end) is specified as:</p>
     <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p>The function grad_sum sums a rectangle of the values in an array as follows:</p>
+<p data-kr-u="7.20.5-p9">함수 grad_sum은 다음과 같이 배열 안 직사각형 영역의 값을 합한다:</p>
 <pre class="language-c highlight"><c- n="">grad_sum</c-><c- p="">(</c-><c- n="">grad</c-><c- p="">,</c-><c- n="">i</c-><c- p="">,</c-><c- n="">j</c-><c- p="">,</c-><c- n="">down</c-><c- p="">,</c-><c- n="">across</c-><c- p="">)</c-> <c- p="">{</c->
     <c- n="">t</c-> <c- o="">=</c-> <c- mi="">0</c->
     <c- k="">for</c-><c- p="">(</c-> <c- n="">i2</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">i2</c-> <c- o="">&lt;</c-> <c- n="">down</c-><c- p="">;</c-> <c- n="">i2</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -48841,15 +48803,15 @@ with reflection at the stripe end) is specified as:</p>
     <c- k="">return</c-> <c- n="">t</c->
 <c- p="">}</c->
 </pre>
-<p class="note" role="note"><span class="marker">Note:</span> The array <code>grad</code> contains values representable by an unsigned integer with <code>BitDepth + 1</code> bits. <code>grad_sum</code> sums 16 values within grad. This means <code>grad_sum</code> returns values representable by an unsigned integer with <code>BitDepth + 5</code> bits.</p>
-<p>The scaling used for this unit is prepared as follows:</p>
+<p data-kr-u="7.20.5-p10" class="note" role="note"><span class="marker">참고:</span> 배열 <code>grad</code>는 비트 수가 <code>BitDepth + 1</code>인 부호 없는 정수로 표현할 수 있는 값을 담는다. <code>grad_sum</code>은 grad 안의 값 16개를 합한다. 따라서 <code>grad_sum</code>은 비트 수가 <code>BitDepth + 5</code>인 부호 없는 정수로 표현할 수 있는 값을 반환한다.</p>
+<p data-kr-u="7.20.5-p11">이 단위에 쓰이는 스케일링을 다음과 같이 준비한다:</p>
 <pre class="language-c highlight"><c- k="">if</c-> <c- p="">(</c-> <c- n="">refDstIdx</c-> <c- o="">==</c-> <c- mi="">0</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- n="">scale</c-> <c- o="">=</c-> <c- mi="">8</c->
 <c- p="">}</c-> <c- k="">else</c-> <c- p="">{</c->
     <c- n="">scale</c-> <c- o="">=</c-> <c- mi="">5</c->
 <c- p="">}</c->
 </pre>
-<p>The luma samples in LrFrame are modified as follows:</p>
+<p data-kr-u="7.20.5-p12">LrFrame의 루마 샘플을 다음과 같이 수정한다:</p>
 <pre class="language-c highlight"><c- k="">for</c-><c- p="">(</c-> <c- n="">i</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">&lt;</c-> <c- n="">h</c-><c- p="">;</c-> <c- n="">i</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- n="">y2</c-> <c- o="">=</c-> <c- n="">i</c-> <c- o="">+</c-> <c- n="">y</c->
     <c- k="">for</c-> <c- p="">(</c-> <c- n="">j</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">j</c-> <c- o="">&lt;</c-> <c- n="">w</c-><c- p="">;</c-> <c- n="">j</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -48910,7 +48872,7 @@ with reflection at the stripe end) is specified as:</p>
     <c- p="">}</c->
 <c- p="">}</c-> 
 </pre>
-<p>where the constant table Gdf_Coords is specified as:</p>
+<p data-kr-u="7.20.5-p13">여기서 상수 테이블 Gdf_Coords는 다음과 같이 규정된다:</p>
 <pre class="language-c highlight"><c- n="">Gdf_Coords</c-><c- p="">[</c-><c- mi="">18</c-><c- p="">][</c-><c- mi="">2</c-><c- p="">]</c-> <c- o="">=</c-> <c- p="">{</c->
                                   <c- p="">{</c-> <c- mi="">6</c-><c- p="">,</c->  <c- mi="">0</c-><c- p="">},</c->
                                   <c- p="">{</c-> <c- mi="">5</c-><c- p="">,</c->  <c- mi="">0</c-><c- p="">},</c->
@@ -48923,119 +48885,108 @@ with reflection at the stripe end) is specified as:</p>
 </pre>
 <h3 class="heading settled" data-level="7.21" id="output_processes"><span class="secno">7.21. </span><span class="content">Output processes</span><a class="self-link" href="#output_processes"></a></h3>
 <h4 class="heading settled" data-level="7.21.1" id="output_process"><span class="secno">7.21.1. </span><span class="content">Output process</span><a class="self-link" href="#output_process"></a></h4>
-<p>The input to this process is a variable frameToShowMapIdx specifying
-which frame to output.  If frameToShowMapIdx is equal to -1, the process
-will output the current frame.  Otherwise, frameToShowMapIdx indicates
-which previously decoded frame to output.</p>
-<p>This process is invoked to prepare output frames.</p>
-<p>The variable mixedOutput is set equal to <code>frameToShowMapIdx == -1 &amp;&amp; ShowExistingFrame</code>.</p>
-<p>If mixedOutput is equal to 1,
-frameToShowMapIdx is set equal to frame_to_show_map_idx.</p>
-<p>If scalability is being used (bitstream contains OBUs with different values of obu_xlayer_id, obu_mlayer_id, or obu_tlayer_id),
-an application-specific function is called to decide whether this frame will be output.
-If this function returns a value equal to 0, then this process terminates immediately.</p>
-<p>Applications that are displaying the decoded video should determine which frames to display based on the layer properties specified in the <a data-link-type="dfn" href="#lcr" id="ref-for-lcr">LCR</a> OBUs, when present. The decision should consider:</p>
+<p data-kr-u="7.21.1-p1">이 프로세스의 입력은 어느 프레임을 출력할지를 지정하는 변수 frameToShowMapIdx이다. frameToShowMapIdx == -1이면, 이 프로세스는 현재 프레임을 출력한다. 그렇지 않으면, frameToShowMapIdx는 앞서 복호화된 프레임 중 어느 것을 출력할지를 나타낸다.</p>
+<p data-kr-u="7.21.1-p2">이 프로세스는 출력 프레임을 준비하기 위해 호출된다.</p>
+<p data-kr-u="7.21.1-p3">변수 mixedOutput = <code>frameToShowMapIdx == -1 &amp;&amp; ShowExistingFrame</code>으로 설정한다.</p>
+<p data-kr-u="7.21.1-p4">mixedOutput == 1이면, frameToShowMapIdx = frame_to_show_map_idx로 설정한다.</p>
+<p data-kr-u="7.21.1-p5">확장성을 사용하고 있으면(비트스트림이 obu_xlayer_id, obu_mlayer_id 또는 obu_tlayer_id의 값이 서로 다른 OBU를 포함하면), 이 프레임을 출력할지를 결정하기 위해 응용별 함수를 호출한다. 이 함수가 0을 반환하면, 이 프로세스는 즉시 종료한다.</p>
+<p data-kr-u="7.21.1-p6">복호화된 비디오를 표시하는 응용은, <a data-link-type="dfn" href="#lcr" id="ref-for-lcr">LCR</a> OBU가 있으면 그 OBU에 지정된 레이어 속성을 바탕으로 어느 프레임을 표시할지를 정하는 것이 좋다. 이 결정은 다음을 고려하는 것이 좋다:</p>
 <ul>
 <li data-md="">
-<p><strong>lcr_layer_type</strong>: Distinguishes between texture layers (TEXTURE_LAYER) and auxiliary layers (AUX_LAYER)</p>
+<p data-kr-u="7.21.1-p7"><strong>lcr_layer_type</strong>: 텍스처 레이어(TEXTURE_LAYER)와 보조 레이어(AUX_LAYER)를 구별한다</p>
 <li data-md="">
-<p><strong>lcr_auxiliary_type</strong>: For auxiliary layers, specifies the type (e.g., ALPHA_AUX, DEPTH_AUX)</p>
+<p data-kr-u="7.21.1-p8"><strong>lcr_auxiliary_type</strong>: 보조 레이어에 대해 그 유형을 지정한다(예: ALPHA_AUX, DEPTH_AUX)</p>
 <li data-md="">
-<p><strong>lcr_global_purpose_id</strong> and <strong>lcr_xlayer_purpose_id</strong>: Indicate the application purpose for the layered bitstream (e.g., stereoscopic viewports, immersive multiple viewports)</p>
+<p data-kr-u="7.21.1-p9"><strong>lcr_global_purpose_id</strong>와 <strong>lcr_xlayer_purpose_id</strong>: 레이어로 구성된 비트스트림의 응용 목적을 나타낸다(예: 입체 뷰포트, 몰입형 다중 뷰포트)</p>
 </li></li></li></ul>
-<p>Typically, applications displaying decoded video will output texture layers (lcr_layer_type == TEXTURE_LAYER) while using auxiliary layers (lcr_layer_type == AUX_LAYER) for purposes such as transparency (alpha) or depth information, according to the indicated purpose. Applications may set their own policy about which frames and layers are output based on their specific use case and the LCR layer properties.</p>
-<p>The intermediate output preparation process specified in <a href="#intermediate_output_preparation_process">§ 7.21.2 Intermediate output preparation process</a> is invoked with mixedOutput and frameToShowMapIdx as inputs, and the outputs are assigned to bitDepth, w, h, subX, subY, filmGrainPresent, and numPlanes.</p>
-<p>If filmGrainPresent is equal to 1 and apply_grain is equal to 1, then
-the film grain synthesis process specified in <a href="#film_grain_synthesis_process">§ 7.21.7 Film grain synthesis process</a> is invoked with inputs of w, h, subX, subY, bitDepth, and numPlanes.
-(This process modifies the output arrays OutY, OutU, OutV).</p>
-<p>Finally, the frame to be output is defined to be the arrays OutY, OutU, OutV where the bit depth for each sample is bitDepth.</p>
-<p>This frame to be output is the overall output of the decoding process and further processing (such as color conversion) is outside the scope of this specification.</p>
-<p>For example, a real implementation might use these arrays to display the frame to the user, or a test system might save the arrays so the output can be verified.</p>
-<p class="note" role="note"><span class="marker">Note:</span> If numPlanes is equal to 1, then the U and V planes are ignored.</p>
+<p data-kr-u="7.21.1-p10">일반적으로, 복호화된 비디오를 표시하는 응용은 텍스처 레이어(lcr_layer_type == TEXTURE_LAYER)를 출력하고, 보조 레이어(lcr_layer_type == AUX_LAYER)는 나타낸 목적에 따라 투명도(알파)나 깊이 정보 같은 용도로 사용한다. 응용은 자신의 구체적인 사용 사례와 LCR 레이어 속성을 바탕으로 어느 프레임과 레이어를 출력할지에 대한 자체 정책을 정할 수 있다.</p>
+<p data-kr-u="7.21.1-p11"><a href="#intermediate_output_preparation_process">§ 7.21.2 Intermediate output preparation process</a>에 규정된 중간 출력 준비 프로세스를 mixedOutput과 frameToShowMapIdx를 입력으로 하여 호출하고, 그 출력을 bitDepth, w, h, subX, subY, filmGrainPresent, numPlanes에 할당한다.</p>
+<p data-kr-u="7.21.1-p12">filmGrainPresent == 1이고 apply_grain == 1이면, <a href="#film_grain_synthesis_process">§ 7.21.7 Film grain synthesis process</a>에 규정된 film grain 합성 프로세스를 w, h, subX, subY, bitDepth, numPlanes를 입력으로 하여 호출한다. (이 프로세스는 출력 배열 OutY, OutU, OutV를 수정한다).</p>
+<p data-kr-u="7.21.1-p13">마지막으로, 출력할 프레임은 각 샘플의 비트 깊이가 bitDepth인 배열 OutY, OutU, OutV로 정의된다.</p>
+<p data-kr-u="7.21.1-p14">출력할 이 프레임이 복호화 프로세스 전체의 출력이며, 그 이후의 처리(색 변환 등)는 이 스펙의 범위 밖이다.</p>
+<p data-kr-u="7.21.1-p15">예를 들어, 실제 구현은 이 배열들을 사용해 프레임을 사용자에게 표시할 수 있고, 테스트 시스템은 출력을 검증할 수 있도록 이 배열들을 저장할 수 있다.</p>
+<p data-kr-u="7.21.1-p16" class="note" role="note"><span class="marker">참고:</span> numPlanes == 1이면, U 평면과 V 평면은 무시된다.</p>
 <h4 class="heading settled" data-level="7.21.2" id="intermediate_output_preparation_process"><span class="secno">7.21.2. </span><span class="content">Intermediate output preparation process</span><a class="self-link" href="#intermediate_output_preparation_process"></a></h4>
-<p>The inputs to this process are:</p>
+<p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p>a variable mixedOutput specifying the source for the film grain parameters,</p>
+<p data-kr-u="7.21.2-p2">film grain 매개변수의 출처를 지정하는 변수 mixedOutput,</p>
 <li data-md="">
-<p>a variable frameToShowMapIdx specifying which frame to output.</p>
+<p data-kr-u="7.21.2-p3">어느 프레임을 출력할지를 지정하는 변수 frameToShowMapIdx.</p>
 </li></li></ul>
-<p>The outputs of this process are the variables bitDepth, w, h, subX, subY, filmGrainPresent, and numPlanes describing the format of the data in arrays OutY, OutU,
-and OutV.</p>
-<p>If frameToShowMapIdx is greater than or equal to 0, then the decoder sets variables and copies OutY, OutU, and OutV from a previously decoded frame as follows:</p>
+<p data-kr-u="7.21.2-p4">이 프로세스의 출력은 배열 OutY, OutU, OutV에 담긴 데이터의 형식을 기술하는 변수 bitDepth, w, h, subX, subY, filmGrainPresent, numPlanes이다.</p>
+<p data-kr-u="7.21.2-p5">frameToShowMapIdx &gt;= 0이면, 복호화기는 다음과 같이 변수를 설정하고 앞서 복호화된 프레임에서 OutY, OutU, OutV를 복사한다:</p>
 <ul>
 <li data-md="">
-<p>The variable w is set equal to RefCropWidth[ frameToShowMapIdx ].</p>
+<p data-kr-u="7.21.2-p6">변수 w = RefCropWidth[ frameToShowMapIdx ]로 설정한다.</p>
 <li data-md="">
-<p>The variable h is set equal to RefCropHeight[ frameToShowMapIdx ].</p>
+<p data-kr-u="7.21.2-p7">변수 h = RefCropHeight[ frameToShowMapIdx ]로 설정한다.</p>
 <li data-md="">
-<p>The variable left is set equal to RefCropLeft[ frameToShowMapIdx ].</p>
+<p data-kr-u="7.21.2-p8">변수 left = RefCropLeft[ frameToShowMapIdx ]로 설정한다.</p>
 <li data-md="">
-<p>The variable top is set equal to RefCropTop[ frameToShowMapIdx ].</p>
+<p data-kr-u="7.21.2-p9">변수 top = RefCropTop[ frameToShowMapIdx ]로 설정한다.</p>
 <li data-md="">
-<p>The variable subX is set equal to RefSubsamplingX[ frameToShowMapIdx ].</p>
+<p data-kr-u="7.21.2-p10">변수 subX = RefSubsamplingX[ frameToShowMapIdx ]로 설정한다.</p>
 <li data-md="">
-<p>The variable subY is set equal to RefSubsamplingY[ frameToShowMapIdx ].</p>
+<p data-kr-u="7.21.2-p11">변수 subY = RefSubsamplingY[ frameToShowMapIdx ]로 설정한다.</p>
 <li data-md="">
-<p>The array OutY is w samples across by h samples down and the sample at location x samples across and y samples down is given by <code>OutY[ y ][ x ] = FrameStore[ frameToShowMapIdx ][ 0 ][ y + top ][ x + left ]</code> with x = 0..w - 1 and y = 0..h - 1.</p>
+<p data-kr-u="7.21.2-p12">배열 OutY는 가로 w 샘플, 세로 h 샘플 크기이며, 가로 x 샘플, 세로 y 샘플 위치의 샘플은 x = 0..w - 1, y = 0..h - 1에 대해 <code>OutY[ y ][ x ] = FrameStore[ frameToShowMapIdx ][ 0 ][ y + top ][ x + left ]</code>로 주어진다.</p>
 <li data-md="">
-<p>The array OutU is <code>(w + subX) &gt;&gt; subX</code> samples across by <code>(h + subY) &gt;&gt; subY</code> samples down and the sample at location x samples across and y samples down is given by <code>OutU[ y ][ x ] = FrameStore[ frameToShowMapIdx ][ 1 ][ y + (top &gt;&gt; subY) ][ x + (left &gt;&gt; subX) ]</code> with <code>x = 0..((w + subX) &gt;&gt; subX) - 1</code> and <code>y = 0..((h + subY) &gt;&gt; subY) - 1</code>.</p>
+<p data-kr-u="7.21.2-p13">배열 OutU는 가로 <code>(w + subX) &gt;&gt; subX</code> 샘플, 세로 <code>(h + subY) &gt;&gt; subY</code> 샘플 크기이며, 가로 x 샘플, 세로 y 샘플 위치의 샘플은 <code>x = 0..((w + subX) &gt;&gt; subX) - 1</code>, <code>y = 0..((h + subY) &gt;&gt; subY) - 1</code>에 대해 <code>OutU[ y ][ x ] = FrameStore[ frameToShowMapIdx ][ 1 ][ y + (top &gt;&gt; subY) ][ x + (left &gt;&gt; subX) ]</code>로 주어진다.</p>
 <li data-md="">
-<p>The array OutV is <code>(w + subX) &gt;&gt; subX</code> samples across by <code>(h + subY) &gt;&gt; subY</code> samples down and the sample at location x samples across and y samples down is given by <code>OutV[ y ][ x ] = FrameStore[ frameToShowMapIdx ][ 2 ][ y + (top &gt;&gt; subY) ][ x + (left &gt;&gt; subX) ]</code> with <code>x = 0..((w + subX) &gt;&gt; subX) - 1</code> and <code>y = 0..((h + subY) &gt;&gt; subY) - 1</code>.</p>
+<p data-kr-u="7.21.2-p14">배열 OutV는 가로 <code>(w + subX) &gt;&gt; subX</code> 샘플, 세로 <code>(h + subY) &gt;&gt; subY</code> 샘플 크기이며, 가로 x 샘플, 세로 y 샘플 위치의 샘플은 <code>x = 0..((w + subX) &gt;&gt; subX) - 1</code>, <code>y = 0..((h + subY) &gt;&gt; subY) - 1</code>에 대해 <code>OutV[ y ][ x ] = FrameStore[ frameToShowMapIdx ][ 2 ][ y + (top &gt;&gt; subY) ][ x + (left &gt;&gt; subX) ]</code>로 주어진다.</p>
 <li data-md="">
-<p>The variable bitDepth is set equal to RefBitDepth[ frameToShowMapIdx ].</p>
+<p data-kr-u="7.21.2-p15">변수 bitDepth = RefBitDepth[ frameToShowMapIdx ]로 설정한다.</p>
 <li data-md="">
-<p>The variable numPlanes is set equal to RefNumPlanes[ frameToShowMapIdx ].</p>
+<p data-kr-u="7.21.2-p16">변수 numPlanes = RefNumPlanes[ frameToShowMapIdx ]로 설정한다.</p>
 <li data-md="">
-<p>The variable filmGrainPresent is set equal to RefFilmGrainPresent[ frameToShowMapIdx ].</p>
+<p data-kr-u="7.21.2-p17">변수 filmGrainPresent = RefFilmGrainPresent[ frameToShowMapIdx ]로 설정한다.</p>
 <li data-md="">
-<p>If filmGrainPresent is equal to 1, the function load_grain_params is invoked with <code>mixedOutput ? NUM_REF_FRAMES : frameToShowMapIdx</code> as input.</p>
+<p data-kr-u="7.21.2-p18">filmGrainPresent == 1이면, 함수 load_grain_params를 <code>mixedOutput ? NUM_REF_FRAMES : frameToShowMapIdx</code>를 입력으로 하여 호출한다.</p>
 </li></li></li></li></li></li></li></li></li></li></li></li></li></ul>
-<p>Otherwise (frameToShowMapIdx is equal to -1), then the decoder sets variables and copies the current frame as follows:</p>
+<p data-kr-u="7.21.2-p19">그렇지 않으면(frameToShowMapIdx == -1), 복호화기는 다음과 같이 변수를 설정하고 현재 프레임을 복사한다:</p>
 <ul>
 <li data-md="">
-<p>The variable w is set equal to CropWidth.</p>
+<p data-kr-u="7.21.2-p20">변수 w = CropWidth로 설정한다.</p>
 <li data-md="">
-<p>The variable h is set equal to CropHeight.</p>
+<p data-kr-u="7.21.2-p21">변수 h = CropHeight로 설정한다.</p>
 <li data-md="">
-<p>The variable subX is set equal to SubsamplingX.</p>
+<p data-kr-u="7.13.5-p10">변수 subX = SubsamplingX로 설정한다.</p>
 <li data-md="">
-<p>The variable subY is set equal to SubsamplingY.</p>
+<p data-kr-u="7.13.5-p11">변수 subY = SubsamplingY로 설정한다.</p>
 <li data-md="">
-<p>The array OutY is w samples across by h samples down and the sample at location x samples across and y samples down is given by <code>OutY[ y ][ x ] = LrFrame[ 0 ][ y + CropTop ][ x + CropLeft ]</code> with x = 0..w - 1 and y = 0..h - 1.</p>
+<p data-kr-u="7.21.2-p24">배열 OutY는 가로 w 샘플, 세로 h 샘플 크기이며, 가로 x 샘플, 세로 y 샘플 위치의 샘플은 x = 0..w - 1, y = 0..h - 1에 대해 <code>OutY[ y ][ x ] = LrFrame[ 0 ][ y + CropTop ][ x + CropLeft ]</code>로 주어진다.</p>
 <li data-md="">
-<p>The array OutU is <code>(w + subX) &gt;&gt; subX</code> samples across by <code>(h + subY) &gt;&gt; subY</code> samples down and the sample at location x samples across and y samples down is given by <code>OutU[ y ][ x ] = LrFrame[ 1 ][ y + (CropTop &gt;&gt; subY) ][ x + (CropLeft &gt;&gt; subX) ]</code> with <code>x = 0..((w + subX) &gt;&gt; subX) - 1</code> and <code>y = 0..((h + subY) &gt;&gt; subY) - 1</code>.</p>
+<p data-kr-u="7.21.2-p25">배열 OutU는 가로 <code>(w + subX) &gt;&gt; subX</code> 샘플, 세로 <code>(h + subY) &gt;&gt; subY</code> 샘플 크기이며, 가로 x 샘플, 세로 y 샘플 위치의 샘플은 <code>x = 0..((w + subX) &gt;&gt; subX) - 1</code>, <code>y = 0..((h + subY) &gt;&gt; subY) - 1</code>에 대해 <code>OutU[ y ][ x ] = LrFrame[ 1 ][ y + (CropTop &gt;&gt; subY) ][ x + (CropLeft &gt;&gt; subX) ]</code>로 주어진다.</p>
 <li data-md="">
-<p>The array OutV is <code>(w + subX) &gt;&gt; subX</code> samples across by <code>(h + subY) &gt;&gt; subY</code> samples down and the sample at location x samples across and y samples down is given by <code>OutV[ y ][ x ] = LrFrame[ 2 ][ y + (CropTop &gt;&gt; subY) ][ x + (CropLeft &gt;&gt; subX) ]</code> with <code>x = 0..((w + subX) &gt;&gt; subX) - 1</code> and <code>y = 0..((h + subY) &gt;&gt; subY) - 1</code>.</p>
+<p data-kr-u="7.21.2-p26">배열 OutV는 가로 <code>(w + subX) &gt;&gt; subX</code> 샘플, 세로 <code>(h + subY) &gt;&gt; subY</code> 샘플 크기이며, 가로 x 샘플, 세로 y 샘플 위치의 샘플은 <code>x = 0..((w + subX) &gt;&gt; subX) - 1</code>, <code>y = 0..((h + subY) &gt;&gt; subY) - 1</code>에 대해 <code>OutV[ y ][ x ] = LrFrame[ 2 ][ y + (CropTop &gt;&gt; subY) ][ x + (CropLeft &gt;&gt; subX) ]</code>로 주어진다.</p>
 <li data-md="">
-<p>The variable bitDepth is set equal to BitDepth.</p>
+<p data-kr-u="7.21.2-p27">변수 bitDepth = BitDepth로 설정한다.</p>
 <li data-md="">
-<p>The variable numPlanes is set equal to NumPlanes.</p>
+<p data-kr-u="7.21.2-p28">변수 numPlanes = NumPlanes로 설정한다.</p>
 <li data-md="">
-<p>The variable filmGrainPresent is set equal to film_grain_params_present.</p>
+<p data-kr-u="7.21.2-p29">변수 filmGrainPresent = film_grain_params_present로 설정한다.</p>
 <li data-md="">
-<p>If filmGrainPresent is equal to 1, the function load_grain_params is invoked with NUM_REF_FRAMES as input.</p>
+<p data-kr-u="7.21.2-p30">filmGrainPresent == 1이면, 함수 load_grain_params를 NUM_REF_FRAMES를 입력으로 하여 호출한다.</p>
 </li></li></li></li></li></li></li></li></li></li></li></ul>
-<p>The function load_grain_params(idx) indicates that all the syntax elements
-read in both film_grain_model and film_grain_config should be set equal to the values stored in an area of memory indexed by idx.</p>
-<p>The output of this process are the variables bitDepth, w, h, subX, subY, filmGrainPresent, and numPlanes.</p>
+<p data-kr-u="7.21.2-p31">함수 load_grain_params(idx)는 film_grain_model과 film_grain_config 둘 다에서 읽은 모든 신택스 요소를 idx로 색인되는 메모리 영역에 저장된 값으로 설정하는 것이 좋음을 나타낸다.</p>
+<p data-kr-u="7.21.2-p32">이 프로세스의 출력은 변수 bitDepth, w, h, subX, subY, filmGrainPresent, numPlanes이다.</p>
 <h4 class="heading settled" data-level="7.21.3" id="output_successive_frames_process"><span class="secno">7.21.3. </span><span class="content">Output successive frames process</span><a class="self-link" href="#output_successive_frames_process"></a></h4>
-<p>The input to this process is a variable orderHint specifying the order hint (with additional bits for the embedded layer) for the current frame.</p>
-<p>This process outputs additional frame buffers if they have successive order hints.</p>
-<p>The variable k is set equal to 1.</p>
-<p>While k is less than or equal to NumRefFrames, the following ordered steps apply:</p>
+<p data-kr-u="7.21.3-p1">이 프로세스의 입력은 현재 프레임의 order hint(embedded layer를 위한 추가 비트를 포함함)를 지정하는 변수 orderHint이다.</p>
+<p data-kr-u="7.21.3-p2">이 프로세스는 연속하는 order hint를 가진 프레임 버퍼가 있으면 그 프레임 버퍼들을 추가로 출력한다.</p>
+<p data-kr-u="7.21.3-p3">변수 k = 1로 설정한다.</p>
+<p data-kr-u="7.21.3-p4">k &lt;= NumRefFrames인 동안, 다음 순서의 단계가 적용된다:</p>
 <ol>
 <li data-md="">
-<p>The output implicit output frame process specified in <a href="#output_implicit_output_frame_process">§ 7.21.4 Output implicit output frame process</a> is invoked with orderHint + k as input, and the output is assigned to the variable madeOutput.</p>
+<p data-kr-u="7.21.3-p5"><a href="#output_implicit_output_frame_process">§ 7.21.4 Output implicit output frame process</a>에 규정된 implicit 출력 프레임 출력 프로세스를 orderHint + k를 입력으로 하여 호출하고, 그 출력을 변수 madeOutput에 할당한다.</p>
 <li data-md="">
-<p>If madeOutput is equal to 0, the process immediately terminates.</p>
+<p data-kr-u="7.21.3-p6">madeOutput == 0이면, 이 프로세스는 즉시 종료한다.</p>
 <li data-md="">
-<p>The variable k is incremented by 1.</p>
+<p data-kr-u="7.21.3-p7">변수 k를 1 증가시킨다.</p>
 </li></li></li></ol>
 <h4 class="heading settled" data-level="7.21.4" id="output_implicit_output_frame_process"><span class="secno">7.21.4. </span><span class="content">Output implicit output frame process</span><a class="self-link" href="#output_implicit_output_frame_process"></a></h4>
-<p>The input to this process is the variable targetHint.</p>
-<p>The process examines the frames in the frame buffer and outputs any implicit output frames
-that match the target order hint as follows:</p>
+<p data-kr-u="7.21.4-p1">이 프로세스의 입력은 변수 targetHint이다.</p>
+<p data-kr-u="7.21.4-p2">이 프로세스는 다음과 같이 프레임 버퍼의 프레임들을 검사하여, 목표 order hint와 일치하는 implicit 출력 프레임을 모두 출력한다:</p>
 <pre class="language-c highlight"><c- n="">madeOutput</c-> <c- o="">=</c-> <c- mi="">0</c->
 <c- k="">for</c-><c- p="">(</c-> <c- n="">i</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">&lt;</c-> <c- n="">NumRefFrames</c-><c- p="">;</c-> <c- n="">i</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- k="">if</c-> <c- p="">(</c-> <c- n="">output_ordering</c-><c- p="">(</c-><c- n="">i</c-><c- p="">)</c-> <c- o="">==</c-> <c- n="">targetHint</c-> <c- o="">&amp;&amp;</c->
@@ -49045,28 +48996,23 @@ that match the target order hint as follows:</p>
     <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p>where output_process( i ) denotes an invocation of the output process specified in <a href="#output_process">§ 7.21.1 Output process</a> with frameToShowMapIdx equal to i.</p>
-<p>The function is_frame_eligible_for_output(refIdx) is specified as follows:</p>
+<p data-kr-u="7.21.4-p3">여기서 output_process( i )는 <a href="#output_process">§ 7.21.1 Output process</a>에 규정된 출력 프로세스를 frameToShowMapIdx = i로 하여 호출하는 것을 나타낸다.</p>
+<p data-kr-u="7.21.4-p4">함수 is_frame_eligible_for_output(refIdx)는 다음과 같이 규정된다:</p>
 <ul>
 <li data-md="">
-<p>RefImplicitOutputFrame[ refIdx ] has been written and is equal to 1 and RefValid[ refIdx ] is equal to 1 and the frame has not already been output by the output process specified in <a href="#output_process">§ 7.21.1 Output process</a> and RefOrderHint[ refIdx ] is not equal to RESTRICTED_OH, the function returns 1.</p>
+<p data-kr-u="7.21.4-p5">RefImplicitOutputFrame[ refIdx ]가 기록되었고 그 값이 1이며, RefValid[ refIdx ] == 1이고, 그 프레임이 <a href="#output_process">§ 7.21.1 Output process</a>에 규정된 출력 프로세스에 의해 아직 출력되지 않았고, RefOrderHint[ refIdx ] != RESTRICTED_OH이면, 이 함수는 1을 반환한다.</p>
 <li data-md="">
-<p>Otherwise (RefImplicitOutputFrame[ refIdx ] is equal to 0, or RefValid[ refIdx ] is equal to 0, or the frame has already been output, or RefOrderHint[ refIdx ] is equal to RESTRICTED_OH), the function returns 0.</p>
+<p data-kr-u="7.21.4-p6">그렇지 않으면(RefImplicitOutputFrame[ refIdx ] == 0이거나, RefValid[ refIdx ] == 0이거나, 그 프레임이 이미 출력되었거나, RefOrderHint[ refIdx ] == RESTRICTED_OH), 이 함수는 0을 반환한다.</p>
 </li></li></ul>
-<p>However, when considering whether a frame has been output by the output process, invocations of the output process with frameToShowMapIdx less than 0 and ShowExistingFrame equal to 1 are ignored.</p>
-<p class="note" role="note"><span class="marker">Note:</span> This requirement means that a frame can be shown with a specified order hint without affecting the normal output of that frame.</p>
-<p class="note" role="note"><span class="marker">Note:</span> The requirement that RefImplicitOutputFrame[ refIdx ] has been written prevents the use of uninitialized frame buffers when the first keyframe is decoded.
-This may also be implemented by initializing the array RefImplicitOutputFrame to 0 before decoding starts.  However, note that later key frames in a video
-may trigger the output of frames.</p>
-<p class="note" role="note"><span class="marker">Note:</span> Even if a frame is stored into multiple reference frame buffers,
-it is still only eligible to be output once.</p>
-<p>The output of this process is the variable madeOutput indicating
-if a matching frame was output.</p>
+<p data-kr-u="7.21.4-p7">그러나, 프레임이 출력 프로세스에 의해 출력되었는지를 따질 때, frameToShowMapIdx &lt; 0이고 ShowExistingFrame == 1인 출력 프로세스 호출은 무시한다.</p>
+<p data-kr-u="7.21.4-p8" class="note" role="note"><span class="marker">참고:</span> 이 요건은 프레임이 그 프레임의 정상적인 출력에 영향을 주지 않고 지정된 order hint로 표시될 수 있음을 뜻한다.</p>
+<p data-kr-u="7.21.4-p9" class="note" role="note"><span class="marker">참고:</span> RefImplicitOutputFrame[ refIdx ]가 기록되었어야 한다는 요건은 첫 키 프레임을 복호화할 때 초기화되지 않은 프레임 버퍼가 사용되는 것을 막는다. 이는 복호화를 시작하기 전에 배열 RefImplicitOutputFrame을 0으로 초기화하는 방식으로도 구현할 수 있다. 그러나 비디오에서 뒤에 오는 키 프레임이 프레임 출력을 일으킬 수 있음에 유의한다.</p>
+<p data-kr-u="7.21.4-p10" class="note" role="note"><span class="marker">참고:</span> 프레임이 여러 참조 프레임 버퍼에 저장되더라도, 그 프레임은 여전히 한 번만 출력될 자격이 있다.</p>
+<p data-kr-u="7.21.4-p11">이 프로세스의 출력은 일치하는 프레임이 출력되었는지를 나타내는 변수 madeOutput이다.</p>
 <h4 class="heading settled" data-level="7.21.5" id="flush_implicit_output_frames_process"><span class="secno">7.21.5. </span><span class="content">Flush implicit output frames process</span><a class="self-link" href="#flush_implicit_output_frames_process"></a></h4>
-<p>The input to this process is a variable olkLimit (that limits the range of flushed frames).</p>
-<p>This process is invoked after all other OBUs have been decoded and outputs
-all remaining eligible frames.</p>
-<p>An eligible frame is found as follows:</p>
+<p data-kr-u="7.21.5-p1">이 프로세스의 입력은 변수 olkLimit(플러시되는 프레임의 범위를 제한함)이다.</p>
+<p data-kr-u="7.21.5-p2">이 프로세스는 다른 모든 OBU가 복호화된 뒤에 호출되며, 남아 있는 출력 자격이 있는 프레임을 모두 출력한다.</p>
+<p data-kr-u="7.21.5-p3">출력 자격이 있는 프레임을 다음과 같이 찾는다:</p>
 <pre class="language-c highlight"><c- n="">outputHint</c-> <c- o="">=</c-> <c- mi="">-1</c->
 <c- n="">outIdx</c-> <c- o="">=</c-> <c- mi="">-1</c->
 <c- n="">outputLayer</c-> <c- o="">=</c-> <c- mi="">-1</c->
@@ -49082,15 +49028,12 @@ all remaining eligible frames.</p>
     <c- p="">}</c->
 <c- p="">}</c->    
 </pre>
-<p>If outIdx is equal to -1, this process immediately terminates.</p>
-<p>The output process specified in <a href="#output_process">§ 7.21.1 Output process</a> is invoked with outIdx as input.</p>
-<p>This entire process is then repeated until the termination condition is reached.</p>
+<p data-kr-u="7.21.5-p4">outIdx == -1이면, 이 프로세스는 즉시 종료한다.</p>
+<p data-kr-u="7.21.5-p5"><a href="#output_process">§ 7.21.1 Output process</a>에 규정된 출력 프로세스를 outIdx를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.21.5-p6">그런 다음 종료 조건에 이를 때까지 이 프로세스 전체를 되풀이한다.</p>
 <h4 class="heading settled" data-level="7.21.6" id="output_frame_buffers_process"><span class="secno">7.21.6. </span><span class="content">Output frame buffers process</span><a class="self-link" href="#output_frame_buffers_process"></a></h4>
-<p>The input to this process is a variable refIdx.  If refIdx is greater
-than or equal to 0, refIdx specifies which reference frame buffer
-to output.  If refIdx is equal to -1, it indicates that the current
-frame is output.</p>
-<p>First any eligible frames with lower order hints are output as follows:</p>
+<p data-kr-u="7.21.6-p1">이 프로세스의 입력은 변수 refIdx이다. refIdx &gt;= 0이면, refIdx는 어느 참조 프레임 버퍼를 출력할지를 지정한다. refIdx == -1이면, 이는 현재 프레임을 출력함을 나타낸다.</p>
+<p data-kr-u="7.21.6-p2">먼저, 출력 자격이 있고 order hint가 더 낮은 프레임을 다음과 같이 모두 출력한다:</p>
 <pre class="language-c highlight"><c- k="">while</c-><c- p="">(</c-><c- mi="">1</c-><c- p="">)</c-> <c- p="">{</c->
     <c- n="">outputHint</c-> <c- o="">=</c-> <c- n="">output_ordering</c-><c- p="">(</c-> <c- n="">refIdx</c-> <c- p="">)</c->
     <c- n="">outIdx</c-> <c- o="">=</c-> <c- n="">refIdx</c->
@@ -49108,8 +49051,8 @@ frame is output.</p>
     <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p>where output_process( outIdx ) denotes an invocation of the output process specified in <a href="#output_process">§ 7.21.1 Output process</a> with frameToShowMapIdx equal to outIdx.</p>
-<p>The function output_ordering (which returns an order hint with additional bits specifying the embedded layer) is specified as:</p>
+<p data-kr-u="7.21.6-p3">여기서 output_process( outIdx )는 <a href="#output_process">§ 7.21.1 Output process</a>에 규정된 출력 프로세스를 frameToShowMapIdx = outIdx로 하여 호출하는 것을 나타낸다.</p>
+<p data-kr-u="7.21.6-p4">함수 output_ordering(embedded layer를 지정하는 추가 비트를 포함한 order hint를 반환함)은 다음과 같이 규정된다:</p>
 <pre class="language-c highlight"><c- n="">output_ordering</c-><c- p="">(</c-> <c- n="">i</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- k="">if</c-> <c- p="">(</c-> <c- n="">i</c-> <c- o="">&lt;</c-> <c- mi="">0</c-> <c- p="">)</c-> <c- p="">{</c->
         <c- k="">return</c-> <c- n="">OrderHint</c-> <c- o="">*</c-> <c- p="">(</c-><c- n="">max_mlayer_id</c-> <c- o="">+</c-> <c- mi="">1</c-><c- p="">)</c-> <c- o="">+</c-> <c- n="">obu_mlayer_id</c->
@@ -49117,41 +49060,40 @@ frame is output.</p>
     <c- k="">return</c-> <c- n="">RefOrderHint</c-><c- p="">[</c-><c- n="">i</c-><c- p="">]</c-> <c- o="">*</c-> <c- p="">(</c-><c- n="">max_mlayer_id</c-> <c- o="">+</c-> <c- mi="">1</c-><c- p="">)</c-> <c- o="">+</c-> <c- n="">RefMLayerId</c-><c- p="">[</c-><c- n="">i</c-><c- p="">]</c->
 <c- p="">}</c->
 </pre>
-<p>The output process specified in <a href="#output_process">§ 7.21.1 Output process</a> is invoked with refIdx as input.</p>
-<p>The output successive frames process specified in <a href="#output_successive_frames_process">§ 7.21.3 Output successive frames process</a> is invoked
-with outputHint as input.</p>
+<p data-kr-u="7.21.6-p5"><a href="#output_process">§ 7.21.1 Output process</a>에 규정된 출력 프로세스를 refIdx를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.21.6-p6"><a href="#output_successive_frames_process">§ 7.21.3 Output successive frames process</a>에 규정된 연속 프레임 출력 프로세스를 outputHint를 입력으로 하여 호출한다.</p>
 <h4 class="heading settled" data-level="7.21.7" id="film_grain_synthesis_process"><span class="secno">7.21.7. </span><span class="content">Film grain synthesis process</span><a class="self-link" href="#film_grain_synthesis_process"></a></h4>
 <h5 class="heading settled" data-level="7.21.7.1" id="fgsp_general"><span class="secno">7.21.7.1. </span><span class="content">General</span><a class="self-link" href="#fgsp_general"></a></h5>
-<p>The inputs to this process are:</p>
+<p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p>variables w and h specifying the width and height of the frame,</p>
+<p data-kr-u="7.21.7.1-p2">프레임의 폭과 높이를 지정하는 변수 w와 h,</p>
 <li data-md="">
-<p>variables subX and subY specifying the subsampling parameters of the frame,</p>
+<p data-kr-u="7.21.7.1-p3">프레임의 서브샘플링 매개변수를 지정하는 변수 subX와 subY,</p>
 <li data-md="">
-<p>a variable bitDepth specifying the number of bits per sample,</p>
+<p data-kr-u="7.21.7.1-p4">샘플당 비트 수를 지정하는 변수 bitDepth,</p>
 <li data-md="">
-<p>a variable numPlanes specifying the number of planes in the frame.</p>
+<p data-kr-u="7.21.7.1-p5">프레임의 평면 수를 지정하는 변수 numPlanes.</p>
 </li></li></li></li></ul>
-<p>The process modifies the arrays OutY, OutU, OutV to add film grain noise by the following ordered steps:</p>
+<p data-kr-u="7.21.7.1-p6">이 프로세스는 다음 순서의 단계로 배열 OutY, OutU, OutV를 수정하여 film grain 잡음을 더한다:</p>
 <ol>
 <li data-md="">
-<p>The variable RandomRegister (used for generating pseudo-random numbers) is set equal to grain_seed.</p>
+<p data-kr-u="7.21.7.1-p7">변수 RandomRegister(의사난수 생성에 쓰임) = grain_seed로 설정한다.</p>
 <li data-md="">
-<p>The variable GrainMin is set equal to <code>-(1 &lt;&lt; (bitDepth - 1))</code>.</p>
+<p data-kr-u="7.21.7.1-p8">변수 GrainMin = <code>-(1 &lt;&lt; (bitDepth - 1))</code>로 설정한다.</p>
 <li data-md="">
-<p>The variable GrainMax is set equal to <code>(1 &lt;&lt; (bitDepth - 1)) - 1</code>.</p>
+<p data-kr-u="7.21.7.1-p9">변수 GrainMax = <code>(1 &lt;&lt; (bitDepth - 1)) - 1</code>로 설정한다.</p>
 <li data-md="">
-<p>The generate grain process specified in <a href="#generate_grain_process">§ 7.21.7.3 Generate grain process</a> is invoked with subX, subY, and bitDepth as input.</p>
+<p data-kr-u="7.21.7.1-p10"><a href="#generate_grain_process">§ 7.21.7.3 Generate grain process</a>에 규정된 grain 생성 프로세스를 subX, subY, bitDepth를 입력으로 하여 호출한다.</p>
 <li data-md="">
-<p>The scaling lookup initialization process specified in <a href="#scaling_lookup_initialization_process">§ 7.21.7.4 Scaling lookup initialization process</a> is invoked with numPlanes as input.</p>
+<p data-kr-u="7.21.7.1-p11"><a href="#scaling_lookup_initialization_process">§ 7.21.7.4 Scaling lookup initialization process</a>에 규정된 스케일링 룩업 초기화 프로세스를 numPlanes를 입력으로 하여 호출한다.</p>
 <li data-md="">
-<p>The add noise process specified in <a href="#add_noise_synthesis_process">§ 7.21.7.5 Add noise synthesis process</a> is invoked with w, h, subX, subY, bitDepth, and numPlanes as inputs.</p>
+<p data-kr-u="7.21.7.1-p12"><a href="#add_noise_synthesis_process">§ 7.21.7.5 Add noise synthesis process</a>에 규정된 잡음 추가 합성 프로세스를 w, h, subX, subY, bitDepth, numPlanes를 입력으로 하여 호출한다.</p>
 </li></li></li></li></li></li></ol>
 <h5 class="heading settled" data-level="7.21.7.2" id="random_number_process"><span class="secno">7.21.7.2. </span><span class="content">Random number process</span><a class="self-link" href="#random_number_process"></a></h5>
-<p>The input to this process is a variable bits specifying the number of random bits to return.</p>
-<p>The output of this process is a pseudo-random number based on the state in RandomRegister.</p>
-<p>The process is specified as follows:</p>
+<p data-kr-u="7.21.7.2-p1">이 프로세스의 입력은 반환할 난수의 비트 수를 지정하는 변수 bits이다.</p>
+<p data-kr-u="7.21.7.2-p2">이 프로세스의 출력은 RandomRegister의 상태에 기반한 의사난수이다.</p>
+<p data-kr-u="7.12.2.8-p13">이 프로세스는 다음과 같이 규정된다:</p>
 <pre class="language-c highlight"><c- n="">get_random_number</c-><c- p="">(</c-> <c- n="">bits</c-> <c- p="">)</c-> <c- p="">{</c->
   <c- n="">r</c-> <c- o="">=</c-> <c- n="">RandomRegister</c->
   <c- n="">bit</c-> <c- o="">=</c-> <c- p="">((</c-><c- n="">r</c-> <c- o="">&gt;&gt;</c-> <c- mi="">0</c-><c- p="">)</c-> <c- o="">^</c-> <c- p="">(</c-><c- n="">r</c-> <c- o="">&gt;&gt;</c-> <c- mi="">1</c-><c- p="">)</c-> <c- o="">^</c-> <c- p="">(</c-><c- n="">r</c-> <c- o="">&gt;&gt;</c-> <c- mi="">3</c-><c- p="">)</c-> <c- o="">^</c-> <c- p="">(</c-><c- n="">r</c-> <c- o="">&gt;&gt;</c-> <c- mi="">12</c-><c- p="">))</c-> <c- o="">&amp;</c-> <c- mi="">1</c->
@@ -49161,17 +49103,17 @@ with outputHint as input.</p>
   <c- k="">return</c-> <c- n="">result</c->
 <c- p="">}</c->
 </pre>
-<p>The output of this process is the variable result.</p>
+<p data-kr-u="7.21.7.2-p4">이 프로세스의 출력은 변수 result이다.</p>
 <h5 class="heading settled" data-level="7.21.7.3" id="generate_grain_process"><span class="secno">7.21.7.3. </span><span class="content">Generate grain process</span><a class="self-link" href="#generate_grain_process"></a></h5>
-<p>The inputs to this process are:</p>
+<p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p>variables subX and subY specifying the subsampling parameters of the frame,</p>
+<p data-kr-u="7.21.7.1-p3">프레임의 서브샘플링 매개변수를 지정하는 변수 subX와 subY,</p>
 <li data-md="">
-<p>a variable bitDepth specifying the number of bits per sample.</p>
+<p data-kr-u="7.21.7.3-p3">샘플당 비트 수를 지정하는 변수 bitDepth.</p>
 </li></li></ul>
-<p>This process generates noise via an auto-regressive filter.</p>
-<p>First an array LumaGrain 82 samples wide and 73 samples high of white noise is generated for luma as follows:</p>
+<p data-kr-u="7.21.7.3-p4">이 프로세스는 자기회귀 필터로 잡음을 생성한다.</p>
+<p data-kr-u="7.21.7.3-p5">먼저 루마에 대해 폭 82 샘플, 높이 73 샘플의 백색 잡음 배열 LumaGrain을 다음과 같이 생성한다:</p>
 <pre class="language-c highlight"><c- n="">shift</c-> <c- o="">=</c-> <c- mi="">12</c-> <c- o="">-</c-> <c- n="">bitDepth</c-> <c- o="">+</c-> <c- n="">grain_scale_shift</c->
 <c- k="">for</c-> <c- p="">(</c-> <c- n="">y</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">y</c-> <c- o="">&lt;</c-> <c- mi="">73</c-><c- p="">;</c-> <c- n="">y</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
   <c- k="">for</c-> <c- p="">(</c-> <c- n="">x</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">x</c-> <c- o="">&lt;</c-> <c- mi="">82</c-><c- p="">;</c-> <c- n="">x</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -49184,8 +49126,8 @@ with outputHint as input.</p>
   <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p>where the function call get_random_number invokes the random number process specified in <a href="#random_number_process">§ 7.21.7.2 Random number process</a>.</p>
-<p>Then an auto-regressive filter is applied to the white noise as follows:</p>
+<p data-kr-u="7.21.7.3-p6">여기서 함수 호출 get_random_number는 <a href="#random_number_process">§ 7.21.7.2 Random number process</a>에 규정된 난수 프로세스를 호출한다.</p>
+<p data-kr-u="7.21.7.3-p7">이어서 백색 잡음에 자기회귀 필터를 다음과 같이 적용한다:</p>
 <pre class="language-c highlight"><c- n="">shift</c-> <c- o="">=</c-> <c- n="">ar_coeff_shift_minus_6</c-> <c- o="">+</c-> <c- mi="">6</c->
 <c- k="">for</c-> <c- p="">(</c-> <c- n="">y</c-> <c- o="">=</c-> <c- mi="">3</c-><c- p="">;</c-> <c- n="">y</c-> <c- o="">&lt;</c-> <c- mi="">73</c-><c- p="">;</c-> <c- n="">y</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
   <c- k="">for</c-> <c- p="">(</c-> <c- n="">x</c-> <c- o="">=</c-> <c- mi="">3</c-><c- p="">;</c-> <c- n="">x</c-> <c- o="">&lt;</c-> <c- mi="">82</c-> <c- o="">-</c-> <c- mi="">3</c-><c- p="">;</c-> <c- n="">x</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -49205,9 +49147,9 @@ with outputHint as input.</p>
   <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p>The variable chromaW (representing the width of the chroma noise array) is set equal to (subX ? 44 : 82).</p>
-<p>The variable chromaH (representing the height of the chroma noise array) is set equal to (subY ? 38 : 73).</p>
-<p>White noise arrays CbGrain and CrGrain chromaW samples wide and chromaH samples high are generated as follows:</p>
+<p data-kr-u="7.21.7.3-p8">변수 chromaW(크로마 잡음 배열의 폭을 나타냄) = (subX ? 44 : 82)로 설정한다.</p>
+<p data-kr-u="7.21.7.3-p9">변수 chromaH(크로마 잡음 배열의 높이를 나타냄) = (subY ? 38 : 73)으로 설정한다.</p>
+<p data-kr-u="7.21.7.3-p10">폭 chromaW 샘플, 높이 chromaH 샘플의 백색 잡음 배열 CbGrain과 CrGrain을 다음과 같이 생성한다:</p>
 <pre class="language-c highlight"><c- n="">shift</c-> <c- o="">=</c-> <c- mi="">12</c-> <c- o="">-</c-> <c- n="">bitDepth</c-> <c- o="">+</c-> <c- n="">grain_scale_shift</c->
 <c- n="">RandomRegister</c-> <c- o="">=</c-> <c- n="">grain_seed</c-> <c- o="">^</c-> <c- mh="">0xb524</c->
 <c- k="">for</c-> <c- p="">(</c-> <c- n="">y</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">y</c-> <c- o="">&lt;</c-> <c- n="">chromaH</c-><c- p="">;</c-> <c- n="">y</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -49232,7 +49174,7 @@ with outputHint as input.</p>
   <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p>Then the auto-regressive filter is applied as follows:</p>
+<p data-kr-u="7.21.7.3-p11">이어서 자기회귀 필터를 다음과 같이 적용한다:</p>
 <pre class="language-c highlight"><c- n="">shift</c-> <c- o="">=</c-> <c- n="">ar_coeff_shift_minus_6</c-> <c- o="">+</c-> <c- mi="">6</c->
 <c- k="">for</c-> <c- p="">(</c-> <c- n="">y</c-> <c- o="">=</c-> <c- mi="">3</c-><c- p="">;</c-> <c- n="">y</c-> <c- o="">&lt;</c-> <c- n="">chromaH</c-><c- p="">;</c-> <c- n="">y</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
   <c- k="">for</c-> <c- p="">(</c-> <c- n="">x</c-> <c- o="">=</c-> <c- mi="">3</c-><c- p="">;</c-> <c- n="">x</c-> <c- o="">&lt;</c-> <c- n="">chromaW</c-> <c- o="">-</c-> <c- mi="">3</c-><c- p="">;</c-> <c- n="">x</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -49269,13 +49211,11 @@ with outputHint as input.</p>
   <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p class="note" role="note"><span class="marker">Note:</span> When num_y_points is equal to 0, this process may use uninitialized values within ar_coeffs_y to compute LumaGrain.
-However, LumaGrain will never be read in this case so it does not matter what values are constructed.
-Similarly, when num_cr_points/num_cb_points are equal to 0 and chroma_scaling_from_luma is equal to 0, the CbGrain/CrGrain arrays will never be read.</p>
+<p data-kr-u="7.21.7.3-p12" class="note" role="note"><span class="marker">참고:</span> num_y_points == 0이면, 이 프로세스는 LumaGrain을 계산하는 데 ar_coeffs_y 안의 초기화되지 않은 값을 사용할 수 있다. 그러나 이 경우 LumaGrain은 결코 읽히지 않으므로 어떤 값이 만들어지는지는 상관없다. 마찬가지로, num_cr_points/num_cb_points == 0이고 chroma_scaling_from_luma == 0이면, CbGrain/CrGrain 배열은 결코 읽히지 않는다.</p>
 <h5 class="heading settled" data-level="7.21.7.4" id="scaling_lookup_initialization_process"><span class="secno">7.21.7.4. </span><span class="content">Scaling lookup initialization process</span><a class="self-link" href="#scaling_lookup_initialization_process"></a></h5>
-<p>The input to this process is a variable numPlanes specifying the number of planes in the frame.</p>
-<p>This process computes 3 lookup tables for the different color components.</p>
-<p>Each lookup table ScalingLut[ plane ] contains 256 entries constructed by a piecewise linear interpolation of the given points as follows:</p>
+<p data-kr-u="7.21.7.4-p1">이 프로세스의 입력은 프레임의 평면 수를 지정하는 변수 numPlanes이다.</p>
+<p data-kr-u="7.21.7.4-p2">이 프로세스는 서로 다른 색 성분에 대한 룩업 테이블 3개를 계산한다.</p>
+<p data-kr-u="7.21.7.4-p3">각 룩업 테이블 ScalingLut[ plane ]은 주어진 점들을 다음과 같이 구간별 선형 보간하여 구성한 항목 256개를 담는다:</p>
 <pre class="language-c highlight"><c- k="">for</c-> <c- p="">(</c-> <c- n="">plane</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">plane</c-> <c- o="">&lt;</c-> <c- n="">numPlanes</c-><c- p="">;</c-> <c- n="">plane</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- k="">if</c-> <c- p="">(</c-> <c- n="">plane</c-> <c- o="">==</c-> <c- mi="">0</c-> <c- o="">||</c-> <c- n="">chroma_scaling_from_luma</c-> <c- p="">)</c->
         <c- n="">numPoints</c-> <c- o="">=</c-> <c- n="">num_y_points</c->
@@ -49306,7 +49246,7 @@ Similarly, when num_cr_points/num_cb_points are equal to 0 and chroma_scaling_fr
     <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p>where the functions <code>get_x</code> and <code>get_y</code> return the coordinates for a specific point and are specified as:</p>
+<p data-kr-u="7.21.7.4-p4">여기서 함수 <code>get_x</code>와 <code>get_y</code>는 특정 점의 좌표를 반환하며 다음과 같이 규정된다:</p>
 <pre class="language-c highlight"><c- n="">get_x</c-><c- p="">(</c-> <c- n="">plane</c-><c- p="">,</c-> <c- n="">i</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- k="">if</c-> <c- p="">(</c-> <c- n="">plane</c-> <c- o="">==</c-> <c- mi="">0</c-> <c- o="">||</c-> <c- n="">chroma_scaling_from_luma</c-> <c- p="">)</c->
         <c- k="">return</c-> <c- n="">point_y_value</c-><c- p="">[</c-> <c- n="">i</c-> <c- p="">]</c->
@@ -49326,24 +49266,22 @@ Similarly, when num_cr_points/num_cb_points are equal to 0 and chroma_scaling_fr
 <c- p="">}</c->
 </pre>
 <h5 class="heading settled" data-level="7.21.7.5" id="add_noise_synthesis_process"><span class="secno">7.21.7.5. </span><span class="content">Add noise synthesis process</span><a class="self-link" href="#add_noise_synthesis_process"></a></h5>
-<p>The inputs to this process are:</p>
+<p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p>variables w and h specifying the width and height of the frame,</p>
+<p data-kr-u="7.21.7.1-p2">프레임의 폭과 높이를 지정하는 변수 w와 h,</p>
 <li data-md="">
-<p>variables subX and subY specifying the subsampling parameters of the frame,</p>
+<p data-kr-u="7.21.7.1-p3">프레임의 서브샘플링 매개변수를 지정하는 변수 subX와 subY,</p>
 <li data-md="">
-<p>a variable bitDepth specifying the number of bits per sample,</p>
+<p data-kr-u="7.21.7.1-p4">샘플당 비트 수를 지정하는 변수 bitDepth,</p>
 <li data-md="">
-<p>a variable numPlanes specifying the number of planes in the frame.</p>
+<p data-kr-u="7.21.7.1-p5">프레임의 평면 수를 지정하는 변수 numPlanes.</p>
 </li></li></li></li></ul>
-<p>This process combines the film grain with the image data.</p>
-<p>First an array of noise data noiseStripe is generated for each 32 luma sample high stripe of the image.</p>
-<p>noiseStripe[ lumaNum ][ 0 ] is 34 samples high and w samples wide
-(a few additional samples across are actually written to the array, but these are never read) and contains noise for the luma <a data-link-type="dfn" href="#component" id="ref-for-component①①">component</a>.</p>
-<p>noiseStripe[ lumaNum ][ 1 ] and noiseStripe[ lumaNum ][ 2 ] are <code>(34 &gt;&gt; subY)</code> samples high and Round2(w, subX) samples wide and contain noise for the chroma components.</p>
-<p>noiseStripe represents the result of constructing square grain blocks and blending horizontally adjacent blocks together
-(although blending is only applied if overlap_flag is equal to 1) and is constructed as follows:</p>
+<p data-kr-u="7.21.7.5-p6">이 프로세스는 film grain을 이미지 데이터와 결합한다.</p>
+<p data-kr-u="7.21.7.5-p7">먼저 이미지에서 높이 32 루마 샘플인 stripe마다 잡음 데이터 배열 noiseStripe를 생성한다.</p>
+<p data-kr-u="7.21.7.5-p8">noiseStripe[ lumaNum ][ 0 ]은 높이 34 샘플, 폭 w 샘플이며(실제로는 가로로 몇 개의 샘플이 배열에 더 기록되지만, 이 샘플들은 결코 읽히지 않는다), 루마 <a data-link-type="dfn" href="#component" id="ref-for-component①①">성분</a>에 대한 잡음을 담는다.</p>
+<p data-kr-u="7.21.7.5-p9">noiseStripe[ lumaNum ][ 1 ]과 noiseStripe[ lumaNum ][ 2 ]는 높이 <code>(34 &gt;&gt; subY)</code> 샘플, 폭 Round2(w, subX) 샘플이며, 크로마 성분에 대한 잡음을 담는다.</p>
+<p data-kr-u="7.21.7.5-p10">noiseStripe는 정사각형 grain 블록을 구성하고 가로로 인접한 블록들을 서로 혼합한 결과를 나타내며(단, 혼합은 overlap_flag == 1일 때만 적용된다), 다음과 같이 구성된다:</p>
 <pre class="language-c highlight"><c- n="">lumaSize</c-> <c- o="">=</c-> <c- n="">film_grain_block_size</c-> <c- o="">?</c-> <c- mi="">32</c-> <c- o="">:</c-> <c- mi="">16</c->
 <c- n="">lumaNum</c-> <c- o="">=</c-> <c- mi="">0</c->
 <c- k="">for</c-> <c- p="">(</c-> <c- n="">y</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">y</c-> <c- o="">&lt;</c-> <c- p="">(</c-><c- n="">h</c-> <c- o="">+</c-> <c- mi="">1</c-><c- p="">)</c-><c- o="">/</c-><c- mi="">2</c-> <c- p="">;</c-> <c- n="">y</c-> <c- o="">+=</c-> <c- p="">(</c-><c- n="">lumaSize</c-> <c- o="">&gt;&gt;</c-> <c- mi="">1</c-><c- p="">)</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -49399,7 +49337,7 @@ Similarly, when num_cr_points/num_cb_points are equal to 0 and chroma_scaling_fr
   <c- n="">lumaNum</c-><c- o="">++</c->
 <c- p="">}</c->
 </pre>
-<p>Then the noise stripes are blended together to form a noise image noiseImage as follows:</p>
+<p data-kr-u="7.21.7.5-p11">이어서 잡음 stripe들을 다음과 같이 서로 혼합하여 잡음 이미지 noiseImage를 만든다:</p>
 <pre class="language-c highlight"><c- k="">for</c-> <c- p="">(</c-> <c- n="">plane</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">plane</c-> <c- o="">&lt;</c-> <c- n="">numPlanes</c-><c- p="">;</c-> <c- n="">plane</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
   <c- n="">planeSubX</c-> <c- o="">=</c-> <c- p="">(</c-> <c- n="">plane</c-> <c- o="">&gt;</c-> <c- mi="">0</c-><c- p="">)</c-> <c- o="">?</c-> <c- n="">subX</c-> <c- o="">:</c-> <c- mi="">0</c->
   <c- n="">planeSubY</c-> <c- o="">=</c-> <c- p="">(</c-> <c- n="">plane</c-> <c- o="">&gt;</c-> <c- mi="">0</c-><c- p="">)</c-> <c- o="">?</c-> <c- n="">subY</c-> <c- o="">:</c-> <c- mi="">0</c->
@@ -49430,10 +49368,8 @@ Similarly, when num_cr_points/num_cb_points are equal to 0 and chroma_scaling_fr
   <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p class="note" role="note"><span class="marker">Note:</span> Although this process is specified in terms of full size noiseStripe and noiseImage arrays,
-the reference code shows how it is possible to implement the grain synthesis with just 2 line buffers for luma,
-and 1 line buffer for each chroma <a data-link-type="dfn" href="#component" id="ref-for-component①②">component</a>.</p>
-<p>Finally, the noise is blended with the original image data as follows:</p>
+<p data-kr-u="7.21.7.5-p12" class="note" role="note"><span class="marker">참고:</span> 이 프로세스는 전체 크기의 noiseStripe 배열과 noiseImage 배열로 규정되지만, 기준 코드는 루마에 줄 버퍼 2개, 각 크로마 <a data-link-type="dfn" href="#component" id="ref-for-component①②">성분</a>에 줄 버퍼 1개만으로 grain 합성을 구현할 수 있는 방법을 보여 준다.</p>
+<p data-kr-u="7.21.7.5-p13">마지막으로, 잡음을 원래 이미지 데이터와 다음과 같이 혼합한다:</p>
 <pre class="language-c highlight"><c- k="">if</c-> <c- p="">(</c-> <c- n="">clip_to_restricted_range</c-> <c- p="">)</c-> <c- p="">{</c->
   <c- n="">minValue</c-> <c- o="">=</c-> <c- mi="">16</c-> <c- o="">&lt;&lt;</c-> <c- p="">(</c-><c- n="">bitDepth</c-> <c- o="">-</c-> <c- mi="">8</c-><c- p="">)</c->
   <c- n="">maxLuma</c-> <c- o="">=</c-> <c- mi="">235</c-> <c- o="">&lt;&lt;</c-> <c- p="">(</c-><c- n="">bitDepth</c-> <c- o="">-</c-> <c- mi="">8</c-><c- p="">)</c->
@@ -49500,8 +49436,7 @@ and 1 line buffer for each chroma <a data-link-type="dfn" href="#component" id="
   <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p>where <code>scale_lut</code> is a function that performs a piecewise linear interpolation into the appropriate scaling table.
-The <code>scale_lut</code> function is specified as follows:</p>
+<p data-kr-u="7.21.7.5-p14">여기서 <code>scale_lut</code>은 알맞은 스케일링 테이블에 대해 구간별 선형 보간을 수행하는 함수이다. <code>scale_lut</code> 함수는 다음과 같이 규정된다:</p>
 <pre class="language-c highlight"><c- n="">scale_lut</c-><c- p="">(</c-> <c- n="">plane</c-><c- p="">,</c-> <c- n="">index</c-><c- p="">,</c-> <c- n="">bitDepth</c-> <c- p="">)</c-> <c- p="">{</c->
   <c- n="">shift</c-> <c- o="">=</c-> <c- n="">bitDepth</c-> <c- o="">-</c-> <c- mi="">8</c->
   <c- n="">x</c-> <c- o="">=</c-> <c- n="">index</c-> <c- o="">&gt;&gt;</c-> <c- n="">shift</c->
@@ -49516,29 +49451,25 @@ The <code>scale_lut</code> function is specified as follows:</p>
 <c- p="">}</c->
 </pre>
 <h3 class="heading settled" data-level="7.22" id="motion_field_motion_vector_storage_process"><span class="secno">7.22. </span><span class="content">Motion field motion vector storage process</span><a class="self-link" href="#motion_field_motion_vector_storage_process"></a></h3>
-<p>The inputs to this process are:</p>
+<p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p>variables r and c specifying the location of the block in units of 4x4 blocks in the luma plane,</p>
+<p data-kr-u="7.22-p2">루마 평면에서 블록의 위치를 4x4 블록 단위로 지정하는 변수 r과 c,</p>
 <li data-md="">
-<p>a variable bSize specifying the size of the block,</p>
+<p data-kr-u="7.22-p3">블록의 크기를 지정하는 변수 bSize,</p>
 <li data-md="">
-<p>a variable mvMethod that affects how the motion vector to be stored is computed.</p>
+<p data-kr-u="7.22-p4">저장할 모션 벡터를 계산하는 방식에 영향을 주는 변수 mvMethod.</p>
 </li></li></li></ul>
-<p>This process applies some filtering and reordering to the motion vectors to prepare them
-for storage as part of the reference frame update process.</p>
-<p>If enable_ref_frame_mvs is equal to 0, this process immediately terminates.</p>
-<p>The variables bw4, bh4 (describing the size of the
-block in units of 4x4 blocks in the luma plane), and n (specifying the size of the optical flow
-blocks within the block) are computed as follows:</p>
+<p data-kr-u="7.22-p5">이 프로세스는 모션 벡터에 몇 가지 필터링과 재정렬을 적용하여, 참조 프레임 갱신 프로세스의 일부로 저장할 수 있게 준비한다.</p>
+<p data-kr-u="7.22-p6">enable_ref_frame_mvs == 0이면, 이 프로세스는 즉시 종료한다.</p>
+<p data-kr-u="7.22-p7">변수 bw4, bh4(루마 평면에서 블록의 크기를 4x4 블록 단위로 기술함)와 n(블록 안 optical flow 블록의 크기를 지정함)을 다음과 같이 계산한다:</p>
 <pre class="language-c highlight"><c- n="">bw4</c-> <c- o="">=</c-> <c- n="">Num_4x4_Blocks_Wide</c-><c- p="">[</c-> <c- n="">bSize</c-> <c- p="">]</c->
 <c- n="">bh4</c-> <c- o="">=</c-> <c- n="">Num_4x4_Blocks_High</c-><c- p="">[</c-> <c- n="">bSize</c-> <c- p="">]</c->
 <c- n="">n</c-> <c- o="">=</c-> <c- p="">(</c-><c- n="">bw4</c-> <c- o="">&lt;=</c-> <c- mi="">2</c-> <c- o="">&amp;&amp;</c-> <c- n="">bh4</c-> <c- o="">&lt;=</c-> <c- mi="">2</c-> <c- o="">&amp;&amp;</c-> <c- n="">TipFrameMode</c-> <c- o="">!=</c-> <c- n="">TIP_FRAME_AS_OUTPUT</c-><c- p="">)</c-> <c- o="">?</c-> <c- mi="">4</c-> <c- o="">:</c-> <c- mi="">8</c->
 <c- n="">bw4</c-> <c- o="">=</c-> <c- n="">Min</c-><c- p="">(</c-><c- n="">MiCols</c-> <c- o="">-</c-> <c- n="">c</c-><c- p="">,</c-> <c- n="">bw4</c-><c- p="">)</c->
 <c- n="">bh4</c-> <c- o="">=</c-> <c- n="">Min</c-><c- p="">(</c-><c- n="">MiRows</c-> <c- o="">-</c-> <c- n="">r</c-><c- p="">,</c-> <c- n="">bh4</c-><c- p="">)</c->
 </pre>
-<p>The variables isWedge (specifying if the block uses a wedge compound mode of two
-inter frames), refIdx0, refIdx1, and tipPred are computed as follows:</p>
+<p data-kr-u="7.22-p8">변수 isWedge(블록이 두 인터 프레임의 wedge 복합 모드를 사용하는지를 지정함), refIdx0, refIdx1, tipPred를 다음과 같이 계산한다:</p>
 <pre class="language-c highlight"><c- n="">refIdx0</c-> <c- o="">=</c-> <c- n="">RefFrames</c-><c- p="">[</c-> <c- n="">r</c-> <c- p="">][</c-> <c- n="">c</c-> <c- p="">][</c-> <c- mi="">0</c-> <c- p="">]</c->
 <c- n="">refIdx1</c-> <c- o="">=</c-> <c- n="">RefFrames</c-><c- p="">[</c-> <c- n="">r</c-> <c- p="">][</c-> <c- n="">c</c-> <c- p="">][</c-> <c- mi="">1</c-> <c- p="">]</c->
 <c- n="">isWedge</c-> <c- o="">=</c-> <c- n="">is_inter_ref_frame</c-><c- p="">(</c-><c- n="">refIdx0</c-><c- p="">)</c-> <c- o="">&amp;&amp;</c-> <c- n="">is_inter_ref_frame</c-><c- p="">(</c-><c- n="">refIdx1</c-><c- p="">)</c-> <c- o="">&amp;&amp;</c->
@@ -49553,7 +49484,7 @@ inter frames), refIdx0, refIdx1, and tipPred are computed as follows:</p>
     <c- n="">refIdx1</c-> <c- o="">=</c-> <c- n="">NONE</c->
 <c- p="">}</c->
 </pre>
-<p>The following applies for i8 = 0..Round2(bh4,1)-1, for j8 = 0..Round2(bw4,1)-1:</p>
+<p data-kr-u="7.22-p9">i8 = 0..Round2(bh4,1)-1, j8 = 0..Round2(bw4,1)-1에 대해 다음이 적용된다:</p>
 <pre class="language-c highlight"><c- n="">allowList</c-><c- p="">[</c-> <c- mi="">0</c-> <c- p="">]</c-> <c- o="">=</c-> <c- mi="">1</c->
 <c- n="">allowList</c-><c- p="">[</c-> <c- mi="">1</c-> <c- p="">]</c-> <c- o="">=</c-> <c- mi="">1</c->
 <c- k="">if</c-> <c- p="">(</c-><c- n="">isWedge</c-><c- p="">)</c-> <c- p="">{</c->
@@ -49685,7 +49616,7 @@ inter frames), refIdx0, refIdx1, and tipPred are computed as follows:</p>
     <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p>The functions get_tip_cand, get_tip_offsets, to_fullmv, get_sub_block_warp_mv are defined as:</p>
+<p data-kr-u="7.22-p10">함수 get_tip_cand, get_tip_offsets, to_fullmv, get_sub_block_warp_mv는 다음과 같이 정의된다:</p>
 <pre class="language-c highlight"><c- n="">to_fullmv</c-><c- p="">(</c-><c- n="">mv</c-><c- p="">)</c-> <c- p="">{</c->
     <c- k="">return</c-> <c- p="">(</c-><c- n="">mv</c-> <c- o="">+</c-> <c- mi="">3</c-> <c- o="">+</c-> <c- p="">((</c-><c- n="">mv</c-> <c- o="">&gt;=</c-> <c- mi="">0</c-><c- p="">)</c-> <c- o="">?</c-> <c- mi="">1</c-> <c- o="">:</c-> <c- mi="">0</c-><c- p="">)</c-> <c- p="">)</c-> <c- o="">&gt;&gt;</c-> <c- mi="">3</c->
 <c- p="">}</c->
@@ -49765,7 +49696,7 @@ inter frames), refIdx0, refIdx1, and tipPred are computed as follows:</p>
     <c- k="">return</c-> <c- n="">mv</c->
 <c- p="">}</c->
 </pre>
-<p>The function compression_mv (which compresses a motion vector component into fewer bits to reduce memory bandwidth) is specified as:</p>
+<p data-kr-u="7.22-p11">함수 compression_mv(메모리 대역폭을 줄이기 위해 모션 벡터 성분을 더 적은 비트로 압축함)는 다음과 같이 규정된다:</p>
 <pre class="language-c highlight"><c- n="">compression_mv</c-><c- p="">(</c-> <c- n="">v</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- n="">a</c-> <c- o="">=</c-> <c- n="">Abs</c-><c- p="">(</c-> <c- n="">v</c-> <c- p="">)</c->
     <c- n="">stepLog2</c-> <c- o="">=</c-> <c- n="">Max</c-><c- p="">(</c-> <c- mi="">0</c-><c- p="">,</c-> <c- n="">GetMsb</c-><c- p="">(</c-> <c- n="">a</c-> <c- p="">)</c-> <c- o="">-</c-> <c- mi="">4</c-> <c- p="">)</c->
@@ -49773,7 +49704,7 @@ inter frames), refIdx0, refIdx1, and tipPred are computed as follows:</p>
     <c- k="">return</c-> <c- n="">v</c-> <c- o="">&lt;</c-> <c- mi="">0</c-> <c- o="">?</c-> <c- o="">-</c-><c- n="">c</c-> <c- o="">:</c-> <c- n="">c</c->
 <c- p="">}</c->
 </pre>
-<p>The function uncompression_mv (which decompresses a motion vector component) is specified as:</p>
+<p data-kr-u="7.22-p12">함수 uncompression_mv(모션 벡터 성분의 압축을 해제함)는 다음과 같이 규정된다:</p>
 <pre class="language-c highlight"><c- n="">uncompression_mv</c-><c- p="">(</c-> <c- n="">v</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- n="">c</c-> <c- o="">=</c-> <c- n="">Abs</c-><c- p="">(</c-> <c- n="">v</c-> <c- p="">)</c->
     <c- n="">stepLog2</c-> <c- o="">=</c-> <c- n="">Max</c-><c- p="">(</c-> <c- mi="">0</c-><c- p="">,</c-> <c- p="">(</c-><c- n="">c</c-> <c- o="">&gt;&gt;</c-> <c- mi="">4</c-><c- p="">)</c-> <c- o="">-</c-> <c- mi="">1</c-> <c- p="">)</c->
@@ -49782,144 +49713,138 @@ inter frames), refIdx0, refIdx1, and tipPred are computed as follows:</p>
 <c- p="">}</c->
 </pre>
 <h3 class="heading settled" data-level="7.23" id="reference_frame_update_process"><span class="secno">7.23. </span><span class="content">Reference frame update process</span><a class="self-link" href="#reference_frame_update_process"></a></h3>
-<p>This process is invoked as the final step in decoding a frame.</p>
-<p>The inputs to this process are the decoded samples for the current frame
-LrFrame[ plane ][ x ][ y ].</p>
-<p>The output from this process is an updated set of reference frames and
-previous motion vectors.</p>
-<p>If this is the first time this process is invoked, the variable FrameCounter
-(used to identify when a frame is stored in multiple reference frames)
-is set equal to 0. Otherwise, the variable FrameCounter is incremented by 1.</p>
-<p>The variable first (indicating which is the first reference frame to be updated) is set equal to 1.</p>
-<p>For each value of i from 0 to NUM_REF_FRAMES - 1, the following applies if bit i of refresh_frame_flags is equal to 1 (i.e., if <code>(refresh_frame_flags &gt;&gt; i) &amp; 1</code> is equal to 1):</p>
+<p data-kr-u="7.23-p1">이 프로세스는 프레임 복호화의 마지막 단계로 호출된다.</p>
+<p data-kr-u="7.23-p2">이 프로세스의 입력은 현재 프레임의 복호화된 샘플 LrFrame[ plane ][ x ][ y ]이다.</p>
+<p data-kr-u="7.23-p3">이 프로세스의 출력은 갱신된 참조 프레임 및 이전 모션 벡터의 집합이다.</p>
+<p data-kr-u="7.23-p4">이 프로세스가 처음 호출된 것이면, 변수 FrameCounter(한 프레임이 여러 참조 프레임에 저장된 경우를 식별하는 데 쓰임) = 0으로 설정한다. 그렇지 않으면, 변수 FrameCounter를 1 증가시킨다.</p>
+<p data-kr-u="7.23-p5">변수 first(어느 것이 갱신될 첫 번째 참조 프레임인지를 나타냄) = 1로 설정한다.</p>
+<p data-kr-u="7.23-p6">0부터 NUM_REF_FRAMES - 1까지 i의 각 값에 대해, refresh_frame_flags의 비트 i가 1이면(즉, <code>(refresh_frame_flags &gt;&gt; i) &amp; 1</code> == 1이면) 다음이 적용된다:</p>
 <ul>
 <li data-md="">
-<p>If is_frame_eligible_for_output(i) is equal to 1, the output frame buffers process specified in <a href="#output_frame_buffers_process">§ 7.21.6 Output frame buffers process</a> is invoked with i as input.</p>
+<p data-kr-u="7.23-p7">is_frame_eligible_for_output(i) == 1이면, <a href="#output_frame_buffers_process">§ 7.21.6 Output frame buffers process</a>에 규정된 프레임 버퍼 출력 프로세스를 i를 입력으로 하여 호출한다.</p>
 <li data-md="">
-<p>RefValid[ i ] is set equal to <code>(FrameType == KEY_FRAME || FrameType == SWITCH_FRAME) ? first : 1</code>.</p>
+<p data-kr-u="7.23-p8">RefValid[ i ] = <code>(FrameType == KEY_FRAME || FrameType == SWITCH_FRAME) ? first : 1</code>로 설정한다.</p>
 <li data-md="">
-<p>first is set equal to 0.</p>
+<p data-kr-u="7.23-p9">first = 0으로 설정한다.</p>
 <li data-md="">
-<p>RefFrameWidth[ i ] is set equal to FrameWidth.</p>
+<p data-kr-u="7.23-p10">RefFrameWidth[ i ] = FrameWidth로 설정한다.</p>
 <li data-md="">
-<p>RefFrameHeight[ i ] is set equal to FrameHeight.</p>
+<p data-kr-u="7.23-p11">RefFrameHeight[ i ] = FrameHeight로 설정한다.</p>
 <li data-md="">
-<p>RefCropWidth[ i ] is set equal to CropWidth.</p>
+<p data-kr-u="7.23-p12">RefCropWidth[ i ] = CropWidth로 설정한다.</p>
 <li data-md="">
-<p>RefCropHeight[ i ] is set equal to CropHeight.</p>
+<p data-kr-u="7.23-p13">RefCropHeight[ i ] = CropHeight로 설정한다.</p>
 <li data-md="">
-<p>RefCropLeft[ i ] is set equal to CropLeft.</p>
+<p data-kr-u="7.23-p14">RefCropLeft[ i ] = CropLeft로 설정한다.</p>
 <li data-md="">
-<p>RefCropTop[ i ] is set equal to CropTop.</p>
+<p data-kr-u="7.23-p15">RefCropTop[ i ] = CropTop으로 설정한다.</p>
 <li data-md="">
-<p>RefMiCols[ i ] is set equal to MiCols.</p>
+<p data-kr-u="7.23-p16">RefMiCols[ i ] = MiCols로 설정한다.</p>
 <li data-md="">
-<p>RefMiRows[ i ] is set equal to MiRows.</p>
+<p data-kr-u="7.23-p17">RefMiRows[ i ] = MiRows로 설정한다.</p>
 <li data-md="">
-<p>RefFrameType[ i ] is set equal to FrameType.</p>
+<p data-kr-u="7.23-p18">RefFrameType[ i ] = FrameType으로 설정한다.</p>
 <li data-md="">
-<p>RefSubsamplingX[ i ] is set equal to SubsamplingX.</p>
+<p data-kr-u="7.23-p19">RefSubsamplingX[ i ] = SubsamplingX로 설정한다.</p>
 <li data-md="">
-<p>RefSubsamplingY[ i ] is set equal to SubsamplingY.</p>
+<p data-kr-u="7.23-p20">RefSubsamplingY[ i ] = SubsamplingY로 설정한다.</p>
 <li data-md="">
-<p>RefLongTermId[ i ] is set equal to LongTermId.</p>
+<p data-kr-u="7.23-p21">RefLongTermId[ i ] = LongTermId로 설정한다.</p>
 <li data-md="">
-<p>RefOutputOrder[ i ] is set equal to <code>output_ordering( -1 )</code>.</p>
+<p data-kr-u="7.23-p22">RefOutputOrder[ i ] = <code>output_ordering( -1 )</code>로 설정한다.</p>
 <li data-md="">
-<p>RefBitDepth[ i ] is set equal to BitDepth.</p>
+<p data-kr-u="7.23-p23">RefBitDepth[ i ] = BitDepth로 설정한다.</p>
 <li data-md="">
-<p>RefNumPlanes[ i ] is set equal to NumPlanes.</p>
+<p data-kr-u="7.23-p24">RefNumPlanes[ i ] = NumPlanes로 설정한다.</p>
 <li data-md="">
-<p>RefFilmGrainPresent[ i ] is set equal to film_grain_params_present.</p>
+<p data-kr-u="7.23-p25">RefFilmGrainPresent[ i ] = film_grain_params_present로 설정한다.</p>
 <li data-md="">
-<p>RefImplicitOutputFrame[ i ] is set equal to implicit_output_frame.</p>
+<p data-kr-u="7.23-p26">RefImplicitOutputFrame[ i ] = implicit_output_frame으로 설정한다.</p>
 <li data-md="">
-<p>RefImmediateOutputFrame[ i ] is set equal to immediate_output_frame.</p>
+<p data-kr-u="7.23-p27">RefImmediateOutputFrame[ i ] = immediate_output_frame으로 설정한다.</p>
 <li data-md="">
-<p>RefOrderHint[ i ] is set equal to OrderHint.</p>
+<p data-kr-u="7.23-p28">RefOrderHint[ i ] = OrderHint로 설정한다.</p>
 <li data-md="">
-<p>RefOrderHintLsbs[ i ] is set equal to OrderHintLsbs.</p>
+<p data-kr-u="7.23-p29">RefOrderHintLsbs[ i ] = OrderHintLsbs로 설정한다.</p>
 <li data-md="">
-<p>RefBaseQIdx[ i ] is set equal to base_q_idx.</p>
+<p data-kr-u="7.23-p30">RefBaseQIdx[ i ] = base_q_idx로 설정한다.</p>
 <li data-md="">
-<p>RefDeltaQUAc[ i ] is set equal to DeltaQUAc.</p>
+<p data-kr-u="7.23-p31">RefDeltaQUAc[ i ] = DeltaQUAc로 설정한다.</p>
 <li data-md="">
-<p>RefDeltaQVAc[ i ] is set equal to DeltaQVAc.</p>
+<p data-kr-u="7.23-p32">RefDeltaQVAc[ i ] = DeltaQVAc로 설정한다.</p>
 <li data-md="">
-<p>RefFrameFiltersOn[ i ] is set equal to a copy of frame_filters_on.</p>
+<p data-kr-u="7.23-p33">RefFrameFiltersOn[ i ] = frame_filters_on의 사본으로 설정한다.</p>
 <li data-md="">
-<p>RefFrameLrWienerNs[ i ] is set equal to a copy of FrameLrWienerNs.</p>
+<p data-kr-u="7.23-p34">RefFrameLrWienerNs[ i ] = FrameLrWienerNs의 사본으로 설정한다.</p>
 <li data-md="">
-<p>RefNumFilterClasses[ i ] is set equal to NumFilterClasses.</p>
+<p data-kr-u="7.23-p35">RefNumFilterClasses[ i ] = NumFilterClasses로 설정한다.</p>
 <li data-md="">
-<p>RefCounter[ i ] is set equal to FrameCounter.</p>
+<p data-kr-u="7.23-p36">RefCounter[ i ] = FrameCounter로 설정한다.</p>
 <li data-md="">
-<p>RefNumTotalRefs[ i ] is set equal to NumTotalRefs.</p>
+<p data-kr-u="7.23-p37">RefNumTotalRefs[ i ] = NumTotalRefs로 설정한다.</p>
 <li data-md="">
-<p>RefTLayerId[ i ] is set equal to obu_tlayer_id.</p>
+<p data-kr-u="7.23-p38">RefTLayerId[ i ] = obu_tlayer_id로 설정한다.</p>
 <li data-md="">
-<p>RefMLayerId[ i ] is set equal to obu_mlayer_id.</p>
+<p data-kr-u="7.23-p39">RefMLayerId[ i ] = obu_mlayer_id로 설정한다.</p>
 <li data-md="">
-<p>SavedOrderHints[ i ][ j ] is set equal to OrderHints[ j ] for j = 0..REFS_PER_FRAME-1.</p>
+<p data-kr-u="7.23-p40">j = 0..REFS_PER_FRAME-1에 대해 SavedOrderHints[ i ][ j ] = OrderHints[ j ]로 설정한다.</p>
 <li data-md="">
-<p>FrameStore[ i ][ 0 ][ y ][ x ] is set equal to LrFrame[ 0 ][ y ][ x ] for x = 0..(MiCols * MI_SIZE-1), for y = 0..(MiRows * MI_SIZE-1).</p>
+<p data-kr-u="7.23-p41">x = 0..(MiCols * MI_SIZE-1), y = 0..(MiRows * MI_SIZE-1)에 대해 FrameStore[ i ][ 0 ][ y ][ x ] = LrFrame[ 0 ][ y ][ x ]로 설정한다.</p>
 <li data-md="">
-<p>FrameStore[ i ][ plane ][ y ][ x ] is set equal to LrFrame[ plane ][ y ][ x ] for plane = 1..2, for x = 0..<code>(MiCols * MI_SIZE &gt;&gt; SubsamplingX) - 1</code>, for y = 0..<code>((MiRows * MI_SIZE &gt;&gt; SubsamplingY) - 1)</code>.</p>
+<p data-kr-u="7.23-p42">plane = 1..2, x = 0..<code>(MiCols * MI_SIZE &gt;&gt; SubsamplingX) - 1</code>, y = 0..<code>((MiRows * MI_SIZE &gt;&gt; SubsamplingY) - 1)</code>에 대해 FrameStore[ i ][ plane ][ y ][ x ] = LrFrame[ plane ][ y ][ x ]로 설정한다.</p>
 <li data-md="">
-<p>SavedRefFrames[ i ][ y8 ][ x8 ][ list ] is set equal to MfRefFrames[ y8 ][ x8 ][ list ] for y8 = 0..<code>(MiRows&gt;&gt;1)-1</code>, for x8 = 0..<code>(MiCols&gt;&gt;1)-1</code>, for list = 0..1.</p>
+<p data-kr-u="7.23-p43">y8 = 0..<code>(MiRows&gt;&gt;1)-1</code>, x8 = 0..<code>(MiCols&gt;&gt;1)-1</code>, list = 0..1에 대해 SavedRefFrames[ i ][ y8 ][ x8 ][ list ] = MfRefFrames[ y8 ][ x8 ][ list ]로 설정한다.</p>
 <li data-md="">
-<p>SavedMvs[ i ][ y8 ][ x8 ][ list ][ comp ] is set equal to MfMvs[ y8 ][ x8 ][ list ][ comp ] for comp = 0..1, for <code>y8 = 0..(MiRows&gt;&gt;1)-1</code>, for <code>x8 = 0..(MiCols&gt;&gt;1)-1</code>, for list = 0..1.</p>
+<p data-kr-u="7.23-p44">comp = 0..1, <code>y8 = 0..(MiRows&gt;&gt;1)-1</code>, <code>x8 = 0..(MiCols&gt;&gt;1)-1</code>, list = 0..1에 대해 SavedMvs[ i ][ y8 ][ x8 ][ list ][ comp ] = MfMvs[ y8 ][ x8 ][ list ][ comp ]로 설정한다.</p>
 <li data-md="">
-<p>SavedGmParams[ i ][ ref ][ j ] is set equal to gm_params[ ref ][ j ] for ref = 0..REFS_PER_FRAME-1, for j = 0..5.</p>
+<p data-kr-u="7.23-p45">ref = 0..REFS_PER_FRAME-1, j = 0..5에 대해 SavedGmParams[ i ][ ref ][ j ] = gm_params[ ref ][ j ]로 설정한다.</p>
 <li data-md="">
-<p>SavedSegmentIds[ i ][ row ][ col ] is set equal to SegmentIds[ row ][ col ] for row = 0..MiRows-1, for col = 0..MiCols-1.</p>
+<p data-kr-u="7.23-p46">row = 0..MiRows-1, col = 0..MiCols-1에 대해 SavedSegmentIds[ i ][ row ][ col ] = SegmentIds[ row ][ col ]로 설정한다.</p>
 <li data-md="">
-<p>The function save_cdfs( i ) is invoked (see below).</p>
+<p data-kr-u="7.23-p47">함수 save_cdfs( i )를 호출한다(아래 참조).</p>
 <li data-md="">
-<p>If film_grain_params_present is equal to 1, the following ordered steps apply:</p>
+<p data-kr-u="7.23-p48">film_grain_params_present == 1이면, 다음 순서의 단계가 적용된다:</p>
 <ol>
 <li data-md="">
-<p>The function load_grain_params is invoked with NUM_REF_FRAMES as input (see <a href="#intermediate_output_preparation_process">§ 7.21.2 Intermediate output preparation process</a>).</p>
+<p data-kr-u="7.23-p49">함수 load_grain_params를 NUM_REF_FRAMES를 입력으로 하여 호출한다(<a href="#intermediate_output_preparation_process">§ 7.21.2 Intermediate output preparation process</a> 참조).</p>
 <li data-md="">
-<p>The function save_grain_params( i ) is invoked (see below).</p>
+<p data-kr-u="7.23-p50">함수 save_grain_params( i )를 호출한다(아래 참조).</p>
 </li></li></ol>
 <li data-md="">
-<p>The function save_ccso_params( i, plane ) is invoked (see below) for plane = 0..2.</p>
+<p data-kr-u="7.23-p51">plane = 0..2에 대해 함수 save_ccso_params( i, plane )을 호출한다(아래 참조).</p>
 </li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></ul>
-<p>save_cdfs( ctx ) is a function call that indicates that all the CDF arrays are saved into <a data-link-type="dfn" href="#frame-context" id="ref-for-frame-context①">frame context</a> number ctx in the range 0 to (NUM_REF_FRAMES - 1).
-When this function is invoked the following takes place:</p>
+<p data-kr-u="7.23-p52">save_cdfs( ctx )는 모든 CDF 배열을 <a data-link-type="dfn" href="#frame-context" id="ref-for-frame-context①">프레임 콘텍스트</a> 번호 ctx(0부터 (NUM_REF_FRAMES - 1)까지의 범위)에 저장함을 나타내는 함수 호출이다. 이 함수가 호출되면 다음이 일어난다:</p>
 <ul>
 <li data-md="">
-<p>A copy of each CDF array mentioned in the semantics for init_coeff_cdfs and init_non_coeff_cdfs is saved in an area of memory indexed by ctx.</p>
+<p data-kr-u="7.23-p53">init_coeff_cdfs와 init_non_coeff_cdfs의 의미에서 언급된 각 CDF 배열의 사본을 ctx로 색인되는 메모리 영역에 저장한다.</p>
 </li></ul>
-<p>save_grain_params( i ) is a function call that indicates that all the syntax elements that can be
-read in both film_grain_model and film_grain_config should be saved into an area of memory indexed by i.</p>
-<p>save_ccso_params( i, plane ) is a function call that indicates that certain variables and arrays are saved into an area of memory indexed by i and plane:</p>
+<p data-kr-u="7.23-p54">save_grain_params( i )는 film_grain_model과 film_grain_config 둘 다에서 읽을 수 있는 모든 신택스 요소를 i로 색인되는 메모리 영역에 저장하는 것이 좋음을 나타내는 함수 호출이다.</p>
+<p data-kr-u="7.23-p55">save_ccso_params( i, plane )은 특정 변수와 배열을 i와 plane으로 색인되는 메모리 영역에 저장함을 나타내는 함수 호출이다:</p>
 <ul>
 <li data-md="">
 <p>CcsoLumaSizeLog2</p>
 <li data-md="">
-<p>ccso_planes[plane]</p>
+<p data-kr-u="7.23-p57">ccso_planes[plane]</p>
 <li data-md="">
-<p>ccso_scale_idx[plane]</p>
+<p data-kr-u="7.23-p58">ccso_scale_idx[plane]</p>
 <li data-md="">
-<p>ccso_bo_only[plane]</p>
+<p data-kr-u="7.23-p59">ccso_bo_only[plane]</p>
 <li data-md="">
-<p>ccso_quant_idx[plane]</p>
+<p data-kr-u="7.23-p60">ccso_quant_idx[plane]</p>
 <li data-md="">
-<p>ccso_ext_filter[plane]</p>
+<p data-kr-u="7.23-p61">ccso_ext_filter[plane]</p>
 <li data-md="">
-<p>ccso_max_band_log2[plane]</p>
+<p data-kr-u="7.23-p62">ccso_max_band_log2[plane]</p>
 <li data-md="">
-<p>ccso_edge_clf[plane]</p>
+<p data-kr-u="7.23-p63">ccso_edge_clf[plane]</p>
 <li data-md="">
-<p>CcsoFilterOffset[plane]</p>
+<p data-kr-u="7.23-p64">CcsoFilterOffset[plane]</p>
 <li data-md="">
-<p>CcsoBlks[plane]</p>
+<p data-kr-u="7.23-p65">CcsoBlks[plane]</p>
 </li></li></li></li></li></li></li></li></li></li></ul>
-<p>is_frame_eligible_for_output is a function call that is specified in <a href="#output_implicit_output_frame_process">§ 7.21.4 Output implicit output frame process</a>.</p>
-<p>The function load_ccso_params is used in other parts of the specification to reload the specified values.</p>
-<p>load_ccso_params( i, plane ) is a function call that indicates that the variables and arrays saved in save_ccso_params are to be reloaded from an area of memory indexed by i and plane.</p>
+<p data-kr-u="7.23-p66">is_frame_eligible_for_output은 <a href="#output_implicit_output_frame_process">§ 7.21.4 Output implicit output frame process</a>에 규정된 함수 호출이다.</p>
+<p data-kr-u="7.23-p67">함수 load_ccso_params는 지정된 값들을 다시 불러오기 위해 이 스펙의 다른 부분에서 쓰인다.</p>
+<p data-kr-u="7.23-p68">load_ccso_params( i, plane )은 save_ccso_params에서 저장한 변수와 배열을 i와 plane으로 색인되는 메모리 영역에서 다시 불러옴을 나타내는 함수 호출이다.</p>
 <p class="back-to-toc-wrapper"><a class="back-to-toc" href="#toc">↑ Back to Table of Contents</a></p><h2 class="heading settled" data-level="8" id="parsing_process"><span class="secno">8. </span><span class="content">Parsing process</span><a class="self-link" href="#parsing_process"></a></h2>
 <h3 class="heading settled" data-level="8.1" id="parsing_process_for_fn"><span class="secno">8.1. </span><span class="content">Parsing process for f(n)</span><a class="self-link" href="#parsing_process_for_fn"></a></h3>
 <p>This process is invoked when the descriptor of a syntax element in the syntax tables is equal to <code>f(n)</code>.</p>

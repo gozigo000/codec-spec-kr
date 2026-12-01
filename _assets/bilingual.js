@@ -842,9 +842,11 @@
 	reveal(location.hash);
 })();
 
-/* 식별자 정의 팝업 — 식별자(변수·상수·신택스 요소·함수 이름)를 누르면 6장(Syntax structures semantics)에 있는
- * 그 식별자의 정의를 떠 있는 상자에 보인다.
+/* 식별자 정의 팝업 — 식별자(변수·상수·신택스 요소·함수 이름)를 누르면 3장(Symbols)의 상수 표나 6장(Syntax structures
+ * semantics)에 있는 그 식별자의 정의를 떠 있는 상자에 보인다.
  *
+ * 상수 색인 — 3장의 표마다 이름 칸(머리가 "Symbol name"·"Name…"인 칸, 없으면 첫 칸)에 든 식별자를 그 행으로 색인한다.
+ *   팝업에는 그 표의 머리행과 그 행만 가진 표를 싣는다(수백 행인 표 전체는 싣지 않음).
  * 정의 색인 — 6장의 블록(제목 아래 차례로 놓인 p·table·ul·ol·pre·Note)을 한 번 훑어 이름 → 정의 블록을 만든다.
  *   정의 문단  직속 <strong>의 글자가 식별자 이름인 <p>. 첫 내용이 그 strong이거나, 앞말이 짧은 머리("The variable",
  *              "Variables" 등 HEAD_MAX자 이하이고 마침표·쌍점이 없음)일 때만 정의로 본다. 그 문단의 식별자 strong이
@@ -855,12 +857,13 @@
  *              밑줄 든 대문자 상수인 것(MAXQ_10_BITS)은 그 표를 가진 블록으로 색인한다. 첫 머리 칸이 X이고 "Name of X"
  *              머리 칸이 있는 표는 그 블록을 X의 정의로도 단다(다른 절에서 이어지는 YMode 값 표 등). 정의 블록 밖의 표는
  *              바로 앞 문단과 표를 한 블록으로 삼는다.
- *   한 이름에 블록이 여럿이면 문서 순서대로 모두 싣고 블록마다 그 절 제목(링크)을 머리로 단다.
+ *   한 이름에 블록이 여럿이면(3장 상수이면서 6장 값 표에도 있는 이름 등) 문서 순서대로 모두 싣고 블록마다 그 절
+ *   제목(링크)을 머리로 단다.
  *   색인은 로드 뒤 브라우저가 한가할 때 만들고, 그 전에 누르면 그때 만든다.
  * 클릭 — 누른 자리의 글자(caretPositionFromPoint)에서 식별자 낱말을 넓혀 잡고, 그 낱말 글자 위를 누른 경우만 본다.
  *   번역문·영어 원문·코드 블록·인라인 code·표 어디서나 같다. 링크·단추·목차·영문 병기 상자를 누른 경우, 글자를 끌어 고른
- *   경우, 이중 클릭, 6장의 정의 문단에서 그 이름 자체를 누른 경우는 띄우지 않는다. 팝업 안의 식별자를 누르면 같은 팝업이
- *   그 정의로 바뀌고, 머리줄의 뒤로 단추로 앞 정의로 돌아간다.
+ *   경우, 이중 클릭, 6장의 정의 문단에서 그 이름 자체를 누른 경우, 3장 상수 표의 이름 칸을 누른 경우는 띄우지 않는다.
+ *   팝업 안의 식별자를 누르면 같은 팝업이 그 정의로 바뀌고, 머리줄의 뒤로 단추로 앞 정의로 돌아간다.
  * 표시 — 마우스가 색인된 식별자 위에 있을 때만 그 낱말에 옅은 바탕(CSS Custom Highlight kr-def-hot, 색은 bilingual.css)을
  *   깔고 커서를 손가락으로 바꾼다. 늘 붙는 밑줄 장식은 두지 않는다 — 번역문 한 줄에 정의 있는 식별자가 대여섯 개씩 나와
  *   장식이 문단을 덮고, 이름 속 밑줄 문자(UV_CFL_PRED의 _)와 겹쳐 이름을 잘못 읽게 하며, 식별자는 이미 식별자 색으로
@@ -871,20 +874,24 @@
  *   본문 칼럼 폭과 같게 두어 줄바꿈도 같다(화면이 좁으면 줄이고, 넘치는 표는 팝업 안에서 가로로 스크롤). 복제본은 id를
  *   걷고(중복 방지), 번역 단위 표지(data-kr-u 속성, kr-u 주석)도 걷어 영문 병기 장치가 단위로 보지 않게 한다. 번역된 단위
  *   였던 부분은 걷기 전에 식별자 색(window.KR_IDENT)을 본문과 같은 규칙으로 칠한다.
+ *   3장 상수 행은 표를 얕게 복제해 머리행과 그 행만 넣는다. 칸 폭은 행 하나로 다시 재지 않고 원래 표의 머리 칸 폭을
+ *   비율로 옮겨(colgroup, table-layout: fixed) 원래 표와 같게 하고, 줄무늬(홀수 행에 바탕)는 원래 행의 홀짝이 같아지도록
+ *   짝수 행 앞에 보이지 않는 빈 행을 하나 둔다.
  * 배치 — 팝업은 body 끝의 층(#kr-def-layer, 크기 0, position: absolute) 안에 문서 좌표로 놓여 본문 배치를 바꾸지 않고,
  *   스크롤 때 본문과 함께 움직인다. 누른 낱말 아래(자리가 없으면 위)에 뜨며, 높이는 화면의 MAX_H배까지이고 넘치는 내용은
- *   팝업 안에서 스크롤한다. 닫기: × 단추, Esc, 팝업 밖 클릭, 창 크기 변화. 머리줄의 "정의로 이동"은 6장의 그 정의 문단으로
- *   스크롤한다(주소는 그 절 제목의 #id — 정의 문단에는 id가 없음).
+ *   팝업 안에서 스크롤한다. 닫기: × 단추, Esc, 팝업 밖 클릭, 창 크기 변화. 머리줄의 "정의로 이동"은 6장의 그 정의 문단
+ *   (3장 상수는 표의 그 행)으로 스크롤한다(주소는 그 절 제목의 #id — 정의 문단과 행에는 id가 없음).
  * 영문 병기와의 관계 — 식별자를 누른 클릭은 이벤트에 krDef 표지를 달아 영문 병기의 좁은 화면 상자가 같은 클릭으로 뜨지
  *   않게 하고(정의 팝업 우선), 팝업이 열리고 닫힐 때 kr-def-open·kr-def-close 이벤트로 알려 열린 동안은 가리키기로도
  *   영문 상자를 띄우지 않게 한다.
- * 확인용으로 window.KR_DEF에 색인 크기·구축 시간과 이름 조회 has(name)를 둔다.
+ * 확인용으로 window.KR_DEF에 색인 크기(이름·블록·3장 상수 행 수)·구축 시간과 이름 조회 has(name)를 둔다.
  */
 (function () {
 	'use strict';
 	var doc = document, body = doc.body, de = doc.documentElement;
 	if (!body || !doc.createRange || !(doc.caretPositionFromPoint || doc.caretRangeFromPoint)) return;
 
+	var SYMBOLS = '3';     // 상수 표가 있는 장(Symbols)
 	var CHAPTER = '6';     // 정의를 모으는 장(Syntax structures semantics)
 	var HEAD_MAX = 40;     // 정의 문단의 첫 strong 앞에 허용하는 머리말 길이
 	var EDGE = 12;         // 화면 가장자리 여백
@@ -902,9 +909,9 @@
 	var KI = window.KR_IDENT || null;  // 식별자 색 장치(없는 브라우저에서는 복제본을 칠하지 않음)
 	var HL = !!(window.CSS && CSS.highlights && typeof Highlight === 'function');
 
-	var index = null;            // 이름 → [정의 블록 {head, els, names}]
-	var starts = new Map();      // 정의 문단 → 그 문단이 정의하는 이름들
-	var stat = { names: 0, blocks: 0, buildMs: 0 };
+	var index = null;            // 이름 → [정의 블록 {head, els, names, row(3장 상수 행일 때)}]
+	var starts = new Map();      // 정의 문단·3장 이름 칸 → 그 자리가 정의하는 이름들
+	var stat = { names: 0, blocks: 0, symbols: 0, buildMs: 0 };
 	var hlHot = null, hotRange = null;
 	var layer = null, pop = null, scroller = null, nameEl = null, countEl = null, goEl = null, backBtn = null;
 	var cur = null, anchor = null, stack = [], cloneRanges = [];
@@ -915,10 +922,11 @@
 
 	// ------------------------------------------------------------ 정의 색인
 
-	// 6장의 블록 요소 — 장 제목 다음부터 다음 장 제목 앞까지(장 내용을 감싼 div.section-content는 풀어서 봄)
-	function chapterBlocks() {
-		var h = doc.querySelector('h2[data-level="' + CHAPTER + '"]'), list = [];
+	// 장의 블록 요소 — 장 제목 다음부터 다음 장 제목 앞까지(장 내용을 감싼 div.section-content는 풀어서 봄)
+	function chapterBlocks(no) {
+		var h = doc.querySelector('h2[data-level="' + no + '"]'), list = [];
 		if (!h) return list;
+		list.head = h;
 		for (var el = h.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) {
 			if (el.classList.contains('section-content')) {
 				for (var k = el.firstElementChild; k; k = k.nextElementSibling) list.push(k);
@@ -987,11 +995,38 @@
 		}
 	}
 
+	// 3장 상수 표 — 몸통 행마다 이름 칸의 식별자를 그 행 하나로 색인한다.
+	function symbolRows() {
+		var els = chapterBlocks(SYMBOLS), n = 0, i, j, k;
+		for (i = 0; i < els.length; i++) {
+			var ts = els[i].tagName === 'TABLE' ? [els[i]] : els[i].querySelectorAll('table');
+			for (j = 0; j < ts.length; j++) {
+				var t = ts[j], hr = t.tHead && t.tHead.rows[0], col = 0;
+				if (!hr || !t.tBodies.length) continue;
+				for (k = 0; k < hr.cells.length; k++) {
+					if (/^(symbol\s+)?name\b/i.test(cellText(hr.cells[k]))) { col = k; break; }
+				}
+				for (var b = 0; b < t.tBodies.length; b++) {
+					var rows = t.tBodies[b].rows;
+					for (k = 0; k < rows.length; k++) {
+						var c = rows[k].cells[col], name = c && normName(cellText(c));
+						if (!name) continue;
+						add(name, { head: els.head, els: [t], names: [name], row: rows[k] });
+						starts.set(c, [name]);
+						n++;
+					}
+				}
+			}
+		}
+		return n;
+	}
+
 	function build() {
 		if (index) return;
 		var t0 = performance.now();
 		index = new Map();
-		var els = chapterBlocks(), head = null, block = null, free = null, tables = [], blocks = 0;
+		var blocks = stat.symbols = symbolRows();  // 3장이 6장보다 앞이므로 먼저 색인해 이름별 블록이 문서 순서로 놓이게 한다
+		var els = chapterBlocks(CHAPTER), head = null, block = null, free = null, tables = [];
 		for (var i = 0; i < els.length; i++) {
 			var el = els[i], tag = el.tagName;
 			if (/^H[1-6]$/.test(tag)) { head = el; block = null; free = null; continue; }
@@ -1120,10 +1155,15 @@
 		return null;
 	}
 
-	// 6장의 정의 문단에서 그 이름 자체(정의되는 strong)를 누름
+	// 6장의 정의 문단에서 그 이름 자체(정의되는 strong)를 누름, 또는 3장 상수 표의 이름 칸을 누름
 	function isDefSite(h) {
-		var s = h.node.parentNode && h.node.parentNode.closest('strong');
-		var names = s && starts.get(s.parentNode);
+		var p = h.node.parentNode;
+		if (!p || p.nodeType !== 1) return false;
+		var s = p.closest('strong'), names = s && starts.get(s.parentNode);
+		if (!names) {
+			var c = p.closest('td, th');
+			names = c && starts.get(c);
+		}
 		return !!(names && names.indexOf(h.word) >= 0);
 	}
 
@@ -1222,6 +1262,34 @@
 		for (i = 0; i < marks.length; i++) marks[i].remove();
 	}
 
+	// 3장 상수 행의 복제 — 원래 표를 얕게 복제해 머리행과 그 행만 넣는다(캡션은 절 제목 줄이 대신함). 칸 폭은 원래 표의
+	// 머리 칸 폭 비율로 고정하고, 줄무늬가 원래 행과 같게 짝수 행이면 앞에 보이지 않는 빈 행을 둔다.
+	function rowTable(d) {
+		var t = d.els[0], row = d.row, copy = t.cloneNode(false);
+		var hr = t.tHead && t.tHead.rows[0], tw = t.getBoundingClientRect().width;
+		if (hr && tw) {
+			var cg = doc.createElement('colgroup');
+			for (var i = 0; i < hr.cells.length; i++) {
+				var col = doc.createElement('col'), cw = hr.cells[i].getBoundingClientRect().width;
+				if (hr.cells[i].colSpan > 1) col.span = hr.cells[i].colSpan;
+				col.style.width = (cw / tw * 100).toFixed(3) + '%';
+				cg.appendChild(col);
+			}
+			copy.appendChild(cg);
+			copy.style.tableLayout = 'fixed';
+		}
+		if (t.tHead) copy.appendChild(t.tHead.cloneNode(true));
+		var tb = row.parentNode.cloneNode(false);
+		if (row.sectionRowIndex % 2) {
+			var pad = doc.createElement('tr');
+			pad.hidden = true;
+			tb.appendChild(pad);
+		}
+		tb.appendChild(row.cloneNode(true));
+		copy.appendChild(tb);
+		return copy;
+	}
+
 	function clearClones() {
 		for (var i = 0; i < cloneRanges.length; i++) KI.highlight.delete(cloneRanges[i]);
 		cloneRanges = [];
@@ -1264,7 +1332,8 @@
 			var content = doc.createElement('div');
 			content.className = 'kr-def-content';
 			content.style.width = w + 'px';
-			for (var k = 0; k < d.els.length; k++) content.appendChild(d.els[k].cloneNode(true));
+			if (d.row) content.appendChild(rowTable(d));
+			else for (var k = 0; k < d.els.length; k++) content.appendChild(d.els[k].cloneNode(true));
 			item.appendChild(content);
 			scroller.appendChild(item);
 			cleanClone(content);
@@ -1343,9 +1412,9 @@
 		doc.dispatchEvent(new CustomEvent('kr-def-close'));
 	}
 
-	// 6장의 정의 자리로 스크롤하고 잠시 테두리로 짚는다(outline은 배치에 영향이 없음).
+	// 정의 자리(6장 정의 블록, 3장 상수는 그 행)로 스크롤하고 잠시 테두리로 짚는다(outline은 배치에 영향이 없음).
 	function jump(d) {
-		var el = d.els[0];
+		var marks = d.row ? [d.row] : d.els, el = marks[0];
 		hide();
 		var sc = el.closest('.section-content.collapsed');  // 좁은 기기에서 접힌 장
 		if (sc) {
@@ -1359,8 +1428,8 @@
 		var r = el.getBoundingClientRect();
 		window.scrollTo(window.pageXOffset, r.top + window.pageYOffset - Math.round(window.innerHeight * 0.2));
 		unflash();
-		for (var i = 0; i < d.els.length; i++) {
-			var x = d.els[i];
+		for (var i = 0; i < marks.length; i++) {
+			var x = marks[i];
 			flashed.push([x, x.style.outline, x.style.outlineOffset, x.hasAttribute('style')]);
 			x.style.outline = '2px solid rgba(49, 130, 206, .55)';
 			x.style.outlineOffset = '3px';
