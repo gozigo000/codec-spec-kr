@@ -6,8 +6,31 @@
  * 스타일시트의 규칙을 그대로 받는다.
  */
 
+/* 휴대폰 — 번역본은 고정 폭 레이아웃(viewport meta width=880)을 화면에 맞춰 줄여 보여 데스크톱과 같은 자리에서 줄을 바꾼다.
+ * 브라우저가 글자를 키워(Android Chrome의 글자 자동 확대, iOS Safari의 가로 화면 글자 확대) 줄바꿈 자리가 달라지지 않게 끈다. */
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+/* 원본(AV2)은 휴대폰에서 큰 장(5·6·9장)을 접어 두고 펴기 단추를 좁은 화면(768px 이하)에서만 보인다. 고정 폭 레이아웃은 그보다
+ * 넓어 단추가 숨으므로, 원본 스크립트가 휴대폰으로 판정한 때(body.mobile-optimized)는 폭과 관계없이 단추를 보인다. */
+body.mobile-optimized .section-toggle { display: block; }
+/* 뷰포트 오른쪽 끝을 넘는 표·코드·수식 블록 — 폭은 그대로 두고 그 자리에서 가로로 스크롤한다(값은 bilingual.js가 줌). */
+@media screen {
+	.kr-wide {
+		box-sizing: border-box;
+		max-width: var(--kr-wide-max);
+		overflow-x: auto;
+	}
+	table.kr-wide {
+		display: block;
+		width: var(--kr-wide-w);
+	}
+}
+
 /* 화면 오른쪽 위의 버튼 줄 — 왼쪽부터 한/영 전환, 영문 병기, 호출 관계. 화면이 좁아 한 줄에 들지 않으면 오른쪽 끝을 맞춘 채
- * 다음 줄로 넘긴다(버튼끼리 겹치거나 화면 밖으로 나가지 않게). 줄 자체는 클릭을 받지 않아 버튼 사이 틈의 본문을 누를 수 있다. */
+ * 다음 줄로 넘긴다(버튼끼리 겹치거나 화면 밖으로 나가지 않게). 줄 자체는 클릭을 받지 않아 버튼 사이 틈의 본문을 누를 수 있다.
+ * 휴대폰에서 확대·축소하면 bilingual.js(보이는 화면 따라가기)가 transform으로 보이는 화면 오른쪽 위에 일정한 크기로 둔다. */
 #kr-bar {
 	position: fixed;
 	top: 10px;
@@ -272,7 +295,8 @@
 	#kr-def-layer { display: none !important; }
 }
 
-/* 식별자 찾기 — 막대는 화면에 고정되어 버튼 줄 바로 아래 오른쪽에 뜬다(top은 bilingual.js가 버튼 줄 아래로 맞춤).
+/* 식별자 찾기 — 막대는 화면에 고정되어 버튼 줄 바로 아래 오른쪽에 뜬다(top은 bilingual.js가 버튼 줄 아래로 맞추고, 휴대폰에서
+ * 확대·축소하면 버튼 줄과 같은 식으로 보이는 화면을 따라감).
  * 출현은 바탕색만 칠한다 — 식별자 글자색(kr-ident)과 함께 보이게 하기 위함이다. */
 #kr-find {
 	position: fixed;

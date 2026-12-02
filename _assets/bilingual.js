@@ -2181,10 +2181,12 @@
 		return b;
 	}
 
+	// 막대의 top — 버튼 줄 아래. 보이는 화면 따라가기(KR_VIEW)가 있으면 버튼 줄의 변환 전 아래 끝으로 정하고 같은 변환을 받는다.
 	function place() {
-		var b = doc.getElementById('kr-bar');
-		var top = b && b.getBoundingClientRect().height ? b.getBoundingClientRect().bottom + GAP : EDGE;
+		var b = doc.getElementById('kr-bar'), v = window.KR_VIEW;
+		var top = b && b.getBoundingClientRect().height ? (v ? v.bottom(b) : b.getBoundingClientRect().bottom) + GAP : EDGE;
 		bar.style.top = Math.round(top) + 'px';
+		if (v) v.sync(bar);
 	}
 
 	function open() {
@@ -2312,6 +2314,7 @@
 	doc.addEventListener('kr-def-render', function () { later(false); });
 	doc.addEventListener('kr-def-close', function () { defOpen = false; later(false); });
 	window.addEventListener('resize', function () { if (isOpen()) place(); });
+	doc.addEventListener('kr-view', function () { if (isOpen()) place(); });
 })();
 
 /* 호출 관계 — 지금 보고 있는 절을 호출하는 절(들어오는 호출)과 그 절이 호출하는 절(나가는 호출)을 본문 오른쪽 여백의 패널에
@@ -3492,4 +3495,159 @@
 	}
 
 	init();
+})();
+
+/* 넓은 요소 가두기 — 레이아웃 뷰포트의 오른쪽 끝을 넘는 표·코드 블록·수식 블록을 그 자리에서 가로로 스크롤되는 상자로 만든다
+ * (코덱 공용).
+ *
+ * 이유: 넘는 요소가 하나라도 있으면 문서 전체가 옆으로 스크롤되고, 휴대폰은 그 폭까지 화면에 맞춰 더 줄여 보여 오른쪽에 빈
+ *   자리가 생긴다(position: fixed의 기준 폭도 그만큼 넓어져 버튼 줄이 오른쪽으로 밀림).
+ * 방법: 넘는 요소의 폭과 줄바꿈은 그대로 두고 최대 폭만 뷰포트 오른쪽 끝(EDGE 안쪽)까지로 묶어, 나머지는 상자 안에서 스크롤한다.
+ *   표는 display: block으로 바꾸므로 지금 폭을 width로 적어 칸 나눔이 바뀌지 않게 한다. 값은 CSS 변수(--kr-wide-w·
+ *   --kr-wide-max)로 주고 규칙은 bilingual.css의 .kr-wide(@media screen)라 인쇄에는 걸리지 않는다. 넘지 않는 요소는 건드리지
+ *   않는다.
+ * 대상은 가장 바깥의 table·pre·수식 블록(mjx-container[display="true"])이고, 장치 자신과 목차, 이미 가로 스크롤 상자 안에 든
+ *   것은 뺀다. 다시 재는 때 — 처음, load, MathJax 조판 끝, 창 크기 변화, 한/영 전환(kr-lang), 접힌 장 펴기(.section-toggle 누름).
+ * 확인용으로 window.KR_WIDE에 가둔 요소 수(count)와 마지막에 걸린 시간(ms)을 둔다.
+ */
+(function () {
+	'use strict';
+	var doc = document, de = doc.documentElement, body = doc.body;
+	if (!body) return;
+
+	var EDGE = 4;  // 뷰포트 오른쪽 끝 여백
+	var SEL = 'table, pre, mjx-container[display="true"]';
+	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh';
+	var marked = [], timer = 0;
+	var stat = window.KR_WIDE = { count: 0, ms: 0 };
+
+	// 조상 가운데 가로 넘침을 이미 가두는 상자가 있는가
+	function clipped(e) {
+		for (var p = e.parentElement; p && p !== body; p = p.parentElement) {
+			if (getComputedStyle(p).overflowX !== 'visible') return true;
+		}
+		return false;
+	}
+
+	function fit() {
+		timer = 0;
+		var t0 = performance.now(), i, e, r;
+		for (i = 0; i < marked.length; i++) {
+			e = marked[i];
+			e.classList.remove('kr-wide');
+			e.style.removeProperty('--kr-wide-w');
+			e.style.removeProperty('--kr-wide-max');
+			if (!e.getAttribute('style')) e.removeAttribute('style');
+		}
+		marked = [];
+		var lim = de.clientWidth - EDGE, sx = window.pageXOffset, list = doc.querySelectorAll(SEL), hit = [];
+		for (i = 0; i < list.length; i++) {
+			e = list[i];
+			r = e.getBoundingClientRect();
+			if (!r.width || r.right + sx <= lim + 0.5) continue;
+			if (e.parentElement.closest(SEL) || e.closest(SKIP) || clipped(e)) continue;
+			hit.push({ e: e, left: r.left + sx, w: r.width });
+		}
+		for (i = 0; i < hit.length; i++) {
+			e = hit[i].e;
+			e.style.setProperty('--kr-wide-max', Math.max(0, Math.floor(lim - hit[i].left)) + 'px');
+			if (e.tagName === 'TABLE') e.style.setProperty('--kr-wide-w', hit[i].w + 'px');
+			e.classList.add('kr-wide');
+			marked.push(e);
+		}
+		stat.count = marked.length;
+		stat.ms = Math.round(performance.now() - t0);
+	}
+
+	function later(ms) {
+		clearTimeout(timer);
+		timer = setTimeout(fit, ms);
+	}
+
+	fit();
+	window.addEventListener('load', function () {
+		fit();
+		var mj = window.MathJax;
+		if (mj && mj.startup && mj.startup.promise) mj.startup.promise.then(function () { later(0); });
+	});
+	window.addEventListener('resize', function () { later(150); });
+	doc.addEventListener('kr-lang', function () { later(0); });
+	doc.addEventListener('click', function (e) {
+		if (e.target && e.target.closest && e.target.closest('.section-toggle')) later(0);
+	});
+})();
+
+/* 보이는 화면 따라가기 — 버튼 줄(#kr-bar)과 찾기 막대(#kr-find)를 보이는 화면(visual viewport)의 오른쪽 위에, 확대 배율과
+ * 관계없이 일정한 크기로 둔다(코덱 공용).
+ *
+ * 휴대폰은 고정 폭 레이아웃(viewport meta width=880)을 화면에 맞춰 줄여 보이고, 사용자가 확대해 옆으로 옮기면 보이는 화면이
+ *   레이아웃 뷰포트 안에서 움직인다. position: fixed는 레이아웃 뷰포트 기준이라 그대로 두면 단추가 줄어 보이거나 화면 밖으로
+ *   나간다. 그래서 visualViewport의 배율 s(scale — CSS px 하나가 화면에서 차지하는 크기, 레이아웃을 화면에 맞춘 처음 배율도
+ *   들어 있음), 위치(offsetLeft·offsetTop — 레이아웃 뷰포트 기준), 폭(width — CSS px)으로 transform을 준다. 원점은 오른쪽 위이고
+ *   scale(1/s)로 CSS에 적은 크기가 화면에서 그대로 보이게 하며, translate로 CSS의 right·top 여백이 보이는 화면 오른쪽 위에서
+ *   화면 크기로 잰 값이 되게 한다. 최대 폭(CSS의 100vw − 28px)도 보이는 화면 폭(width × s) − 28px로 다시 정한다(버튼이 한 줄에
+ *   들지 않을 때 오른쪽 끝을 맞춰 줄을 넘기는 폭).
+ * 배율 1·위치 0이면(데스크톱 — 브라우저 확대 Ctrl +는 배율을 바꾸지 않음) transform·최대 폭을 걷어 CSS 그대로 둔다.
+ * 찾기 막대의 top은 찾기 장치가 버튼 줄의 변환 전 아래 끝(bottom)으로 정하고 이 장치의 sync로 같은 식의 변환을 받는다. 보이는
+ *   화면이 바뀌면 버튼 줄을 옮긴 뒤 문서에 kr-view 이벤트를 보내 찾기 막대가 top을 다시 정하게 한다.
+ * window.KR_VIEW — scale(): 지금 쓰는 배율(따라가지 않으면 1), bottom(el): el의 변환 전 아래 끝(CSS top + 화면 크기의 높이),
+ *   sync(el): el 하나를 지금 보이는 화면에 맞춤.
+ */
+(function () {
+	'use strict';
+	var vv = window.visualViewport, doc = document;
+	if (!vv) return;
+
+	var SIDE = 28;  // 최대 폭에서 빼는 좌우 여백 합(bilingual.css의 calc(100vw - 28px)와 같음)
+	var s = 1, on = false, raf = 0;
+
+	function following() {
+		return !(Math.abs(vv.scale - 1) < 1e-3 && Math.abs(vv.offsetLeft) < 0.5 && Math.abs(vv.offsetTop) < 0.5);
+	}
+
+	function sync(el) {
+		if (!el || !el.isConnected) return;
+		var st = el.style;
+		if (!on) {
+			if (el._krView) {
+				st.transform = '';
+				st.transformOrigin = '';
+				st.maxWidth = '';
+				el._krView = null;
+			}
+			return;
+		}
+		var cur = el._krView || { x: 0, y: 0 };
+		st.maxWidth = Math.max(0, vv.width * s - SIDE) + 'px';
+		var cs = getComputedStyle(el), r = el.getBoundingClientRect();
+		// 변환 전 오른쪽 위 꼭짓점 = 지금 꼭짓점 − 지금 이동량(원점이 오른쪽 위라 배율은 이 점을 옮기지 않음)
+		var x = vv.offsetLeft + vv.width - parseFloat(cs.right) / s - (r.right - cur.x);
+		var y = vv.offsetTop + parseFloat(cs.top) / s - (r.top - cur.y);
+		st.transformOrigin = '100% 0';
+		st.transform = 'translate(' + x + 'px, ' + y + 'px) scale(' + (1 / s) + ')';
+		el._krView = { x: x, y: y };
+	}
+
+	function update() {
+		raf = 0;
+		on = following();
+		s = on ? vv.scale : 1;
+		sync(doc.getElementById('kr-bar'));
+		doc.dispatchEvent(new CustomEvent('kr-view', { detail: { scale: s } }));
+		sync(doc.getElementById('kr-find'));
+	}
+
+	function schedule() {
+		if (!raf) raf = requestAnimationFrame(update);
+	}
+
+	window.KR_VIEW = {
+		scale: function () { return s; },
+		bottom: function (el) { return parseFloat(getComputedStyle(el).top) + el.getBoundingClientRect().height * s; },
+		sync: sync
+	};
+	vv.addEventListener('resize', schedule);
+	vv.addEventListener('scroll', schedule);
+	window.addEventListener('resize', schedule);
+	update();
 })();
