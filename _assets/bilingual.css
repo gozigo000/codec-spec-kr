@@ -477,6 +477,7 @@ ul.kr-ch-out .kr-ch-row { margin-left: calc((var(--kr-ch-top, 0) + var(--d, 1)) 
 /* 지금 절 줄의 고정 단추(fix) — 다른 줄의 자리 수 단추와 같은 칸·같은 폭이고, 자리 수 단추(파랑)와 헷갈리지 않게 청록색으로 칠한다.
  * 눌린(고정된) 상태는 청록 바탕에 흰 글자. */
 .kr-ch-rootrow .kr-ch-pinbtn {
+	align-self: center;  /* 지금 절 줄이 두 줄(상위 절 + General)이어도 줄 상자의 세로 가운데 */
 	min-width: 2.4em;
 	padding: 0 4px;
 	font-size: 11px;
