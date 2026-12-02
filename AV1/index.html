@@ -19363,7 +19363,7 @@ bitstream.</p>
         <p data-kr-u="7.11.3.1-p28">use_intrabc == 0이면, 설정: refIdx = ref_frame_idx[ refFrame - LAST_FRAME ]</p>
       </li>
       <li>
-        <p data-kr-u="7.11.3.1-p29">그렇지 않으면(use_intrabc == 1), refIdx = -1로 설정하고 RefFrameWidth[ -1 ] = FrameWidth, RefFrameHeight[ -1 ] = FrameHeight, RefUpscaledWidth[ -1 ] = UpscaledWidth로 설정한다. (이 값들은 모션 벡터 스케일링이 아무 영향도 주지 않음을 보장한다.)</p>
+        <p data-kr-u="7.11.3.1-p29">그렇지 않으면(use_intrabc == 1), 설정: refIdx = -1, RefFrameWidth[ -1 ] = FrameWidth, RefFrameHeight[ -1 ] = FrameHeight, RefUpscaledWidth[ -1 ] = UpscaledWidth. (이 값들은 모션 벡터 스케일링이 아무 영향도 주지 않음을 보장한다.)</p>
       </li>
     </ul>
   </li>
@@ -21197,9 +21197,9 @@ bitstream.</p>
 
 <p data-kr-u="7.12.3-p17">설정: 변수 th = Min( 32, h )</p>
 
-<p data-kr-u="7.12.3-p18">변수 flipUD를 다음과 같이 유도한다. PlaneTxType이 FLIPADST_DCT, FLIPADST_ADST, V_FLIPADST, FLIPADST_FLIPADST 중 어느 하나이면, flipUD = 1로 설정한다. 그렇지 않으면, flipUD = 0으로 설정한다.</p>
+<p data-kr-u="7.12.3-p18">변수 flipUD를 다음과 같이 유도한다. PlaneTxType이 FLIPADST_DCT, FLIPADST_ADST, V_FLIPADST, FLIPADST_FLIPADST 중 어느 하나이면, 설정: flipUD = 1. 그렇지 않으면, 설정: flipUD = 0</p>
 
-<p data-kr-u="7.12.3-p19">변수 flipLR을 다음과 같이 유도한다. PlaneTxType이 DCT_FLIPADST, ADST_FLIPADST, H_FLIPADST, FLIPADST_FLIPADST 중 어느 하나이면, flipLR = 1로 설정한다. 그렇지 않으면, flipLR = 0으로 설정한다.</p>
+<p data-kr-u="7.12.3-p19">변수 flipLR을 다음과 같이 유도한다. PlaneTxType이 DCT_FLIPADST, ADST_FLIPADST, H_FLIPADST, FLIPADST_FLIPADST 중 어느 하나이면, 설정: flipLR = 1. 그렇지 않으면, 설정: flipLR = 0</p>
 
 <p data-kr-u="7.10.2-p8">다음 순서의 단계가 적용된다:</p>
 
