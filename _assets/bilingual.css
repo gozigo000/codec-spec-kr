@@ -481,7 +481,7 @@ ul.kr-ch-out .kr-ch-row { margin-left: calc((var(--kr-ch-top, 0) + var(--d, 1)) 
 	padding: 0 4px;
 	font-size: 11px;
 	line-height: 18px;
-	font-weight: 400;
+	font-weight: 700;
 	margin-right: -2px;
 	color: #8a4b14;
 	background: rgba(160, 96, 32, .12);
