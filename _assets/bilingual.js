@@ -2964,17 +2964,27 @@
 		return b;
 	}
 
-	// 제목이 "General"인 절은 제목만으로는 무슨 절인지 알 수 없으므로 상위 절의 제목을 빌려 "번호 상위 제목 (General)"로 적는다.
-	// 번호는 그 절 것을 그대로 두어, 상위 절이 따로 목록에 나와도 두 줄이 구별된다.
-	function label(node, into) {
-		var title = node.title;
+	// 제목이 "General"인 절은 제목만으로는 무슨 절인지 알 수 없으므로 상위 절의 번호·제목을 윗줄에 흐리게 덧붙여 두 줄로 적는다
+	// (아랫줄이 그 절 자신). 한 줄만 들어가는 자리(oneLine — 접힌 띠의 머리줄)는 "번호 상위 제목 (General)"로 적는다.
+	function label(node, into, oneLine) {
+		var title = node.title, up = null;
 		if (/^general$/i.test(title)) {
-			var up = G && G.byLevel.get(node.level.replace(/[.][^.]+$/, ''));
-			if (up && up !== node) title = up.title + ' (' + title + ')';
+			up = G && G.byLevel.get(node.level.replace(/[.][^.]+$/, ''));
+			if (up === node) up = null;
 		}
-		if (node.no) {
+		if (up && oneLine) title = up.title + ' (' + title + ')';
+		else if (up) {
+			var u = el('span', 'kr-ch-upline');
+			numbered(up.no, up.title, u);
+			into.appendChild(u);
+		}
+		numbered(node.no, title, into);
+	}
+
+	function numbered(no, title, into) {
+		if (no) {
 			var s = el('span', 'kr-ch-no');
-			s.textContent = node.no;
+			s.textContent = no;
 			into.appendChild(s);
 			into.appendChild(doc.createTextNode(' '));
 		}
@@ -3244,7 +3254,7 @@
 		if (n) {
 			headTitle.href = '#' + n.id;
 			headTitle.title = '이 절의 제목으로 이동';
-			label(n, headTitle);
+			label(n, headTitle, true);
 		} else {
 			headTitle.removeAttribute('href');
 			headTitle.removeAttribute('title');
