@@ -1,0 +1,575 @@
+/* 코멘트 — 스펙 본문 옆에 그 대목의 기능·의미·동작을 풀어 적은 글과 참고 그림을 보인다(코덱 공용).
+ *
+ * 입력은 window.KR_CM = { items: [{ sec, hid, title, k, n, u, html }] }이다. spec_kr.py build가 코덱 폴더의 코멘트 원천
+ *   (comments/*.md)으로 산출 파일 옆 `{산출 이름}.cm.js`를 쓴다. 데이터가 없으면 아무것도 하지 않는다(버튼도 없음).
+ * 대상 찾기 — 항목은 절 제목 id(hid)와 대상(k·n·u)으로 본문의 한 대목을 가리킨다. k가 'sec'이면 절 제목, 'u'면 그 절 안의
+ *   번역 단위(data-kr-u 요소 또는 kr-u 주석 짝 사이), 그 밖(p·pre·li·ul·ol·table·syntax)은 절 제목 다음부터 다음 제목(h2~h6)
+ *   앞까지 그 종류의 요소를 문서 순서로 센 n번째다. 세는 규칙은 comments_kr.py와 같다(번역 단위 요소 안과 화면 장치의 층
+ *   `#kr-…`은 세지 않음 — 한/영 전환이 단위 안 내용을 바꿔도 순번이 흔들리지 않게). 대상은 처음 켤 때 한 번 찾는다.
+ * 보이기 — 화면 오른쪽 위 버튼 줄(#kr-bar)의 "코멘트" 버튼으로 켜고 끈다(상태는 localStorage에 기억).
+ *   본문 칼럼 오른쪽 여백이 SIDE_MIN 이상이면 대상 옆 여백에 상자를 문서 좌표로 둔다(층 #kr-cm-layer, 흐름 밖이라 본문의
+ *   자리와 크기는 그대로). 상자는 대상 위 끝에 맞추되 앞 상자·칼럼 밖으로 나온 요소(넓은 표·코드 등)를 피해 아래로 밀리고,
+ *   밀리면 대상에서 상자까지 점선을 긋는다. 너무 멀리 밀릴 자리면 그 항목만 표지로 둔다. 긴 상자는 FOLD_H에서 접고
+ *   "펼치기"로 편다. 대상에는 칼럼 오른쪽 끝에 가는 띠를 긋고, 상자를 가리키면 대상을 테두리로 보인다.
+ *   여백이 좁으면(좁은 창·휴대폰) 대상 옆에 작은 표지를 두고, 누르면 떠 있는 상자를 연다. 휴대폰처럼 화면을 줄여 보는
+ *   동안은 떠 있는 상자를 보이는 화면(visual viewport) 위쪽에 일정한 글자 크기로 둔다(window.KR_VIEW.sync).
+ *   상자 밖을 누르거나 Esc·닫기 단추로 닫는다. 데스크톱에서는 그림을 누르면 크게 보인다.
+ * 다른 장치와의 관계 — 영문 병기·호출 관계와 오른쪽 여백을 나눠 쓰므로 하나만 켠다. 코멘트를 켤 때 눌려 있는 그 버튼을
+ *   눌러 끄고(kr-cm-on을 보냄), kr-bi-on·kr-callh-on을 받으면 코멘트를 끈다. 다만 한/영 전환(kr-lang) 도중에 영문 병기가
+ *   기억한 상태로 되살아나며 보내는 kr-bi-on은 사용자가 켠 것이 아니므로, 코멘트를 그대로 두고 영문 병기를 다시 끈다.
+ *   한/영과는 무관하게 동작한다. 상자 글의 식별자는 window.KR_IDENT로 본문과 같은 색을 칠하고, 한/영 전환으로 본문 칠이
+ *   다시 될 때 함께 다시 칠한다.
+ * 확인용으로 window.KR_CM.stat에 항목 수·찾은 수·방식(side·mark)·상자 수·표지 수·마지막 배치 시간을 둔다.
+ */
+(function () {
+	'use strict';
+	var CM = window.KR_CM;
+	var doc = document, body = doc.body, de = doc.documentElement;
+	if (!CM || !CM.items || !CM.items.length || !body) return;
+
+	var STORE_KEY = 'kr-comment';
+	var GAP = 12;          // 본문 칼럼 오른쪽 끝과 상자 사이
+	var EDGE = 10;         // 화면 오른쪽 끝 여백
+	var SIDE_MIN = 200;    // 여백 상자를 두는 최소 폭 — 이보다 좁으면 표지
+	var SIDE_MAX = 460;    // 여백 상자 최대 폭
+	var VGAP = 8;          // 상자 사이
+	var FOLD_H = 300;      // 이보다 긴 상자는 접는다
+	var FIT_MIN = 140;     // 아래 장애물 앞에서 접어 넣을 최소 높이
+	var DRIFT_MAX = 480;   // 대상에서 이만큼 넘게 밀려야 하면 상자 대신 표지
+	var MARK = 22;         // 표지 크기(화면 px)
+	var POP_W = 460;       // 떠 있는 상자 최대 폭(화면 px)
+	var OBSTACLES = '.overlarge, table, pre, figure, img, svg, video, iframe, .sdl-syntax-wrapper, mjx-container';
+	var HEAD = /^H[2-6]$/;
+	var LABEL = { sec: '절', p: '문단', pre: '코드 블록', li: '목록 항목', ul: '목록', ol: '목록', table: '표', syntax: '신택스 표', u: '문단' };
+	var BUBBLE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H7l-3 2.6V11H2.5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z" fill="currentColor"/></svg>';
+
+	var stat = CM.stat = { items: CM.items.length, found: 0, mode: '', boxes: 0, marks: 0, ms: 0 };
+	var on = false, btn = null, layer = null, items = null;
+	var ro = null, mo = null, frame = 0, painted = [];
+	var pop = null, popItem = null, hot = null, hotItem = null, zoom = null;
+	var langSwitching = false;
+
+	function px(v) { return parseFloat(v) || 0; }
+	function readStore() { try { return localStorage.getItem(STORE_KEY) === 'on'; } catch (e) { return false; } }
+	function writeStore(v) { try { localStorage.setItem(STORE_KEY, v ? 'on' : 'off'); } catch (e) { /* 저장 불가 — 무시 */ } }
+	function scale() { return window.KR_VIEW ? window.KR_VIEW.scale() : 1; }
+	function el(tag, cls, html) {
+		var e = doc.createElement(tag);
+		if (cls) e.className = cls;
+		if (html != null) e.innerHTML = html;
+		return e;
+	}
+
+	// ------------------------------------------------------------ 대상 찾기
+
+	function kindOf(e) {
+		var t = e.tagName;
+		if (t === 'P' || t === 'PRE' || t === 'LI' || t === 'UL' || t === 'OL') return t.toLowerCase();
+		if (t === 'TABLE' && !e.classList.contains('sdl-syntax-table')) return 'table';
+		if (t === 'DIV' && e.classList.contains('sdl-syntax-wrapper')) return 'syntax';
+		return null;
+	}
+
+	// 절 제목 h 다음부터 다음 제목 앞까지 — { 종류: [요소…], u: { 단위 id: 대상 } }
+	function sectionTargets(h) {
+		var out = { u: {} }, n = h, open = null;
+		function next(x) {
+			if (x.firstChild && !(x.nodeType === 1 && (skipEl(x) || x === h))) return x.firstChild;
+			while (x && !x.nextSibling) x = x.parentNode;
+			return x ? x.nextSibling : null;
+		}
+		function skipEl(x) { return (x.id && x.id.lastIndexOf('kr-', 0) === 0) || x.hasAttribute('data-kr-u'); }
+		n = next(h);
+		while (n) {
+			if (n.nodeType === 1) {
+				if (HEAD.test(n.tagName)) break;
+				var k = kindOf(n);
+				if (k && !(n.id && n.id.lastIndexOf('kr-', 0) === 0)) (out[k] || (out[k] = [])).push(n);
+				var uid = n.getAttribute('data-kr-u');
+				if (uid && !out.u[uid]) out.u[uid] = { el: n };
+			} else if (n.nodeType === 8) {
+				if (n.data.lastIndexOf('kr-u:', 0) === 0) open = n;
+				else if (n.data === '/kr-u' && open) {
+					var id = open.data.slice(5);
+					if (!out.u[id]) out.u[id] = { open: open, close: n };
+					open = null;
+				}
+			}
+			n = next(n);
+		}
+		return out;
+	}
+
+	function resolve() {
+		var cache = {}, list = [];
+		for (var i = 0; i < CM.items.length; i++) {
+			var it = CM.items[i], h = doc.getElementById(it.hid), t = null;
+			if (!h) continue;
+			if (it.k === 'sec') {
+				t = { el: h };
+			} else {
+				var st = cache[it.hid] || (cache[it.hid] = sectionTargets(h));
+				if (it.k === 'u') t = st.u[it.u] || null;
+				else if (st[it.k] && st[it.k][it.n - 1]) t = { el: st[it.k][it.n - 1] };
+			}
+			if (!t) continue;
+			list.push({ d: it, t: t, idx: i, box: null, mark: null, bar: null, lead: null, open: false });
+		}
+		stat.found = list.length;
+		return list;
+	}
+
+	function targetRect(t) {
+		if (t.el) return t.el.getBoundingClientRect();
+		var r = doc.createRange();
+		r.setStartAfter(t.open);
+		r.setEndBefore(t.close);
+		return r.getBoundingClientRect();
+	}
+
+	// ------------------------------------------------------------ 글 상자
+
+	function paint(root) {
+		var KI = window.KR_IDENT;
+		if (!KI || !KI.paint) return;
+		var w = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), t;
+		while ((t = w.nextNode())) KI.paint(t, painted);
+	}
+
+	function repaint() {
+		var KI = window.KR_IDENT;
+		if (!KI || !KI.unpaint) return;
+		KI.unpaint(painted);
+		if (layer) paint(layer);
+		if (pop) paint(pop);
+	}
+
+	function headHtml(it) {
+		var d = it.d;
+		return '<span class="kr-cm-where">§' + d.sec + (d.k === 'sec' ? ' ' + esc(d.title) : ' · ' + LABEL[d.k]) + '</span>';
+	}
+
+	function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+	function makeBox(it) {
+		var b = el('div', 'kr-cm-box');
+		b.setAttribute('data-i', it.idx);
+		b.appendChild(el('div', 'kr-cm-head', headHtml(it)));
+		var c = el('div', 'kr-cm-body', it.d.html);
+		b.appendChild(c);
+		var more = el('button', 'kr-cm-more', '펼치기');
+		more.type = 'button';
+		more.addEventListener('click', function (e) {
+			e.stopPropagation();
+			// 편 상태인데도 접혀 있으면(아래 장애물 앞이라 자리가 모자람) 떠 있는 상자로 전부 보인다.
+			if (it.open && b.classList.contains('kr-cm-folded')) { openPop(it); return; }
+			it.open = !it.open;
+			schedule();
+		});
+		b.appendChild(more);
+		b.addEventListener('mouseenter', function () { showHot(it); });
+		b.addEventListener('mouseleave', function () { showHot(null); });
+		hookImages(b);
+		layer.appendChild(b);
+		paint(b);
+		return b;
+	}
+
+	function hookImages(root) {
+		var imgs = root.querySelectorAll('img');
+		for (var i = 0; i < imgs.length; i++) {
+			imgs[i].addEventListener('load', function () { schedule(); });
+			imgs[i].addEventListener('click', onImgClick);
+		}
+	}
+
+	function makeMark(it) {
+		var m = el('button', 'kr-cm-mark', BUBBLE);
+		m.type = 'button';
+		m.setAttribute('data-i', it.idx);
+		m.title = '코멘트 — ' + headText(it);
+		m.setAttribute('aria-label', m.title);
+		m.addEventListener('click', function (e) {
+			e.stopPropagation();
+			if (popItem === it) closePop(); else openPop(it);
+		});
+		layer.appendChild(m);
+		return m;
+	}
+
+	function headText(it) {
+		var d = it.d;
+		return '§' + d.sec + (d.k === 'sec' ? ' ' + d.title : ' · ' + LABEL[d.k]);
+	}
+
+	function dropParts(it) {
+		['box', 'mark', 'bar', 'lead'].forEach(function (k) {
+			if (it[k]) { it[k].remove(); it[k] = null; }
+		});
+	}
+
+	// ------------------------------------------------------------ 배치
+
+	function layout() {
+		var t0 = performance.now();
+		var hovered = hotItem;
+		showHot(null);
+		var sx = window.pageXOffset, sy = window.pageYOffset;
+		var bs = getComputedStyle(body), br = body.getBoundingClientRect();
+		var colLeft = br.left + px(bs.paddingLeft) + px(bs.borderLeftWidth) + sx;
+		var colRight = br.right - px(bs.paddingRight) - px(bs.borderRightWidth) + sx;
+		var viewRight = de.clientWidth - EDGE + sx;
+		var lr = layer.getBoundingClientRect();
+		var ox = lr.left + sx, oy = lr.top + sy;
+		var s = scale();
+		var side = s === 1 && viewRight - (colRight + GAP) >= SIDE_MIN;
+		var width = Math.min(SIDE_MAX, Math.floor(viewRight - (colRight + GAP)));
+		var mk = Math.round(Math.max(MARK, MARK / s));
+
+		var obs = [], cand = body.querySelectorAll(OBSTACLES), i, r;
+		for (i = 0; i < cand.length; i++) {
+			if (cand[i].closest('#kr-cm-layer, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-bar, #kr-find, #kr-cm-pop')) continue;
+			r = cand[i].getBoundingClientRect();
+			if (r.width && r.height && r.right + sx > colRight + 1) obs.push({ top: r.top + sy, bottom: r.bottom + sy, right: r.right + sx });
+		}
+		obs.sort(function (a, b) { return a.top - b.top; });
+
+		var vis = [];
+		for (i = 0; i < items.length; i++) {
+			var it = items[i];
+			r = targetRect(it.t);
+			if (!r.width && !r.height) { dropParts(it); continue; }
+			it.top = r.top + sy;
+			it.bottom = r.bottom + sy;
+			it.right = r.right + sx;
+			vis.push(it);
+		}
+		vis.sort(function (a, b) { return (a.top - b.top) || (a.idx - b.idx); });
+
+		// 1단계 — 여백 상자를 만들고 폭을 정해 높이를 잰다.
+		if (side) {
+			for (i = 0; i < vis.length; i++) {
+				it = vis[i];
+				if (it.mark) { it.mark.remove(); it.mark = null; }
+				if (!it.box) it.box = makeBox(it);
+				it.box.style.width = width + 'px';
+				it.box.classList.remove('kr-cm-folded');
+				it.box.style.removeProperty('--kr-cm-fold');
+				it.full = it.box.offsetHeight;
+				it.foldable = it.full > FOLD_H + 40;
+			}
+		}
+
+		// 2단계 — 위에서부터 자리를 정한다.
+		var left = colRight + GAP, last = -Infinity, lastMark = -Infinity, boxes = 0, marks = 0;
+		for (i = 0; i < vis.length; i++) {
+			it = vis[i];
+			var placed = false;
+			if (side) {
+				var want = it.foldable && !it.open ? FOLD_H + 30 : it.full;
+				var top = Math.max(it.top, last + VGAP), h = want, guard = 0;
+				while (guard++ < 50) {
+					var hit = null, lim = Infinity;
+					for (var j = 0; j < obs.length; j++) {
+						var ob = obs[j];
+						if (ob.right + GAP <= left || ob.bottom <= top) continue;
+						if (ob.top <= top) { hit = ob; break; }
+						lim = Math.min(lim, ob.top);
+					}
+					if (hit) { top = hit.bottom + VGAP; continue; }
+					var room = lim - VGAP - top;
+					if (h <= room) break;
+					if (room >= FIT_MIN) { h = Math.floor(room); break; }
+					for (j = 0; j < obs.length; j++) {
+						if (obs[j].top >= lim - 0.5 && obs[j].right + GAP > left) { top = obs[j].bottom + VGAP; break; }
+					}
+				}
+				if (top - it.top <= DRIFT_MAX) {
+					placed = true;
+					var b = it.box, folded = h < it.full;
+					b.classList.toggle('kr-cm-folded', folded);
+					b.classList.toggle('kr-cm-foldable', it.foldable || folded);
+					b.querySelector('.kr-cm-more').textContent = folded ? '펼치기' : '접기';
+					if (folded) b.style.setProperty('--kr-cm-fold', Math.max(60, h - 30) + 'px');
+					b.style.left = (left - ox) + 'px';
+					b.style.top = (top - oy) + 'px';
+					last = top + b.offsetHeight;
+					boxes++;
+					bar(it, colRight, ox, oy);
+					lead(it, top, colRight, ox, oy);
+				}
+			}
+			if (!placed) {
+				if (it.box) { it.box.remove(); it.box = null; }
+				if (it.lead) { it.lead.remove(); it.lead = null; }
+				if (it.bar) { it.bar.remove(); it.bar = null; }
+				if (!it.mark) it.mark = makeMark(it);
+				var m = it.mark;
+				m.style.width = m.style.height = mk + 'px';
+				var y = Math.max(it.top + Math.min(4, Math.max(0, (it.bottom - it.top - mk) / 2)), lastMark + 2);
+				var x = colRight + Math.max(6, GAP / 2);
+				var blocked = x + mk > viewRight + EDGE - 2 || (side && y < last + VGAP);
+				for (j = 0; j < obs.length && !blocked; j++) {
+					if (obs[j].top < y + mk && obs[j].bottom > y && obs[j].right > x - 2) blocked = true;
+				}
+				if (blocked) x = Math.max(sx + 2, colLeft - mk - 6);
+				m.style.left = (x - ox) + 'px';
+				m.style.top = (y - oy) + 'px';
+				lastMark = y + mk;
+				if (side && !blocked) last = Math.max(last, y + mk);  // 뒤 상자가 여백의 표지를 덮지 않게
+				marks++;
+			}
+		}
+		stat.mode = side ? 'side' : 'mark';
+		stat.boxes = boxes;
+		stat.marks = marks;
+		stat.ms = Math.round((performance.now() - t0) * 10) / 10;
+		btn.title = side
+			? '코멘트 — 스펙 본문 옆에 해설과 그림을 보입니다'
+			: '코멘트 — 화면 옆자리가 좁아, 본문 옆 표지를 누르면 해설을 띄웁니다';
+		if (pop) placePop();
+		// 다시 배치하는 동안(그림이 늦게 읽힘 등)에도 가리키던 상자·열린 상자의 대상 테두리를 다시 그린다
+		var keep = popItem || (hovered && hovered.box && hovered.box.matches(':hover') ? hovered : null);
+		if (keep) showHot(keep);
+	}
+
+	// 대상 옆 띠 — 칼럼 오른쪽 끝(대상이 칼럼 밖으로 나오면 생략)
+	function bar(it, colRight, ox, oy) {
+		if (it.right > colRight + 1) { if (it.bar) { it.bar.remove(); it.bar = null; } return; }
+		if (!it.bar) { it.bar = el('div', 'kr-cm-bar'); layer.appendChild(it.bar); }
+		var b = it.bar.style;
+		b.left = (colRight + 3 - ox) + 'px';
+		b.top = (it.top - oy) + 'px';
+		b.height = Math.max(8, it.bottom - it.top) + 'px';
+	}
+
+	// 상자가 대상보다 아래로 밀렸을 때 대상 위 끝에서 상자까지 긋는 점선
+	function lead(it, top, colRight, ox, oy) {
+		if (top - it.top < 6) { if (it.lead) { it.lead.remove(); it.lead = null; } return; }
+		if (!it.lead) { it.lead = el('div', 'kr-cm-lead'); layer.appendChild(it.lead); }
+		var l = it.lead.style;
+		l.left = (colRight + 6 - ox) + 'px';
+		l.top = (it.top - oy) + 'px';
+		l.width = (GAP - 6) + 'px';
+		l.height = (top - it.top + 10) + 'px';
+	}
+
+	function showHot(it) {
+		hotItem = it;
+		if (!it || !layer) { if (hot) hot.style.display = 'none'; return; }
+		if (!hot) { hot = el('div', 'kr-cm-hot'); layer.appendChild(hot); }
+		var r = targetRect(it.t), lr = layer.getBoundingClientRect();
+		if (!r.width && !r.height) { hot.style.display = 'none'; return; }
+		hot.style.display = 'block';
+		hot.style.left = (r.left - lr.left - 3) + 'px';
+		hot.style.top = (r.top - lr.top - 2) + 'px';
+		hot.style.width = (r.width + 6) + 'px';
+		hot.style.height = (r.height + 4) + 'px';
+	}
+
+	function schedule() {
+		if (!on || frame) return;
+		frame = requestAnimationFrame(function () {
+			frame = 0;
+			if (on) layout();
+		});
+	}
+
+	// ------------------------------------------------------------ 떠 있는 상자
+
+	function openPop(it) {
+		closePop();
+		popItem = it;
+		pop = el('div', '');
+		pop.id = 'kr-cm-pop';
+		pop.setAttribute('role', 'dialog');
+		var head = el('div', 'kr-cm-head', headHtml(it));
+		var x = el('button', 'kr-cm-close', '×');
+		x.type = 'button';
+		x.title = '닫기';
+		x.setAttribute('aria-label', '닫기');
+		x.addEventListener('click', closePop);
+		head.appendChild(x);
+		pop.appendChild(head);
+		pop.appendChild(el('div', 'kr-cm-body', it.d.html));
+		hookImages(pop);
+		body.appendChild(pop);
+		paint(pop);
+		placePop();
+		showHot(it);
+		if (it.mark) it.mark.classList.add('kr-cm-mark-on');
+	}
+
+	function closePop() {
+		if (!pop) return;
+		var KI = window.KR_IDENT;
+		pop.remove();
+		pop = null;
+		if (popItem && popItem.mark) popItem.mark.classList.remove('kr-cm-mark-on');
+		popItem = null;
+		showHot(null);
+		if (KI && KI.unpaint) { KI.unpaint(painted); if (layer) paint(layer); }
+	}
+
+	// 화면에 맞춰 둔다 — 화면을 줄여 보는 동안(배율 s ≠ 1)은 보이는 화면 위쪽 버튼 줄 아래에, CSS 값을 화면 px로 적고
+	// KR_VIEW.sync가 배율을 되돌린다. 데스크톱은 표지 높이 근처 오른쪽에 둔다.
+	function placePop() {
+		if (!pop) return;
+		var s = scale(), vv = window.visualViewport, st = pop.style;
+		var vw = vv && s !== 1 ? vv.width * s : de.clientWidth;
+		var vh = vv && s !== 1 ? vv.height * s : window.innerHeight;
+		var bar = doc.getElementById('kr-bar');
+		var barBottom = bar && window.KR_VIEW ? window.KR_VIEW.bottom(bar) : 44;
+		st.width = Math.max(200, Math.min(POP_W, vw - 28)) + 'px';
+		st.right = '12px';
+		st.left = 'auto';
+		if (s !== 1) {
+			st.top = (barBottom + 8) + 'px';
+			st.maxHeight = Math.max(120, vh - barBottom - 20) + 'px';
+			window.KR_VIEW.sync(pop);
+			return;
+		}
+		st.maxHeight = Math.max(120, vh - barBottom - 20) + 'px';
+		var anchor = popItem && popItem.mark ? popItem.mark.getBoundingClientRect() : null;
+		// 표지 옆에 둔다 — 여백의 표지들을 가리지 않게 표지의 안쪽(본문 쪽)으로 연다.
+		if (anchor) {
+			if (anchor.left > vw / 2) {
+				st.right = Math.max(12, vw - anchor.left + 8) + 'px';
+				st.width = Math.max(200, Math.min(POP_W, anchor.left - 20)) + 'px';
+			} else {
+				st.right = 'auto';
+				st.left = Math.min(anchor.right + 8, vw - 212) + 'px';
+				st.width = Math.max(200, Math.min(POP_W, vw - anchor.right - 20)) + 'px';
+			}
+		}
+		var h = pop.offsetHeight;
+		var top = anchor ? anchor.top - 8 : barBottom + 8;
+		top = Math.max(barBottom + 8, Math.min(top, vh - h - 10));
+		st.top = top + 'px';
+	}
+
+	// ------------------------------------------------------------ 그림 크게 보기(데스크톱)
+
+	function onImgClick(e) {
+		if (scale() !== 1) return;
+		var img = e.currentTarget;
+		e.stopPropagation();
+		zoom = el('div', '');
+		zoom.id = 'kr-cm-zoom';
+		var big = el('img', '');
+		big.src = img.src;
+		big.alt = img.alt;
+		var w = img.naturalWidth || img.width || 300;
+		big.style.width = Math.min(w * 2.2, window.innerWidth * 0.9, (window.innerHeight * 0.88) * (w / (img.naturalHeight || img.height || w))) + 'px';
+		zoom.appendChild(big);
+		zoom.addEventListener('click', closeZoom);
+		body.appendChild(zoom);
+	}
+
+	function closeZoom() {
+		if (zoom) { zoom.remove(); zoom = null; }
+	}
+
+	// ------------------------------------------------------------ 켜고 끄기
+
+	function connect() {
+		if (!items) items = resolve();
+		layer = el('div', '');
+		layer.id = 'kr-cm-layer';
+		body.appendChild(layer);
+		layout();
+		if (window.ResizeObserver) {
+			ro = new ResizeObserver(function () { schedule(); });
+			ro.observe(body);
+		}
+		mo = new MutationObserver(function () { schedule(); });
+		mo.observe(body, { attributes: true, attributeFilter: ['class', 'style'] });
+		window.addEventListener('resize', schedule);
+	}
+
+	function disconnect() {
+		if (frame) { cancelAnimationFrame(frame); frame = 0; }
+		if (ro) ro.disconnect();
+		if (mo) mo.disconnect();
+		ro = mo = null;
+		window.removeEventListener('resize', schedule);
+		closePop();
+		closeZoom();
+		var KI = window.KR_IDENT;
+		if (KI && KI.unpaint) KI.unpaint(painted);
+		if (items) for (var i = 0; i < items.length; i++) { dropParts(items[i]); items[i].open = false; }
+		hot = null;
+		if (layer) { layer.remove(); layer = null; }
+	}
+
+	function setOn(v) {
+		if (v === on) return;
+		on = v;
+		btn.setAttribute('aria-pressed', v ? 'true' : 'false');
+		writeStore(v);
+		if (!v) { disconnect(); return; }
+		['kr-bi-toggle', 'kr-callh-toggle'].forEach(function (id) {
+			var b = doc.getElementById(id);
+			if (b && b.getAttribute('aria-pressed') === 'true' && !b.disabled) b.click();
+		});
+		connect();
+		doc.dispatchEvent(new CustomEvent('kr-cm-on'));
+	}
+
+	function toolbar() {
+		var b = doc.getElementById('kr-bar');
+		if (!b) {
+			b = doc.createElement('div');
+			b.id = 'kr-bar';
+			body.appendChild(b);
+		}
+		return b;
+	}
+
+	function init() {
+		btn = doc.createElement('button');
+		btn.type = 'button';
+		btn.id = 'kr-cm-toggle';
+		btn.setAttribute('aria-pressed', 'false');
+		btn.title = '코멘트 — 스펙 본문 옆에 해설과 그림을 보입니다';
+		btn.textContent = '코멘트';
+		btn.addEventListener('click', function () { setOn(!on); });
+		toolbar().appendChild(btn);
+
+		// 한/영 전환 도중인지 — 창의 잡기 단계에서 켜고, 문서에 늦게 단 듣개에서 끈다.
+		window.addEventListener('kr-lang', function () { langSwitching = true; }, true);
+		doc.addEventListener('kr-lang', function () {
+			langSwitching = false;
+			if (on) { setTimeout(repaint, 0); schedule(); }
+		});
+		doc.addEventListener('kr-bi-on', function () {
+			if (!on) return;
+			if (langSwitching) {
+				setTimeout(function () {
+					var b = doc.getElementById('kr-bi-toggle');
+					if (on && b && b.getAttribute('aria-pressed') === 'true') b.click();
+				}, 0);
+				return;
+			}
+			setOn(false);
+		});
+		doc.addEventListener('kr-callh-on', function () { if (on) setOn(false); });
+		doc.addEventListener('kr-view', function () { if (on && pop) placePop(); });
+		doc.addEventListener('click', function (e) {
+			if (on && e.target && e.target.closest && e.target.closest('.section-toggle')) schedule();
+		});
+		doc.addEventListener('pointerdown', function (e) {
+			if (!pop) return;
+			var t = e.target;
+			if (t && t.closest && (t.closest('#kr-cm-pop') || t.closest('.kr-cm-mark') || t.closest('#kr-cm-zoom'))) return;
+			closePop();
+		}, true);
+		doc.addEventListener('keydown', function (e) {
+			if (e.key !== 'Escape') return;
+			if (zoom) closeZoom(); else if (pop) closePop();
+		});
+		if (readStore()) setOn(true);
+	}
+
+	init();
+})();
