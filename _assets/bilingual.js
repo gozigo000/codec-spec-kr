@@ -3233,7 +3233,7 @@
 		needCenter = false;
 		placePin();
 		shownOut = outEl;
-		var oh = n ? null : ((outEl && outEl.id !== 'subtitle' ? outEl : null) || doc.querySelector('h1') || outEl);  // 표지의 부제 줄은 문서 제목으로
+		var oh = n ? null : ((outEl && !/^(subtitle|profile-and-date)$/.test(outEl.id) ? outEl : null) || doc.querySelector('h1') || outEl);  // 표지의 부제·일자 줄은 문서 제목으로
 		if (n) {
 			headTitle.href = '#' + n.id;
 			headTitle.title = '이 절의 제목으로 이동';
