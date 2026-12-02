@@ -2349,9 +2349,9 @@
  *   들여쓰기는 위에서 아래로 호출 순서대로 한 단(폭은 bilingual.css가 정함)씩 깊어진다. 위쪽에서 지금 보이는 가장 깊은
  *   단계 수가 D면 위쪽 d단계 항목은 (D − d)단, 지금 절은 D단, 아래쪽 d단계 항목은 (D + d)단이다 — 위쪽을 펼치면 지금 절과
  *   아래쪽이 함께 밀리고 접으면 돌아온다(목록 꼭대기의 --kr-ch-top이 D, 항목의 --d가 d). 펼친 뒤에는 새로 나온 직계 한
- *   단(많으면 누른 줄에 가까운 쪽부터 목록에 드는 만큼)과 누른 줄이 함께 보이는 것이 먼저고, 그 안에서 누른 줄이 화면에서
- *   가장 적게 움직이게 패널 안 스크롤과 목록 높이를 정한다(keepRow). 그래서 위에 여유가 있으면 누른 줄은 제자리에 있고,
- *   없으면 패널이 높이 상한까지 자라고 누른 줄이 필요한 만큼만 움직인다. 목록 높이를 줄이는 것은 새 항목이 보일 때만이다.
+ *   단과 누른 줄이 보이도록 패널이 내용만큼 자란다 — 높이 상한(넓은 화면은 화면 아래 끝, 띠는 화면 높이의 SHEET_H배)에
+ *   닿기 전에는 패널 안 스크롤이 생기지 않는다. 상한을 넘으면 새로 나온 직계 한 단(많으면 누른 줄에 가까운 쪽부터 목록에
+ *   드는 만큼)과 누른 줄이 함께 보이는 것이 먼저고, 그 안에서 누른 줄이 화면에서 가장 적게 움직이게 스크롤한다(keepRow).
  *   접을 때는 누른 줄이 제자리에 있게 한다. 절이 바뀌어 다시 그리면 지금 절 줄이 보이게 한다(넘치면 지금 절을 보이는 높이의
  *   ROOT_AT 자리에 둠).
  * 자리 — 넓은 화면은 본문 칼럼 오른쪽 여백에 화면 고정(position: fixed), 여백이 MIN_W보다 좁으면 화면 아래에 붙는 접이식
@@ -3166,19 +3166,14 @@
 
 	function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
-	// 펼치고 접은 뒤 목록의 스크롤(s)과 높이(H)를 정한다. 먼저 보여야 할 덩어리 [A, B](목록 내용 기준 높이)는 누른 줄과, 펼쳤으면
-	// 새로 나온 직계 한 단(sub의 항목 — 많으면 누른 줄에 가까운 쪽부터 목록이 자랄 수 있는 높이 Hn에 드는 만큼)이다. 그 덩어리가
-	// 보이는 범위 안에서 누른 줄이 펼치기 전 화면 높이(before)에서 가장 적게 움직이는 (s, H)를 고른다 — 새 항목이 보이는 것이
-	// 먼저고, 누른 줄을 붙잡는 것은 그다음이다. 접을 때는 덩어리가 누른 줄뿐이라 가능한 한 제자리를 지킨다.
-	//   넓은 화면 패널은 위에 붙어 아래로 자라므로 누른 줄의 화면 높이는 s만 정한다. 덩어리가 보이는 s의 범위
-	//   [max(0, B − Hn), A]에서 제자리 값에 가장 가까운 s를 고르고, H는 그 s에서 스크롤이 닿는 가장 큰 높이(Hn 이하)로 둔다 —
-	//   높이를 줄이는 것은 덩어리가 보일 때만이라 새 항목을 가리지 않는다.
-	//   좁은 화면의 띠는 아래에 붙어 위로 자라므로 누른 줄의 화면 높이는 s + H가 정한다. 덩어리가 보이는 s + H의 범위
-	//   [B, min(S, A + Hn)]에서 제자리 값에 가장 가까운 것을 고르고 그 안에서 H를 가장 크게 둔다.
-	// 줄인 높이는 다음 펼치기·접기나 다시 그리기에서 푼다.
+	// 펼치고 접은 뒤 목록의 스크롤을 정한다. 목록 높이는 손대지 않는다 — 패널은 내용만큼 자라고 높이 상한(place가 화면에 맞춰
+	// 정함)을 넘을 때만 안에서 스크롤하므로, 자리가 남았는데 스크롤이 생기는 일이 없다. 넘칠 때 먼저 보여야 할 덩어리 [A, B]
+	// (목록 내용 기준 높이)는 누른 줄과, 펼쳤으면 새로 나온 직계 한 단(sub의 항목 — 많으면 누른 줄에 가까운 쪽부터 목록 높이 Hn에
+	// 드는 만큼)이다. 그 덩어리가 보이는 스크롤 범위 [max(0, B − Hn), A]에서 누른 줄이 펼치기 전 화면 높이(before)에 가장 가까운
+	// 값을 고른다 — 새 항목이 보이는 것이 먼저고, 누른 줄을 붙잡는 것은 그다음이다. 접을 때는 덩어리가 누른 줄뿐이다.
 	function keepRow(row, before, sub, dir) {
-		scroller.style.height = '';
-		var st = scroller.scrollTop, Hn = scroller.clientHeight, S = scroller.scrollHeight;
+		var st = scroller.scrollTop, Hn = scroller.clientHeight;
+		if (scroller.scrollHeight <= Hn + 0.5) return;  // 넘치지 않음 — 패널이 내용만큼 자랐다
 		var base = scroller.getBoundingClientRect().top - st;  // 목록 내용 높이 0의 화면 높이
 		var rr = row.getBoundingClientRect(), d = rr.top - before;
 		var A = rr.top - base, B = rr.bottom - base, i, r;
@@ -3198,17 +3193,7 @@
 				}
 			}
 		}
-		var s, H;
-		if (!narrow) {
-			s = clamp(st + d, Math.max(0, B - Hn), A);
-			H = Math.min(Hn, S - s);
-		} else {
-			var T = clamp(Hn + st + d, B, Math.min(S, A + Hn));
-			s = Math.max(0, T - Hn);
-			H = T - s;
-		}
-		scroller.style.height = H < Hn - 0.5 ? Math.round(H) + 'px' : '';
-		scroller.scrollTop = Math.round(s);
+		scroller.scrollTop = Math.round(clamp(st + d, Math.max(0, B - Hn), A));
 	}
 
 	function related(n) { return G.inn[n.i].length + G.out[n.i].length > 0; }
