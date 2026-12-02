@@ -38331,7 +38331,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.1-p8">이 프로세스의 입력은 일련의 OBU(open bitstream unit)이다.</p>
 <p data-kr-u="7.1-p9">이 프로세스의 출력은 일련의 복호화된 프레임이다.</p>
 <p data-kr-u="7.1-p10">각 OBU에 대해 차례로, <a href="#obu_syntax">§ 5.2 OBU syntax</a>에 규정된 대로 신택스 요소를 추출한다.</p>
-<p data-kr-u="7.1-p11">모든 OBU를 복호화한 뒤, <a href="#flush_implicit_output_frames_process">§ 7.21.5 Flush implicit output frames process</a>에 규정된 implicit 출력 프레임 플러시 프로세스를 0을 입력으로 하여 호출한다(이 프로세스는 남아 있는 모든 프레임을 출력한다).</p>
+<p data-kr-u="7.1-p11">모든 OBU를 복호화한 뒤, _ = <a href="#flush_implicit_output_frames_process">§ 7.21.5 Flush implicit output frames process</a> (0) (이 프로세스는 남아 있는 모든 프레임을 출력한다)</p>
 <p data-kr-u="7.1-p12">신택스 테이블에는 나머지 복호화 프로세스들이 언제 시작되는지를 나타내는 함수 호출이 들어 있다.</p>
 <p data-kr-u="7.1-p13">singlestream은 이 복호화 프로세스로 직접 복호화할 수 있다.</p>
 <p data-kr-u="7.1-p14">multistream 안의 각 스트림은 대응하는 추출된 OBU를 복호화하여 복호화할 수 있다.</p>
@@ -38371,13 +38371,13 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.2-p11">그렇지 않고 ShowExistingFrame == 0이면, 이 프로세스는 먼저 다음 순서의 단계로 후처리 필터링을 수행한다:</p>
 <ol>
 <li data-md="">
-<p data-kr-u="7.2-p12">apply_deblocking_filter[ 0 ] != 0이거나 apply_deblocking_filter[ 1 ] != 0이면, <a href="#deblocking_filter_process">§ 7.17 Deblocking filter process</a>에 규정된 디블로킹 필터 프로세스를 호출한다(이 프로세스는 CurrFrame의 내용을 수정한다).</p>
+<p data-kr-u="7.2-p12">apply_deblocking_filter[ 0 ] != 0이거나 apply_deblocking_filter[ 1 ] != 0이면, _ = <a href="#deblocking_filter_process">§ 7.17 Deblocking filter process</a> ( ) (이 프로세스는 CurrFrame의 내용을 수정한다)</p>
 <li data-md="">
-<p data-kr-u="7.2-p13"><a href="#cdef_process">§ 7.18 CDEF process</a>에 규정된 CDEF 프로세스를 호출한다(이 프로세스는 CurrFrame을 받아 CdefFrame을 만든다).</p>
+<p data-kr-u="7.2-p13">_ = <a href="#cdef_process">§ 7.18 CDEF process</a> ( ) (이 프로세스는 CurrFrame을 받아 CdefFrame을 만든다)</p>
 <li data-md="">
-<p data-kr-u="7.2-p14"><a href="#ccso_process">§ 7.19 CCSO process</a>에 규정된 CCSO 프로세스를 호출한다(이 프로세스는 CurrFrame을 받아 CdefFrame을 수정한다).</p>
+<p data-kr-u="7.2-p14">_ = <a href="#ccso_process">§ 7.19 CCSO process</a> ( ) (이 프로세스는 CurrFrame을 받아 CdefFrame을 수정한다)</p>
 <li data-md="">
-<p data-kr-u="7.2-p15"><a href="#loop_restoration_process">§ 7.20 Loop restoration process</a>에 규정된 루프 복원 프로세스를 호출한다(이 프로세스는 CurrFrame과 CdefFrame을 받아 LrFrame을 만든다).</p>
+<p data-kr-u="7.2-p15">_ = <a href="#loop_restoration_process">§ 7.20 Loop restoration process</a> ( ) (이 프로세스는 CurrFrame과 CdefFrame을 받아 LrFrame을 만든다)</p>
 <li data-md="">
 <p data-kr-u="7.2-p16">segmentation_enabled == 1이고 segmentation_update_map == 0이면, row = 0..MiRows-1, col = 0..MiCols-1에 대해 SegmentIds[ row ][ col ] = PrevSegmentIds[ row ][ col ]로 설정한다.</p>
 <li data-md="">
@@ -38385,13 +38385,13 @@ MD5Final(frame_hash, context)
 </li></li></li></li></li></li></ol>
 </li></li></li></ul>
 <p data-kr-u="7.2-p18">film_grain_model과 film_grain_config에서 읽을 수 있는 모든 신택스 요소는 NUM_REF_FRAMES로 색인되는 메모리 영역에 저장한다(이는 <a href="#reference_frame_update_process">§ 7.23 Reference frame update process</a> 절에 규정된 save_grain_params 함수를 NUM_REF_FRAMES를 입력으로 하여 호출하는 것과 같다). (이 저장이 필요한 이유는 참조 프레임 갱신 프로세스가 이전 프레임을 다시 불러와 film grain을 적용하게 할 수 있기 때문이다.)</p>
-<p data-kr-u="7.2-p19"><a href="#reference_frame_update_process">§ 7.23 Reference frame update process</a>에 규정된 참조 프레임 갱신 프로세스를 호출한다(이 프로세스는 현재 프레임 상태를 참조 프레임에 저장하며, 프레임이 출력되게 할 수 있다).</p>
+<p data-kr-u="7.2-p19">_ = <a href="#reference_frame_update_process">§ 7.23 Reference frame update process</a> ( ) (이 프로세스는 현재 프레임 상태를 참조 프레임에 저장하며, 프레임이 출력되게 할 수 있다)</p>
 <p data-kr-u="7.2-p20">출력할 프레임은 다음과 같이 정한다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.2-p21">ShowExistingFrame == 1이면, <a href="#output_frame_buffers_process">§ 7.21.6 Output frame buffers process</a>에 규정된 프레임 버퍼 출력 프로세스를 <code>(derive_sef_order_hint ? frame_to_show_map_idx : -1)</code>을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.2-p21">ShowExistingFrame == 1이면, _ = <a href="#output_frame_buffers_process">§ 7.21.6 Output frame buffers process</a> (<code>(derive_sef_order_hint ? frame_to_show_map_idx : -1)</code>)</p>
 <li data-md="">
-<p data-kr-u="7.2-p22">그렇지 않고 immediate_output_frame == 1이면, 현재 프레임이 아직 출력되지 않았을 경우 <a href="#output_frame_buffers_process">§ 7.21.6 Output frame buffers process</a>에 규정된 프레임 버퍼 출력 프로세스를 -1을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.2-p22">그렇지 않고 immediate_output_frame == 1이면, 현재 프레임이 아직 출력되지 않았을 경우 _ = <a href="#output_frame_buffers_process">§ 7.21.6 Output frame buffers process</a> (-1)</p>
 </li></li></ul>
 <p data-kr-u="7.2-p23" class="note" role="note"><span class="marker">참고:</span> immediate_output_frame == 1이면, 현재 프레임은 참조 프레임 갱신 프로세스에 의해 프레임 버퍼에 저장된다. 그러나 이 프로세스는 프레임의 출력을 일으킬 수 있고, 그 프레임들이 다시 현재 프레임의 출력을 일으킬 수 있다.</p>
 <p data-kr-u="7.2-p24">함수 <code>bru_region_valid</code>는 BruModes가 유효한 블록 패턴을 갖는지 확인하는 데 쓰인다.</p>
@@ -39540,7 +39540,7 @@ MD5Final(frame_hash, context)
 <c- p="">}</c->
 </pre>
 <p data-kr-u="7.9.1-p18">projection 함수 호출은 <a href="#projection_process">§ 7.9.3 Projection process</a>에 규정된 투영 프로세스를 호출함을 나타낸다.</p>
-<p data-kr-u="7.9.1-p19">enable_mv_traj == 1이면, <a href="#fill_traj_mv_gap_process">§ 7.9.2 Fill trajectory motion vector gap process</a>에 규정된 궤적 모션 벡터 갭 채우기 프로세스를 호출한다.</p>
+<p data-kr-u="7.9.1-p19">enable_mv_traj == 1이면, _ = <a href="#fill_traj_mv_gap_process">§ 7.9.2 Fill trajectory motion vector gap process</a> ( )</p>
 <h4 class="heading settled" data-level="7.9.2" id="fill_traj_mv_gap_process"><span class="secno">7.9.2. </span><span class="content">Fill trajectory motion vector gap process</span><a class="self-link" href="#fill_traj_mv_gap_process"></a></h4>
 <p data-kr-u="7.9.2-p1">ProjStep != 2이면, 이 프로세스는 즉시 종료한다.</p>
 <p data-kr-u="7.9.2-p2">그렇지 않으면(ProjStep == 2), 이 프로세스는 다음과 같이 갭을 채운다:</p>
@@ -39853,7 +39853,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.9.4-p6">투영된 모션 벡터를 담은 길이 2의 배열 projMv.</p>
 </li></ul>
-<p data-kr-u="7.9.5-p7"><a href="#get_mv_projection_process">§ 7.9.4 Get MV projection process</a>에 규정된 MV 투영 구하기 프로세스를 mv, numerator, denominator를 입력으로 하여 호출하고, 그 출력을 projMv에 할당한다.</p>
+<p data-kr-u="7.9.5-p7">projMv = <a href="#get_mv_projection_process">§ 7.9.4 Get MV projection process</a> (mv, numerator, denominator)</p>
 <p data-kr-u="7.9.5-p8">투영된 모션 벡터를 다음과 같이 더 좁은 범위로 클램프한다:</p>
 <pre class="language-c highlight"><c- k="">for</c-> <c- p="">(</c-> <c- n="">i</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">&lt;</c-> <c- mi="">2</c-><c- p="">;</c-> <c- n="">i</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- n="">projMv</c-><c- p="">[</c-> <c- n="">i</c-> <c- p="">]</c-> <c- o="">=</c-> <c- n="">Clip3</c-><c- p="">(</c-> <c- o="">-</c-><c- n="">REFMVS_LIMIT</c-><c- p="">,</c-> <c- n="">REFMVS_LIMIT</c-><c- p="">,</c-> <c- n="">projMv</c-><c- p="">[</c-> <c- n="">i</c-> <c- p="">]</c-> <c- p="">)</c->
@@ -39869,7 +39869,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.9.6-p4">투영된 모션 벡터를 지정하는 길이 2의 배열 projMv.</p>
 </li></li></li></ul>
-<p data-kr-u="7.9.6-p5"><a href="#get_block_position_no_constraint_process">§ 7.9.7 Get block position no constraint process</a>에 규정된 제약 없는 블록 위치 구하기 프로세스를 x8, y8, dstSign, projMv를 입력으로 하여 호출하고, 그 출력을 posValid, posX8, posY8에 할당한다.</p>
+<p data-kr-u="7.9.6-p5">(posValid, posX8, posY8) = <a href="#get_block_position_no_constraint_process">§ 7.9.7 Get block position no constraint process</a> (x8, y8, dstSign, projMv)</p>
 <p data-kr-u="7.9.6-p6">ProjStep == 2이면, 위치를 다음과 같이 짝수 위치로 바꾼다:</p>
 <pre class="language-c highlight"><c- n="">posX8</c-> <c- o="">-=</c-> <c- n="">posX8</c-> <c- o="">&amp;</c-> <c- mi="">1</c->
 <c- n="">posY8</c-> <c- o="">-=</c-> <c- n="">posY8</c-> <c- o="">&amp;</c-> <c- mi="">1</c->
@@ -39974,7 +39974,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.10.1-p16"><a href="#tip_blk_average_filter_mv_process">§ 7.10.4 TIP block average filter motion vector process</a>에 규정된 <a data-link-type="dfn" href="#tip" id="ref-for-tip②⑦">TIP</a> 블록 평균 필터 모션 벡터 프로세스를 호출한다.</p>
 </li></li></ol>
 <li data-md="">
-<p data-kr-u="7.10.1-p17"><a href="#fill_tpl_mvs_sample_gap_process">§ 7.10.5 Fill temporal motion vectors sample gap process</a>에 규정된 시간 모션 벡터 샘플 갭 채우기 프로세스를 호출한다.</p>
+<p data-kr-u="7.10.1-p17">_ = <a href="#fill_tpl_mvs_sample_gap_process">§ 7.10.5 Fill temporal motion vectors sample gap process</a> ( )</p>
 <li data-md="">
 <p data-kr-u="7.10.1-p18">TipFrameMode == TIP_FRAME_AS_OUTPUT이면, <a href="#build_tip_process">§ 7.10.6 Build TIP process</a>에 규정된 <a data-link-type="dfn" href="#tip" id="ref-for-tip②⑧">TIP</a> 구성 프로세스를 호출한다.</p>
 </li></li></li></li></ol>
@@ -40429,56 +40429,56 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.12.2-p18">변수 NumMvFound(RefStackMv에 든 모션 벡터 후보의 수를 나타냄) = 0으로 설정한다.</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p19"><a href="#setup_global_mv_process">§ 7.12.2.1 Setup global MV process</a>에 규정된 전역 MV 설정 프로세스를 0을 입력으로 하여 호출하고, 그 출력을 GlobalMvs[ 0 ]에 할당한다.</p>
+<p data-kr-u="7.12.2-p19">GlobalMvs[ 0 ] = <a href="#setup_global_mv_process">§ 7.12.2.1 Setup global MV process</a> (0)</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p20">isCompound == 1이면, <a href="#setup_global_mv_process">§ 7.12.2.1 Setup global MV process</a>에 규정된 전역 MV 설정 프로세스를 1을 입력으로 하여 호출하고, 그 출력을 GlobalMvs[ 1 ]에 할당한다.</p>
+<p data-kr-u="7.12.2-p20">isCompound == 1이면, GlobalMvs[ 1 ] = <a href="#setup_global_mv_process">§ 7.12.2.1 Setup global MV process</a> (1)</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p21">DeriveWrl == 1이면, <a href="#generate_points_from_corners_process">§ 7.12.2.3 Generate points from corners process</a>에 규정된 모서리에서 점 생성 프로세스를 0을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2-p21">DeriveWrl == 1이면, _ = <a href="#generate_points_from_corners_process">§ 7.12.2.3 Generate points from corners process</a> (0)</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p22">DeriveWrl == 1이고 NumWarpFound == 0이고 Num_4x4_Blocks_Wide[ MiSize ] &lt;= 16이면, <a href="#generate_points_from_corners_process">§ 7.12.2.3 Generate points from corners process</a>에 규정된 모서리에서 점 생성 프로세스를 1을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2-p22">DeriveWrl == 1이고 NumWarpFound == 0이고 Num_4x4_Blocks_Wide[ MiSize ] &lt;= 16이면, _ = <a href="#generate_points_from_corners_process">§ 7.12.2.3 Generate points from corners process</a> (1)</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p23">useTemporal == 1이고 useTemporalFirst == 1이면, <a href="#temporal_scan_process">§ 7.12.2.7 Temporal scan process</a>의 시간 스캔 프로세스를 isCompound를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2-p23">useTemporal == 1이고 useTemporalFirst == 1이면, _ = <a href="#temporal_scan_process">§ 7.12.2.7 Temporal scan process</a> (isCompound)</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p24"><a href="#scan_point_process">§ 7.12.2.6 Scan point process</a>의 스캔 지점 프로세스를 deltaRow = bh4 - 1, deltaCol = -1, isCompound를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2-p24">_ = <a href="#scan_point_process">§ 7.12.2.6 Scan point process</a> (deltaRow = bh4 - 1, deltaCol = -1, isCompound)</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p25"><a href="#scan_point_process">§ 7.12.2.6 Scan point process</a>의 스캔 지점 프로세스를 deltaRow = -1, deltaCol = <code>Max(0, bw4 - 1 - isSbBorder)</code>, isCompound를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2-p25">_ = <a href="#scan_point_process">§ 7.12.2.6 Scan point process</a> (deltaRow = -1, deltaCol = <code>Max(0, bw4 - 1 - isSbBorder)</code>, isCompound)</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p26">bh4 &gt;= 2이면, <a href="#scan_point_process">§ 7.12.2.6 Scan point process</a>의 스캔 지점 프로세스를 deltaRow = 0, deltaCol = -1, isCompound를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2-p26">bh4 &gt;= 2이면, _ = <a href="#scan_point_process">§ 7.12.2.6 Scan point process</a> (deltaRow = 0, deltaCol = -1, isCompound)</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p27">bw4 &gt;= <code>(isSbBorder ? 4 : 2)</code>이면, <a href="#scan_point_process">§ 7.12.2.6 Scan point process</a>의 스캔 지점 프로세스를 deltaRow = -1, deltaCol = 0, isCompound를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2-p27">bw4 &gt;= <code>(isSbBorder ? 4 : 2)</code>이면, _ = <a href="#scan_point_process">§ 7.12.2.6 Scan point process</a> (deltaRow = -1, deltaCol = 0, isCompound)</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p28">bh4 &lt;= 16이면, <a href="#scan_point_process">§ 7.12.2.6 Scan point process</a>의 스캔 지점 프로세스를 deltaRow = bh4, deltaCol = -1, isCompound를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2-p28">bh4 &lt;= 16이면, _ = <a href="#scan_point_process">§ 7.12.2.6 Scan point process</a> (deltaRow = bh4, deltaCol = -1, isCompound)</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p29">bw4 &lt;= 16이면, <a href="#scan_point_process">§ 7.12.2.6 Scan point process</a>의 스캔 지점 프로세스를 deltaRow = -1, deltaCol = <code>isSbBorder ? Max(2,bw4) : bw4</code>, isCompound를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2-p29">bw4 &lt;= 16이면, _ = <a href="#scan_point_process">§ 7.12.2.6 Scan point process</a> (deltaRow = -1, deltaCol = <code>isSbBorder ? Max(2,bw4) : bw4</code>, isCompound)</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p30">useTemporal == 1이고 useTemporalFirst == 0이면, <a href="#temporal_scan_process">§ 7.12.2.7 Temporal scan process</a>의 시간 스캔 프로세스를 isCompound를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2-p30">useTemporal == 1이고 useTemporalFirst == 0이면, _ = <a href="#temporal_scan_process">§ 7.12.2.7 Temporal scan process</a> (isCompound)</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p31"><a href="#scan_point_process">§ 7.12.2.6 Scan point process</a>의 스캔 지점 프로세스를 deltaRow = -1, deltaCol = <code>-1 - isSbBorder</code>, isCompound를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2-p31">_ = <a href="#scan_point_process">§ 7.12.2.6 Scan point process</a> (deltaRow = -1, deltaCol = <code>-1 - isSbBorder</code>, isCompound)</p>
 <li data-md="">
 <p data-kr-u="7.12.2-p32">변수 numNearest(바로 이웃에서 찾은 모션 벡터의 수를 나타냄) = NumMvFound로 설정한다.</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p33"><a href="#scan_col_process">§ 7.12.2.5 Scan col process</a>의 스캔 열 프로세스를 deltaCol = -3, isCompound를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2-p33">_ = <a href="#scan_col_process">§ 7.12.2.5 Scan col process</a> (deltaCol = -3, isCompound)</p>
 <li data-md="">
 <p data-kr-u="7.12.2-p34">변수 useSort = <code>DrlReorder == DRL_REORDER_ALWAYS || (DrlReorder == DRL_REORDER_CONSTRAINT &amp;&amp; !useTemporalFirst &amp;&amp; numNearest &gt;= 4)</code>로 설정한다.</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p35">useSort == 1이면, <a href="#sorting_process">§ 7.12.2.19 Sorting process</a>의 정렬 프로세스를 start = 0, end = numNearest, isCompound를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2-p35">useSort == 1이면, _ = <a href="#sorting_process">§ 7.12.2.19 Sorting process</a> (start = 0, end = numNearest, isCompound)</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p36">isCompound == 1이면, <a href="#fill_mvp_from_derived_smvp_process">§ 7.12.2.22 Fill mvp from derived smvp process</a>의 유도 SMVP에서 MVP 채우기 프로세스를 isCompound를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2-p36">isCompound == 1이면, _ = <a href="#fill_mvp_from_derived_smvp_process">§ 7.12.2.22 Fill mvp from derived smvp process</a> (isCompound)</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p37">enable_refmvbank == 1이면, <a href="#fill_mvp_from_ref_mv_bank_process">§ 7.12.2.21 Fill mvp from ref mv bank process</a>의 ref MV bank에서 MVP 채우기 프로세스를 isCompound를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2-p37">enable_refmvbank == 1이면, _ = <a href="#fill_mvp_from_ref_mv_bank_process">§ 7.12.2.21 Fill mvp from ref mv bank process</a> (isCompound)</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p38">isCompound == 0이면, <a href="#fill_mvp_from_derived_smvp_process">§ 7.12.2.22 Fill mvp from derived smvp process</a>의 유도 SMVP에서 MVP 채우기 프로세스를 isCompound를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2-p38">isCompound == 0이면, _ = <a href="#fill_mvp_from_derived_smvp_process">§ 7.12.2.22 Fill mvp from derived smvp process</a> (isCompound)</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p39"><a href="#extra_search_process">§ 7.12.2.20 Extra search process</a>의 추가 검색 프로세스를 isCompound를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2-p39">_ = <a href="#extra_search_process">§ 7.12.2.20 Extra search process</a> (isCompound)</p>
 <li data-md="">
-<p data-kr-u="7.12.2-p40"><a href="#clamping_process">§ 7.12.2.23 Clamping process</a>의 클램프 프로세스를 isCompound를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2-p40">_ = <a href="#clamping_process">§ 7.12.2.23 Clamping process</a> (isCompound)</p>
 </li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></ol>
 <h5 class="heading settled" data-level="7.12.2.1" id="setup_global_mv_process"><span class="secno">7.12.2.1. </span><span class="content">Setup global MV process</span><a class="self-link" href="#setup_global_mv_process"></a></h5>
 <p data-kr-u="7.12.2.1-p1">이 프로세스의 입력은 어느 모션 벡터 집합을 예측할지를 지정하는 변수 refList이다.</p>
 <p data-kr-u="7.12.2.1-p2">이 프로세스의 출력은 이 블록의 전역 모션을 나타내는 모션 벡터 mv이다.</p>
 <p data-kr-u="7.12.2.1-p3">모션 벡터 mv를 (0, 0)으로 초기화한다.</p>
 <p data-kr-u="7.12.2.1-p4">변수 ref(참조 프레임을 지정함) = RefFrame[ refList ]으로 설정한다.</p>
-<p data-kr-u="7.12.2.1-p5">ref != INTRA_FRAME이고 ref != TIP_FRAME이면, <a href="#get_warp_motion_vector_process">§ 7.12.2.2 Get warp motion vector process</a>에 규정된 warp 모션 벡터 구하기 프로세스를 gm_params[ref], FrameMvPrecision을 입력으로 하여 호출하고, 그 출력을 mv에 할당한다.</p>
+<p data-kr-u="7.12.2.1-p5">ref != INTRA_FRAME이고 ref != TIP_FRAME이면, mv = <a href="#get_warp_motion_vector_process">§ 7.12.2.2 Get warp motion vector process</a> (gm_params[ref], FrameMvPrecision)</p>
 <h5 class="heading settled" data-level="7.12.2.2" id="get_warp_motion_vector_process"><span class="secno">7.12.2.2. </span><span class="content">Get warp motion vector process</span><a class="self-link" href="#get_warp_motion_vector_process"></a></h5>
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
@@ -40561,7 +40561,7 @@ MD5Final(frame_hash, context)
                     <c- n="">WARPEDMODEL_TRANS_CLAMP</c-> <c- o="">-</c-> <c- p="">(</c-><c- mi="">1</c-> <c- o="">&lt;&lt;</c-> <c- n="">WARP_PARAM_REDUCE_BITS</c-><c- p="">),</c->
                     <c- n="">wmmat1</c-> <c- p="">)</c->
 </pre>
-<p data-kr-u="7.12.2.3-p10"><a href="#insert_warp_candidate_process">§ 7.12.2.11 Insert warp candidate process</a>의 warp 후보 삽입 프로세스를 wmmat을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2.3-p10">_ = <a href="#insert_warp_candidate_process">§ 7.12.2.11 Insert warp candidate process</a> (wmmat)</p>
 <h5 class="heading settled" data-level="7.12.2.4" id="warp_corner_process"><span class="secno">7.12.2.4. </span><span class="content">Warp corner process</span><a class="self-link" href="#warp_corner_process"></a></h5>
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
@@ -40680,11 +40680,11 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.12.2.6-p12">is_inside( mvRow, mvCol ) == 1이고, 이 프레임에 대해 RefFrames[ mvRow ][ mvCol ][ 0 ]가 기록되었으면(이는 후보 위치가 복호화되었는지 확인한다), 다음이 적용된다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.12.2.6-p13"><a href="#add_warp_motion_vector_process">§ 7.12.2.9 Add warp motion vector process</a>의 warp 모션 벡터 추가 프로세스를 mvRow와 mvCol을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2.6-p13">_ = <a href="#add_warp_motion_vector_process">§ 7.12.2.9 Add warp motion vector process</a> (mvRow, mvCol)</p>
 <li data-md="">
 <p data-kr-u="7.12.2.6-p14">NumMvFound &gt;= MAX_REF_MV_STACK_SIZE이면, 이 프로세스는 즉시 종료한다.</p>
 <li data-md="">
-<p data-kr-u="7.12.2.6-p15"><a href="#add_reference_motion_vector_process">§ 7.12.2.10 Add reference motion vector process</a>의 참조 모션 벡터 추가 프로세스를 mvRow, mvCol, isCompound, weight를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2.6-p15">_ = <a href="#add_reference_motion_vector_process">§ 7.12.2.10 Add reference motion vector process</a> (mvRow, mvCol, isCompound, weight)</p>
 </li></li></li></ul>
 <h5 class="heading settled" data-level="7.12.2.7" id="temporal_scan_process"><span class="secno">7.12.2.7. </span><span class="content">Temporal scan process</span><a class="self-link" href="#temporal_scan_process"></a></h5>
 <p data-kr-u="7.12.2.7-p1">이 프로세스의 입력은 단일 예측이면 0을, <a data-link-type="dfn" href="#compound-prediction" id="ref-for-compound-prediction④">복합 예측</a>을 나타내려면 1을 담는 변수 isCompound이다.</p>
@@ -40789,7 +40789,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.12.2.9-p2">후보 위치를 (4x4 루마 샘플 단위로) 지정하는 변수 mvRow와 mvCol.</p>
 </li></ul>
 <p data-kr-u="7.12.2.9-p3">이 프로세스는 후보를 검사하여 warp 예측에 쓰기에 적합한 위치를 찾는다.</p>
-<p data-kr-u="7.12.2.9-p4">IsInters[ mvRow ][ mvCol ] == 1이고 DeriveWrl == 1이고 MotionModes[ mvRow ][ mvCol ] &gt;= LOCALWARP이고 RefFrames[ mvRow ][ mvCol ][ 0 ] == RefFrame[ 0 ]이면, <a href="#insert_warp_candidate_process">§ 7.12.2.11 Insert warp candidate process</a>의 warp 후보 삽입 프로세스를 WarpParams[ mvRow ][ mvCol ][ 0 ]를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2.9-p4">IsInters[ mvRow ][ mvCol ] == 1이고 DeriveWrl == 1이고 MotionModes[ mvRow ][ mvCol ] &gt;= LOCALWARP이고 RefFrames[ mvRow ][ mvCol ][ 0 ] == RefFrame[ 0 ]이면, _ = <a href="#insert_warp_candidate_process">§ 7.12.2.11 Insert warp candidate process</a> (WarpParams[ mvRow ][ mvCol ][ 0 ])</p>
 <h5 class="heading settled" data-level="7.12.2.10" id="add_reference_motion_vector_process"><span class="secno">7.12.2.10. </span><span class="content">Add reference motion vector process</span><a class="self-link" href="#add_reference_motion_vector_process"></a></h5>
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
@@ -40805,13 +40805,13 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.12.2.10-p7">isCompound == 0이면, candList = 0..(1 - use_intrabc)에 대해 다음이 적용된다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.12.2.10-p8">RefFrames[ mvRow ][ mvCol ][ candList ] == RefFrame[ 0 ]이면, <a href="#search_stack_process">§ 7.12.2.12 Search stack process</a>의 스택 검색 프로세스를 mvRow, mvCol, weight, candList를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2.10-p8">RefFrames[ mvRow ][ mvCol ][ candList ] == RefFrame[ 0 ]이면, _ = <a href="#search_stack_process">§ 7.12.2.12 Search stack process</a> (mvRow, mvCol, weight, candList)</p>
 <li data-md="">
-<p data-kr-u="7.12.2.10-p9">그렇지 않고 RefFrames[ mvRow ][ mvCol ][ 0 ] == TIP_FRAME이고 RefFrame[0] == <code>( candList ? ClosestFuture : ClosestPast )</code>이면, <a href="#derive_single_ref_mv_candidate_from_tip_mode_process">§ 7.12.2.17 Derive single ref mv candidate from TIP mode process</a>에 규정된 TIP 모드에서 단일 참조 MV 후보 유도 프로세스를 mvRow, mvCol, weight, candList를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2.10-p9">그렇지 않고 RefFrames[ mvRow ][ mvCol ][ 0 ] == TIP_FRAME이고 RefFrame[0] == <code>( candList ? ClosestFuture : ClosestPast )</code>이면, _ = <a href="#derive_single_ref_mv_candidate_from_tip_mode_process">§ 7.12.2.17 Derive single ref mv candidate from TIP mode process</a> (mvRow, mvCol, weight, candList)</p>
 <li data-md="">
-<p data-kr-u="7.12.2.10-p10">그렇지 않고 candList == 0이고 RefFrame[ 0 ] == TIP_FRAME이고 ClosestPast == RefFrames[ mvRow ][ mvCol ][ 0 ]가고 ClosestFuture == RefFrames[ mvRow ][ mvCol ][ 1 ]이면, <a href="#tip_add_derived_process">§ 7.12.2.18 TIP add derived process</a>에 규정된 TIP 유도 추가 프로세스를 mvRow와 mvCol을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2.10-p10">그렇지 않고 candList == 0이고 RefFrame[ 0 ] == TIP_FRAME이고 ClosestPast == RefFrames[ mvRow ][ mvCol ][ 0 ]이고 ClosestFuture == RefFrames[ mvRow ][ mvCol ][ 1 ]이면, _ = <a href="#tip_add_derived_process">§ 7.12.2.18 TIP add derived process</a> (mvRow, mvCol)</p>
 <li data-md="">
-<p data-kr-u="7.12.2.10-p11">그렇지 않고 use_intrabc == 0이고 is_derivable_ref_frame(RefFrames[ mvRow ][ mvCol ], candList) == 1이고 RefFrame[ 0 ] != TIP_FRAME이면, <a href="#single_add_derived_process">§ 7.12.2.16 Single add derived process</a>에 규정된 단일 유도 추가 프로세스를 mvRow, mvCol, candList를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2.10-p11">그렇지 않고 use_intrabc == 0이고 is_derivable_ref_frame(RefFrames[ mvRow ][ mvCol ], candList) == 1이고 RefFrame[ 0 ] != TIP_FRAME이면, _ = <a href="#single_add_derived_process">§ 7.12.2.16 Single add derived process</a> (mvRow, mvCol, candList)</p>
 </li></li></li></li></ul>
 <p data-kr-u="7.12.2.10-p12">그렇지 않으면(isCompound == 1), 다음이 적용된다:</p>
 <pre class="language-c highlight"><c- k="">if</c-> <c- p="">(</c-> <c- n="">RefFrames</c-><c- p="">[</c-> <c- n="">mvRow</c-> <c- p="">][</c-> <c- n="">mvCol</c-> <c- p="">][</c-> <c- mi="">0</c-> <c- p="">]</c-> <c- o="">==</c-> <c- n="">TIP_FRAME</c-> <c- o="">&amp;&amp;</c->
@@ -41786,19 +41786,19 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.13.2.1-p33">인트라 예측된 샘플을 담는, pred라는 이름의 2차원 배열을 다음과 같이 구성한다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.13.2.1-p34">useDip == 1이면, <a href="#data_driven_intra_prediction_process">§ 7.13.2.3 Data driven intra prediction process</a>에 규정된 데이터 기반 인트라 예측 프로세스를 w와 h를 입력으로 하여 호출하고, 그 출력을 pred에 할당한다.</p>
+<p data-kr-u="7.13.2.1-p34">useDip == 1이면, pred = <a href="#data_driven_intra_prediction_process">§ 7.13.2.3 Data driven intra prediction process</a> (w, h)</p>
 <li data-md="">
-<p data-kr-u="7.13.2.1-p35">그렇지 않고 is_directional_mode( mode ) == 1이면, <a href="#directional_intra_prediction_process">§ 7.13.2.7 Directional intra prediction process</a>에 규정된 방향성 인트라 예측 프로세스를 plane, x, y, haveLeft, haveAbove, mode, w, h, maxX, maxY를 입력으로 하여 호출하고, 그 출력을 pred에 할당한다.</p>
+<p data-kr-u="7.13.2.1-p35">그렇지 않고 is_directional_mode( mode ) == 1이면, pred = <a href="#directional_intra_prediction_process">§ 7.13.2.7 Directional intra prediction process</a> (plane, x, y, haveLeft, haveAbove, mode, w, h, maxX, maxY)</p>
 <li data-md="">
-<p data-kr-u="7.13.2.1-p36">그렇지 않고 mode == SMOOTH_PRED 또는 SMOOTH_V_PRED 또는 SMOOTH_H_PRED이면, <a href="#smooth_intra_prediction_process">§ 7.13.2.13 Smooth intra prediction process</a>에 규정된 smooth 인트라 예측 프로세스를 mode, log2W, log2H, w, h를 입력으로 하여 호출하고, 그 출력을 pred에 할당한다.</p>
+<p data-kr-u="7.13.2.1-p36">그렇지 않고 mode == SMOOTH_PRED 또는 SMOOTH_V_PRED 또는 SMOOTH_H_PRED이면, pred = <a href="#smooth_intra_prediction_process">§ 7.13.2.13 Smooth intra prediction process</a> (mode, log2W, log2H, w, h)</p>
 <li data-md="">
-<p data-kr-u="7.13.2.1-p37">그렇지 않고 largeChroma == 1이고 mode == DC_PRED이고 is_inter == 0이고 UVMode == UV_CFL_PRED이면, <a href="#dc_intra_prediction_subsampled_process">§ 7.13.2.11 DC intra prediction subsampled process</a>에 규정된 서브샘플링 DC 인트라 예측 프로세스를 haveLeft, haveAbove, log2W, log2H를 입력으로 하여 호출하고, 그 출력을 pred에 할당한다.</p>
+<p data-kr-u="7.13.2.1-p37">그렇지 않고 largeChroma == 1이고 mode == DC_PRED이고 is_inter == 0이고 UVMode == UV_CFL_PRED이면, pred = <a href="#dc_intra_prediction_subsampled_process">§ 7.13.2.11 DC intra prediction subsampled process</a> (haveLeft, haveAbove, log2W, log2H)</p>
 <li data-md="">
-<p data-kr-u="7.13.2.1-p38">그렇지 않고 mode == DC_PRED이면, <a href="#dc_intra_prediction_process">§ 7.13.2.10 DC intra prediction process</a>에 규정된 DC 인트라 예측 프로세스를 haveLeft, haveAbove, log2W, log2H를 입력으로 하여 호출하고, 그 출력을 pred에 할당한다.</p>
+<p data-kr-u="7.13.2.1-p38">그렇지 않고 mode == DC_PRED이면, pred = <a href="#dc_intra_prediction_process">§ 7.13.2.10 DC intra prediction process</a> (haveLeft, haveAbove, log2W, log2H)</p>
 <li data-md="">
-<p data-kr-u="7.13.2.1-p39">그렇지 않으면(mode == PAETH_PRED), <a href="#basic_intra_prediction_process">§ 7.13.2.2 Basic intra prediction process</a>에 규정된 기본 인트라 예측 프로세스를 w, h를 입력으로 하여 호출하고, 그 출력을 pred에 할당한다.</p>
+<p data-kr-u="7.13.2.1-p39">그렇지 않으면(mode == PAETH_PRED), pred = <a href="#basic_intra_prediction_process">§ 7.13.2.2 Basic intra prediction process</a> (w, h)</p>
 </li></li></li></li></li></li></ul>
-<p data-kr-u="7.13.2.1-p40">다음 조건이 모두 참이면, <a href="#ibp_dc_process">§ 7.13.2.12 IBP DC process</a>에 규정된 IBP DC 프로세스(pred를 수정함)를 haveLeft, haveAbove, log2W, log2H, w, h, pred를 입력으로 하여 호출한다:</p>
+<p data-kr-u="7.13.2.1-p40">다음 조건이 모두 참이면, _ = <a href="#ibp_dc_process">§ 7.13.2.12 IBP DC process</a> (haveLeft, haveAbove, log2W, log2H, w, h, pred) (이 프로세스는 pred를 수정한다):</p>
 <ul>
 <li data-md="">
 <p data-kr-u="7.13.2.1-p41">enable_ibp == 1이다.</p>
@@ -41863,11 +41863,11 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.12.2-p17">다음 순서의 단계가 적용된다:</p>
 <ol>
 <li data-md="">
-<p data-kr-u="7.13.2.3-p6"><a href="#dip_features_process">§ 7.13.2.4 DIP features process</a>에 규정된 DIP 특징 프로세스를 w와 h를 입력으로 하여 호출하고, 그 출력을 f에 할당한다.</p>
+<p data-kr-u="7.13.2.3-p6">f = <a href="#dip_features_process">§ 7.13.2.4 DIP features process</a> (w, h)</p>
 <li data-md="">
-<p data-kr-u="7.13.2.3-p7"><a href="#dip_transform_process">§ 7.13.2.5 DIP transform process</a>에 규정된 DIP 변환 프로세스를 f를 입력으로 하여 호출하고, 그 출력을 dipPred에 할당한다.</p>
+<p data-kr-u="7.13.2.3-p7">dipPred = <a href="#dip_transform_process">§ 7.13.2.5 DIP transform process</a> (f)</p>
 <li data-md="">
-<p data-kr-u="7.13.2.3-p8"><a href="#dip_resample_process">§ 7.13.2.6 DIP resample process</a>에 규정된 DIP 리샘플 프로세스를 w, h, dipPred를 입력으로 하여 호출하고, 그 출력을 pred에 할당한다.</p>
+<p data-kr-u="7.13.2.3-p8">pred = <a href="#dip_resample_process">§ 7.13.2.6 DIP resample process</a> (w, h, dipPred)</p>
 </li></li></li></ol>
 <h5 class="heading settled" data-level="7.13.2.4" id="dip_features_process"><span class="secno">7.13.2.4. </span><span class="content">DIP features process</span><a class="self-link" href="#dip_features_process"></a></h5>
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
@@ -42052,7 +42052,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.13.2.7-p25"><code>intra_edge_filter_strength_selection</code> 호출은 <a href="#intra_edge_filter_strength_selection_process">§ 7.13.2.17 Intra edge filter strength selection process</a>에 규정된 intra edge filter 세기 선택 프로세스를 호출함을 나타낸다.</p>
 <p data-kr-u="7.13.2.7-p26"><code>intra_edge_filter</code> 호출은 <a href="#intra_edge_filter_process">§ 7.13.2.18 Intra edge filter process</a>에 규정된 intra edge filter 프로세스를 호출함을 나타낸다.</p>
 <li data-md="">
-<p data-kr-u="7.13.2.7-p27"><a href="#dr_predictor_process">§ 7.13.2.8 Single directional prediction process</a>에 규정된 단방향 예측 프로세스를 pAngle, w, h, MrlIndex, plane을 입력으로 하여 호출하고, 그 출력을 pred에 할당한다.</p>
+<p data-kr-u="7.13.2.7-p27">pred = <a href="#dr_predictor_process">§ 7.13.2.8 Single directional prediction process</a> (pAngle, w, h, MrlIndex, plane)</p>
 <li data-md="">
 <p data-kr-u="7.13.2.7-p28">MrlIndex &gt; 0이고 mrl_sec_index == 1이고 not4x4 == 1이면, 다음 순서의 단계가 적용된다:</p>
 <ol>
@@ -42061,7 +42061,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.2.7-p30">AboveRow = AboveSecRow의 사본으로 설정한다.</p>
 <li data-md="">
-<p data-kr-u="7.13.2.7-p31"><a href="#dr_predictor_process">§ 7.13.2.8 Single directional prediction process</a>에 규정된 단방향 예측 프로세스를 pAngle, w, h, 0, plane을 입력으로 하여 호출하고, 그 출력을 pred2에 할당한다.</p>
+<p data-kr-u="7.13.2.7-p31">pred2 = <a href="#dr_predictor_process">§ 7.13.2.8 Single directional prediction process</a> (pAngle, w, h, 0, plane)</p>
 <li data-md="">
 <p data-kr-u="7.13.2.7-p32">r = 0..h-1, c = 0..w-1에 대해 combinedPred[r][c] = <code>( pred[r][c] + pred2[r][c] + 1 ) &gt;&gt; 1</code>로 설정한다.</p>
 <li data-md="">
@@ -42097,7 +42097,7 @@ MD5Final(frame_hash, context)
 <c- p="">}</c->
 </pre>
 <p data-kr-u="7.13.2.7-p43"><code>ibp_weights</code> 호출은 <a href="#ibp_weights_process">§ 7.13.2.9 IBP weights process</a>에 규정된 IBP 가중치 프로세스를 호출함을 나타낸다.</p>
-<p data-kr-u="7.13.2.7-p44"><a href="#dr_predictor_process">§ 7.13.2.8 Single directional prediction process</a>에 규정된 단방향 예측 프로세스를 secondAngle, w, h, MrlIndex, plane을 입력으로 하여 호출하고, 그 출력을 secondPred에 할당한다.</p>
+<p data-kr-u="7.13.2.7-p44">secondPred = <a href="#dr_predictor_process">§ 7.13.2.8 Single directional prediction process</a> (secondAngle, w, h, MrlIndex, plane)</p>
 <p data-kr-u="7.13.2.7-p45">결합 예측을 두 예측의 가중 혼합으로 다음과 같이 만든다:</p>
 <pre class="language-c highlight"><c- n="">cShift</c-> <c- o="">=</c-> <c- n="">w</c-> <c- o="">&gt;&gt;</c-> <c- p="">(</c-><c- n="">IBP_WEIGHT_SIZE_LOG2</c-> <c- o="">+</c-> <c- mi="">1</c-><c- p="">)</c->
 <c- n="">rShift</c-> <c- o="">=</c-> <c- n="">h</c-> <c- o="">&gt;&gt;</c-> <c- p="">(</c-><c- n="">IBP_WEIGHT_SIZE_LOG2</c-> <c- o="">+</c-> <c- mi="">1</c-><c- p="">)</c->
@@ -42705,11 +42705,11 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.13.3.1-p33">plane == 0이면, warp 매개변수를 다음과 같이 준비한다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.13.3.1-p34">motion_mode == LOCALWARP이면, <a href="#warp_estimation_process">§ 7.13.3.23 Warp estimation process</a>의 warp 추정 프로세스를 0을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.1-p34">motion_mode == LOCALWARP이면, _ = <a href="#warp_estimation_process">§ 7.13.3.23 Warp estimation process</a> (0)</p>
 <li data-md="">
-<p data-kr-u="7.13.3.1-p35">motion_mode == LOCALWARP이고 isCompound == 1이면, <a href="#warp_estimation_process">§ 7.13.3.23 Warp estimation process</a>의 warp 추정 프로세스를 1을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.1-p35">motion_mode == LOCALWARP이고 isCompound == 1이면, _ = <a href="#warp_estimation_process">§ 7.13.3.23 Warp estimation process</a> (1)</p>
 <li data-md="">
-<p data-kr-u="7.13.3.1-p36">motion_mode == EXTENDWARP이면, <a href="#extend_warp_estimation_process">§ 7.13.3.24 Extend warp estimation process</a>의 warp 추정 프로세스를 BlockMvs[ 0 ]을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.1-p36">motion_mode == EXTENDWARP이면, _ = <a href="#extend_warp_estimation_process">§ 7.13.3.24 Extend warp estimation process</a> (BlockMvs[ 0 ])</p>
 </li></li></li></ul>
 <p data-kr-u="7.13.3.1-p37">블록을 다음과 같이 부분으로 나누어 예측한다:</p>
 <pre class="language-c highlight"><c- k="">if</c-> <c- p="">(</c-><c- n="">tipPred</c-><c- p="">)</c-> <c- p="">{</c->
@@ -42747,8 +42747,8 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.13.3.1-p38">predict_tip 함수 호출은 <a href="#predict_tip_process">§ 7.13.3.2 Predict TIP process</a>에 규정된 <a data-link-type="dfn" href="#tip" id="ref-for-tip③⑦">TIP</a> 예측 프로세스를 호출함을 나타낸다.</p>
 <p data-kr-u="7.13.3.1-p39">predict_refinemv 함수 호출은 <a href="#predict_refinemv_process">§ 7.13.3.3 Predict refine mv process</a>에 규정된 refine MV 예측을 호출함을 나타낸다.</p>
 <p data-kr-u="7.13.3.1-p40">predict_block 함수 호출은 <a href="#predict_block_process">§ 7.13.3.7 Predict block process</a>에 규정된 블록 예측 프로세스를 호출함을 나타낸다.</p>
-<p data-kr-u="7.13.3.1-p41">use_bawp == 1이고 <code>plane == 0 || use_bawp_chroma</code>이면, <a href="#block_adaptive_weighted_prediction_process">§ 7.13.3.25 Block adaptive weighted prediction process</a>의 블록 적응 가중 예측 프로세스를 plane, x, y, w, h, BlockMvs[ 0 ], 0을 입력으로 하여 호출한다.</p>
-<p data-kr-u="7.13.3.1-p42">plane == 0이고 use_intrabc == 1이고 morph_pred == 1이면, <a href="#build_morph_pred_process">§ 7.13.3.26 Build morphological prediction process</a>에 규정된 morphological 예측 구성 프로세스를 x, y, w, h, Mvs[ candRow ][ candCol ][ 0 ]을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.1-p41">use_bawp == 1이고 <code>plane == 0 || use_bawp_chroma</code>이면, _ = <a href="#block_adaptive_weighted_prediction_process">§ 7.13.3.25 Block adaptive weighted prediction process</a> (plane, x, y, w, h, BlockMvs[ 0 ], 0)</p>
+<p data-kr-u="7.13.3.1-p42">plane == 0이고 use_intrabc == 1이고 morph_pred == 1이면, _ = <a href="#build_morph_pred_process">§ 7.13.3.26 Build morphological prediction process</a> (x, y, w, h, Mvs[ candRow ][ candCol ][ 0 ])</p>
 <h5 class="heading settled" data-level="7.13.3.2" id="predict_tip_process"><span class="secno">7.13.3.2. </span><span class="content">Predict <a data-link-type="dfn" href="#tip" id="ref-for-tip③⑧">TIP</a> process</span><a class="self-link" href="#predict_tip_process"></a></h5>
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
@@ -42832,7 +42832,7 @@ MD5Final(frame_hash, context)
     <c- n="">useRefArea</c-> <c- o="">=</c-> <c- mi="">1</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.13.3.3-p13">useRefArea == 1이면, <a href="#get_ref_area_process">§ 7.13.3.4 Get ref area process</a>의 참조 영역 구하기 프로세스를 plane, x, y, w, h, candMvs, refFrames를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.3-p13">useRefArea == 1이면, _ = <a href="#get_ref_area_process">§ 7.13.3.4 Get ref area process</a> (plane, x, y, w, h, candMvs, refFrames)</p>
 <p data-kr-u="7.13.3.3-p14">보정된 모션 벡터 offsetMvs를 다음과 같이 준비한다:</p>
 <pre class="language-c highlight"><c- k="">if</c-> <c- p="">(</c-><c- n="">plane</c-> <c- o="">==</c-> <c- mi="">0</c-><c- p="">)</c-> <c- p="">{</c->
     <c- k="">if</c-> <c- p="">(</c-><c- n="">useSearch</c-><c- p="">)</c-> <c- p="">{</c->
@@ -42861,7 +42861,7 @@ MD5Final(frame_hash, context)
     <c- k="">return</c-> <c- n="">dstMvs</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.13.3.3-p17">그런 다음 <a href="#predict_block_process">§ 7.13.3.7 Predict block process</a>에 규정된 블록 예측 프로세스를 plane, x, y, w, h, j, i, offsetMvs, refFrames, isCompound = 1, useRefinemv = 1, useOptflowRefinement, tipPred, fromBuildTip = 0, useRefArea를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.3-p17">그런 다음 _ = <a href="#predict_block_process">§ 7.13.3.7 Predict block process</a> (plane, x, y, w, h, j, i, offsetMvs, refFrames, isCompound = 1, useRefinemv = 1, useOptflowRefinement, tipPred, fromBuildTip = 0, useRefArea)</p>
 <h5 class="heading settled" data-level="7.13.3.4" id="get_ref_area_process"><span class="secno">7.13.3.4. </span><span class="content">Get ref area process</span><a class="self-link" href="#get_ref_area_process"></a></h5>
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
@@ -42876,8 +42876,8 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.3.4-p6">예측에 사용할 참조로 된 배열 refFrames.</p>
 </li></li></li></li></li></ul>
-<p data-kr-u="7.13.3.4-p7"><a href="#get_ref_area_single_process">§ 7.13.3.5 Get ref area single process</a>에 규정된 단일 참조 영역 구하기 프로세스를 plane, x, y, w, h, candMvs, refFrames, refList = 0을 입력으로 하여 호출한다.</p>
-<p data-kr-u="7.13.3.4-p8">is_inter_ref_frame(refFrames[1]) == 1이면, <a href="#get_ref_area_single_process">§ 7.13.3.5 Get ref area single process</a>에 규정된 단일 참조 영역 구하기 프로세스를 plane, x, y, w, h, candMvs, refFrames, refList = 1을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.4-p7">_ = <a href="#get_ref_area_single_process">§ 7.13.3.5 Get ref area single process</a> (plane, x, y, w, h, candMvs, refFrames, refList = 0)</p>
+<p data-kr-u="7.13.3.4-p8">is_inter_ref_frame(refFrames[1]) == 1이면, _ = <a href="#get_ref_area_single_process">§ 7.13.3.5 Get ref area single process</a> (plane, x, y, w, h, candMvs, refFrames, refList = 1)</p>
 <h5 class="heading settled" data-level="7.13.3.5" id="get_ref_area_single_process"><span class="secno">7.13.3.5. </span><span class="content">Get ref area single process</span><a class="self-link" href="#get_ref_area_single_process"></a></h5>
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
@@ -43057,11 +43057,11 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.13.3.7-p17">블록을 다음과 같이 예측한다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.13.3.7-p18">useOptflowRefinement == 1이면, <a href="#predict_optflow_block_process">§ 7.13.3.8 Predict optflow block process</a>에 규정된 optflow 블록 예측 프로세스를 plane, x, y, w, h, j, i, mvs, refFrames, useRefinemv, tipPred, fromBuildTip, useRefArea를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.7-p18">useOptflowRefinement == 1이면, _ = <a href="#predict_optflow_block_process">§ 7.13.3.8 Predict optflow block process</a> (plane, x, y, w, h, j, i, mvs, refFrames, useRefinemv, tipPred, fromBuildTip, useRefArea)</p>
 <li data-md="">
-<p data-kr-u="7.13.3.7-p19">그렇지 않고 plane &gt; 0이고 LumaUseOptflowRefinement == 1이며, tipPred == 1과 fromBuildTip == 1 중 하나 이상이 성립하면, <a href="#predict_subblock_process">§ 7.13.3.14 Predict subblock process</a>에 규정된 서브블록 예측 프로세스를 plane, x, y, w, h, OpflMvs[i &gt;&gt; (2 - SubsamplingY)][j &gt;&gt; (2 - SubsamplingX)], prescaled = 1, refFrames, isCompound, useRefinemv, useOptflowRefinement = 0, tipPred, fromBuildTip, useRefArea를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.7-p19">그렇지 않고 plane &gt; 0이고 LumaUseOptflowRefinement == 1이며, tipPred == 1과 fromBuildTip == 1 중 하나 이상이 성립하면, _ = <a href="#predict_subblock_process">§ 7.13.3.14 Predict subblock process</a> (plane, x, y, w, h, OpflMvs[i &gt;&gt; (2 - SubsamplingY)][j &gt;&gt; (2 - SubsamplingX)], prescaled = 1, refFrames, isCompound, useRefinemv, useOptflowRefinement = 0, tipPred, fromBuildTip, useRefArea)</p>
 <li data-md="">
-<p data-kr-u="7.13.3.7-p20">그렇지 않으면, <a href="#predict_subblock_process">§ 7.13.3.14 Predict subblock process</a>에 규정된 서브블록 예측 프로세스를 plane, x, y, w, h, mvs, prescaled = 0, refFrames, isCompound, useRefinemv, useOptflowRefinement = 0, tipPred, fromBuildTip, useRefArea를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.7-p20">그렇지 않으면, _ = <a href="#predict_subblock_process">§ 7.13.3.14 Predict subblock process</a> (plane, x, y, w, h, mvs, prescaled = 0, refFrames, isCompound, useRefinemv, useOptflowRefinement = 0, tipPred, fromBuildTip, useRefArea)</p>
 </li></li></li></ul>
 <h5 class="heading settled" data-level="7.13.3.8" id="predict_optflow_block_process"><span class="secno">7.13.3.8. </span><span class="content">Predict optflow block process</span><a class="self-link" href="#predict_optflow_block_process"></a></h5>
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
@@ -43089,7 +43089,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.3.14-p13">예측이 참조 영역 안에서만 샘플링하도록 클리핑되어야 하는지를 지정하는 변수 useRefArea.</p>
 </li></li></li></li></li></li></li></li></li></li></li></ul>
-<p data-kr-u="7.13.3.8-p13">plane == 0이면, <a href="#make_inter_predictions_process">§ 7.13.3.13 Make inter predictions process</a>에 규정된 인터 예측 생성 프로세스를 x, y, w, h, mvs, refFrames, useRefArea를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.8-p13">plane == 0이면, _ = <a href="#make_inter_predictions_process">§ 7.13.3.13 Make inter predictions process</a> (x, y, w, h, mvs, refFrames, useRefArea)</p>
 <p data-kr-u="7.13.3.8-p14">tipPred == 1이거나 fromBuildTip == 1이면(이 경우에는 항상 plane == 0이다), 다음 순서의 단계가 적용된다:</p>
 <ol>
 <li data-md="">
@@ -43100,7 +43100,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.13.3.8-p17">sad &lt; sadThresh이면, 다음 순서의 단계가 적용된다:</p>
 <ol>
 <li data-md="">
-<p data-kr-u="7.13.3.8-p18"><a href="#predict_subblock_process">§ 7.13.3.14 Predict subblock process</a>에 규정된 서브블록 예측 프로세스를 plane, x, y, w, h, mvs, prescaled = 0, refFrames, isCompound = 1, useRefinemv, useOptflowRefinement = 0, tipPred, fromBuildTip, useRefArea를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.8-p18">_ = <a href="#predict_subblock_process">§ 7.13.3.14 Predict subblock process</a> (plane, x, y, w, h, mvs, prescaled = 0, refFrames, isCompound = 1, useRefinemv, useOptflowRefinement = 0, tipPred, fromBuildTip, useRefArea)</p>
 <li data-md="">
 <p data-kr-u="7.13.3.8-p19">이 프로세스는 즉시 종료한다.</p>
 </li></li></ol>
@@ -43113,7 +43113,7 @@ MD5Final(frame_hash, context)
 <c- n="">sw</c-> <c- o="">=</c-> <c- n="">Max</c-><c- p="">(</c-><c- mi="">4</c-><c- p="">,</c-> <c- n="">lumaN</c-> <c- o="">&gt;&gt;</c-> <c- n="">subX</c-><c- p="">)</c->
 <c- n="">sh</c-> <c- o="">=</c-> <c- n="">Max</c-><c- p="">(</c-><c- mi="">4</c-><c- p="">,</c-> <c- n="">lumaN</c-> <c- o="">&gt;&gt;</c-> <c- n="">subY</c-><c- p="">)</c->
 </pre>
-<p data-kr-u="7.13.3.8-p21">plane == 0이면, <a href="#get_optflow_based_mv_process">§ 7.13.3.9 Get optflow based mv process</a>에 규정된 optflow 기반 MV 구하기 프로세스를 j, i, w, h, lumaN, mvs, refFrames를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.8-p21">plane == 0이면, _ = <a href="#get_optflow_based_mv_process">§ 7.13.3.9 Get optflow based mv process</a> (j, i, w, h, lumaN, mvs, refFrames)</p>
 <p data-kr-u="7.13.3.8-p22">그런 다음 블록을 다음과 같이 sw×sh 크기의 서브블록으로 나누어 예측한다:</p>
 <pre class="language-c highlight"><c- k="">if</c-> <c- p="">(</c-> <c- o="">!</c-><c- n="">useRefArea</c-> <c- o="">&amp;&amp;</c-> <c- n="">tipPred</c-> <c- o="">&amp;&amp;</c-> <c- n="">useRefinemv</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- n="">get_ref_area</c-><c- p="">(</c-> <c- mi="">0</c-><c- p="">,</c-> <c- n="">x</c-><c- p="">,</c-> <c- n="">y</c-><c- p="">,</c-> <c- n="">w</c-><c- p="">,</c-> <c- n="">h</c-><c- p="">,</c-> <c- n="">mvs</c-><c- p="">,</c-> <c- n="">refFrames</c-> <c- p="">)</c->
@@ -43186,8 +43186,8 @@ MD5Final(frame_hash, context)
     <c- n="">dist</c-><c- p="">[</c-><c- mi="">1</c-><c- p="">]</c-> <c- o="">=</c-> <c- n="">dist</c-><c- p="">[</c-><c- mi="">1</c-><c- p="">]</c-> <c- o="">&lt;</c-> <c- mi="">0</c-> <c- o="">?</c-> <c- mi="">-2</c-> <c- o="">:</c-> <c- mi="">2</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.13.3.9-p11"><a href="#optflow_diff_process">§ 7.13.3.10 Optflow difference process</a>에 규정된 optflow 차분 프로세스를 w, h, dist를 입력으로 하여 호출하고, 그 출력을 tmp와 pDiff에 할당한다.</p>
-<p data-kr-u="7.13.3.9-p12"><a href="#compute_grad_process">§ 7.13.3.11 Compute gradient process</a>에 규정된 기울기 계산 프로세스를 w, h, tmp를 입력으로 하여 호출하고, 그 출력을 xGrad와 yGrad에 할당한다.</p>
+<p data-kr-u="7.13.3.9-p11">(tmp, pDiff) = <a href="#optflow_diff_process">§ 7.13.3.10 Optflow difference process</a> (w, h, dist)</p>
+<p data-kr-u="7.13.3.9-p12">(xGrad, yGrad) = <a href="#compute_grad_process">§ 7.13.3.11 Compute gradient process</a> (w, h, tmp)</p>
 <p data-kr-u="7.13.3.9-p13">optical flow 모션 벡터를 다음과 같이 준비한다:</p>
 <pre class="language-c highlight"><c- k="">for</c-><c- p="">(</c-> <c- n="">i</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">&lt;</c-> <c- n="">h</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">+=</c-> <c- n="">n</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- k="">for</c-><c- p="">(</c-> <c- n="">j</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">j</c-> <c- o="">&lt;</c-> <c- n="">w</c-><c- p="">;</c-> <c- n="">j</c-> <c- o="">+=</c-> <c- n="">n</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -43391,7 +43391,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.3.13-p6">참조 영역 안의 샘플만 사용할지를 지정하는 변수 useRefArea.</p>
 </li></li></li></li></li></ul>
-<p data-kr-u="7.13.3.13-p7"><a href="#rounding_variables_derivation_process">§ 7.13.3.16 Rounding variables derivation process</a>에 규정된 반올림 변수 유도 프로세스를 isCompound = 0을 입력 변수로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.13-p7">_ = <a href="#rounding_variables_derivation_process">§ 7.13.3.16 Rounding variables derivation process</a> (isCompound = 0)</p>
 <p data-kr-u="7.13.3.13-p8">이 프로세스는 다음과 같이 인터 예측 두 개를 만든다:</p>
 <pre class="language-c highlight"><c- k="">for</c-> <c- p="">(</c-> <c- n="">refList</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">refList</c-> <c- o="">&lt;</c-> <c- mi="">2</c-><c- p="">;</c-> <c- n="">refList</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- n="">refFrame</c-> <c- o="">=</c-> <c- n="">refFrames</c-><c- p="">[</c-> <c- n="">refList</c-> <c- p="">]</c->
@@ -43433,8 +43433,8 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.3.14-p13">예측이 참조 영역 안에서만 샘플링하도록 클리핑되어야 하는지를 지정하는 변수 useRefArea.</p>
 </li></li></li></li></li></li></li></li></li></li></li></li></ul>
-<p data-kr-u="7.13.3.14-p14"><a href="#rounding_variables_derivation_process">§ 7.13.3.16 Rounding variables derivation process</a>에 규정된 반올림 변수 유도 프로세스를 변수 isCompound를 입력으로 하여 호출한다.</p>
-<p data-kr-u="7.13.3.14-p15"><a href="#save_subpu_size_process">§ 7.13.3.15 Save subpu size process</a>에 규정된 서브 PU 크기 저장 프로세스를 plane, x, y, w, h를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.14-p14">_ = <a href="#rounding_variables_derivation_process">§ 7.13.3.16 Rounding variables derivation process</a> (isCompound)</p>
+<p data-kr-u="7.13.3.14-p15">_ = <a href="#save_subpu_size_process">§ 7.13.3.15 Save subpu size process</a> (plane, x, y, w, h)</p>
 <p data-kr-u="7.13.3.14-p16">예측 배열을 다음과 같이 만든다:</p>
 <pre class="language-c highlight"><c- k="">for</c-> <c- p="">(</c-> <c- n="">refList</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">refList</c-> <c- o="">&lt;</c-> <c- p="">(</c-> <c- n="">isCompound</c-> <c- o="">?</c-> <c- mi="">2</c-> <c- o="">:</c-> <c- mi="">1</c-> <c- p="">);</c-> <c- n="">refList</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- n="">refFrame</c-> <c- o="">=</c-> <c- n="">refFrames</c-><c- p="">[</c-> <c- n="">refList</c-> <c- p="">]</c->
@@ -43517,9 +43517,9 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.13.3.14-p21">Mask라는 이름의 배열을 다음과 같이 준비한다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.13.3.14-p22">isCompound == 1이고 compound_type == COMPOUND_WEDGE이고 plane == 0이면, <a href="#wedge_mask_process">§ 7.13.3.27 Wedge mask process</a>의 wedge 마스크 프로세스를 w, h를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.14-p22">isCompound == 1이고 compound_type == COMPOUND_WEDGE이고 plane == 0이면, _ = <a href="#wedge_mask_process">§ 7.13.3.27 Wedge mask process</a> (w, h)</p>
 <li data-md="">
-<p data-kr-u="7.13.3.14-p23">그렇지 않고 isCompound == 1이고 compound_type == COMPOUND_DIFFWTD이고 plane == 0이면, <a href="#difference_weight_mask_process">§ 7.13.3.28 Difference weight mask process</a>의 차이 가중 마스크 프로세스를 w, h를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.14-p23">그렇지 않고 isCompound == 1이고 compound_type == COMPOUND_DIFFWTD이고 plane == 0이면, _ = <a href="#difference_weight_mask_process">§ 7.13.3.28 Difference weight mask process</a> (w, h)</p>
 <li data-md="">
 <p data-kr-u="7.13.3.14-p24">그렇지 않으면, 마스크 배열이 필요하지 않다.</p>
 </li></li></li></ul>
@@ -43546,7 +43546,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.3.14-p34">그렇지 않고 compound_type == COMPOUND_AVERAGE이면, i = 0..h-1, j = 0..w-1에 대해 CurrFrame[ plane ][ y + i ][ x + j ] = Clip1( Round2( cwpWeight * Preds[ 0 ][ i ][ j ] + (16 - cwpWeight) * Preds[ 1 ][ i ][ j ], 4 + InterPostRound ) )로 설정한다.</p>
 <li data-md="">
-<p data-kr-u="7.13.3.14-p35">그렇지 않으면, <a href="#mask_blend_process">§ 7.13.3.30 Mask blend process</a>의 마스크 혼합 프로세스를 plane, x, y, w, h를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.14-p35">그렇지 않으면, _ = <a href="#mask_blend_process">§ 7.13.3.30 Mask blend process</a> (plane, x, y, w, h)</p>
 </li></li></li></li></ul>
 <p data-kr-u="7.13.3.14-p36">get_mask 함수는 다음과 같이 정의된다:</p>
 <pre class="language-c highlight"><c- n="">get_mask</c-><c- p="">(</c-><c- n="">plane</c-><c- p="">,</c-><c- n="">i</c-><c- p="">,</c-><c- n="">j</c-><c- p="">)</c-> <c- p="">{</c->
@@ -43927,7 +43927,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <c- p="">}</c->
 </pre>
 <p data-kr-u="7.13.3.19-p30">skipPred == 1이면, 이 프로세스는 즉시 종료한다.</p>
-<p data-kr-u="7.13.3.19-p31"><a href="#setup_shear_process">§ 7.13.3.21 Setup shear process</a>에 규정된 shear 설정 프로세스를 warpParams를 입력으로 하여 호출하고, 그 출력을 warpValid, alpha, beta, gamma, delta에 할당한다. (이 시점에서는 항상 warpValid == 1이다.)</p>
+<p data-kr-u="7.13.3.19-p31">(warpValid, alpha, beta, gamma, delta) = <a href="#setup_shear_process">§ 7.13.3.21 Setup shear process</a> (warpParams). (이 시점에서는 항상 warpValid == 1이다.)</p>
 <p data-kr-u="7.13.3.19-p32">분수 샘플 보간은 1차원 합성곱 두 번으로 이루어진다. 먼저 수평 필터로 intermediate 배열을 만든 다음, 이 배열을 수직으로 필터링하여 최종 예측을 얻는다.</p>
 <p data-kr-u="7.13.3.18-p20">필터링을 다음과 같이 적용한다:</p>
 <ul>
@@ -44124,7 +44124,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.13.3.21-p3">변수 maxValue = <code>32767 - (1 &lt;&lt; (WARP_PARAM_REDUCE_BITS - 1))</code>로 설정한다.</p>
 <p data-kr-u="7.13.3.21-p4">변수 alpha0 = <code>Clip3( -32768, maxValue, warpParams[ 2 ] - (1 &lt;&lt; WARPEDMODEL_PREC_BITS) )</code>로 설정한다.</p>
 <p data-kr-u="7.13.3.21-p5">변수 beta0 = <code>Clip3( -32768, maxValue, warpParams[ 3 ] )</code>으로 설정한다.</p>
-<p data-kr-u="7.13.3.21-p6"><a href="#resolve_divisor_process">§ 7.13.3.22 Resolve divisor process</a>에 규정된 제수 분해 프로세스를 warpParams[ 2 ]를 입력으로 하여 호출하고, 그 출력을 divShift와 divFactor에 할당한다.</p>
+<p data-kr-u="7.13.3.21-p6">(divShift, divFactor) = <a href="#resolve_divisor_process">§ 7.13.3.22 Resolve divisor process</a> (warpParams[ 2 ])</p>
 <p data-kr-u="7.13.3.21-p7">변수 v = <code>( warpParams[ 4 ] &lt;&lt; WARPEDMODEL_PREC_BITS )</code>로 설정한다.</p>
 <p data-kr-u="7.13.3.21-p8">변수 gamma0 = <code>Clip3( -32768, maxValue, Round2Signed( v * divFactor, divShift ) )</code>로 설정한다.</p>
 <p data-kr-u="7.13.3.21-p9">변수 w = <code>( warpParams[ 3 ] * warpParams[ 4 ] )</code>로 설정한다.</p>
@@ -44181,7 +44181,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <h5 class="heading settled" data-level="7.13.3.23" id="warp_estimation_process"><span class="secno">7.13.3.23. </span><span class="content">Warp estimation process</span><a class="self-link" href="#warp_estimation_process"></a></h5>
 <p data-kr-u="7.12.3.1-p1">이 프로세스의 입력은 어느 후보 모션 벡터 집합을 준비할지를 지정하는 변수 ref이다.</p>
 <p data-kr-u="7.13.3.23-p2">이 프로세스는 최소제곱 적합을 수행하여, CandList에 든 NumSamples개의 후보를 바탕으로 배열 LocalWarpParams를 만든다.</p>
-<p data-kr-u="7.13.3.23-p3"><a href="#find_warp_samples_process">§ 7.12.3 Find warp samples process</a>의 warp 샘플 찾기 프로세스를 ref를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.23-p3">_ = <a href="#find_warp_samples_process">§ 7.12.3 Find warp samples process</a> (ref)</p>
 <p data-kr-u="7.13.3.23-p4">2x2 행렬 A와, 길이가 2인 배열 두 개 Bx와 By를 다음과 같이 구성한다:</p>
 <pre class="language-c highlight"><c- k="">for</c-> <c- p="">(</c-> <c- n="">i</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">&lt;</c-> <c- mi="">2</c-><c- p="">;</c-> <c- n="">i</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- k="">for</c-> <c- p="">(</c-> <c- n="">j</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">j</c-> <c- o="">&lt;</c-> <c- mi="">2</c-><c- p="">;</c-> <c- n="">j</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -44232,7 +44232,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <c- p="">}</c->
 </pre>
 <p data-kr-u="7.13.3.23-p9">det == 0이면, 이 프로세스는 즉시 종료한다.</p>
-<p data-kr-u="7.13.3.23-p10"><a href="#resolve_divisor_process">§ 7.13.3.22 Resolve divisor process</a>에 규정된 제수 분해 프로세스를 det를 입력으로 하여 호출하고, 그 출력을 divShift와 divFactor에 할당한다.</p>
+<p data-kr-u="7.13.3.23-p10">(divShift, divFactor) = <a href="#resolve_divisor_process">§ 7.13.3.22 Resolve divisor process</a> (det)</p>
 <p data-kr-u="7.13.3.23-p11">LocalWarpParams의 지역 warp 매개변수를 다음과 같이 유도한다:</p>
 <pre class="language-c highlight"><c- n="">divShift</c-> <c- o="">-=</c-> <c- n="">WARPEDMODEL_PREC_BITS</c->
 <c- k="">if</c-> <c- p="">(</c-> <c- n="">divShift</c-> <c- o="">&lt;</c-> <c- mi="">0</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -44580,7 +44580,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.13.3.26-p4">인트라 블록 복사에 사용되는 모션 벡터를 지정하는 배열 mv.</p>
 </li></li></li></ul>
-<p data-kr-u="7.13.3.26-p5"><a href="#block_adaptive_weighted_prediction_process">§ 7.13.3.25 Block adaptive weighted prediction process</a>에 규정된 블록 적응 가중 예측 프로세스를 plane = 0, x, y, w, h, mv, morphPred = 1을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.13.3.26-p5">_ = <a href="#block_adaptive_weighted_prediction_process">§ 7.13.3.25 Block adaptive weighted prediction process</a> (plane = 0, x, y, w, h, mv, morphPred = 1)</p>
 <h5 class="heading settled" data-level="7.13.3.27" id="wedge_mask_process"><span class="secno">7.13.3.27. </span><span class="content">Wedge mask process</span><a class="self-link" href="#wedge_mask_process"></a></h5>
 <p data-kr-u="7.13.3.27-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
@@ -45057,7 +45057,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.13.5-p6">이 프로세스의 출력은 현재 프레임 CurrFrame 안의, 수정된 크로마 예측 샘플이다.</p>
 <p data-kr-u="7.13.5-p8">변환 블록의 폭을 지정하는 변수 w = Tx_Width[ txSz ]로 설정한다.</p>
 <p data-kr-u="7.13.6-p7">변환 블록의 높이를 지정하는 변수 h = Tx_Height[ txSz ]로 설정한다.</p>
-<p data-kr-u="7.13.6-p8"><a href="#derive_multi_param_process">§ 7.13.7 Derive multi param process</a>에 규정된 다중 매개변수 유도 프로세스를 호출하고, 그 출력을 multiParams에 할당한다.</p>
+<p data-kr-u="7.13.6-p8">multiParams = <a href="#derive_multi_param_process">§ 7.13.7 Derive multi param process</a> ( )</p>
 <p data-kr-u="7.13.6-p9">샘플을 다음과 같이 예측한다:</p>
 <pre class="language-c highlight"><c- n="">vec</c-><c- p="">[</c-><c- mi="">2</c-><c- p="">]</c-> <c- o="">=</c-> <c- mi="">1</c-> <c- o="">&lt;&lt;</c-> <c- p="">(</c-><c- n="">BitDepth</c-> <c- o="">-</c-> <c- mi="">1</c-><c- p="">)</c->
 <c- k="">for</c-> <c- p="">(</c-> <c- n="">i</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">&lt;</c-> <c- n="">h</c-><c- p="">;</c-> <c- n="">i</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -45156,7 +45156,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
     <c- n="">b</c-><c- p="">[</c-><c- n="">i0</c-><c- p="">]</c-> <c- o="">=</c-> <c- p="">(</c-><c- n="">b</c-><c- p="">[</c-><c- n="">i0</c-><c- p="">]</c-> <c- o="">&lt;&lt;</c-> <c- n="">leftShift</c-><c- p="">)</c-> <c- o="">&gt;&gt;</c-> <c- n="">rightShift</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.13.7-p9"><a href="#gauss_elimination_mhccp">§ 7.13.8 Gaussian elimination process</a>에 규정된 가우스 소거 프로세스를 ata와 b를 입력으로 하여 호출하고, 그 출력을 newParams에 할당한다.</p>
+<p data-kr-u="7.13.7-p9">newParams = <a href="#gauss_elimination_mhccp">§ 7.13.8 Gaussian elimination process</a> (ata, b)</p>
 <p data-kr-u="7.13.7-p10">이 프로세스의 출력은 배열 newParams가다.</p>
 <h4 class="heading settled" data-level="7.13.8" id="gauss_elimination_mhccp"><span class="secno">7.13.8. </span><span class="content">Gaussian elimination process</span><a class="self-link" href="#gauss_elimination_mhccp"></a></h4>
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
@@ -45314,7 +45314,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.12.2-p17">다음 순서의 단계가 적용된다:</p>
 <ol>
 <li data-md="">
-<p data-kr-u="7.14.3-p12">plane == 0이고 sec_tx_type != 0이면, <a href="#secondary_transform_process">§ 7.15.3 Secondary transform process</a>에 규정된 2차 변환 프로세스를 변수 txSz를 입력으로 하여 호출한다. 이는 Dequant의 값을 수정한다.</p>
+<p data-kr-u="7.14.3-p12">plane == 0이고 sec_tx_type != 0이면, _ = <a href="#secondary_transform_process">§ 7.15.3 Secondary transform process</a> (txSz). 이는 Dequant의 값을 수정한다.</p>
 <li data-md="">
 <p data-kr-u="7.14.3-p13"><a href="#twod_inverse_transform_process">§ 7.15.4 2D inverse transform process</a>에 규정된 2D 역변환 프로세스를 변수 plane과 txSz를 입력으로 하여 호출한다. 역변환 출력은 Residual 버퍼에 저장된다.</p>
 <li data-md="">
@@ -45727,7 +45727,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.15.4-p12">변수 pels = <code>w * h</code>로 설정한다.</p>
 <p data-kr-u="7.15.4-p13">변수 shift = <code>(pels &gt; 256) + (pels &gt; 1024)</code>로 설정한다.</p>
 <p data-kr-u="7.15.4-p14">Lossless == 1이고 PlaneTxType == IDTX이면, i = 0..h-1, j = 0..w-1에 대해 Residual[ i ][ j ] = <code>Dequant[ i ][ j ] &gt;&gt; (3 - shift)</code>로 설정한다.</p>
-<p data-kr-u="7.15.4-p15">그렇지 않으면, <a href="#twod_matrix_transform_process">§ 7.15.4.1 2D matrix transform process</a>에 규정된 2D 행렬 변환 프로세스를 adjTxSz와 txSz를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.15.4-p15">그렇지 않으면, _ = <a href="#twod_matrix_transform_process">§ 7.15.4.1 2D matrix transform process</a> (adjTxSz, txSz)</p>
 <p data-kr-u="7.15.4-p16">변수 useDpcm = (plane == 0 ? use_dpcm_y : use_dpcm_uv)로 설정한다.</p>
 <p data-kr-u="7.15.4-p17">변수 mode = (plane == 0 ? YMode : UVMode)로 설정한다.</p>
 <p data-kr-u="7.15.4-p18">useDpcm == 1이면, 다음과 같이 Residual에 누적 합을 적용한다:</p>
@@ -45891,9 +45891,9 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.15.4.1-p27">Lossless == 1이면, <a href="#inverse_walsh_hadamard_transform_process">§ 7.15.2.2 Inverse Walsh-Hadamard transform process</a>에 규정된 역 <a data-link-type="dfn" href="#wht" id="ref-for-wht">WHT</a> 프로세스를 txRowIn과 입력 변수 shift = 3을 입력으로 하여 호출하고, 그 출력을 txRowOut에 할당한다.</p>
 <li data-md="">
-<p data-kr-u="7.15.4.1-p28">그렇지 않고 rowType == IDT이면, <a href="#inverse_identity_transform_process">§ 7.15.2.3 Inverse identity transform process</a>에 규정된 역 identity 변환 프로세스를 txRowIn, get_identity_scale( log2W ), w, rowShift, 0을 입력으로 하여 호출하고, 그 출력을 txRowOut에 할당한다.</p>
+<p data-kr-u="7.15.4.1-p28">그렇지 않고 rowType == IDT이면, txRowOut = <a href="#inverse_identity_transform_process">§ 7.15.2.3 Inverse identity transform process</a> (txRowIn, get_identity_scale( log2W ), w, rowShift, 0)</p>
 <li data-md="">
-<p data-kr-u="7.15.4.1-p29">그렇지 않으면, <a href="#oned_matrix_transform_process">§ 7.15.2.1 1d inverse transform process</a>에 규정된 1D 역변환 프로세스를 txRowIn, rowType, w, rowShift, 0을 입력으로 하여 호출하고, 그 출력을 txRowOut에 할당한다.</p>
+<p data-kr-u="7.15.4.1-p29">그렇지 않으면, txRowOut = <a href="#oned_matrix_transform_process">§ 7.15.2.1 1d inverse transform process</a> (txRowIn, rowType, w, rowShift, 0)</p>
 </li></li></li></ul>
 <li data-md="">
 <p data-kr-u="7.15.4.1-p30">j = 0..(w-1)에 대해 intermediate[ i ][ j ] = txRowOut[ j ]로 설정한다.</p>
@@ -45908,9 +45908,9 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.15.4.1-p34">Lossless == 1이면, <a href="#inverse_walsh_hadamard_transform_process">§ 7.15.2.2 Inverse Walsh-Hadamard transform process</a>에 규정된 역 <a data-link-type="dfn" href="#wht" id="ref-for-wht①">WHT</a> 프로세스를 txColIn과 입력 변수 shift = 0을 입력으로 하여 호출하고, 그 출력을 txColOut에 할당한다.</p>
 <li data-md="">
-<p data-kr-u="7.15.4.1-p35">그렇지 않고 colType == IDT이면, <a href="#inverse_identity_transform_process">§ 7.15.2.3 Inverse identity transform process</a>에 규정된 역 identity 변환 프로세스를 txColIn, get_identity_scale( log2H ), h, colShift, 1을 입력으로 하여 호출하고, 그 출력을 txColOut에 할당한다.</p>
+<p data-kr-u="7.15.4.1-p35">그렇지 않고 colType == IDT이면, txColOut = <a href="#inverse_identity_transform_process">§ 7.15.2.3 Inverse identity transform process</a> (txColIn, get_identity_scale( log2H ), h, colShift, 1)</p>
 <li data-md="">
-<p data-kr-u="7.15.4.1-p36">그렇지 않으면, <a href="#oned_matrix_transform_process">§ 7.15.2.1 1d inverse transform process</a>에 규정된 1D 역변환 프로세스를 txColIn, colType, h, colShift, 1을 입력으로 하여 호출하고, 그 출력을 txColOut에 할당한다.</p>
+<p data-kr-u="7.15.4.1-p36">그렇지 않으면, txColOut = <a href="#oned_matrix_transform_process">§ 7.15.2.1 1d inverse transform process</a> (txColIn, colType, h, colShift, 1)</p>
 </li></li></li></ul>
 <li data-md="">
 <p data-kr-u="7.15.4.1-p37">i = 0..(h-1)에 대해 Residual[ i ][ j ] = txColOut[ i ]로 설정한다.</p>
@@ -46038,7 +46038,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
     <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.17.1-p5">함수 deblocking_filter_edge가 호출되면, <a href="#edge_deblocking_filter_process">§ 7.17.2 Edge deblocking filter process</a>에 규정된 경계 디블로킹 필터 프로세스를 변수 plane, pass, row, col을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.17.1-p5">함수 deblocking_filter_edge가 호출되면, _ = <a href="#edge_deblocking_filter_process">§ 7.17.2 Edge deblocking filter process</a> (plane, pass, row, col)</p>
 <p data-kr-u="7.17.1-p6" class="note" role="note"><span class="marker">참고:</span> 디블로킹 필터링의 결과가 이후 프레임의 예측에 쓰인다는 점에서, 디블로킹 필터는 복호화 프로세스의 필수적인 부분이다.</p>
 <p data-kr-u="7.17.1-p7" class="note" role="note"><span class="marker">참고:</span> 디블로킹 필터링은, 수직 경계를 수평 경계보다 먼저 필터링하기만 하면 경계를 어떤 순서로 필터링하더라도 같은 결과가 나오도록 설계되어 있다.</p>
 <h4 class="heading settled" data-level="7.17.2" id="edge_deblocking_filter_process"><span class="secno">7.17.2. </span><span class="content">Edge deblocking filter process</span><a class="self-link" href="#edge_deblocking_filter_process"></a></h4>
@@ -46200,8 +46200,8 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
     <c- k="">return</c-> <c- p="">(</c-><c- n="">txSz</c-><c- p="">,</c-> <c- n="">isSubPuEdge</c-><c- p="">)</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.17.2-p67"><a href="#adaptive_filter_strength_process">§ 7.17.5 Adaptive filter strength process</a>에 규정된 적응 필터 세기 프로세스를 row, col, plane, pass를 입력으로 하여 호출하고, 그 출력을 변수 currQ와 currSide에 할당한다.</p>
-<p data-kr-u="7.17.2-p68"><a href="#adaptive_filter_strength_process">§ 7.17.5 Adaptive filter strength process</a>에 규정된 적응 필터 세기 프로세스를 prevRow, prevCol, plane, pass를 입력으로 하여 호출하고, 그 출력을 변수 prevQ와 prevSide에 할당한다.</p>
+<p data-kr-u="7.17.2-p67">(currQ, currSide) = <a href="#adaptive_filter_strength_process">§ 7.17.5 Adaptive filter strength process</a> (row, col, plane, pass)</p>
+<p data-kr-u="7.17.2-p68">(prevQ, prevSide) = <a href="#adaptive_filter_strength_process">§ 7.17.5 Adaptive filter strength process</a> (prevRow, prevCol, plane, pass)</p>
 <p data-kr-u="7.17.2-p69">변수 applyFilter(샘플을 필터링하면 1)를 다음과 같이 유도한다:</p>
 <ul>
 <li data-md="">
@@ -46214,7 +46214,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.17.2-p73">그렇지 않으면, applyFilter = 0으로 설정한다.</p>
 </li></li></li></li></ul>
 <p data-kr-u="7.17.2-p74">applyFilter == 0이면, 이 프로세스는 즉시 종료한다.</p>
-<p data-kr-u="7.17.2-p75"><a href="#filter_size_process">§ 7.17.4 Filter size process</a>에 규정된 필터 크기 프로세스를 txSz, prevTxSz, pass를 입력으로 하여 호출하고, 그 출력을 변수 filterSize(사용할 수 있는 최대 필터 크기를 담음)에 할당한다.</p>
+<p data-kr-u="7.17.2-p75">filterSize = <a href="#filter_size_process">§ 7.17.4 Filter size process</a> (txSz, prevTxSz, pass) (사용할 수 있는 최대 필터 크기를 담음)</p>
 <p data-kr-u="7.17.2-p76">변수 filterSize를 다음과 같이 화면 경계에서 클리핑한다:</p>
 <pre class="language-c highlight"><c- n="">planeWidth</c-> <c- o="">=</c-> <c- n="">MiCols</c-> <c- o="">*</c-> <c- n="">MI_SIZE</c-> <c- o="">&gt;&gt;</c-> <c- n="">subX</c->
 <c- n="">planeHeight</c-> <c- o="">=</c-> <c- n="">MiRows</c-> <c- o="">*</c-> <c- n="">MI_SIZE</c-> <c- o="">&gt;&gt;</c-> <c- n="">subY</c->
@@ -46245,10 +46245,10 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <c- p="">}</c->
 </pre>
 <p data-kr-u="7.17.2-p78">prevLossless == 1이고 currLossless == 1이면, 이 프로세스는 즉시 종료한다.</p>
-<p data-kr-u="7.17.2-p79"><a href="#filter_maximum_width_process">§ 7.17.3 Filter maximum width process</a>에 규정된 필터 최대 폭 프로세스를 plane, filterSize, sbEdge를 입력으로 하여 호출하고, 그 출력을 maxWidthPos와 maxWidthNeg에 할당한다.</p>
-<p data-kr-u="7.17.2-p80"><a href="#filter_choice_process">§ 7.17.7.2 Filter choice process</a>에 규정된 필터 선택 프로세스를 xP, yP, plane, qThr, side, dx, dy, maxWidthNeg, maxWidthPos, MI_SIZE를 입력으로 하여 호출하고, 그 출력을 width에 할당한다.</p>
+<p data-kr-u="7.17.2-p79">(maxWidthPos, maxWidthNeg) = <a href="#filter_maximum_width_process">§ 7.17.3 Filter maximum width process</a> (plane, filterSize, sbEdge)</p>
+<p data-kr-u="7.17.2-p80">width = <a href="#filter_choice_process">§ 7.17.7.2 Filter choice process</a> (xP, yP, plane, qThr, side, dx, dy, maxWidthNeg, maxWidthPos, MI_SIZE)</p>
 <p data-kr-u="7.17.2-p81">width == 0이면, 이 프로세스는 즉시 종료한다.</p>
-<p data-kr-u="7.17.2-p82">0부터 MI_SIZE - 1까지의 값을 취하는 변수 i에 대해, <a href="#sample_filtering_process">§ 7.17.7 Sample filtering process</a>에 규정된 샘플 필터링 프로세스를 입력 변수 x = xP + dy * i, 입력 변수 y = yP + dx * i, 그리고 변수 plane, qThr, dx, dy, Min(width,maxWidthNeg), Min(width,maxWidthPos), prevLossless, currLossless를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.17.2-p82">0부터 MI_SIZE - 1까지의 값을 취하는 변수 i에 대해, _ = <a href="#sample_filtering_process">§ 7.17.7 Sample filtering process</a> (x = xP + dy * i, y = yP + dx * i, plane, qThr, dx, dy, Min(width,maxWidthNeg), Min(width,maxWidthPos), prevLossless, currLossless)</p>
 <p data-kr-u="7.17.2-p83" class="note" role="note"><span class="marker">참고:</span> 벡터 (dx,dy)는 필터의 방향을 나타내고, (dy,dx)는 경계의 방향을 나타낸다.</p>
 <h4 class="heading settled" data-level="7.17.3" id="filter_maximum_width_process"><span class="secno">7.17.3. </span><span class="content">Filter maximum width process</span><a class="self-link" href="#filter_maximum_width_process"></a></h4>
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
@@ -46320,7 +46320,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.17.5-p11">그렇지 않으면(plane &gt; 0), qindex = ChromaQIndex[ row ][ col ]로 설정한다.</p>
 </li></li></ul>
-<p data-kr-u="7.17.5-p12"><a href="#adaptive_filter_strength_selection_process">§ 7.17.6 Adaptive filter strength selection process</a>에 규정된 적응 필터 세기 선택 프로세스를 qindex, segment, plane, pass를 입력으로 하여 호출하고, 그 출력을 lvl에 할당한다.</p>
+<p data-kr-u="7.17.5-p12">lvl = <a href="#adaptive_filter_strength_selection_process">§ 7.17.6 Adaptive filter strength selection process</a> (qindex, segment, plane, pass)</p>
 <p data-kr-u="7.17.5-p13">출력 변수를 다음과 같이 유도한다:</p>
 <pre class="language-c highlight"><c- n="">qThr</c-> <c- o="">=</c-> <c- n="">Round2</c-><c- p="">(</c-> <c- n="">get_q</c-><c- p="">(</c-> <c- n="">lvl</c-> <c- p="">,</c-> <c- mi="">0</c-> <c- p="">),</c-> <c- n="">QUANT_TABLE_BITS</c-> <c- p="">)</c-> <c- o="">&gt;&gt;</c-> <c- mi="">6</c->
 <c- n="">qInd</c-> <c- o="">=</c-> <c- n="">Clip3</c-><c- p="">(</c-> <c- mi="">0</c-><c- p="">,</c-> <c- n="">MAX_SIDE_TABLE</c-> <c- o="">-</c-> <c- mi="">1</c-><c- p="">,</c-> <c- n="">lvl</c-> <c- o="">-</c-> <c- mi="">24</c-> <c- o="">*</c-> <c- p="">(</c-><c- n="">BitDepth</c-> <c- o="">-</c-> <c- mi="">8</c-><c- p="">)</c-> <c- p="">)</c->
@@ -46525,7 +46525,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
     <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.18-p6">cdef_block 함수가 호출되면, <a href="#cdef_block_process">§ 7.18.1 CDEF block process</a>에 규정된 CDEF 블록 프로세스를 r, c, idx를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.18-p6">cdef_block 함수가 호출되면, _ = <a href="#cdef_block_process">§ 7.18.1 CDEF block process</a> (r, c, idx)</p>
 <h4 class="heading settled" data-level="7.18.1" id="cdef_block_process"><span class="secno">7.18.1. </span><span class="content">CDEF block process</span><a class="self-link" href="#cdef_block_process"></a></h4>
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
@@ -46580,7 +46580,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
     <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.18.1-p12">skip == 0이면, <a href="#cdef_direction_process">§ 7.18.2 CDEF direction process</a>에 규정된 CDEF 방향 프로세스를 r과 c를 입력으로 하여 호출하고, 그 출력을 변수 yDir와 var에 할당한다.</p>
+<p data-kr-u="7.18.1-p12">skip == 0이면, (yDir, var) = <a href="#cdef_direction_process">§ 7.18.2 CDEF direction process</a> (r, c)</p>
 <p data-kr-u="7.18.1-p13">skip == 0이면, 다음 순서의 단계가 적용된다:</p>
 <ol>
 <li data-md="">
@@ -46596,7 +46596,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.18.1-p19">변수 damping = CdefDamping + coeffShift로 설정한다.</p>
 <li data-md="">
-<p data-kr-u="7.18.1-p20"><a href="#cdef_filter_process">§ 7.18.3 CDEF filter process</a>에 규정된 CDEF 필터 프로세스를 plane = 0, r, c, priStr, secStr, damping, dir를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.18.1-p20">_ = <a href="#cdef_filter_process">§ 7.18.3 CDEF filter process</a> (plane = 0, r, c, priStr, secStr, damping, dir)</p>
 <li data-md="">
 <p data-kr-u="7.18.1-p21">NumPlanes == 1이거나 skipChroma == 1이면, 이 프로세스는 이 지점에서 종료한다(즉, U와 V 평면에는 필터링을 하지 않는다).</p>
 <li data-md="">
@@ -46608,9 +46608,9 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.18.1-p25">변수 damping = CdefDamping + coeffShift - 1로 설정한다.</p>
 <li data-md="">
-<p data-kr-u="7.18.1-p26"><a href="#cdef_filter_process">§ 7.18.3 CDEF filter process</a>에 규정된 CDEF 필터 프로세스를 plane = 1, r, c, priStr, secStr, damping, dir를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.18.1-p26">_ = <a href="#cdef_filter_process">§ 7.18.3 CDEF filter process</a> (plane = 1, r, c, priStr, secStr, damping, dir)</p>
 <li data-md="">
-<p data-kr-u="7.18.1-p27"><a href="#cdef_filter_process">§ 7.18.3 CDEF filter process</a>에 규정된 CDEF 필터 프로세스를 plane = 2, r, c, priStr, secStr, damping, dir를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.18.1-p27">_ = <a href="#cdef_filter_process">§ 7.18.3 CDEF filter process</a> (plane = 2, r, c, priStr, secStr, damping, dir)</p>
 </li></li></li></li></li></li></li></li></li></li></li></li></li></li></ol>
 <p data-kr-u="7.18.1-p28">Cdef_Uv_Dir는 다음과 같이 정의된 상수 룩업 테이블이다:</p>
 <pre class="language-c highlight"><c- n="">Cdef_Uv_Dir</c-><c- p="">[</c-> <c- mi="">2</c-> <c- p="">][</c-> <c- mi="">2</c-> <c- p="">][</c-> <c- mi="">8</c-> <c- p="">]</c-> <c- o="">=</c-> <c- p="">{</c->
@@ -46806,7 +46806,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.19-p4">plane=0..NumPlanes-1에 대해 다음이 적용된다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.19-p5">ccso_planes[plane] == 1이면, <a href="#apply_ccso_filter_process">§ 7.19.1 Apply CCSO filter process</a>의 CCSO 필터 적용 프로세스를 plane을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.19-p5">ccso_planes[plane] == 1이면, _ = <a href="#apply_ccso_filter_process">§ 7.19.1 Apply CCSO filter process</a> (plane)</p>
 </li></ul>
 <h4 class="heading settled" data-level="7.19.1" id="apply_ccso_filter_process"><span class="secno">7.19.1. </span><span class="content">Apply CCSO filter process</span><a class="self-link" href="#apply_ccso_filter_process"></a></h4>
 <p data-kr-u="7.19.1-p1">이 프로세스의 입력은 어느 평면을 수정하는지를 지정하는 변수 plane이다.</p>
@@ -46956,7 +46956,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
   <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.20-p7">loop_restore_block이 호출되면, <a href="#loop_restore_block_process">§ 7.20.1 Loop restore block process</a>의 루프 복원 블록 프로세스를 plane, row, col을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.20-p7">loop_restore_block이 호출되면, _ = <a href="#loop_restore_block_process">§ 7.20.1 Loop restore block process</a> (plane, row, col)</p>
 <h4 class="heading settled" data-level="7.20.1" id="loop_restore_block_process"><span class="secno">7.20.1. </span><span class="content">Loop restore block process</span><a class="self-link" href="#loop_restore_block_process"></a></h4>
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
@@ -47041,12 +47041,12 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.20.1-p49">rType == RESTORE_WIENER_NONSEP이면, 다음 순서의 단계가 적용된다:</p>
 <ol>
 <li data-md="">
-<p data-kr-u="7.20.1-p50">frame_filters_on[ plane ] == 1이고 plane == 0이고 NumFilterClasses &gt; 1이면, <a href="#pc_wiener_filter_process">§ 7.20.4 Pixel classified Wiener filter process</a>에 규정된 픽셀 분류 Wiener 필터 프로세스를 x, y, w, h, 1을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.20.1-p50">frame_filters_on[ plane ] == 1이고 plane == 0이고 NumFilterClasses &gt; 1이면, _ = <a href="#pc_wiener_filter_process">§ 7.20.4 Pixel classified Wiener filter process</a> (x, y, w, h, 1)</p>
 <li data-md="">
-<p data-kr-u="7.20.1-p51"><a href="#ns_wiener_filter_process">§ 7.20.3 Non-separable Wiener filter process</a>에 규정된 비분리 Wiener 필터 프로세스를 plane, unitRow, unitCol, x, y, w, h를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.20.1-p51">_ = <a href="#ns_wiener_filter_process">§ 7.20.3 Non-separable Wiener filter process</a> (plane, unitRow, unitCol, x, y, w, h)</p>
 </li></li></ol>
 <li data-md="">
-<p data-kr-u="7.20.1-p52">그렇지 않고 rType == RESTORE_PC_WIENER이면, <a href="#pc_wiener_filter_process">§ 7.20.4 Pixel classified Wiener filter process</a>에 규정된 픽셀 분류 Wiener 필터 프로세스를 x, y, w, h, 0을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.20.1-p52">그렇지 않고 rType == RESTORE_PC_WIENER이면, _ = <a href="#pc_wiener_filter_process">§ 7.20.4 Pixel classified Wiener filter process</a> (x, y, w, h, 0)</p>
 <li data-md="">
 <p data-kr-u="7.20.1-p53">그렇지 않으면(rType == RESTORE_NONE), 필터링을 적용하지 않는다.</p>
 </li></li></li></ul>
@@ -47542,8 +47542,8 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.21.1-p9"><strong>lcr_global_purpose_id</strong>와 <strong>lcr_xlayer_purpose_id</strong>: 레이어로 구성된 비트스트림의 응용 목적을 나타낸다(예: 입체 뷰포트, 몰입형 다중 뷰포트)</p>
 </li></li></li></ul>
 <p data-kr-u="7.21.1-p10">일반적으로, 복호화된 비디오를 표시하는 응용은 텍스처 레이어(lcr_layer_type == TEXTURE_LAYER)를 출력하고, 보조 레이어(lcr_layer_type == AUX_LAYER)는 나타낸 목적에 따라 투명도(알파)나 깊이 정보 같은 용도로 사용한다. 응용은 자신의 구체적인 사용 사례와 LCR 레이어 속성을 바탕으로 어느 프레임과 레이어를 출력할지에 대한 자체 정책을 정할 수 있다.</p>
-<p data-kr-u="7.21.1-p11"><a href="#intermediate_output_preparation_process">§ 7.21.2 Intermediate output preparation process</a>에 규정된 중간 출력 준비 프로세스를 mixedOutput과 frameToShowMapIdx를 입력으로 하여 호출하고, 그 출력을 bitDepth, w, h, subX, subY, filmGrainPresent, numPlanes에 할당한다.</p>
-<p data-kr-u="7.21.1-p12">filmGrainPresent == 1이고 apply_grain == 1이면, <a href="#film_grain_synthesis_process">§ 7.21.7 Film grain synthesis process</a>에 규정된 film grain 합성 프로세스를 w, h, subX, subY, bitDepth, numPlanes를 입력으로 하여 호출한다. (이 프로세스는 출력 배열 OutY, OutU, OutV를 수정한다).</p>
+<p data-kr-u="7.21.1-p11">(bitDepth, w, h, subX, subY, filmGrainPresent, numPlanes) = <a href="#intermediate_output_preparation_process">§ 7.21.2 Intermediate output preparation process</a> (mixedOutput, frameToShowMapIdx)</p>
+<p data-kr-u="7.21.1-p12">filmGrainPresent == 1이고 apply_grain == 1이면, _ = <a href="#film_grain_synthesis_process">§ 7.21.7 Film grain synthesis process</a> (w, h, subX, subY, bitDepth, numPlanes). (이 프로세스는 출력 배열 OutY, OutU, OutV를 수정한다).</p>
 <p data-kr-u="7.21.1-p13">마지막으로, 출력할 프레임은 각 샘플의 비트 깊이가 bitDepth인 배열 OutY, OutU, OutV로 정의된다.</p>
 <p data-kr-u="7.21.1-p14">출력할 이 프레임이 복호화 프로세스 전체의 출력이며, 그 이후의 처리(색 변환 등)는 이 스펙의 범위 밖이다.</p>
 <p data-kr-u="7.21.1-p15">예를 들어, 실제 구현은 이 배열들을 사용해 프레임을 사용자에게 표시할 수 있고, 테스트 시스템은 출력을 검증할 수 있도록 이 배열들을 저장할 수 있다.</p>
@@ -47620,7 +47620,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.21.3-p4">k &lt;= NumRefFrames인 동안, 다음 순서의 단계가 적용된다:</p>
 <ol>
 <li data-md="">
-<p data-kr-u="7.21.3-p5"><a href="#output_implicit_output_frame_process">§ 7.21.4 Output implicit output frame process</a>에 규정된 implicit 출력 프레임 출력 프로세스를 orderHint + k를 입력으로 하여 호출하고, 그 출력을 변수 madeOutput에 할당한다.</p>
+<p data-kr-u="7.21.3-p5">madeOutput = <a href="#output_implicit_output_frame_process">§ 7.21.4 Output implicit output frame process</a> (orderHint + k)</p>
 <li data-md="">
 <p data-kr-u="7.21.3-p6">madeOutput == 0이면, 이 프로세스는 즉시 종료한다.</p>
 <li data-md="">
@@ -47671,7 +47671,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <c- p="">}</c->    
 </pre>
 <p data-kr-u="7.21.5-p4">outIdx == -1이면, 이 프로세스는 즉시 종료한다.</p>
-<p data-kr-u="7.21.5-p5"><a href="#output_process">§ 7.21.1 Output process</a>에 규정된 출력 프로세스를 outIdx를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.21.5-p5">_ = <a href="#output_process">§ 7.21.1 Output process</a> (outIdx)</p>
 <p data-kr-u="7.21.5-p6">그런 다음 종료 조건에 이를 때까지 이 프로세스 전체를 되풀이한다.</p>
 <h4 class="heading settled" data-level="7.21.6" id="output_frame_buffers_process"><span class="secno">7.21.6. </span><span class="content">Output frame buffers process</span><a class="self-link" href="#output_frame_buffers_process"></a></h4>
 <p data-kr-u="7.21.6-p1">이 프로세스의 입력은 변수 refIdx이다. refIdx &gt;= 0이면, refIdx는 어느 참조 프레임 버퍼를 출력할지를 지정한다. refIdx == -1이면, 이는 현재 프레임을 출력함을 나타낸다.</p>
@@ -47702,8 +47702,8 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
     <c- k="">return</c-> <c- n="">RefOrderHint</c-><c- p="">[</c-><c- n="">i</c-><c- p="">]</c-> <c- o="">*</c-> <c- p="">(</c-><c- n="">max_mlayer_id</c-> <c- o="">+</c-> <c- mi="">1</c-><c- p="">)</c-> <c- o="">+</c-> <c- n="">RefMLayerId</c-><c- p="">[</c-><c- n="">i</c-><c- p="">]</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.21.6-p5"><a href="#output_process">§ 7.21.1 Output process</a>에 규정된 출력 프로세스를 refIdx를 입력으로 하여 호출한다.</p>
-<p data-kr-u="7.21.6-p6"><a href="#output_successive_frames_process">§ 7.21.3 Output successive frames process</a>에 규정된 연속 프레임 출력 프로세스를 outputHint를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.21.6-p5">_ = <a href="#output_process">§ 7.21.1 Output process</a> (refIdx)</p>
+<p data-kr-u="7.21.6-p6">_ = <a href="#output_successive_frames_process">§ 7.21.3 Output successive frames process</a> (outputHint)</p>
 <h4 class="heading settled" data-level="7.21.7" id="film_grain_synthesis_process"><span class="secno">7.21.7. </span><span class="content">Film grain synthesis process</span><a class="self-link" href="#film_grain_synthesis_process"></a></h4>
 <h5 class="heading settled" data-level="7.21.7.1" id="fgsp_general"><span class="secno">7.21.7.1. </span><span class="content">General</span><a class="self-link" href="#fgsp_general"></a></h5>
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
@@ -47726,11 +47726,11 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.21.7.1-p9">변수 GrainMax = <code>(1 &lt;&lt; (bitDepth - 1)) - 1</code>로 설정한다.</p>
 <li data-md="">
-<p data-kr-u="7.21.7.1-p10"><a href="#generate_grain_process">§ 7.21.7.3 Generate grain process</a>에 규정된 grain 생성 프로세스를 subX, subY, bitDepth를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.21.7.1-p10">_ = <a href="#generate_grain_process">§ 7.21.7.3 Generate grain process</a> (subX, subY, bitDepth)</p>
 <li data-md="">
-<p data-kr-u="7.21.7.1-p11"><a href="#scaling_lookup_initialization_process">§ 7.21.7.4 Scaling lookup initialization process</a>에 규정된 스케일링 룩업 초기화 프로세스를 numPlanes를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.21.7.1-p11">_ = <a href="#scaling_lookup_initialization_process">§ 7.21.7.4 Scaling lookup initialization process</a> (numPlanes)</p>
 <li data-md="">
-<p data-kr-u="7.21.7.1-p12"><a href="#add_noise_synthesis_process">§ 7.21.7.5 Add noise synthesis process</a>에 규정된 잡음 추가 합성 프로세스를 w, h, subX, subY, bitDepth, numPlanes를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.21.7.1-p12">_ = <a href="#add_noise_synthesis_process">§ 7.21.7.5 Add noise synthesis process</a> (w, h, subX, subY, bitDepth, numPlanes)</p>
 </li></li></li></li></li></li></ol>
 <h5 class="heading settled" data-level="7.21.7.2" id="random_number_process"><span class="secno">7.21.7.2. </span><span class="content">Random number process</span><a class="self-link" href="#random_number_process"></a></h5>
 <p data-kr-u="7.21.7.2-p1">이 프로세스의 입력은 반환할 난수의 비트 수를 지정하는 변수 bits이다.</p>
@@ -48363,7 +48363,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.23-p6">0부터 NUM_REF_FRAMES - 1까지 i의 각 값에 대해, refresh_frame_flags의 비트 i가 1이면(즉, <code>(refresh_frame_flags &gt;&gt; i) &amp; 1</code> == 1이면) 다음이 적용된다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.23-p7">is_frame_eligible_for_output(i) == 1이면, <a href="#output_frame_buffers_process">§ 7.21.6 Output frame buffers process</a>에 규정된 프레임 버퍼 출력 프로세스를 i를 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.23-p7">is_frame_eligible_for_output(i) == 1이면, _ = <a href="#output_frame_buffers_process">§ 7.21.6 Output frame buffers process</a> (i)</p>
 <li data-md="">
 <p data-kr-u="7.23-p8">RefValid[ i ] = <code>(FrameType == KEY_FRAME || FrameType == SWITCH_FRAME) ? first : 1</code>로 설정한다.</p>
 <li data-md="">
