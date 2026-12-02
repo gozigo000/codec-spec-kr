@@ -214,9 +214,9 @@ body.mobile-optimized .section-toggle { display: block; }
 ::highlight(kr-ident-fn),
 ::highlight(kr-code-fn) { color: #8a4f00; }
 ::highlight(kr-ident-const),
-::highlight(kr-code-const) { color: #004a6e; }
+::highlight(kr-code-const) { color: #005f8a; }
 pre c-.kr-fn { color: #8a4f00; }
-pre c-.kr-const { color: #004a6e; }
+pre c-.kr-const { color: #005f8a; }
 
 /* 식별자 정의 팝업 — bilingual.js가 body 끝의 층(크기 0) 안에 문서 좌표로 띄운다. 위치·폭·높이 상한은 스크립트가 정한다.
  * 정의 내용(.kr-def-content 안 복제본)에는 글꼴·글자 크기·줄 간격·색을 주지 않는다 — body에서 물려받고 원본 스타일시트의
