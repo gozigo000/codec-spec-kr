@@ -2964,11 +2964,13 @@
 		return b;
 	}
 
-	// 제목이 "General"인 절은 제목만으로는 무슨 절인지 알 수 없으므로 상위 절의 번호·제목으로 적는다(가는 곳은 그 절 그대로).
+	// 제목이 "General"인 절은 제목만으로는 무슨 절인지 알 수 없으므로 상위 절의 제목을 빌려 "번호 상위 제목 (General)"로 적는다.
+	// 번호는 그 절 것을 그대로 두어, 상위 절이 따로 목록에 나와도 두 줄이 구별된다.
 	function label(node, into) {
-		if (/^general$/i.test(node.title)) {
-			var up = G && G.byLevel.get(node.level.replace(/\.[^.]+$/, ''));
-			if (up && up !== node) node = up;
+		var title = node.title;
+		if (/^general$/i.test(title)) {
+			var up = G && G.byLevel.get(node.level.replace(/[.][^.]+$/, ''));
+			if (up && up !== node) title = up.title + ' (' + title + ')';
 		}
 		if (node.no) {
 			var s = el('span', 'kr-ch-no');
@@ -2976,7 +2978,7 @@
 			into.appendChild(s);
 			into.appendChild(doc.createTextNode(' '));
 		}
-		into.appendChild(doc.createTextNode(node.title));
+		into.appendChild(doc.createTextNode(title));
 	}
 
 	function ensurePanel() {
