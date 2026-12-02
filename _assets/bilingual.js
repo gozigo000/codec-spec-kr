@@ -2338,7 +2338,7 @@
  *                4장(표기 규약 — 수학 함수·서술자)은 대응에서 뺀다.
  *   함수 간선    코드 블록(pre)·신택스 테이블 칸에서 대응이 있는 이름이 f( 꼴로 나오면 그 코드의 절 → f의 절 호출. 정의 줄과
  *                같은 절 안의 호출은 뺀다. 한 이름이 여러 절에 대응하면 모두 간선으로 넣고 "모호"를 단다.
- * 패널 — 머리줄은 단추(참조 보임)다. 고정 단추는 지금 절 줄의 오른쪽 끝에 둔다(placePin). 그 아래가 한 줄기 호출 나무다. 가운데 줄이 지금 보고 있는 절(화면 위에서 화면
+ * 패널 — 머리줄은 단추(참조 보임, 모두 접기)다. 고정 단추는 지금 절 줄의 오른쪽 끝에 둔다(placePin). 그 아래가 한 줄기 호출 나무다. 가운데 줄이 지금 보고 있는 절(화면 위에서 화면
  *   높이 × BASE 지점을 지난 마지막 절 제목 — 스크롤을 따라감)이고 굵은 글자·바탕으로 구별한다. 그 위에 이 절을 호출하는 절,
  *   아래에 이 절이 호출하는 절을 둔다. 묶음 머리말은 두지 않고 방향은 자리로 읽는다(펼침 단추의 title만 방향을 말함).
  *   항목은 번호·제목과 자리 수(×N)다. 호출이 있는 항목이 지금 절 쪽, 참조만 있는 항목(흐린 글자에 "참조" 표지)이 그 바깥이다
@@ -2988,6 +2988,7 @@
 		foldBtn = button('kr-ch-btn kr-ch-foldbtn', '▾', '접기 (Esc)');
 		head.appendChild(cur);
 		head.appendChild(refBtn);
+		head.appendChild(button('kr-ch-btn kr-ch-collapsebtn', '모두 접기', '펼친 항목을 모두 접어 처음 모습으로 돌립니다'));
 		head.appendChild(pinBtn);
 		head.appendChild(foldBtn);
 		holdEl = el('div', 'kr-ch-hold');
@@ -3296,6 +3297,7 @@
 			render();
 			return;
 		}
+		if (t.closest('.kr-ch-collapsebtn')) { render(); return; }  // 펼침 상태는 줄에만 있으므로 다시 그리면 모두 접힌다
 		if (t.closest('.kr-ch-pinbtn')) { setPinned(!pinned); return; }
 		if (t.closest('.kr-ch-foldbtn')) {
 			folded = !folded;
