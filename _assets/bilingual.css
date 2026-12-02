@@ -474,14 +474,26 @@ ul.kr-ch-out .kr-ch-row { margin-left: calc((var(--kr-ch-top, 0) + var(--d, 1)) 
 	box-shadow: inset 3px 0 0 #2b6cb0;
 }
 .kr-ch-row.kr-ch-rootrow:hover { background: rgba(49, 130, 206, .18); }
-/* 지금 절 줄의 고정 단추 — 다른 줄의 자리 수 단추와 같은 칸·같은 크기 */
+/* 지금 절 줄의 고정 단추(fix) — 다른 줄의 자리 수 단추와 같은 칸·같은 폭이고, 자리 수 단추(파랑)와 헷갈리지 않게 갈색으로 칠한다.
+ * 눌린(고정된) 상태는 갈색 바탕에 흰 글자. */
 .kr-ch-rootrow .kr-ch-pinbtn {
-	padding: 0 6px;
+	min-width: 2.4em;
+	padding: 0 4px;
 	font-size: 11px;
 	line-height: 18px;
 	font-weight: 400;
 	margin-right: -2px;
+	color: #8a4b14;
+	background: rgba(160, 96, 32, .12);
+	border-color: rgba(138, 75, 20, .45);
 	border-radius: 9px;
+	white-space: nowrap;
+}
+.kr-ch-rootrow .kr-ch-pinbtn:hover { background: rgba(160, 96, 32, .24); }
+.kr-ch-rootrow .kr-ch-pinbtn[aria-pressed="true"] {
+	color: #fff;
+	background: #8a4b14;
+	border-color: #6b3a0f;
 }
 a.kr-ch-title.kr-ch-rootlbl {
 	flex: 1 1 auto;

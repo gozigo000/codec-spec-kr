@@ -2987,7 +2987,7 @@
 		cur.appendChild(cap);
 		cur.appendChild(headTitle);
 		refBtn = button('kr-ch-btn kr-ch-refbtn', '참조', '참조만 있는 절(호출 표지가 없는 링크)도 흐린 글자로 보입니다');
-		pinBtn = button('kr-ch-btn kr-ch-pinbtn', '고정', '지금 절에 고정 — 스크롤해도 바꾸지 않습니다');
+		pinBtn = button('kr-ch-btn kr-ch-pinbtn', 'fix', '지금 절에 고정 — 스크롤해도 바꾸지 않습니다');
 		foldBtn = button('kr-ch-btn kr-ch-foldbtn', '▾', '접기 (Esc)');
 		head.appendChild(cur);
 		head.appendChild(refBtn);
