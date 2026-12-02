@@ -13529,43 +13529,43 @@ bitstream.</p>
     <p data-kr-u="6.8.2-p67">i = 0..MAX_SEGMENTS-1, j = 0..SEG_LVL_MAX-1에 대해 FeatureData[ i ][ j ]와 FeatureEnabled[ i ][ j ]를 0으로 설정한다.</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p68">row = 0..MiRows-1, col = 0..MiCols-1에 대해 PrevSegmentIds[ row ][ col ] = 0으로 설정한다.</p>
+    <p data-kr-u="6.8.2-p68">row = 0..MiRows-1, col = 0..MiCols-1에 대해 설정: PrevSegmentIds[ row ][ col ] = 0</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p69">ref = LAST_FRAME..ALTREF_FRAME에 대해 GmType[ ref ] = IDENTITY로 설정한다.</p>
+    <p data-kr-u="6.8.2-p69">ref = LAST_FRAME..ALTREF_FRAME에 대해 설정: GmType[ ref ] = IDENTITY</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p70">ref = LAST_FRAME..ALTREF_FRAME, i = 0..5에 대해 PrevGmParams[ ref ][ i ] = ( ( i % 3 == 2 ) ? 1 &lt;&lt; WARPEDMODEL_PREC_BITS : 0 )으로 설정한다.</p>
+    <p data-kr-u="6.8.2-p70">ref = LAST_FRAME..ALTREF_FRAME, i = 0..5에 대해 설정: PrevGmParams[ ref ][ i ] = ( ( i % 3 == 2 ) ? 1 &lt;&lt; WARPEDMODEL_PREC_BITS : 0 )</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p71">loop_filter_delta_enabled = 1로 설정한다.</p>
+    <p data-kr-u="6.8.2-p71">설정: loop_filter_delta_enabled = 1</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p72">loop_filter_ref_deltas[ INTRA_FRAME ] = 1로 설정한다.</p>
+    <p data-kr-u="6.8.2-p72">설정: loop_filter_ref_deltas[ INTRA_FRAME ] = 1</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p73">loop_filter_ref_deltas[ LAST_FRAME ] = 0으로 설정한다.</p>
+    <p data-kr-u="6.8.2-p73">설정: loop_filter_ref_deltas[ LAST_FRAME ] = 0</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p74">loop_filter_ref_deltas[ LAST2_FRAME ] = 0으로 설정한다.</p>
+    <p data-kr-u="6.8.2-p74">설정: loop_filter_ref_deltas[ LAST2_FRAME ] = 0</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p75">loop_filter_ref_deltas[ LAST3_FRAME ] = 0으로 설정한다.</p>
+    <p data-kr-u="6.8.2-p75">설정: loop_filter_ref_deltas[ LAST3_FRAME ] = 0</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p76">loop_filter_ref_deltas[ BWDREF_FRAME ] = 0으로 설정한다.</p>
+    <p data-kr-u="6.8.2-p76">설정: loop_filter_ref_deltas[ BWDREF_FRAME ] = 0</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p77">loop_filter_ref_deltas[ GOLDEN_FRAME ] = -1로 설정한다.</p>
+    <p data-kr-u="6.8.2-p77">설정: loop_filter_ref_deltas[ GOLDEN_FRAME ] = -1</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p78">loop_filter_ref_deltas[ ALTREF_FRAME ] = -1로 설정한다.</p>
+    <p data-kr-u="6.8.2-p78">설정: loop_filter_ref_deltas[ ALTREF_FRAME ] = -1</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p79">loop_filter_ref_deltas[ ALTREF2_FRAME ] = -1로 설정한다.</p>
+    <p data-kr-u="6.8.2-p79">설정: loop_filter_ref_deltas[ ALTREF2_FRAME ] = -1</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p80">i = 0..1에 대해 loop_filter_mode_deltas[ i ] = 0으로 설정한다.</p>
+    <p data-kr-u="6.8.2-p80">i = 0..1에 대해 설정: loop_filter_mode_deltas[ i ] = 0</p>
   </li>
 </ul>
 
@@ -13573,253 +13573,253 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="6.8.2-p82">YModeCdf = Default_Y_Mode_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p82">설정: YModeCdf = Default_Y_Mode_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p83">UVModeCflNotAllowedCdf = Default_Uv_Mode_Cfl_Not_Allowed_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p83">설정: UVModeCflNotAllowedCdf = Default_Uv_Mode_Cfl_Not_Allowed_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p84">UVModeCflAllowedCdf = Default_Uv_Mode_Cfl_Allowed_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p84">설정: UVModeCflAllowedCdf = Default_Uv_Mode_Cfl_Allowed_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p85">AngleDeltaCdf = Default_Angle_Delta_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p85">설정: AngleDeltaCdf = Default_Angle_Delta_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p86">IntrabcCdf = Default_Intrabc_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p86">설정: IntrabcCdf = Default_Intrabc_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p87">PartitionW8Cdf = Default_Partition_W8_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p87">설정: PartitionW8Cdf = Default_Partition_W8_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p88">PartitionW16Cdf = Default_Partition_W16_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p88">설정: PartitionW16Cdf = Default_Partition_W16_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p89">PartitionW32Cdf = Default_Partition_W32_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p89">설정: PartitionW32Cdf = Default_Partition_W32_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p90">PartitionW64Cdf = Default_Partition_W64_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p90">설정: PartitionW64Cdf = Default_Partition_W64_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p91">PartitionW128Cdf = Default_Partition_W128_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p91">설정: PartitionW128Cdf = Default_Partition_W128_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p92">SegmentIdCdf = Default_Segment_Id_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p92">설정: SegmentIdCdf = Default_Segment_Id_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p93">SegmentIdPredictedCdf = Default_Segment_Id_Predicted_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p93">설정: SegmentIdPredictedCdf = Default_Segment_Id_Predicted_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p94">Tx8x8Cdf = Default_Tx_8x8_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p94">설정: Tx8x8Cdf = Default_Tx_8x8_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p95">Tx16x16Cdf = Default_Tx_16x16_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p95">설정: Tx16x16Cdf = Default_Tx_16x16_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p96">Tx32x32Cdf = Default_Tx_32x32_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p96">설정: Tx32x32Cdf = Default_Tx_32x32_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p97">Tx64x64Cdf = Default_Tx_64x64_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p97">설정: Tx64x64Cdf = Default_Tx_64x64_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p98">TxfmSplitCdf = Default_Txfm_Split_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p98">설정: TxfmSplitCdf = Default_Txfm_Split_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p99">FilterIntraModeCdf = Default_Filter_Intra_Mode_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p99">설정: FilterIntraModeCdf = Default_Filter_Intra_Mode_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p100">FilterIntraCdf = Default_Filter_Intra_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p100">설정: FilterIntraCdf = Default_Filter_Intra_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p101">InterpFilterCdf = Default_Interp_Filter_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p101">설정: InterpFilterCdf = Default_Interp_Filter_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p102">MotionModeCdf = Default_Motion_Mode_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p102">설정: MotionModeCdf = Default_Motion_Mode_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p103">NewMvCdf = Default_New_Mv_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p103">설정: NewMvCdf = Default_New_Mv_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p104">ZeroMvCdf = Default_Zero_Mv_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p104">설정: ZeroMvCdf = Default_Zero_Mv_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p105">RefMvCdf = Default_Ref_Mv_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p105">설정: RefMvCdf = Default_Ref_Mv_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p106">CompoundModeCdf = Default_Compound_Mode_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p106">설정: CompoundModeCdf = Default_Compound_Mode_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p107">DrlModeCdf = Default_Drl_Mode_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p107">설정: DrlModeCdf = Default_Drl_Mode_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p108">IsInterCdf = Default_Is_Inter_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p108">설정: IsInterCdf = Default_Is_Inter_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p109">CompModeCdf = Default_Comp_Mode_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p109">설정: CompModeCdf = Default_Comp_Mode_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p110">SkipModeCdf = Default_Skip_Mode_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p110">설정: SkipModeCdf = Default_Skip_Mode_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p111">SkipCdf = Default_Skip_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p111">설정: SkipCdf = Default_Skip_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p112">CompRefCdf = Default_Comp_Ref_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p112">설정: CompRefCdf = Default_Comp_Ref_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p113">CompBwdRefCdf = Default_Comp_Bwd_Ref_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p113">설정: CompBwdRefCdf = Default_Comp_Bwd_Ref_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p114">SingleRefCdf = Default_Single_Ref_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p114">설정: SingleRefCdf = Default_Single_Ref_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p115">i = 0..MV_CONTEXTS-1에 대해 MvJointCdf[ i ] = Default_Mv_Joint_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p115">i = 0..MV_CONTEXTS-1에 대해 설정: MvJointCdf[ i ] = Default_Mv_Joint_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p116">i = 0..MV_CONTEXTS-1에 대해 MvClassCdf[ i ] = Default_Mv_Class_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p116">i = 0..MV_CONTEXTS-1에 대해 설정: MvClassCdf[ i ] = Default_Mv_Class_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p117">i = 0..MV_CONTEXTS-1, comp = 0..1에 대해 MvClass0BitCdf[ i ][ comp ] = Default_Mv_Class0_Bit_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p117">i = 0..MV_CONTEXTS-1, comp = 0..1에 대해 설정: MvClass0BitCdf[ i ][ comp ] = Default_Mv_Class0_Bit_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p118">i = 0..MV_CONTEXTS-1에 대해 MvFrCdf[ i ] = Default_Mv_Fr_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p118">i = 0..MV_CONTEXTS-1에 대해 설정: MvFrCdf[ i ] = Default_Mv_Fr_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p119">i = 0..MV_CONTEXTS-1에 대해 MvClass0FrCdf[ i ] = Default_Mv_Class0_Fr_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p119">i = 0..MV_CONTEXTS-1에 대해 설정: MvClass0FrCdf[ i ] = Default_Mv_Class0_Fr_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p120">i = 0..MV_CONTEXTS-1, comp = 0..1에 대해 MvClass0HpCdf[ i ][ comp ] = Default_Mv_Class0_Hp_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p120">i = 0..MV_CONTEXTS-1, comp = 0..1에 대해 설정: MvClass0HpCdf[ i ][ comp ] = Default_Mv_Class0_Hp_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p121">i = 0..MV_CONTEXTS-1, comp = 0..1에 대해 MvSignCdf[ i ][ comp ] = Default_Mv_Sign_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p121">i = 0..MV_CONTEXTS-1, comp = 0..1에 대해 설정: MvSignCdf[ i ][ comp ] = Default_Mv_Sign_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p122">i = 0..MV_CONTEXTS-1, comp = 0..1에 대해 MvBitCdf[ i ][ comp ] = Default_Mv_Bit_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p122">i = 0..MV_CONTEXTS-1, comp = 0..1에 대해 설정: MvBitCdf[ i ][ comp ] = Default_Mv_Bit_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p123">i = 0..MV_CONTEXTS-1, comp = 0..1에 대해 MvHpCdf[ i ][ comp ] = Default_Mv_Hp_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p123">i = 0..MV_CONTEXTS-1, comp = 0..1에 대해 설정: MvHpCdf[ i ][ comp ] = Default_Mv_Hp_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p124">PaletteYModeCdf = Default_Palette_Y_Mode_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p124">설정: PaletteYModeCdf = Default_Palette_Y_Mode_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p125">PaletteUVModeCdf = Default_Palette_Uv_Mode_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p125">설정: PaletteUVModeCdf = Default_Palette_Uv_Mode_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p126">PaletteYSizeCdf = Default_Palette_Y_Size_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p126">설정: PaletteYSizeCdf = Default_Palette_Y_Size_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p127">PaletteUVSizeCdf = Default_Palette_Uv_Size_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p127">설정: PaletteUVSizeCdf = Default_Palette_Uv_Size_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p128">PaletteSize2YColorCdf = Default_Palette_Size_2_Y_Color_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p128">설정: PaletteSize2YColorCdf = Default_Palette_Size_2_Y_Color_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p129">PaletteSize2UVColorCdf = Default_Palette_Size_2_Uv_Color_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p129">설정: PaletteSize2UVColorCdf = Default_Palette_Size_2_Uv_Color_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p130">PaletteSize3YColorCdf = Default_Palette_Size_3_Y_Color_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p130">설정: PaletteSize3YColorCdf = Default_Palette_Size_3_Y_Color_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p131">PaletteSize3UVColorCdf = Default_Palette_Size_3_Uv_Color_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p131">설정: PaletteSize3UVColorCdf = Default_Palette_Size_3_Uv_Color_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p132">PaletteSize4YColorCdf = Default_Palette_Size_4_Y_Color_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p132">설정: PaletteSize4YColorCdf = Default_Palette_Size_4_Y_Color_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p133">PaletteSize4UVColorCdf = Default_Palette_Size_4_Uv_Color_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p133">설정: PaletteSize4UVColorCdf = Default_Palette_Size_4_Uv_Color_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p134">PaletteSize5YColorCdf = Default_Palette_Size_5_Y_Color_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p134">설정: PaletteSize5YColorCdf = Default_Palette_Size_5_Y_Color_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p135">PaletteSize5UVColorCdf = Default_Palette_Size_5_Uv_Color_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p135">설정: PaletteSize5UVColorCdf = Default_Palette_Size_5_Uv_Color_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p136">PaletteSize6YColorCdf = Default_Palette_Size_6_Y_Color_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p136">설정: PaletteSize6YColorCdf = Default_Palette_Size_6_Y_Color_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p137">PaletteSize6UVColorCdf = Default_Palette_Size_6_Uv_Color_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p137">설정: PaletteSize6UVColorCdf = Default_Palette_Size_6_Uv_Color_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p138">PaletteSize7YColorCdf = Default_Palette_Size_7_Y_Color_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p138">설정: PaletteSize7YColorCdf = Default_Palette_Size_7_Y_Color_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p139">PaletteSize7UVColorCdf = Default_Palette_Size_7_Uv_Color_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p139">설정: PaletteSize7UVColorCdf = Default_Palette_Size_7_Uv_Color_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p140">PaletteSize8YColorCdf = Default_Palette_Size_8_Y_Color_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p140">설정: PaletteSize8YColorCdf = Default_Palette_Size_8_Y_Color_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p141">PaletteSize8UVColorCdf = Default_Palette_Size_8_Uv_Color_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p141">설정: PaletteSize8UVColorCdf = Default_Palette_Size_8_Uv_Color_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p142">DeltaQCdf = Default_Delta_Q_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p142">설정: DeltaQCdf = Default_Delta_Q_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p143">DeltaLFCdf = Default_Delta_Lf_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p143">설정: DeltaLFCdf = Default_Delta_Lf_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p144">i = 0..FRAME_LF_COUNT-1에 대해 DeltaLFMultiCdf[ i ] = Default_Delta_Lf_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p144">i = 0..FRAME_LF_COUNT-1에 대해 설정: DeltaLFMultiCdf[ i ] = Default_Delta_Lf_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p145">IntraTxTypeSet1Cdf = Default_Intra_Tx_Type_Set1_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p145">설정: IntraTxTypeSet1Cdf = Default_Intra_Tx_Type_Set1_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p146">IntraTxTypeSet2Cdf = Default_Intra_Tx_Type_Set2_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p146">설정: IntraTxTypeSet2Cdf = Default_Intra_Tx_Type_Set2_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p147">InterTxTypeSet1Cdf = Default_Inter_Tx_Type_Set1_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p147">설정: InterTxTypeSet1Cdf = Default_Inter_Tx_Type_Set1_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p148">InterTxTypeSet2Cdf = Default_Inter_Tx_Type_Set2_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p148">설정: InterTxTypeSet2Cdf = Default_Inter_Tx_Type_Set2_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p149">InterTxTypeSet3Cdf = Default_Inter_Tx_Type_Set3_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p149">설정: InterTxTypeSet3Cdf = Default_Inter_Tx_Type_Set3_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p150">UseObmcCdf = Default_Use_Obmc_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p150">설정: UseObmcCdf = Default_Use_Obmc_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p151">InterIntraCdf = Default_Inter_Intra_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p151">설정: InterIntraCdf = Default_Inter_Intra_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p152">CompRefTypeCdf = Default_Comp_Ref_Type_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p152">설정: CompRefTypeCdf = Default_Comp_Ref_Type_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p153">CflSignCdf = Default_Cfl_Sign_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p153">설정: CflSignCdf = Default_Cfl_Sign_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p154">UniCompRefCdf = Default_Uni_Comp_Ref_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p154">설정: UniCompRefCdf = Default_Uni_Comp_Ref_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p155">WedgeInterIntraCdf = Default_Wedge_Inter_Intra_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p155">설정: WedgeInterIntraCdf = Default_Wedge_Inter_Intra_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p156">CompGroupIdxCdf = Default_Comp_Group_Idx_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p156">설정: CompGroupIdxCdf = Default_Comp_Group_Idx_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p157">CompoundIdxCdf = Default_Compound_Idx_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p157">설정: CompoundIdxCdf = Default_Compound_Idx_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p158">CompoundTypeCdf = Default_Compound_Type_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p158">설정: CompoundTypeCdf = Default_Compound_Type_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p159">InterIntraModeCdf = Default_Inter_Intra_Mode_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p159">설정: InterIntraModeCdf = Default_Inter_Intra_Mode_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p160">WedgeIndexCdf = Default_Wedge_Index_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p160">설정: WedgeIndexCdf = Default_Wedge_Index_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p161">CflAlphaCdf = Default_Cfl_Alpha_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p161">설정: CflAlphaCdf = Default_Cfl_Alpha_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p162">UseWienerCdf = Default_Use_Wiener_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p162">설정: UseWienerCdf = Default_Use_Wiener_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p163">UseSgrprojCdf = Default_Use_Sgrproj_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p163">설정: UseSgrprojCdf = Default_Use_Sgrproj_Cdf의 사본</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p164">RestorationTypeCdf = Default_Restoration_Type_Cdf의 사본으로 설정한다</p>
+    <p data-kr-u="6.8.2-p164">설정: RestorationTypeCdf = Default_Restoration_Type_Cdf의 사본</p>
   </li>
 </ul>
 
@@ -13831,16 +13831,16 @@ bitstream.</p>
 
     <ul>
       <li>
-        <p data-kr-u="6.8.2-p167">base_q_idx &lt;= 20이면, idx = 0으로 설정한다.</p>
+        <p data-kr-u="6.8.2-p167">base_q_idx &lt;= 20이면, 설정: idx = 0</p>
       </li>
       <li>
-        <p data-kr-u="6.8.2-p168">그렇지 않고 base_q_idx &lt;= 60이면, idx = 1로 설정한다.</p>
+        <p data-kr-u="6.8.2-p168">그렇지 않고 base_q_idx &lt;= 60이면, 설정: idx = 1</p>
       </li>
       <li>
-        <p data-kr-u="6.8.2-p169">그렇지 않고 base_q_idx &lt;= 120이면, idx = 2로 설정한다.</p>
+        <p data-kr-u="6.8.2-p169">그렇지 않고 base_q_idx &lt;= 120이면, 설정: idx = 2</p>
       </li>
       <li>
-        <p data-kr-u="6.8.2-p170">그렇지 않으면, idx = 3으로 설정한다.</p>
+        <p data-kr-u="6.8.2-p170">그렇지 않으면, 설정: idx = 3</p>
       </li>
     </ul>
   </li>
@@ -13849,43 +13849,43 @@ bitstream.</p>
 
     <ul>
       <li>
-        <p data-kr-u="6.8.2-p172">TxbSkipCdf = Default_Txb_Skip_Cdf[ idx ]의 사본으로 설정한다.</p>
+        <p data-kr-u="6.8.2-p172">설정: TxbSkipCdf = Default_Txb_Skip_Cdf[ idx ]의 사본</p>
       </li>
       <li>
-        <p data-kr-u="6.8.2-p173">EobPt16Cdf = Default_Eob_Pt_16_Cdf[ idx ]의 사본으로 설정한다.</p>
+        <p data-kr-u="6.8.2-p173">설정: EobPt16Cdf = Default_Eob_Pt_16_Cdf[ idx ]의 사본</p>
       </li>
       <li>
-        <p data-kr-u="6.8.2-p174">EobPt32Cdf = Default_Eob_Pt_32_Cdf[ idx ]의 사본으로 설정한다.</p>
+        <p data-kr-u="6.8.2-p174">설정: EobPt32Cdf = Default_Eob_Pt_32_Cdf[ idx ]의 사본</p>
       </li>
       <li>
-        <p data-kr-u="6.8.2-p175">EobPt64Cdf = Default_Eob_Pt_64_Cdf[ idx ]의 사본으로 설정한다.</p>
+        <p data-kr-u="6.8.2-p175">설정: EobPt64Cdf = Default_Eob_Pt_64_Cdf[ idx ]의 사본</p>
       </li>
       <li>
-        <p data-kr-u="6.8.2-p176">EobPt128Cdf = Default_Eob_Pt_128_Cdf[ idx ]의 사본으로 설정한다.</p>
+        <p data-kr-u="6.8.2-p176">설정: EobPt128Cdf = Default_Eob_Pt_128_Cdf[ idx ]의 사본</p>
       </li>
       <li>
-        <p data-kr-u="6.8.2-p177">EobPt256Cdf = Default_Eob_Pt_256_Cdf[ idx ]의 사본으로 설정한다.</p>
+        <p data-kr-u="6.8.2-p177">설정: EobPt256Cdf = Default_Eob_Pt_256_Cdf[ idx ]의 사본</p>
       </li>
       <li>
-        <p data-kr-u="6.8.2-p178">EobPt512Cdf = Default_Eob_Pt_512_Cdf[ idx ]의 사본으로 설정한다.</p>
+        <p data-kr-u="6.8.2-p178">설정: EobPt512Cdf = Default_Eob_Pt_512_Cdf[ idx ]의 사본</p>
       </li>
       <li>
-        <p data-kr-u="6.8.2-p179">EobPt1024Cdf = Default_Eob_Pt_1024_Cdf[ idx ]의 사본으로 설정한다.</p>
+        <p data-kr-u="6.8.2-p179">설정: EobPt1024Cdf = Default_Eob_Pt_1024_Cdf[ idx ]의 사본</p>
       </li>
       <li>
-        <p data-kr-u="6.8.2-p180">EobExtraCdf = Default_Eob_Extra_Cdf[ idx ]의 사본으로 설정한다.</p>
+        <p data-kr-u="6.8.2-p180">설정: EobExtraCdf = Default_Eob_Extra_Cdf[ idx ]의 사본</p>
       </li>
       <li>
-        <p data-kr-u="6.8.2-p181">DcSignCdf = Default_Dc_Sign_Cdf[ idx ]의 사본으로 설정한다.</p>
+        <p data-kr-u="6.8.2-p181">설정: DcSignCdf = Default_Dc_Sign_Cdf[ idx ]의 사본</p>
       </li>
       <li>
-        <p data-kr-u="6.8.2-p182">CoeffBaseEobCdf = Default_Coeff_Base_Eob_Cdf[ idx ]의 사본으로 설정한다.</p>
+        <p data-kr-u="6.8.2-p182">설정: CoeffBaseEobCdf = Default_Coeff_Base_Eob_Cdf[ idx ]의 사본</p>
       </li>
       <li>
-        <p data-kr-u="6.8.2-p183">CoeffBaseCdf = Default_Coeff_Base_Cdf[ idx ]의 사본으로 설정한다.</p>
+        <p data-kr-u="6.8.2-p183">설정: CoeffBaseCdf = Default_Coeff_Base_Cdf[ idx ]의 사본</p>
       </li>
       <li>
-        <p data-kr-u="6.8.2-p184">CoeffBrCdf = Default_Coeff_Br_Cdf[ idx ]의 사본으로 설정한다.</p>
+        <p data-kr-u="6.8.2-p184">설정: CoeffBrCdf = Default_Coeff_Br_Cdf[ idx ]의 사본</p>
       </li>
     </ul>
   </li>
@@ -13897,10 +13897,10 @@ bitstream.</p>
 
 <ol>
   <li>
-    <p data-kr-u="6.8.2-p187">변수 prevFrame = ref_frame_idx[ primary_ref_frame ]로 설정한다.</p>
+    <p data-kr-u="6.8.2-p187">설정: 변수 prevFrame = ref_frame_idx[ primary_ref_frame ]</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p188">PrevGmParams = SavedGmParams[ prevFrame ]로 설정한다.</p>
+    <p data-kr-u="6.8.2-p188">설정: PrevGmParams = SavedGmParams[ prevFrame ]</p>
   </li>
   <li>
     <p data-kr-u="6.8.2-p189"><a href="#reference-frame-loading-process">section 7.21</a>에 규정된 함수 load_loop_filter_params( prevFrame )을 호출한다.</p>
@@ -13914,12 +13914,12 @@ bitstream.</p>
 
 <ol>
   <li>
-    <p data-kr-u="6.8.2-p187">변수 prevFrame = ref_frame_idx[ primary_ref_frame ]로 설정한다.</p>
+    <p data-kr-u="6.8.2-p187">설정: 변수 prevFrame = ref_frame_idx[ primary_ref_frame ]</p>
   </li>
   <li>
-    <p data-kr-u="6.8.2-p193">segmentation_enabled == 1 및 RefMiCols[ prevFrame ] == MiCols 및 RefMiRows[ prevFrame ] == MiRows이면, row = 0..MiRows-1, col = 0..MiCols-1에 대해 PrevSegmentIds[ row ][ col ] = SavedSegmentIds[ prevFrame ][ row ][ col ]로 설정한다.</p>
+    <p data-kr-u="6.8.2-p193">segmentation_enabled == 1 및 RefMiCols[ prevFrame ] == MiCols 및 RefMiRows[ prevFrame ] == MiRows이면, row = 0..MiRows-1, col = 0..MiCols-1에 대해 설정: PrevSegmentIds[ row ][ col ] = SavedSegmentIds[ prevFrame ][ row ][ col ]</p>
 
-    <p data-kr-u="6.8.2-p194">그렇지 않으면, row = 0..MiRows-1, col = 0..MiCols-1에 대해 PrevSegmentIds[ row ][ col ] = 0으로 설정한다.</p>
+    <p data-kr-u="6.8.2-p194">그렇지 않으면, row = 0..MiRows-1, col = 0..MiCols-1에 대해 설정: PrevSegmentIds[ row ][ col ] = 0</p>
   </li>
 </ol>
 
@@ -16135,37 +16135,37 @@ bitstream.</p>
     <p data-kr-u="7.3.1-p13">비트스트림 위치 지시자가 coded_tile_data 신택스 요소의 시작을 가리키도록 설정한다</p>
   </li>
   <li>
-    <p data-kr-u="7.3.1-p14">변수 last = ref_frame_idx[ 0 ]로 설정한다</p>
+    <p data-kr-u="7.3.1-p14">설정: 변수 last = ref_frame_idx[ 0 ]</p>
   </li>
   <li>
-    <p data-kr-u="7.3.1-p15">FrameStore[ last ] = AnchorFrames[ anchor_frame_idx ]로 설정한다</p>
+    <p data-kr-u="7.3.1-p15">설정: FrameStore[ last ] = AnchorFrames[ anchor_frame_idx ]</p>
   </li>
   <li>
-    <p data-kr-u="7.3.1-p16">RefValid[ last ] = 1로 설정한다.</p>
+    <p data-kr-u="7.3.1-p16">설정: RefValid[ last ] = 1</p>
   </li>
   <li>
-    <p data-kr-u="7.3.1-p17">RefUpscaledWidth[ last ] = UpscaledWidth로 설정한다.</p>
+    <p data-kr-u="7.3.1-p17">설정: RefUpscaledWidth[ last ] = UpscaledWidth</p>
   </li>
   <li>
-    <p data-kr-u="7.3.1-p18">RefFrameWidth[ last ] = FrameWidth로 설정한다.</p>
+    <p data-kr-u="7.3.1-p18">설정: RefFrameWidth[ last ] = FrameWidth</p>
   </li>
   <li>
-    <p data-kr-u="7.3.1-p19">RefFrameHeight[ last ] = FrameHeight로 설정한다.</p>
+    <p data-kr-u="7.3.1-p19">설정: RefFrameHeight[ last ] = FrameHeight</p>
   </li>
   <li>
-    <p data-kr-u="7.3.1-p20">RefMiCols[ last ] = MiCols로 설정한다.</p>
+    <p data-kr-u="7.3.1-p20">설정: RefMiCols[ last ] = MiCols</p>
   </li>
   <li>
-    <p data-kr-u="7.3.1-p21">RefMiRows[ last ] = MiRows로 설정한다.</p>
+    <p data-kr-u="7.3.1-p21">설정: RefMiRows[ last ] = MiRows</p>
   </li>
   <li>
-    <p data-kr-u="7.3.1-p22">RefSubsamplingX[ last ] = subsampling_x로 설정한다.</p>
+    <p data-kr-u="7.3.1-p22">설정: RefSubsamplingX[ last ] = subsampling_x</p>
   </li>
   <li>
-    <p data-kr-u="7.3.1-p23">RefSubsamplingY[ last ] = subsampling_y로 설정한다.</p>
+    <p data-kr-u="7.3.1-p23">설정: RefSubsamplingY[ last ] = subsampling_y</p>
   </li>
   <li>
-    <p data-kr-u="7.3.1-p24">RefBitDepth[ last ] = BitDepth로 설정한다.</p>
+    <p data-kr-u="7.3.1-p24">설정: RefBitDepth[ last ] = BitDepth</p>
   </li>
   <li>
     <p data-kr-u="7.3.1-p25"><a href="#decode-camera-tile-process">section 7.3.2</a>에 규정된 camera tile 복호화 프로세스를 호출하고, 복호화된 타일을 타일 목록 OBU에 나오는 순서대로 출력 프레임에 래스터 순서로 기록한다.</p>
@@ -16404,7 +16404,7 @@ bitstream.</p>
     <p data-kr-u="7.4-p9">호출: _ = <a href="#motion-field-motion-vector-storage-process">section 7.19</a> 모션 필드 모션 벡터 저장 프로세스 ( )</p>
   </li>
   <li>
-    <p data-kr-u="7.4-p10">segmentation_enabled == 1 및 segmentation_update_map == 0이면, row = 0..MiRows-1, col = 0..MiCols-1에 대해 SegmentIds[ row ][ col ] = PrevSegmentIds[ row ][ col ]로 설정한다.</p>
+    <p data-kr-u="7.4-p10">segmentation_enabled == 1 및 segmentation_update_map == 0이면, row = 0..MiRows-1, col = 0..MiCols-1에 대해 설정: SegmentIds[ row ][ col ] = PrevSegmentIds[ row ][ col ]</p>
   </li>
 </ol>
 
@@ -16655,7 +16655,7 @@ bitstream.</p>
 </pre>
 
 
-<p data-kr-u="7.8-p5">변수 curFrameHint = 1 &lt;&lt; (OrderHintBits - 1)로 설정한다.</p>
+<p data-kr-u="7.8-p5">설정: 변수 curFrameHint = 1 &lt;&lt; (OrderHintBits - 1)</p>
 
 <p data-kr-u="7.8-p6">배열 shiftedOrderHints(현재 프레임의 hint가 curFrameHint가 되도록 이동한 예상 출력 순서를 담음)를 다음과 같이 준비한다:</p>
 
@@ -16664,11 +16664,11 @@ bitstream.</p>
 </pre>
 
 
-<p data-kr-u="7.8-p7">변수 lastOrderHint(LAST_FRAME의 예상 출력 순서를 나타냄) = shiftedOrderHints[ last_frame_idx ]로 설정한다.</p>
+<p data-kr-u="7.8-p7">설정: 변수 lastOrderHint(LAST_FRAME의 예상 출력 순서를 나타냄) = shiftedOrderHints[ last_frame_idx ]</p>
 
 <p data-kr-u="7.8-p8">lastOrderHint &lt; curFrameHint인 것은 비트스트림 적합성 요건이다.</p>
 
-<p data-kr-u="7.8-p9">변수 goldOrderHint(GOLDEN_FRAME의 예상 출력 순서를 나타냄) = shiftedOrderHints[ gold_frame_idx ]로 설정한다.</p>
+<p data-kr-u="7.8-p9">설정: 변수 goldOrderHint(GOLDEN_FRAME의 예상 출력 순서를 나타냄) = shiftedOrderHints[ gold_frame_idx ]</p>
 
 <p data-kr-u="7.8-p10">goldOrderHint &lt; curFrameHint인 것은 비트스트림 적합성 요건이다.</p>
 
@@ -16813,9 +16813,9 @@ bitstream.</p>
 
 <p data-kr-u="7.9.1-p5">8x8 루마 샘플 격자의 각 위치에서 (각 참조 프레임 타입에 대한) 모션 벡터를 준비한다.</p>
 
-<p data-kr-u="7.9.1-p6">변수 w8(8x8 루마 샘플 단위로 모션 필드의 폭을 나타냄) = MiCols &gt;&gt; 1로 설정한다.</p>
+<p data-kr-u="7.9.1-p6">설정: 변수 w8(8x8 루마 샘플 단위로 모션 필드의 폭을 나타냄) = MiCols &gt;&gt; 1</p>
 
-<p data-kr-u="7.9.1-p7">변수 h8(8x8 루마 샘플 단위로 모션 필드의 높이를 나타냄) = MiRows &gt;&gt; 1로 설정한다.</p>
+<p data-kr-u="7.9.1-p7">설정: 변수 h8(8x8 루마 샘플 단위로 모션 필드의 높이를 나타냄) = MiRows &gt;&gt; 1</p>
 
 <p data-kr-u="7.9.1-p8">선형 투영은 구멍이 있는 필드를 만들 수 있으므로, 모션 필드를 다음과 같이 -32768, -32768의 무효한 모션 벡터로 초기화한다:</p>
 
@@ -16827,19 +16827,19 @@ bitstream.</p>
 </pre>
 
 
-<p data-kr-u="7.9.1-p9">변수 lastIdx(LAST_FRAME에 어느 참조 프레임을 사용하는지 나타냄) = ref_frame_idx[ 0 ]로 설정한다.</p>
+<p data-kr-u="7.9.1-p9">설정: 변수 lastIdx(LAST_FRAME에 어느 참조 프레임을 사용하는지 나타냄) = ref_frame_idx[ 0 ]</p>
 
-<p data-kr-u="7.9.1-p10">변수 curGoldOrderHint(현재 프레임의 GOLDEN_FRAME에 대한 예상 출력 순서를 나타냄) = OrderHints[ GOLDEN_FRAME ]로 설정한다.</p>
+<p data-kr-u="7.9.1-p10">설정: 변수 curGoldOrderHint(현재 프레임의 GOLDEN_FRAME에 대한 예상 출력 순서를 나타냄) = OrderHints[ GOLDEN_FRAME ]</p>
 
-<p data-kr-u="7.9.1-p11">변수 lastAltOrderHint(LAST_FRAME의 ALTREF_FRAME에 대한 예상 출력 순서를 나타냄) = SavedOrderHints[ lastIdx ][ ALTREF_FRAME ]로 설정한다.</p>
+<p data-kr-u="7.9.1-p11">설정: 변수 lastAltOrderHint(LAST_FRAME의 ALTREF_FRAME에 대한 예상 출력 순서를 나타냄) = SavedOrderHints[ lastIdx ][ ALTREF_FRAME ]</p>
 
-<p data-kr-u="7.9.1-p12">변수 useLast(LAST_FRAME의 모션 벡터를 투영할지를 나타냄) = ( lastAltOrderHint != curGoldOrderHint )로 설정한다.</p>
+<p data-kr-u="7.9.1-p12">설정: 변수 useLast(LAST_FRAME의 모션 벡터를 투영할지를 나타냄) = ( lastAltOrderHint != curGoldOrderHint )</p>
 
 <p data-kr-u="7.9.1-p13">useLast == 1이면, 호출: _ = <a href="#projection-process">section 7.9.2</a> 투영 프로세스 (src = LAST_FRAME, dstSign = -1). (이 프로세스의 출력은 버린다.)</p>
 
-<p data-kr-u="7.9.1-p14">변수 refStamp(투영해야 하는 참조 프레임의 개수를 제한함) = MFMV_STACK_SIZE - 2로 설정한다.</p>
+<p data-kr-u="7.9.1-p14">설정: 변수 refStamp(투영해야 하는 참조 프레임의 개수를 제한함) = MFMV_STACK_SIZE - 2</p>
 
-<p data-kr-u="7.9.1-p15">변수 useBwd = get_relative_dist( OrderHints[ BWDREF_FRAME ], OrderHint ) &gt; 0으로 설정한다.</p>
+<p data-kr-u="7.9.1-p15">설정: 변수 useBwd = get_relative_dist( OrderHints[ BWDREF_FRAME ], OrderHint ) &gt; 0</p>
 
 <p data-kr-u="7.9.1-p16">useBwd == 1이면, 다음 단계가 적용된다:</p>
 
@@ -16848,11 +16848,11 @@ bitstream.</p>
     <p data-kr-u="7.9.1-p17">호출: projOutput = <a href="#projection-process">section 7.9.2</a> 투영 프로세스 (src = BWDREF_FRAME, dstSign = 1)</p>
   </li>
   <li>
-    <p data-kr-u="7.9.1-p18">projOutput == 1이면, refStamp = refStamp - 1로 설정한다.</p>
+    <p data-kr-u="7.9.1-p18">projOutput == 1이면, 설정: refStamp = refStamp - 1</p>
   </li>
 </ul>
 
-<p data-kr-u="7.9.1-p19">변수 useAlt2 = get_relative_dist( OrderHints[ ALTREF2_FRAME ], OrderHint ) &gt; 0으로 설정한다.</p>
+<p data-kr-u="7.9.1-p19">설정: 변수 useAlt2 = get_relative_dist( OrderHints[ ALTREF2_FRAME ], OrderHint ) &gt; 0</p>
 
 <p data-kr-u="7.9.1-p20">useAlt2 == 1이면, 다음 단계가 적용된다:</p>
 
@@ -16861,11 +16861,11 @@ bitstream.</p>
     <p data-kr-u="7.9.1-p21">호출: projOutput = <a href="#projection-process">section 7.9.2</a> 투영 프로세스 (src = ALTREF2_FRAME, dstSign = 1)</p>
   </li>
   <li>
-    <p data-kr-u="7.9.1-p18">projOutput == 1이면, refStamp = refStamp - 1로 설정한다.</p>
+    <p data-kr-u="7.9.1-p18">projOutput == 1이면, 설정: refStamp = refStamp - 1</p>
   </li>
 </ul>
 
-<p data-kr-u="7.9.1-p23">변수 useAlt = get_relative_dist( OrderHints[ ALTREF_FRAME ], OrderHint ) &gt; 0으로 설정한다.</p>
+<p data-kr-u="7.9.1-p23">설정: 변수 useAlt = get_relative_dist( OrderHints[ ALTREF_FRAME ], OrderHint ) &gt; 0</p>
 
 <p data-kr-u="7.9.1-p24">useAlt == 1 및 (refStamp &gt;= 0)이면, 다음 단계가 적용된다:</p>
 
@@ -16874,7 +16874,7 @@ bitstream.</p>
     <p data-kr-u="7.9.1-p25">호출: projOutput = <a href="#projection-process">section 7.9.2</a> 투영 프로세스 (src = ALTREF_FRAME, dstSign = 1)</p>
   </li>
   <li>
-    <p data-kr-u="7.9.1-p18">projOutput == 1이면, refStamp = refStamp - 1로 설정한다.</p>
+    <p data-kr-u="7.9.1-p18">projOutput == 1이면, 설정: refStamp = refStamp - 1</p>
   </li>
 </ul>
 
@@ -16897,11 +16897,11 @@ bitstream.</p>
 
 <p data-kr-u="7.9.2-p5">이 프로세스는 소스 프레임이 이 연산에 유효했는지를 나타내는 불리언 값 하나를 출력한다. 출력이 0이면, MotionFieldMvs는 수정되지 않는다.</p>
 
-<p data-kr-u="7.9.2-p6">변수 srcIdx(어느 참조 프레임을 사용하는지 나타냄) = ref_frame_idx[ src - LAST_FRAME ]로 설정한다.</p>
+<p data-kr-u="7.9.2-p6">설정: 변수 srcIdx(어느 참조 프레임을 사용하는지 나타냄) = ref_frame_idx[ src - LAST_FRAME ]</p>
 
-<p data-kr-u="7.9.1-p6">변수 w8(8x8 루마 샘플 단위로 모션 필드의 폭을 나타냄) = MiCols &gt;&gt; 1로 설정한다.</p>
+<p data-kr-u="7.9.1-p6">설정: 변수 w8(8x8 루마 샘플 단위로 모션 필드의 폭을 나타냄) = MiCols &gt;&gt; 1</p>
 
-<p data-kr-u="7.9.1-p7">변수 h8(8x8 루마 샘플 단위로 모션 필드의 높이를 나타냄) = MiRows &gt;&gt; 1로 설정한다.</p>
+<p data-kr-u="7.9.1-p7">설정: 변수 h8(8x8 루마 샘플 단위로 모션 필드의 높이를 나타냄) = MiRows &gt;&gt; 1</p>
 
 <p data-kr-u="7.9.2-p9">RefMiRows[ srcIdx ] != MiRows이거나, RefMiCols[ srcIdx ] != MiCols이거나, RefFrameType[ srcIdx ] == INTRA_ONLY_FRAME 또는 KEY_FRAME이면, 이 프로세스는 출력을 0으로 설정하고 이 지점에서 종료한다.</p>
 
@@ -16966,9 +16966,9 @@ bitstream.</p>
 
 <p data-kr-u="7.9.3-p6">이 프로세스는 이전 프레임의 모션 벡터 mv로 시작한다. 이 모션 벡터는 (변수 denominator가 주는) 일정한 수의 프레임만큼 이동할 때 예상되는 변위를 준다. 다른 참조 프레임을 쓰는 예측에 이 모션 벡터를 쓰려면 모션 벡터의 길이가 스케일링되어야 한다.</p>
 
-<p data-kr-u="7.9.3-p7">변수 clippedDenominator = Min( MAX_FRAME_DISTANCE, denominator )로 설정한다.</p>
+<p data-kr-u="7.9.3-p7">설정: 변수 clippedDenominator = Min( MAX_FRAME_DISTANCE, denominator )</p>
 
-<p data-kr-u="7.9.3-p8">변수 clippedNumerator = Clip3( -MAX_FRAME_DISTANCE, MAX_FRAME_DISTANCE, numerator )로 설정한다.</p>
+<p data-kr-u="7.9.3-p8">설정: 변수 clippedNumerator = Clip3( -MAX_FRAME_DISTANCE, MAX_FRAME_DISTANCE, numerator )</p>
 
 <p data-kr-u="7.9.3-p9">투영된 모션 벡터는 다음과 같이 규정된다:</p>
 
@@ -17011,11 +17011,11 @@ bitstream.</p>
 
 <p data-kr-u="7.9.4-p7" class="note" role="note"><span class="marker">참고:</span> posValid는 현재 위치로부터 일정 거리 안에 있는 블록만 투영하면 되도록 규정된다.</p>
 
-<p data-kr-u="7.9.4-p8">변수 posValid = 1로 설정한다.</p>
+<p data-kr-u="7.9.4-p8">설정: 변수 posValid = 1</p>
 
-<p data-kr-u="7.9.4-p9">변수 PosY8 = project(y8, projMv[ 0 ], dstSign, MiRows &gt;&gt; 1, MAX_OFFSET_HEIGHT)로 설정한다.</p>
+<p data-kr-u="7.9.4-p9">설정: 변수 PosY8 = project(y8, projMv[ 0 ], dstSign, MiRows &gt;&gt; 1, MAX_OFFSET_HEIGHT)</p>
 
-<p data-kr-u="7.9.4-p10">변수 PosX8 = project(x8, projMv[ 1 ], dstSign, MiCols &gt;&gt; 1, MAX_OFFSET_WIDTH)로 설정한다.</p>
+<p data-kr-u="7.9.4-p10">설정: 변수 PosX8 = project(x8, projMv[ 1 ], dstSign, MiCols &gt;&gt; 1, MAX_OFFSET_WIDTH)</p>
 
 <p data-kr-u="7.9.4-p11">여기서 함수 project는 다음과 같이 규정된다:</p>
 
@@ -17060,18 +17060,18 @@ bitstream.</p>
 
 <p data-kr-u="7.10.2-p5">배열 RefStackMv는 이 프로세스 동안 구성된다. RefStackMv[ idx ][ list ][ comp ]는 스택 안 위치 idx(0부터 MAX_REF_MV_STACK_SIZE - 1까지)에 있는, 특정 목록 list(0 또는 1)에 대한 모션 벡터의 성분 comp(y면 0, x면 1)를 나타낸다. 각 항목은 읽히기 전에 항상 기록되므로 초기화는 필요하지 않다.</p>
 
-<p data-kr-u="7.10.2-p6">변수 bw4(블록의 폭을 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_Wide[ MiSize ]로 설정한다.</p>
+<p data-kr-u="7.10.2-p6">설정: 변수 bw4(블록의 폭을 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_Wide[ MiSize ]</p>
 
-<p data-kr-u="7.10.2-p7">변수 bh4(블록의 높이를 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_High[ MiSize ]로 설정한다.</p>
+<p data-kr-u="7.10.2-p7">설정: 변수 bh4(블록의 높이를 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_High[ MiSize ]</p>
 
 <p data-kr-u="7.10.2-p8">다음 순서의 단계가 적용된다:</p>
 
 <ol>
   <li>
-    <p data-kr-u="7.10.2-p9">변수 NumMvFound(RefStackMv에 든 모션 벡터 후보의 수를 나타냄) = 0으로 설정한다.</p>
+    <p data-kr-u="7.10.2-p9">설정: 변수 NumMvFound(RefStackMv에 든 모션 벡터 후보의 수를 나타냄) = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p10">변수 NewMvCount(찾은 후보 가운데 NEWMV 부호화를 사용한 후보의 수를 나타냄) = 0으로 설정한다.</p>
+    <p data-kr-u="7.10.2-p10">설정: 변수 NewMvCount(찾은 후보 가운데 NEWMV 부호화를 사용한 후보의 수를 나타냄) = 0</p>
   </li>
   <li>
     <p data-kr-u="7.10.2-p11">호출: GlobalMvs[ 0 ] = <a href="#setup-global-mv-process">section 7.10.2.1</a> 전역 MV 설정 프로세스 (0)</p>
@@ -17080,40 +17080,40 @@ bitstream.</p>
     <p data-kr-u="7.10.2-p12">isCompound == 1이면, 호출: GlobalMvs[ 1 ] = <a href="#setup-global-mv-process">section 7.10.2.1</a> 전역 MV 설정 프로세스 (1)</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p13">변수 FoundMatch = 0으로 설정한다.</p>
+    <p data-kr-u="7.10.2-p13">설정: 변수 FoundMatch = 0</p>
   </li>
   <li>
     <p data-kr-u="7.10.2-p14">호출: _ = <a href="#scan-row-process">section 7.10.2.2</a> 스캔 행 프로세스 (deltaRow = -1, isCompound)</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p15">변수 foundAboveMatch = FoundMatch로 설정하고, FoundMatch = 0으로 설정한다.</p>
+    <p data-kr-u="7.10.2-p15">설정: 변수 foundAboveMatch = FoundMatch, FoundMatch = 0</p>
   </li>
   <li>
     <p data-kr-u="7.10.2-p16">호출: _ = <a href="#scan-col-process">section 7.10.2.3</a> 스캔 열 프로세스 (deltaCol = -1, isCompound)</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p17">변수 foundLeftMatch = FoundMatch로 설정하고, FoundMatch = 0으로 설정한다.</p>
+    <p data-kr-u="7.10.2-p17">설정: 변수 foundLeftMatch = FoundMatch, FoundMatch = 0</p>
   </li>
   <li>
     <p data-kr-u="7.10.2-p18">Max( bw4, bh4 ) &lt;= 16이면, 호출: _ = <a href="#scan-point-process">section 7.10.2.4</a> 스캔 지점 프로세스 (deltaRow = -1, deltaCol = bw4, isCompound)</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p19">FoundMatch == 1이면, 변수 foundAboveMatch = 1로 설정한다.</p>
+    <p data-kr-u="7.10.2-p19">FoundMatch == 1이면, 설정: 변수 foundAboveMatch = 1</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p20">변수 CloseMatches(바로 이웃에서 찾은 후보를 나타냄) = foundAboveMatch + foundLeftMatch로 설정한다.</p>
+    <p data-kr-u="7.10.2-p20">설정: 변수 CloseMatches(바로 이웃에서 찾은 후보를 나타냄) = foundAboveMatch + foundLeftMatch</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p21">변수 numNearest(바로 이웃에서 찾은 모션 벡터의 수를 나타냄) = NumMvFound로 설정한다</p>
+    <p data-kr-u="7.10.2-p21">설정: 변수 numNearest(바로 이웃에서 찾은 모션 벡터의 수를 나타냄) = NumMvFound</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p22">변수 numNew(바로 이웃에서 NEWMV 후보를 찾은 횟수를 나타냄) = NewMvCount로 설정한다</p>
+    <p data-kr-u="7.10.2-p22">설정: 변수 numNew(바로 이웃에서 NEWMV 후보를 찾은 횟수를 나타냄) = NewMvCount</p>
   </li>
   <li>
     <p data-kr-u="7.10.2-p23">numNearest &gt; 0이면, idx = 0..(numNearest-1)에 대해 WeightStack[ idx ]에 REF_CAT_LEVEL을 더한다.</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p24">변수 ZeroMvContext = 0으로 설정한다.</p>
+    <p data-kr-u="7.10.2-p24">설정: 변수 ZeroMvContext = 0</p>
   </li>
   <li>
     <p data-kr-u="7.10.2-p25">use_ref_frame_mvs == 1이면, 호출: _ = <a href="#temporal-scan-process">section 7.10.2.5</a> 시간 스캔 프로세스 (isCompound) (시간 스캔 프로세스는 ZeroMvContext에 영향을 준다)</p>
@@ -17122,46 +17122,46 @@ bitstream.</p>
     <p data-kr-u="7.10.2-p26">호출: _ = <a href="#scan-point-process">section 7.10.2.4</a> 스캔 지점 프로세스 (deltaRow = -1, deltaCol = -1, isCompound)</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p19">FoundMatch == 1이면, 변수 foundAboveMatch = 1로 설정한다.</p>
+    <p data-kr-u="7.10.2-p19">FoundMatch == 1이면, 설정: 변수 foundAboveMatch = 1</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p13">변수 FoundMatch = 0으로 설정한다.</p>
+    <p data-kr-u="7.10.2-p13">설정: 변수 FoundMatch = 0</p>
   </li>
   <li>
     <p data-kr-u="7.10.2-p29">호출: _ = <a href="#scan-row-process">section 7.10.2.2</a> 스캔 행 프로세스 (deltaRow = -3, isCompound)</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p19">FoundMatch == 1이면, 변수 foundAboveMatch = 1로 설정한다.</p>
+    <p data-kr-u="7.10.2-p19">FoundMatch == 1이면, 설정: 변수 foundAboveMatch = 1</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p13">변수 FoundMatch = 0으로 설정한다.</p>
+    <p data-kr-u="7.10.2-p13">설정: 변수 FoundMatch = 0</p>
   </li>
   <li>
     <p data-kr-u="7.10.2-p32">호출: _ = <a href="#scan-col-process">section 7.10.2.3</a> 스캔 열 프로세스 (deltaCol = -3, isCompound)</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p33">FoundMatch == 1이면, 변수 foundLeftMatch = 1로 설정한다.</p>
+    <p data-kr-u="7.10.2-p33">FoundMatch == 1이면, 설정: 변수 foundLeftMatch = 1</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p13">변수 FoundMatch = 0으로 설정한다.</p>
+    <p data-kr-u="7.10.2-p13">설정: 변수 FoundMatch = 0</p>
   </li>
   <li>
     <p data-kr-u="7.10.2-p35">bh4 &gt; 1이면, 호출: _ = <a href="#scan-row-process">section 7.10.2.2</a> 스캔 행 프로세스 (deltaRow = -5, isCompound)</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p19">FoundMatch == 1이면, 변수 foundAboveMatch = 1로 설정한다.</p>
+    <p data-kr-u="7.10.2-p19">FoundMatch == 1이면, 설정: 변수 foundAboveMatch = 1</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p13">변수 FoundMatch = 0으로 설정한다.</p>
+    <p data-kr-u="7.10.2-p13">설정: 변수 FoundMatch = 0</p>
   </li>
   <li>
     <p data-kr-u="7.10.2-p38">bw4 &gt; 1이면, 호출: _ = <a href="#scan-col-process">section 7.10.2.3</a> 스캔 열 프로세스 (deltaCol = -5, isCompound)</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p33">FoundMatch == 1이면, 변수 foundLeftMatch = 1로 설정한다.</p>
+    <p data-kr-u="7.10.2-p33">FoundMatch == 1이면, 설정: 변수 foundLeftMatch = 1</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p40">변수 TotalMatches(찾은 모든 후보를 나타냄) = foundAboveMatch + foundLeftMatch로 설정한다.</p>
+    <p data-kr-u="7.10.2-p40">설정: 변수 TotalMatches(찾은 모든 후보를 나타냄) = foundAboveMatch + foundLeftMatch</p>
   </li>
   <li>
     <p data-kr-u="7.10.2-p41">호출: _ = <a href="#sorting-process">section 7.10.2.11</a> 정렬 프로세스 (start = 0, end = numNearest, isCompound)</p>
@@ -17183,13 +17183,13 @@ bitstream.</p>
 
 <p data-kr-u="7.10.2.1-p2">출력은 이 블록의 전역 모션을 나타내는 모션 벡터 mv이다.</p>
 
-<p data-kr-u="7.10.2.1-p3">변수 ref(참조 프레임을 지정함) = RefFrame[ refList ]으로 설정한다.</p>
+<p data-kr-u="7.10.2.1-p3">설정: 변수 ref(참조 프레임을 지정함) = RefFrame[ refList ]</p>
 
-<p data-kr-u="7.10.2.1-p4">ref != INTRA_FRAME이면, 변수 typ(전역 모션의 타입을 지정함) = GmType[ ref ]으로 설정한다.</p>
+<p data-kr-u="7.10.2.1-p4">ref != INTRA_FRAME이면, 설정: 변수 typ(전역 모션의 타입을 지정함) = GmType[ ref ]</p>
 
-<p data-kr-u="7.10.2.1-p5">변수 bw(블록의 폭을 루마 샘플 단위로 나타냄) = Block_Width[ MiSize ]로 설정한다.</p>
+<p data-kr-u="7.10.2.1-p5">설정: 변수 bw(블록의 폭을 루마 샘플 단위로 나타냄) = Block_Width[ MiSize ]</p>
 
-<p data-kr-u="7.10.2.1-p6">변수 bh(블록의 높이를 루마 샘플 단위로 나타냄) = Block_Height[ MiSize ]로 설정한다.</p>
+<p data-kr-u="7.10.2.1-p6">설정: 변수 bh(블록의 높이를 루마 샘플 단위로 나타냄) = Block_Height[ MiSize ]</p>
 
 <p data-kr-u="7.10.2.1-p7">출력 모션 벡터 mv는 블록의 가운데 루마 샘플을 다음과 같이 투영하여 규정된다:</p>
 
@@ -17235,15 +17235,15 @@ bitstream.</p>
   </li>
 </ul>
 
-<p data-kr-u="7.10.2-p6">변수 bw4(블록의 폭을 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_Wide[ MiSize ]로 설정한다.</p>
+<p data-kr-u="7.10.2-p6">설정: 변수 bw4(블록의 폭을 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_Wide[ MiSize ]</p>
 
-<p data-kr-u="7.10.2.2-p5">변수 end4(스캔할 마지막 블록을 수평 4x4 루마 샘플 단위로 지정함) = Min( Min( bw4, MiCols - MiCol ), 16 )으로 설정한다.</p>
+<p data-kr-u="7.10.2.2-p5">설정: 변수 end4(스캔할 마지막 블록을 수평 4x4 루마 샘플 단위로 지정함) = Min( Min( bw4, MiCols - MiCol ), 16 )</p>
 
 <p data-kr-u="7.10.2.2-p6" class="note" role="note"><span class="marker">참고:</span> end4는 큰 블록에 대해 탐색할 위치의 수를 제한한다. 비슷한 최적화로, 큰 블록에 대해서는 우상단 위치에 대한 스캔 지점 프로세스를 호출하지 않는다. 예를 들어, 64×64 블록이면 상단 행의 후보를 x 오프셋 -1, 0, 16, 32, 48, 64에서 검사한다. (0, 16, 32, 48 위치는 이 프로세스에서 스캔하고, -1과 64는 스캔 지점 프로세스가 스캔한다.) 그러나 128×64 또는 64×128 블록이면, 우상단 위치에 대한 스캔 지점 프로세스를 호출하지 않으므로 상단 행의 후보를 x 오프셋 -1, 0, 16, 32, 48에서만 검사한다.</p>
 
-<p data-kr-u="7.10.2.2-p7">변수 deltaCol = 0으로 설정한다.</p>
+<p data-kr-u="7.10.2.2-p7">설정: 변수 deltaCol = 0</p>
 
-<p data-kr-u="7.10.2.2-p8">변수 useStep16 = (bw4 &gt;= 16)으로 설정한다.</p>
+<p data-kr-u="7.10.2.2-p8">설정: 변수 useStep16 = (bw4 &gt;= 16)</p>
 
 <p data-kr-u="7.10.2.2-p9" class="note" role="note"><span class="marker">참고:</span> 블록의 폭이 64 루마 샘플 이상이면 useStep16 == 1이다. 이는 이 경우 4개 위치만 탐색한다는 뜻이다. 그러나 폭이 32 루마 샘플인 블록은 여전히 8개 위치를 탐색할 수 있다.</p>
 
@@ -17291,13 +17291,13 @@ bitstream.</p>
   </li>
 </ul>
 
-<p data-kr-u="7.10.2-p7">변수 bh4(블록의 높이를 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_High[ MiSize ]로 설정한다.</p>
+<p data-kr-u="7.10.2-p7">설정: 변수 bh4(블록의 높이를 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_High[ MiSize ]</p>
 
-<p data-kr-u="7.10.2.3-p5">변수 end4(스캔할 마지막 블록을 수직 4x4 루마 샘플 단위로 지정함) = Min( Min( bh4, MiRows - MiRow ), 16 )으로 설정한다.</p>
+<p data-kr-u="7.10.2.3-p5">설정: 변수 end4(스캔할 마지막 블록을 수직 4x4 루마 샘플 단위로 지정함) = Min( Min( bh4, MiRows - MiRow ), 16 )</p>
 
-<p data-kr-u="7.10.2.3-p6">변수 deltaRow = 0으로 설정한다.</p>
+<p data-kr-u="7.10.2.3-p6">설정: 변수 deltaRow = 0</p>
 
-<p data-kr-u="7.10.2.3-p7">변수 useStep16 = (bh4 &gt;= 16)으로 설정한다.</p>
+<p data-kr-u="7.10.2.3-p7">설정: 변수 useStep16 = (bh4 &gt;= 16)</p>
 
 <p data-kr-u="7.10.2.3-p8">Abs(deltaCol) &gt; 1이면, 오프셋을 다음과 같이 조정한다:</p>
 
@@ -17344,11 +17344,11 @@ bitstream.</p>
   </li>
 </ul>
 
-<p data-kr-u="7.10.2.4-p5">변수 mvRow = MiRow + deltaRow로 설정한다.</p>
+<p data-kr-u="7.10.2.4-p5">설정: 변수 mvRow = MiRow + deltaRow</p>
 
-<p data-kr-u="7.10.2.4-p6">변수 mvCol = MiCol + deltaCol로 설정한다.</p>
+<p data-kr-u="7.10.2.4-p6">설정: 변수 mvCol = MiCol + deltaCol</p>
 
-<p data-kr-u="7.10.2.4-p7">변수 weight = 4로 설정한다.</p>
+<p data-kr-u="7.10.2.4-p7">설정: 변수 weight = 4</p>
 
 <p data-kr-u="7.10.2.4-p8">is_inside( mvRow, mvCol ) == 1이고, 이 프레임에 대해 RefFrames[ mvRow ][ mvCol ][ 0 ]가 기록되었으면(이는 후보 위치가 복호화되었는지 확인한다), 호출: _ = <a href="#add-reference-motion-vector-process">section 7.10.2.7</a> 참조 모션 벡터 추가 프로세스 (mvRow, mvCol, isCompound, weight)</p>
 
@@ -17358,13 +17358,13 @@ bitstream.</p>
 
 <p data-kr-u="7.10.2.5-p2">이 프로세스는 같은 참조 프레임을 사용하는 후보를 찾아 이전 프레임의 모션 벡터들을 스캔한다.</p>
 
-<p data-kr-u="7.10.2-p6">변수 bw4(블록의 폭을 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_Wide[ MiSize ]로 설정한다.</p>
+<p data-kr-u="7.10.2-p6">설정: 변수 bw4(블록의 폭을 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_Wide[ MiSize ]</p>
 
-<p data-kr-u="7.10.2-p7">변수 bh4(블록의 높이를 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_High[ MiSize ]로 설정한다.</p>
+<p data-kr-u="7.10.2-p7">설정: 변수 bh4(블록의 높이를 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_High[ MiSize ]</p>
 
-<p data-kr-u="7.10.2.5-p5">변수 stepW4 = ( bw4 &gt;= 16 ) ? 4 : 2로 설정한다.</p>
+<p data-kr-u="7.10.2.5-p5">설정: 변수 stepW4 = ( bw4 &gt;= 16 ) ? 4 : 2</p>
 
-<p data-kr-u="7.10.2.5-p6">변수 stepH4 = ( bh4 &gt;= 16 ) ? 4 : 2로 설정한다.</p>
+<p data-kr-u="7.10.2.5-p6">설정: 변수 stepH4 = ( bh4 &gt;= 16 ) ? 4 : 2</p>
 
 <p data-kr-u="7.10.2.5-p7">이 프로세스는 블록 안의 위치들을 다음과 같이 스캔한다:</p>
 
@@ -17430,15 +17430,15 @@ bitstream.</p>
 
 <p data-kr-u="7.10.2.6-p4">이 프로세스는 모션 필드에서 모션 벡터를 찾아 스택에 추가한다.</p>
 
-<p data-kr-u="7.10.2.6-p5">변수 mvRow = (MiRow + deltaRow) | 1로 설정한다.</p>
+<p data-kr-u="7.10.2.6-p5">설정: 변수 mvRow = (MiRow + deltaRow) | 1</p>
 
-<p data-kr-u="7.10.2.6-p6">변수 mvCol = (MiCol + deltaCol) | 1로 설정한다.</p>
+<p data-kr-u="7.10.2.6-p6">설정: 변수 mvCol = (MiCol + deltaCol) | 1</p>
 
 <p data-kr-u="7.10.2.6-p7">is_inside( mvRow, mvCol ) == 0이면, 이 프로세스는 즉시 종료한다.</p>
 
-<p data-kr-u="7.10.2.6-p8">변수 x8 = mvCol &gt;&gt; 1로 설정한다.</p>
+<p data-kr-u="7.10.2.6-p8">설정: 변수 x8 = mvCol &gt;&gt; 1</p>
 
-<p data-kr-u="7.10.2.6-p9">변수 y8 = mvRow &gt;&gt; 1로 설정한다.</p>
+<p data-kr-u="7.10.2.6-p9">설정: 변수 y8 = mvRow &gt;&gt; 1</p>
 
 <p data-kr-u="7.10.2.6-p10">(x8과 y8은 후보의 위치를 8x8 루마 샘플 단위로 나타낸다.)</p>
 
@@ -17560,28 +17560,28 @@ bitstream.</p>
 
 <p data-kr-u="7.10.2.8-p5">이 프로세스는 후보 모션 벡터와 정확히 일치하는 것을 스택에서 검색한다. 있으면 후보 모션 벡터의 가중치를 스택 안의 대응 항목의 가중치에 더하고, 그렇지 않으면 이 프로세스는 모션 벡터를 스택에 추가한다.</p>
 
-<p data-kr-u="7.10.2.8-p6">변수 candMode = YModes[ mvRow ][ mvCol ]로 설정한다.</p>
+<p data-kr-u="7.10.2.8-p6">설정: 변수 candMode = YModes[ mvRow ][ mvCol ]</p>
 
-<p data-kr-u="7.10.2.8-p7">변수 candSize = MiSizes[ mvRow ][ mvCol ]로 설정한다.</p>
+<p data-kr-u="7.10.2.8-p7">설정: 변수 candSize = MiSizes[ mvRow ][ mvCol ]</p>
 
-<p data-kr-u="7.10.2.8-p8">변수 large = ( Min( Block_Width[ candSize ],Block_Height[ candSize ] ) &gt;= 8 )로 설정한다.</p>
+<p data-kr-u="7.10.2.8-p8">설정: 변수 large = ( Min( Block_Width[ candSize ],Block_Height[ candSize ] ) &gt;= 8 )</p>
 
 <p data-kr-u="7.10.2.8-p9">후보 모션 벡터 candMv를 다음과 같이 설정한다:</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.10.2.8-p10">( candMode == GLOBALMV || candMode == GLOBAL_GLOBALMV) 및 ( GmType[ RefFrame[ 0 ] ] &gt; TRANSLATION ) 및 ( large == 1 )이면, candMv = GlobalMvs[ 0 ]로 설정한다.</p>
+    <p data-kr-u="7.10.2.8-p10">( candMode == GLOBALMV || candMode == GLOBAL_GLOBALMV) 및 ( GmType[ RefFrame[ 0 ] ] &gt; TRANSLATION ) 및 ( large == 1 )이면, 설정: candMv = GlobalMvs[ 0 ]</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2.8-p11">그렇지 않으면, candMv = Mvs[ mvRow ][ mvCol ][ candList ]로 설정한다.</p>
+    <p data-kr-u="7.10.2.8-p11">그렇지 않으면, 설정: candMv = Mvs[ mvRow ][ mvCol ][ candList ]</p>
   </li>
 </ul>
 
 <p data-kr-u="7.10.2.8-p12">호출: _ = <a href="#lower-precision-process">section 7.10.2.10</a> 정밀도 낮추기 프로세스 (candMv)</p>
 
-<p data-kr-u="7.10.2.8-p13">has_newmv( candMode ) == 1이면, NewMvCount = NewMvCount + 1로 설정한다.</p>
+<p data-kr-u="7.10.2.8-p13">has_newmv( candMode ) == 1이면, 설정: NewMvCount = NewMvCount + 1</p>
 
-<p data-kr-u="7.10.2.8-p14">변수 FoundMatch = 1로 설정한다.</p>
+<p data-kr-u="7.10.2.8-p14">설정: 변수 FoundMatch = 1</p>
 
 <p data-kr-u="7.10.2.8-p15">이 프로세스는 후보 모션 벡터가 이미 스택에 있는지에 따라 다음과 같이 달라진다:</p>
 
@@ -17592,11 +17592,11 @@ bitstream.</p>
   <li>
     <p data-kr-u="7.10.2.8-p17">그렇지 않고 NumMvFound &lt; MAX_REF_MV_STACK_SIZE이면, 다음 순서의 단계가 적용된다:</p>
 
-    <p data-kr-u="7.10.2.8-p18">a. RefStackMv[ NumMvFound ][ 0 ] = candMv로 설정한다</p>
+    <p data-kr-u="7.10.2.8-p18">a. 설정: RefStackMv[ NumMvFound ][ 0 ] = candMv</p>
 
-    <p data-kr-u="7.10.2.8-p19">b. WeightStack[ NumMvFound ] = weight로 설정한다</p>
+    <p data-kr-u="7.10.2.8-p19">b. 설정: WeightStack[ NumMvFound ] = weight</p>
 
-    <p data-kr-u="7.10.2.8-p20">c. NumMvFound = NumMvFound + 1로 설정한다.</p>
+    <p data-kr-u="7.10.2.8-p20">c. 설정: NumMvFound = NumMvFound + 1</p>
   </li>
   <li>
     <p data-kr-u="7.10.2.8-p21">그렇지 않으면(NumMvFound &gt;= MAX_REF_MV_STACK_SIZE), 이 프로세스는 아무 영향도 주지 않는다.</p>
@@ -17618,21 +17618,21 @@ bitstream.</p>
 
 <p data-kr-u="7.10.2.9-p4">이 프로세스는 후보 모션 벡터 쌍과 정확히 일치하는 것을 스택에서 검색한다. 있으면 후보 모션 벡터 쌍의 가중치를 스택 안의 대응 항목의 가중치에 더하고, 그렇지 않으면 이 프로세스는 그 모션 벡터들을 스택에 추가한다.</p>
 
-<p data-kr-u="7.10.2.9-p5">배열 candMvs(모션 벡터 두 개를 담음) = Mvs[ mvRow ][ mvCol ]로 설정한다.</p>
+<p data-kr-u="7.10.2.9-p5">설정: 배열 candMvs(모션 벡터 두 개를 담음) = Mvs[ mvRow ][ mvCol ]</p>
 
-<p data-kr-u="7.10.2.8-p6">변수 candMode = YModes[ mvRow ][ mvCol ]로 설정한다.</p>
+<p data-kr-u="7.10.2.8-p6">설정: 변수 candMode = YModes[ mvRow ][ mvCol ]</p>
 
-<p data-kr-u="7.10.2.8-p7">변수 candSize = MiSizes[ mvRow ][ mvCol ]로 설정한다.</p>
+<p data-kr-u="7.10.2.8-p7">설정: 변수 candSize = MiSizes[ mvRow ][ mvCol ]</p>
 
 <p data-kr-u="7.10.2.9-p8">candMode == GLOBAL_GLOBALMV이면, refList = 0..1에 대해 다음이 적용된다:</p>
 
 <ul>
-  <li><!--kr-u:7.10.2.9-t1-->GmType[ RefFrame[ refList ] ] &gt; TRANSLATION이면, candMvs[ refList ] = GlobalMvs[ refList ]로 설정한다.<!--/kr-u--></li>
+  <li><!--kr-u:7.10.2.9-t1-->GmType[ RefFrame[ refList ] ] &gt; TRANSLATION이면, 설정: candMvs[ refList ] = GlobalMvs[ refList ]<!--/kr-u--></li>
 </ul>
 
 <p data-kr-u="7.10.2.9-p9">i = 0..1에 대해, 호출: _ = <a href="#lower-precision-process">section 7.10.2.10</a> 정밀도 낮추기 프로세스 (candMvs[ i ])</p>
 
-<p data-kr-u="7.10.2.8-p14">변수 FoundMatch = 1로 설정한다.</p>
+<p data-kr-u="7.10.2.8-p14">설정: 변수 FoundMatch = 1</p>
 
 <p data-kr-u="7.10.2.9-p11">이 프로세스는 후보 모션 벡터 쌍이 이미 스택에 있는지에 따라 다음과 같이 달라진다:</p>
 
@@ -17643,18 +17643,18 @@ bitstream.</p>
   <li>
     <p data-kr-u="7.10.2.8-p17">그렇지 않고 NumMvFound &lt; MAX_REF_MV_STACK_SIZE이면, 다음 순서의 단계가 적용된다:</p>
 
-    <p data-kr-u="7.10.2.9-p14">a. i = 0..1에 대해 RefStackMv[ NumMvFound ][ i ] = candMvs[ i ]로 설정한다</p>
+    <p data-kr-u="7.10.2.9-p14">a. i = 0..1에 대해 설정: RefStackMv[ NumMvFound ][ i ] = candMvs[ i ]</p>
 
-    <p data-kr-u="7.10.2.8-p19">b. WeightStack[ NumMvFound ] = weight로 설정한다</p>
+    <p data-kr-u="7.10.2.8-p19">b. 설정: WeightStack[ NumMvFound ] = weight</p>
 
-    <p data-kr-u="7.10.2.8-p20">c. NumMvFound = NumMvFound + 1로 설정한다.</p>
+    <p data-kr-u="7.10.2.8-p20">c. 설정: NumMvFound = NumMvFound + 1</p>
   </li>
   <li>
     <p data-kr-u="7.10.2.8-p21">그렇지 않으면(NumMvFound &gt;= MAX_REF_MV_STACK_SIZE), 이 프로세스는 아무 영향도 주지 않는다.</p>
   </li>
 </ul>
 
-<p data-kr-u="7.10.2.8-p13">has_newmv( candMode ) == 1이면, NewMvCount = NewMvCount + 1로 설정한다.</p>
+<p data-kr-u="7.10.2.8-p13">has_newmv( candMode ) == 1이면, 설정: NewMvCount = NewMvCount + 1</p>
 
 <p data-kr-u="7.10.2.9-p19">함수 has_newmv는 다음과 같이 정의된다:</p>
 
@@ -17929,13 +17929,13 @@ bitstream.</p>
 
 <p data-kr-u="7.10.2.14-p4">이 프로세스는 신택스 요소를 복호화할 때 쓰일 콘텍스트를 계산하고, RefStackMv의 후보를 클램프한다.</p>
 
-<p data-kr-u="7.10.2.1-p5">변수 bw(블록의 폭을 루마 샘플 단위로 나타냄) = Block_Width[ MiSize ]로 설정한다.</p>
+<p data-kr-u="7.10.2.1-p5">설정: 변수 bw(블록의 폭을 루마 샘플 단위로 나타냄) = Block_Width[ MiSize ]</p>
 
-<p data-kr-u="7.10.2.1-p6">변수 bh(블록의 높이를 루마 샘플 단위로 나타냄) = Block_Height[ MiSize ]로 설정한다.</p>
+<p data-kr-u="7.10.2.1-p6">설정: 변수 bh(블록의 높이를 루마 샘플 단위로 나타냄) = Block_Height[ MiSize ]</p>
 
 <p data-kr-u="7.10.2.14-p7" class="note" role="note"><span class="marker">참고:</span> 값은 사용될 때 1로 클리핑되므로, numNew가 0인지 0이 아닌지만 중요하다. 따라서 구현은 numNew와 NewMvCount를 카운터 대신 불리언으로 구현하도록 선택할 수 있다.</p>
 
-<p data-kr-u="7.10.2.14-p8">변수 numLists(이 블록에 쓰이는 참조 프레임의 수를 지정함) = ( isCompound ? 2 : 1 )로 설정한다.</p>
+<p data-kr-u="7.10.2.14-p8">설정: 변수 numLists(이 블록에 쓰이는 참조 프레임의 수를 지정함) = ( isCompound ? 2 : 1 )</p>
 
 <p data-kr-u="7.10.2.14-p9">배열 DrlCtxStack을 다음과 같이 설정한다:</p>
 
@@ -18027,13 +18027,13 @@ bitstream.</p>
 
 <p data-kr-u="7.10.4.1-p3">이 프로세스는 찾은 유효한 후보의 수를 담는 변수 NumSamples와, 정렬된 후보를 담는 배열 CandList를 만든다.</p>
 
-<p data-kr-u="7.10.4.1-p4">변수 NumSamples = 0, NumSamplesScanned = 0으로 설정한다.</p>
+<p data-kr-u="7.10.4.1-p4">설정: 변수 NumSamples = 0, NumSamplesScanned = 0</p>
 
 <p data-kr-u="7.10.4.1-p5" class="note" role="note"><span class="marker">참고:</span> NumSamplesScanned는 샘플 추가 프로세스가 찾은 서로 다른 후보의 수를 센다 - 모션 벡터가 너무 크더라도 센다. NumSamples는 샘플 추가 프로세스가 찾은 서로 다른 유효한 후보의 수를 센다(즉, 모션 벡터가 유효하다고 볼 만큼 작은 경우만 센다). 특수한 경우로, 작은 모션 벡터를 하나도 찾지 못하면, 이 프로세스는 (NumSamples = 1로 설정하여) 처음 찾은 큰 모션 벡터를 반환한다.</p>
 
-<p data-kr-u="7.10.4.1-p6">변수 w4(블록의 폭을 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_Wide[ MiSize ]로 설정한다.</p>
+<p data-kr-u="7.10.4.1-p6">설정: 변수 w4(블록의 폭을 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_Wide[ MiSize ]</p>
 
-<p data-kr-u="7.10.4.1-p7">변수 h4(블록의 높이를 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_High[ MiSize ]로 설정한다.</p>
+<p data-kr-u="7.10.4.1-p7">설정: 변수 h4(블록의 높이를 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_High[ MiSize ]</p>
 
 <p data-kr-u="7.10.3-p5">이 프로세스는 다음과 같이 규정된다:</p>
 
@@ -18107,9 +18107,9 @@ bitstream.</p>
 
 <p data-kr-u="7.10.4.2-p5">NumSamplesScanned &gt;= LEAST_SQUARES_SAMPLES_MAX이면, 이 프로세스는 즉시 종료한다.</p>
 
-<p data-kr-u="7.10.2.4-p5">변수 mvRow = MiRow + deltaRow로 설정한다.</p>
+<p data-kr-u="7.10.2.4-p5">설정: 변수 mvRow = MiRow + deltaRow</p>
 
-<p data-kr-u="7.10.2.4-p6">변수 mvCol = MiCol + deltaCol로 설정한다.</p>
+<p data-kr-u="7.10.2.4-p6">설정: 변수 mvCol = MiCol + deltaCol</p>
 
 <p data-kr-u="7.10.4.2-p8">is_inside( mvRow, mvCol ) == 0이면, 이 프로세스는 즉시 종료한다.</p>
 
@@ -18119,27 +18119,27 @@ bitstream.</p>
 
 <p data-kr-u="7.10.4.2-p11">RefFrames[ mvRow ][ mvCol ][ 1 ] != NONE이면, 이 프로세스는 즉시 종료한다.</p>
 
-<p data-kr-u="7.10.4.2-p12">변수 candSz = MiSizes[ mvRow ][ mvCol ]로 설정한다.</p>
+<p data-kr-u="7.10.4.2-p12">설정: 변수 candSz = MiSizes[ mvRow ][ mvCol ]</p>
 
-<p data-kr-u="7.10.4.2-p13">변수 candW4 = Num_4x4_Blocks_Wide[ candSz ]로 설정한다.</p>
+<p data-kr-u="7.10.4.2-p13">설정: 변수 candW4 = Num_4x4_Blocks_Wide[ candSz ]</p>
 
-<p data-kr-u="7.10.4.2-p14">변수 candH4 = Num_4x4_Blocks_High[ candSz ]로 설정한다.</p>
+<p data-kr-u="7.10.4.2-p14">설정: 변수 candH4 = Num_4x4_Blocks_High[ candSz ]</p>
 
-<p data-kr-u="7.10.4.2-p15">변수 candRow = mvRow &amp; ~(candH4 - 1)로 설정한다.</p>
+<p data-kr-u="7.10.4.2-p15">설정: 변수 candRow = mvRow &amp; ~(candH4 - 1)</p>
 
-<p data-kr-u="7.10.4.2-p16">변수 candCol = mvCol &amp; ~(candW4 - 1)로 설정한다.</p>
+<p data-kr-u="7.10.4.2-p16">설정: 변수 candCol = mvCol &amp; ~(candW4 - 1)</p>
 
-<p data-kr-u="7.10.4.2-p17">변수 midY = candRow * 4 + candH4 * 2 - 1로 설정한다.</p>
+<p data-kr-u="7.10.4.2-p17">설정: 변수 midY = candRow * 4 + candH4 * 2 - 1</p>
 
-<p data-kr-u="7.10.4.2-p18">변수 midX = candCol * 4 + candW4 * 2 - 1로 설정한다.</p>
+<p data-kr-u="7.10.4.2-p18">설정: 변수 midX = candCol * 4 + candW4 * 2 - 1</p>
 
-<p data-kr-u="7.10.4.2-p19">변수 threshold = Clip3( 16, 112, Max( Block_Width[ MiSize ], Block_Height[ MiSize ] ) )로 설정한다.</p>
+<p data-kr-u="7.10.4.2-p19">설정: 변수 threshold = Clip3( 16, 112, Max( Block_Width[ MiSize ], Block_Height[ MiSize ] ) )</p>
 
-<p data-kr-u="7.10.4.2-p20">변수 mvDiffRow = Abs( Mvs[ candRow ][ candCol ][ 0 ][ 0 ] - Mv[ 0 ][ 0 ] )로 설정한다.</p>
+<p data-kr-u="7.10.4.2-p20">설정: 변수 mvDiffRow = Abs( Mvs[ candRow ][ candCol ][ 0 ][ 0 ] - Mv[ 0 ][ 0 ] )</p>
 
-<p data-kr-u="7.10.4.2-p21">변수 mvDiffCol = Abs( Mvs[ candRow ][ candCol ][ 0 ][ 1 ] - Mv[ 0 ][ 1 ] )로 설정한다.</p>
+<p data-kr-u="7.10.4.2-p21">설정: 변수 mvDiffCol = Abs( Mvs[ candRow ][ candCol ][ 0 ][ 1 ] - Mv[ 0 ][ 1 ] )</p>
 
-<p data-kr-u="7.10.4.2-p22">변수 valid = ( ( mvDiffRow + mvDiffCol ) &lt;= threshold )로 설정한다.</p>
+<p data-kr-u="7.10.4.2-p22">설정: 변수 valid = ( ( mvDiffRow + mvDiffCol ) &lt;= threshold )</p>
 
 <p data-kr-u="7.10.4.2-p23" class="note" role="note"><span class="marker">참고:</span> candRow와 candCol은 후보 블록의 좌상단 위치를 4x4 블록 단위로 준다. midX와 midY는 후보 블록의 가운데 위치를 루마 샘플 단위로 준다.</p>
 
@@ -18162,7 +18162,7 @@ bitstream.</p>
     <p data-kr-u="7.10.4.2-p27">valid == 0 및 NumSamplesScanned &gt; 1이면, 이 프로세스는 종료한다.</p>
   </li>
   <li>
-    <p data-kr-u="7.10.4.2-p28">j=0..3에 대해 CandList[ NumSamples ][ j ] = cand[ j ]로 설정한다.</p>
+    <p data-kr-u="7.10.4.2-p28">j=0..3에 대해 설정: CandList[ NumSamples ][ j ] = cand[ j ]</p>
   </li>
   <li>
     <p data-kr-u="7.10.4.2-p29">valid == 1이면, NumSamples를 1 증가시킨다.</p>
@@ -18221,22 +18221,22 @@ bitstream.</p>
 
 <p data-kr-u="7.11.2.1-p14">이 프로세스의 출력은 현재 프레임 CurrFrame 안의 인트라 예측된 샘플이다.</p>
 
-<p data-kr-u="7.11.2.1-p15">변수 w = 1 &lt;&lt; log2W로 설정한다.</p>
+<p data-kr-u="7.11.2.1-p15">설정: 변수 w = 1 &lt;&lt; log2W</p>
 
-<p data-kr-u="7.11.2.1-p16">변수 h = 1 &lt;&lt; log2H로 설정한다.</p>
+<p data-kr-u="7.11.2.1-p16">설정: 변수 h = 1 &lt;&lt; log2H</p>
 
-<p data-kr-u="7.11.2.1-p17">변수 maxX = ( MiCols * MI_SIZE ) - 1로 설정한다.</p>
+<p data-kr-u="7.11.2.1-p17">설정: 변수 maxX = ( MiCols * MI_SIZE ) - 1</p>
 
-<p data-kr-u="7.11.2.1-p18">변수 maxY = ( MiRows * MI_SIZE ) - 1로 설정한다.</p>
+<p data-kr-u="7.11.2.1-p18">설정: 변수 maxY = ( MiRows * MI_SIZE ) - 1</p>
 
 <p data-kr-u="7.11.2.1-p19">plane &gt; 0이면, 다음과 같다:</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.2.1-p20">maxX = ( ( MiCols * MI_SIZE ) &gt;&gt; subsampling_x ) - 1로 설정한다.</p>
+    <p data-kr-u="7.11.2.1-p20">설정: maxX = ( ( MiCols * MI_SIZE ) &gt;&gt; subsampling_x ) - 1</p>
   </li>
   <li>
-    <p data-kr-u="7.11.2.1-p21">maxY = ( ( MiRows * MI_SIZE ) &gt;&gt; subsampling_y ) - 1로 설정한다.</p>
+    <p data-kr-u="7.11.2.1-p21">설정: maxY = ( ( MiRows * MI_SIZE ) &gt;&gt; subsampling_y ) - 1</p>
   </li>
 </ul>
 
@@ -18244,20 +18244,20 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.2.1-p23">haveAbove == 0 및 haveLeft == 1이면, AboveRow[ i ] = CurrFrame[ plane ][ y ][ x - 1 ]으로 설정한다.</p>
+    <p data-kr-u="7.11.2.1-p23">haveAbove == 0 및 haveLeft == 1이면, 설정: AboveRow[ i ] = CurrFrame[ plane ][ y ][ x - 1 ]</p>
   </li>
   <li>
-    <p data-kr-u="7.11.2.1-p24">그렇지 않고 haveAbove == 0 및 haveLeft == 0이면, AboveRow[ i ] = ( 1 &lt;&lt; ( BitDepth - 1 ) ) - 1로 설정한다.</p>
+    <p data-kr-u="7.11.2.1-p24">그렇지 않고 haveAbove == 0 및 haveLeft == 0이면, 설정: AboveRow[ i ] = ( 1 &lt;&lt; ( BitDepth - 1 ) ) - 1</p>
   </li>
   <li>
     <p data-kr-u="7.11.2.1-p25">그렇지 않으면, 다음이 적용된다:</p>
 
     <ul>
       <li>
-        <p data-kr-u="7.11.2.1-p26">변수 aboveLimit = Min( maxX, x + ( haveAboveRight ? 2 * w : w ) - 1 )로 설정한다.</p>
+        <p data-kr-u="7.11.2.1-p26">설정: 변수 aboveLimit = Min( maxX, x + ( haveAboveRight ? 2 * w : w ) - 1 )</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.1-p27">AboveRow[ i ] = CurrFrame[ plane ][ y-1 ][ Min(aboveLimit, x+i) ]으로 설정한다.</p>
+        <p data-kr-u="7.11.2.1-p27">설정: AboveRow[ i ] = CurrFrame[ plane ][ y-1 ][ Min(aboveLimit, x+i) ]</p>
       </li>
     </ul>
   </li>
@@ -18267,20 +18267,20 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.2.1-p29">haveLeft == 0 및 haveAbove == 1이면, LeftCol[ i ] = CurrFrame[ plane ][ y - 1 ][ x ]으로 설정한다.</p>
+    <p data-kr-u="7.11.2.1-p29">haveLeft == 0 및 haveAbove == 1이면, 설정: LeftCol[ i ] = CurrFrame[ plane ][ y - 1 ][ x ]</p>
   </li>
   <li>
-    <p data-kr-u="7.11.2.1-p30">그렇지 않고 haveLeft == 0 및 haveAbove == 0이면, LeftCol[ i ] = ( 1 &lt;&lt; ( BitDepth - 1 ) ) + 1로 설정한다.</p>
+    <p data-kr-u="7.11.2.1-p30">그렇지 않고 haveLeft == 0 및 haveAbove == 0이면, 설정: LeftCol[ i ] = ( 1 &lt;&lt; ( BitDepth - 1 ) ) + 1</p>
   </li>
   <li>
     <p data-kr-u="7.11.2.1-p25">그렇지 않으면, 다음이 적용된다:</p>
 
     <ul>
       <li>
-        <p data-kr-u="7.11.2.1-p32">변수 leftLimit = Min( maxY, y + ( haveBelowLeft ? 2 * h : h ) - 1 )로 설정한다.</p>
+        <p data-kr-u="7.11.2.1-p32">설정: 변수 leftLimit = Min( maxY, y + ( haveBelowLeft ? 2 * h : h ) - 1 )</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.1-p33">LeftCol[ i ] = CurrFrame[ plane ][ Min(leftLimit, y+i) ][ x-1 ]으로 설정한다.</p>
+        <p data-kr-u="7.11.2.1-p33">설정: LeftCol[ i ] = CurrFrame[ plane ][ Min(leftLimit, y+i) ][ x-1 ]</p>
       </li>
     </ul>
   </li>
@@ -18290,20 +18290,20 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.2.1-p35">haveAbove == 1 및 haveLeft == 1이면, AboveRow[ -1 ] = CurrFrame[ plane ][ y-1 ][ x-1 ]으로 설정한다.</p>
+    <p data-kr-u="7.11.2.1-p35">haveAbove == 1 및 haveLeft == 1이면, 설정: AboveRow[ -1 ] = CurrFrame[ plane ][ y-1 ][ x-1 ]</p>
   </li>
   <li>
-    <p data-kr-u="7.11.2.1-p36">그렇지 않고 haveAbove == 1이면, AboveRow[ -1 ] = CurrFrame [ plane ][ y - 1 ][ x ]으로 설정한다.</p>
+    <p data-kr-u="7.11.2.1-p36">그렇지 않고 haveAbove == 1이면, 설정: AboveRow[ -1 ] = CurrFrame [ plane ][ y - 1 ][ x ]</p>
   </li>
   <li>
-    <p data-kr-u="7.11.2.1-p37">그렇지 않고 haveLeft == 1이면, AboveRow[ -1 ] = CurrFrame [ plane ][ y ][ x - 1 ]으로 설정한다.</p>
+    <p data-kr-u="7.11.2.1-p37">그렇지 않고 haveLeft == 1이면, 설정: AboveRow[ -1 ] = CurrFrame [ plane ][ y ][ x - 1 ]</p>
   </li>
   <li>
-    <p data-kr-u="7.11.2.1-p38">그렇지 않으면, AboveRow[ -1 ] = 1 &lt;&lt; ( BitDepth - 1 )로 설정한다.</p>
+    <p data-kr-u="7.11.2.1-p38">그렇지 않으면, 설정: AboveRow[ -1 ] = 1 &lt;&lt; ( BitDepth - 1 )</p>
   </li>
 </ul>
 
-<p data-kr-u="7.11.2.1-p39">i = -1에 대해 배열 LeftCol[ i ] = AboveRow[ -1 ]로 설정한다.</p>
+<p data-kr-u="7.11.2.1-p39">i = -1에 대해 설정: 배열 LeftCol[ i ] = AboveRow[ -1 ]</p>
 
 <p data-kr-u="7.11.2.1-p40">인트라 예측된 샘플을 담는, pred라는 이름의 2차원 배열을 다음과 같이 구성한다:</p>
 
@@ -18328,7 +18328,7 @@ bitstream.</p>
 <p data-kr-u="7.11.2.1-p46">현재 프레임을 다음과 같이 갱신한다:</p>
 
 <ul>
-  <li><!--kr-u:7.11.2.1-t1-->i = 0..h-1, j = 0..w-1에 대해 CurrFrame[ plane ][ y + i ][ x + j ] = pred[ i ][ j ]로 설정한다.<!--/kr-u--></li>
+  <li><!--kr-u:7.11.2.1-t1-->i = 0..h-1, j = 0..w-1에 대해 설정: CurrFrame[ plane ][ y + i ][ x + j ] = pred[ i ][ j ]<!--/kr-u--></li>
 </ul>
 
 <h5 class="heading settled" data-level="7.11.2.2" id="basic-intra-prediction-process"><span class="secno">7.11.2.2. </span><span class="content">Basic intra prediction process</span><a class="self-link" href="#basic-intra-prediction-process"></a></h5>
@@ -18354,25 +18354,25 @@ bitstream.</p>
 
     <ol>
       <li>
-        <p data-kr-u="7.11.2.2-p7">변수 base = AboveRow[ j ] + LeftCol[ i ] - AboveRow[ -1 ]로 설정한다.</p>
+        <p data-kr-u="7.11.2.2-p7">설정: 변수 base = AboveRow[ j ] + LeftCol[ i ] - AboveRow[ -1 ]</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.2-p8">변수 pLeft = Abs( base - LeftCol[ i ])로 설정한다.</p>
+        <p data-kr-u="7.11.2.2-p8">설정: 변수 pLeft = Abs( base - LeftCol[ i ])</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.2-p9">변수 pTop = Abs( base - AboveRow[ j ])로 설정한다.</p>
+        <p data-kr-u="7.11.2.2-p9">설정: 변수 pTop = Abs( base - AboveRow[ j ])</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.2-p10">변수 pTopLeft = Abs( base - AboveRow[ -1 ] )로 설정한다.</p>
+        <p data-kr-u="7.11.2.2-p10">설정: 변수 pTopLeft = Abs( base - AboveRow[ -1 ] )</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.2-p11">pLeft &lt;= pTop 및 pLeft &lt;= pTopLeft이면, pred[ i ][ j ] = LeftCol[ i ]로 설정한다.</p>
+        <p data-kr-u="7.11.2.2-p11">pLeft &lt;= pTop 및 pLeft &lt;= pTopLeft이면, 설정: pred[ i ][ j ] = LeftCol[ i ]</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.2-p12">그렇지 않고 pTop &lt;= pTopLeft이면, pred[ i ][ j ] = AboveRow[ j ]로 설정한다.</p>
+        <p data-kr-u="7.11.2.2-p12">그렇지 않고 pTop &lt;= pTopLeft이면, 설정: pred[ i ][ j ] = AboveRow[ j ]</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.2-p13">그렇지 않으면, pred[ i ][ j ] = AboveRow[ -1 ]로 설정한다.</p>
+        <p data-kr-u="7.11.2.2-p13">그렇지 않으면, 설정: pred[ i ][ j ] = AboveRow[ -1 ]</p>
       </li>
     </ol>
   </li>
@@ -18397,9 +18397,9 @@ bitstream.</p>
 
 <p data-kr-u="7.11.2.3-p5">이 프로세스는 4x2 샘플 블록마다 먼저 이웃 샘플 7개로 된 배열 p를 준비한 뒤, 이 배열을 필터링하여 출력 블록을 만든다.</p>
 
-<p data-kr-u="7.11.2.3-p6">변수 w4 = w &gt;&gt; 2로 설정한다.</p>
+<p data-kr-u="7.11.2.3-p6">설정: 변수 w4 = w &gt;&gt; 2</p>
 
-<p data-kr-u="7.11.2.3-p7">변수 h2 = h &gt;&gt; 1로 설정한다.</p>
+<p data-kr-u="7.11.2.3-p7">설정: 변수 h2 = h &gt;&gt; 1</p>
 
 <p data-kr-u="7.11.2.3-p8">i2 = 0..h2-1, j4 = 0..w4-1에 대해 다음 단계가 적용된다:</p>
 
@@ -18413,13 +18413,13 @@ bitstream.</p>
 
         <ul>
           <li>
-            <p data-kr-u="7.11.2.3-p11">i2 == 0이면, p[ i ] = AboveRow[ ( j4 &lt;&lt; 2 ) + i - 1 ]로 설정한다.</p>
+            <p data-kr-u="7.11.2.3-p11">i2 == 0이면, 설정: p[ i ] = AboveRow[ ( j4 &lt;&lt; 2 ) + i - 1 ]</p>
           </li>
           <li>
-            <p data-kr-u="7.11.2.3-p12">그렇지 않고 j4 == 0 및 i == 0이면, p[ i ] = LeftCol[ ( i2 &lt;&lt; 1 ) - 1 ]로 설정한다.</p>
+            <p data-kr-u="7.11.2.3-p12">그렇지 않고 j4 == 0 및 i == 0이면, 설정: p[ i ] = LeftCol[ ( i2 &lt;&lt; 1 ) - 1 ]</p>
           </li>
           <li>
-            <p data-kr-u="7.11.2.3-p13">그렇지 않으면, p[ i ] = pred[ ( i2 &lt;&lt; 1 ) - 1 ][ ( j4 &lt;&lt; 2 ) + i - 1 ]로 설정한다.</p>
+            <p data-kr-u="7.11.2.3-p13">그렇지 않으면, 설정: p[ i ] = pred[ ( i2 &lt;&lt; 1 ) - 1 ][ ( j4 &lt;&lt; 2 ) + i - 1 ]</p>
           </li>
         </ul>
       </li>
@@ -18428,10 +18428,10 @@ bitstream.</p>
 
         <ul>
           <li>
-            <p data-kr-u="7.11.2.3-p15">j4 == 0이면, p[ i ] = LeftCol[ ( i2 &lt;&lt; 1 ) + i - 5 ]로 설정한다.</p>
+            <p data-kr-u="7.11.2.3-p15">j4 == 0이면, 설정: p[ i ] = LeftCol[ ( i2 &lt;&lt; 1 ) + i - 5 ]</p>
           </li>
           <li>
-            <p data-kr-u="7.11.2.3-p16">그렇지 않으면(j4 != 0), p[ i ] = pred[ ( i2 &lt;&lt; 1 ) + i - 5 ][ ( j4 &lt;&lt; 2 ) - 1 ]로 설정한다.</p>
+            <p data-kr-u="7.11.2.3-p16">그렇지 않으면(j4 != 0), 설정: p[ i ] = pred[ ( i2 &lt;&lt; 1 ) + i - 5 ][ ( j4 &lt;&lt; 2 ) - 1 ]</p>
           </li>
         </ul>
       </li>
@@ -18442,13 +18442,13 @@ bitstream.</p>
 
     <ul>
       <li>
-        <p data-kr-u="7.11.2.3-p18">변수 pr = 0으로 설정한다.</p>
+        <p data-kr-u="7.11.2.3-p18">설정: 변수 pr = 0</p>
       </li>
       <li>
         <p data-kr-u="7.11.2.3-p19">i = 0..6에 대해 변수 pr에 Intra_Filter_Taps[ filter_intra_mode ][ ( i1 &lt;&lt; 2 ) + j1 ][ i ] * p[ i ]를 더한다.</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.3-p20">pred[ ( i2 &lt;&lt; 1 ) + i1 ][ ( j4 &lt;&lt; 2 ) + j1 ] = Clip1( Round2Signed( pr, INTRA_FILTER_SCALE_BITS ) )로 설정한다.</p>
+        <p data-kr-u="7.11.2.3-p20">설정: pred[ ( i2 &lt;&lt; 1 ) + i1 ][ ( j4 &lt;&lt; 2 ) + j1 ] = Clip1( Round2Signed( pr, INTRA_FILTER_SCALE_BITS ) )</p>
       </li>
     </ul>
   </li>
@@ -18502,18 +18502,18 @@ bitstream.</p>
 
     <ul>
       <li>
-        <p data-kr-u="7.11.2.4-p15">plane == 0이면, angleDelta = AngleDeltaY로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p15">plane == 0이면, 설정: angleDelta = AngleDeltaY</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.4-p16">그렇지 않으면(plane != 0), angleDelta = AngleDeltaUV로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p16">그렇지 않으면(plane != 0), 설정: angleDelta = AngleDeltaUV</p>
       </li>
     </ul>
   </li>
   <li>
-    <p data-kr-u="7.11.2.4-p17">변수 pAngle = ( Mode_To_Angle[ mode ] + angleDelta * ANGLE_STEP )으로 설정한다.</p>
+    <p data-kr-u="7.11.2.4-p17">설정: 변수 pAngle = ( Mode_To_Angle[ mode ] + angleDelta * ANGLE_STEP )</p>
   </li>
   <li>
-    <p data-kr-u="7.11.2.4-p18">변수 upsampleAbove = 0, upsampleLeft = 0으로 설정한다.</p>
+    <p data-kr-u="7.11.2.4-p18">설정: 변수 upsampleAbove = 0, upsampleLeft = 0</p>
   </li>
   <li>
     <p data-kr-u="7.11.2.4-p19">enable_intra_edge_filter == 1이면, 다음이 적용된다:</p>
@@ -18537,7 +18537,7 @@ bitstream.</p>
                 <p data-kr-u="7.11.2.4-p24">호출: strength = <a href="#intra-edge-filter-strength-selection-process">section 7.11.2.9</a> intra edge filter 세기 선택 프로세스 (w, h, filterType, pAngle - 90)</p>
               </li>
               <li>
-                <p data-kr-u="7.11.2.4-p25">변수 numPx = Min( w, ( maxX - x + 1 ) ) + ( pAngle &lt; 90 ? h : 0 ) + 1로 설정한다.</p>
+                <p data-kr-u="7.11.2.4-p25">설정: 변수 numPx = Min( w, ( maxX - x + 1 ) ) + ( pAngle &lt; 90 ? h : 0 ) + 1</p>
               </li>
               <li>
                 <p data-kr-u="7.11.2.4-p26">호출: _ = <a href="#intra-edge-filter-process">section 7.11.2.12</a> intra edge filter 프로세스 (numPx, strength, 0)</p>
@@ -18552,7 +18552,7 @@ bitstream.</p>
                 <p data-kr-u="7.11.2.4-p28">호출: strength = <a href="#intra-edge-filter-strength-selection-process">section 7.11.2.9</a> intra edge filter 세기 선택 프로세스 (w, h, filterType, pAngle - 180)</p>
               </li>
               <li>
-                <p data-kr-u="7.11.2.4-p29">변수 numPx = Min( h, ( maxY - y + 1 ) ) + ( pAngle &gt; 180 ? w : 0 ) + 1로 설정한다.</p>
+                <p data-kr-u="7.11.2.4-p29">설정: 변수 numPx = Min( h, ( maxY - y + 1 ) ) + ( pAngle &gt; 180 ? w : 0 ) + 1</p>
               </li>
               <li>
                 <p data-kr-u="7.11.2.4-p30">호출: _ = <a href="#intra-edge-filter-process">section 7.11.2.12</a> intra edge filter 프로세스 (numPx, strength, 1)</p>
@@ -18565,7 +18565,7 @@ bitstream.</p>
         <p data-kr-u="7.11.2.4-p31">호출: upsampleAbove = <a href="#intra-edge-upsample-selection-process">section 7.11.2.10</a> intra edge 업샘플 선택 프로세스 (w, h, filterType, pAngle - 90)</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.4-p32">변수 numPx = ( w + (pAngle &lt; 90 ? h : 0) )으로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p32">설정: 변수 numPx = ( w + (pAngle &lt; 90 ? h : 0) )</p>
       </li>
       <li>
         <p data-kr-u="7.11.2.4-p33">upsampleAbove == 1이면, 호출: _ = <a href="#intra-edge-upsample-process">section 7.11.2.11</a> intra edge 업샘플 프로세스 (numPx, 0)</p>
@@ -18574,7 +18574,7 @@ bitstream.</p>
         <p data-kr-u="7.11.2.4-p34">호출: upsampleLeft = <a href="#intra-edge-upsample-selection-process">section 7.11.2.10</a> intra edge 업샘플 선택 프로세스 (w, h, filterType, pAngle - 180)</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.4-p35">변수 numPx = ( h + (pAngle &gt; 180 ? w : 0) )으로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p35">설정: 변수 numPx = ( h + (pAngle &gt; 180 ? w : 0) )</p>
       </li>
       <li>
         <p data-kr-u="7.11.2.4-p36">upsampleLeft == 1이면, 호출: _ = <a href="#intra-edge-upsample-process">section 7.11.2.11</a> intra edge 업샘플 프로세스 (numPx, 1)</p>
@@ -18586,10 +18586,10 @@ bitstream.</p>
 
     <ul>
       <li>
-        <p data-kr-u="7.11.2.4-p38">pAngle &lt; 90이면, dx = Dr_Intra_Derivative[ pAngle ]로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p38">pAngle &lt; 90이면, 설정: dx = Dr_Intra_Derivative[ pAngle ]</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.4-p39">그렇지 않고 90 &lt; pAngle &lt; 180이면, dx = Dr_Intra_Derivative[ 180 - pAngle ]로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p39">그렇지 않고 90 &lt; pAngle &lt; 180이면, 설정: dx = Dr_Intra_Derivative[ 180 - pAngle ]</p>
       </li>
       <li>
         <p data-kr-u="7.11.2.4-p40">그렇지 않으면, dx는 정의되지 않는다.</p>
@@ -18601,10 +18601,10 @@ bitstream.</p>
 
     <ul>
       <li>
-        <p data-kr-u="7.11.2.4-p42">90 &lt; pAngle &lt; 180이면, dy = Dr_Intra_Derivative[ pAngle - 90 ]로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p42">90 &lt; pAngle &lt; 180이면, 설정: dy = Dr_Intra_Derivative[ pAngle - 90 ]</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.4-p43">그렇지 않고 pAngle &gt; 180이면, dy = Dr_Intra_Derivative[ 270 - pAngle ]로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p43">그렇지 않고 pAngle &gt; 180이면, 설정: dy = Dr_Intra_Derivative[ 270 - pAngle ]</p>
       </li>
       <li>
         <p data-kr-u="7.11.2.4-p44">그렇지 않으면, dy는 정의되지 않는다.</p>
@@ -18616,22 +18616,22 @@ bitstream.</p>
 
     <ul>
       <li>
-        <p data-kr-u="7.11.2.4-p46">변수 idx = ( i + 1 ) * dx로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p46">설정: 변수 idx = ( i + 1 ) * dx</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.4-p47">변수 base = (idx &gt;&gt; ( 6 - upsampleAbove ) ) + (j &lt;&lt; upsampleAbove)로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p47">설정: 변수 base = (idx &gt;&gt; ( 6 - upsampleAbove ) ) + (j &lt;&lt; upsampleAbove)</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.4-p48">변수 shift = ( (idx &lt;&lt; upsampleAbove) &gt;&gt; 1 ) &amp; 0x1F로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p48">설정: 변수 shift = ( (idx &lt;&lt; upsampleAbove) &gt;&gt; 1 ) &amp; 0x1F</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.4-p49">변수 maxBaseX = (w + h - 1) &lt;&lt; upsampleAbove로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p49">설정: 변수 maxBaseX = (w + h - 1) &lt;&lt; upsampleAbove</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.4-p50">base &lt; maxBaseX이면, pred[ i ][ j ] = Round2( AboveRow[ base ] * ( 32 - shift ) + AboveRow[ base + 1 ] * shift, 5 )로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p50">base &lt; maxBaseX이면, 설정: pred[ i ][ j ] = Round2( AboveRow[ base ] * ( 32 - shift ) + AboveRow[ base + 1 ] * shift, 5 )</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.4-p51">그렇지 않으면(base &gt;= maxBaseX), pred[ i ][ j ] = AboveRow[ maxBaseX ]로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p51">그렇지 않으면(base &gt;= maxBaseX), 설정: pred[ i ][ j ] = AboveRow[ maxBaseX ]</p>
       </li>
     </ul>
   </li>
@@ -18640,20 +18640,20 @@ bitstream.</p>
 
     <ul>
       <li>
-        <p data-kr-u="7.11.2.4-p53">변수 idx = ( j &lt;&lt; 6 ) - ( i + 1 ) * dx로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p53">설정: 변수 idx = ( j &lt;&lt; 6 ) - ( i + 1 ) * dx</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.4-p54">변수 base = idx &gt;&gt; ( 6 - upsampleAbove )로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p54">설정: 변수 base = idx &gt;&gt; ( 6 - upsampleAbove )</p>
       </li>
       <li>
         <p data-kr-u="7.11.2.4-p55">base &gt;= -(1 &lt;&lt; upsampleAbove)이면, 다음 단계가 적용된다:</p>
 
         <ul>
           <li>
-            <p data-kr-u="7.11.2.4-p56">변수 shift = ( ( idx &lt;&lt; upsampleAbove ) &gt;&gt; 1 ) &amp; 0x1F로 설정한다.</p>
+            <p data-kr-u="7.11.2.4-p56">설정: 변수 shift = ( ( idx &lt;&lt; upsampleAbove ) &gt;&gt; 1 ) &amp; 0x1F</p>
           </li>
           <li>
-            <p data-kr-u="7.11.2.4-p57">pred[ i ][ j ] = Round2( AboveRow[ base ] * ( 32 - shift ) + AboveRow[ base + 1 ] * shift, 5 )로 설정한다.</p>
+            <p data-kr-u="7.11.2.4-p57">설정: pred[ i ][ j ] = Round2( AboveRow[ base ] * ( 32 - shift ) + AboveRow[ base + 1 ] * shift, 5 )</p>
           </li>
         </ul>
       </li>
@@ -18662,16 +18662,16 @@ bitstream.</p>
 
         <ul>
           <li>
-            <p data-kr-u="7.11.2.4-p59">변수 idx = ( i &lt;&lt; 6 ) - ( j + 1 ) * dy로 설정한다.</p>
+            <p data-kr-u="7.11.2.4-p59">설정: 변수 idx = ( i &lt;&lt; 6 ) - ( j + 1 ) * dy</p>
           </li>
           <li>
-            <p data-kr-u="7.11.2.4-p60">변수 base = idx &gt;&gt; ( 6 - upsampleLeft )로 설정한다.</p>
+            <p data-kr-u="7.11.2.4-p60">설정: 변수 base = idx &gt;&gt; ( 6 - upsampleLeft )</p>
           </li>
           <li>
-            <p data-kr-u="7.11.2.4-p61">변수 shift = ( ( idx &lt;&lt; upsampleLeft ) &gt;&gt; 1 ) &amp; 0x1F로 설정한다.</p>
+            <p data-kr-u="7.11.2.4-p61">설정: 변수 shift = ( ( idx &lt;&lt; upsampleLeft ) &gt;&gt; 1 ) &amp; 0x1F</p>
           </li>
           <li>
-            <p data-kr-u="7.11.2.4-p62">pred[ i ][ j ] = Round2( LeftCol[ base ] * ( 32 - shift ) + LeftCol[ base + 1 ] * shift, 5 )로 설정한다.</p>
+            <p data-kr-u="7.11.2.4-p62">설정: pred[ i ][ j ] = Round2( LeftCol[ base ] * ( 32 - shift ) + LeftCol[ base + 1 ] * shift, 5 )</p>
           </li>
         </ul>
       </li>
@@ -18682,24 +18682,24 @@ bitstream.</p>
 
     <ul>
       <li>
-        <p data-kr-u="7.11.2.4-p64">변수 idx = ( j + 1 ) * dy로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p64">설정: 변수 idx = ( j + 1 ) * dy</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.4-p65">변수 base = ( idx &gt;&gt; ( 6 - upsampleLeft ) ) + ( i &lt;&lt; upsampleLeft )로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p65">설정: 변수 base = ( idx &gt;&gt; ( 6 - upsampleLeft ) ) + ( i &lt;&lt; upsampleLeft )</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.4-p61">변수 shift = ( ( idx &lt;&lt; upsampleLeft ) &gt;&gt; 1 ) &amp; 0x1F로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p61">설정: 변수 shift = ( ( idx &lt;&lt; upsampleLeft ) &gt;&gt; 1 ) &amp; 0x1F</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.4-p62">pred[ i ][ j ] = Round2( LeftCol[ base ] * ( 32 - shift ) + LeftCol[ base + 1 ] * shift, 5 )로 설정한다.</p>
+        <p data-kr-u="7.11.2.4-p62">설정: pred[ i ][ j ] = Round2( LeftCol[ base ] * ( 32 - shift ) + LeftCol[ base + 1 ] * shift, 5 )</p>
       </li>
     </ul>
   </li>
   <li>
-    <p data-kr-u="7.11.2.4-p68">그렇지 않고 pAngle == 90이면, j = 0..w-1, i = 0..h-1에 대해 pred[ i ][ j ] = AboveRow[ j ]로 설정한다(블록의 각 행을 AboveRow의 사본으로 채운다).</p>
+    <p data-kr-u="7.11.2.4-p68">그렇지 않고 pAngle == 90이면, j = 0..w-1, i = 0..h-1에 대해 설정: pred[ i ][ j ] = AboveRow[ j ] (블록의 각 행을 AboveRow의 사본으로 채운다)</p>
   </li>
   <li>
-    <p data-kr-u="7.11.2.4-p69">그렇지 않고 pAngle == 180이면, j = 0..w-1, i = 0..h-1에 대해 pred[ i ][ j ] = LeftCol[ i ]로 설정한다(블록의 각 열을 LeftCol의 사본으로 채운다).</p>
+    <p data-kr-u="7.11.2.4-p69">그렇지 않고 pAngle == 180이면, j = 0..w-1, i = 0..h-1에 대해 설정: pred[ i ][ j ] = LeftCol[ i ] (블록의 각 열을 LeftCol의 사본으로 채운다)</p>
   </li>
 </ol>
 
@@ -18736,7 +18736,7 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.2.5-p10">haveLeft == 1 및 haveAbove == 1이면, i = 0..h-1, j = 0..w-1에 대해 pred[ i ][ j ] = avg로 설정한다. 변수 avg(AboveRow와 LeftCol을 합친 샘플의 평균)는 다음과 같이 규정된다:</p>
+    <p data-kr-u="7.11.2.5-p10">haveLeft == 1 및 haveAbove == 1이면, i = 0..h-1, j = 0..w-1에 대해 설정: pred[ i ][ j ] = avg. 변수 avg(AboveRow와 LeftCol을 합친 샘플의 평균)는 다음과 같이 규정된다:</p>
 
     <pre class="language-c highlight"><c- n="">sum</c-> <c- o="">=</c-> <c- mi="">0</c->
 <c- k="">for</c-> <c- p="">(</c-> <c- n="">k</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">k</c-> <c- o="">&lt;</c-> <c- n="">h</c-><c- p="">;</c-> <c- n="">k</c-><c- o="">++</c-> <c- p="">)</c->
@@ -18755,7 +18755,7 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.2.5-p12">그렇지 않고 haveLeft == 1 및 haveAbove == 0이면, i = 0..h-1, j = 0..w-1에 대해 pred[ i ][ j ] = leftAvg로 설정한다. 변수 leftAvg는 다음과 같이 규정된다:</p>
+    <p data-kr-u="7.11.2.5-p12">그렇지 않고 haveLeft == 1 및 haveAbove == 0이면, i = 0..h-1, j = 0..w-1에 대해 설정: pred[ i ][ j ] = leftAvg. 변수 leftAvg는 다음과 같이 규정된다:</p>
 
     <pre class="language-c highlight"><c- n="">sum</c-> <c- o="">=</c-> <c- mi="">0</c->
 <c- k="">for</c-> <c- p="">(</c-> <c- n="">k</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">k</c-> <c- o="">&lt;</c-> <c- n="">h</c-><c- p="">;</c-> <c- n="">k</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -18766,7 +18766,7 @@ bitstream.</p>
     
   </li>
   <li>
-    <p data-kr-u="7.11.2.5-p13">그렇지 않고 haveLeft == 0 및 haveAbove == 1이면, i = 0..h-1, j = 0..w-1에 대해 pred[ i ][ j ] = aboveAvg로 설정한다. 변수 aboveAvg는 다음과 같이 규정된다:</p>
+    <p data-kr-u="7.11.2.5-p13">그렇지 않고 haveLeft == 0 및 haveAbove == 1이면, i = 0..h-1, j = 0..w-1에 대해 설정: pred[ i ][ j ] = aboveAvg. 변수 aboveAvg는 다음과 같이 규정된다:</p>
 
     <pre class="language-c highlight"><c- n="">sum</c-> <c- o="">=</c-> <c- mi="">0</c->
 <c- k="">for</c-> <c- p="">(</c-> <c- n="">k</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">k</c-> <c- o="">&lt;</c-> <c- n="">w</c-><c- p="">;</c-> <c- n="">k</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -18777,7 +18777,7 @@ bitstream.</p>
     
   </li>
   <li>
-    <p data-kr-u="7.11.2.5-p14">그렇지 않으면(haveLeft == 0 및 haveAbove == 0), i = 0..h-1, j = 0..w-1에 대해 pred[ i ][ j ] = 1 &lt;&lt; ( BitDepth - 1 )로 설정한다.</p>
+    <p data-kr-u="7.11.2.5-p14">그렇지 않으면(haveLeft == 0 및 haveAbove == 0), i = 0..h-1, j = 0..w-1에 대해 설정: pred[ i ][ j ] = 1 &lt;&lt; ( BitDepth - 1 )</p>
   </li>
 </ul>
 
@@ -18893,7 +18893,7 @@ bitstream.</p>
         
       </li>
       <li>
-        <p data-kr-u="7.11.2.6-p13">pred[ i ][ j ] = Round2( smoothPred, 9 )로 설정한다.</p>
+        <p data-kr-u="7.11.2.6-p13">설정: pred[ i ][ j ] = Round2( smoothPred, 9 )</p>
       </li>
     </ol>
   </li>
@@ -18944,7 +18944,7 @@ bitstream.</p>
         
       </li>
       <li>
-        <p data-kr-u="7.11.2.6-p17">pred[ i ][ j ] = Round2( smoothPred, 8 )로 설정한다.</p>
+        <p data-kr-u="7.11.2.6-p17">설정: pred[ i ][ j ] = Round2( smoothPred, 8 )</p>
       </li>
     </ol>
   </li>
@@ -18995,7 +18995,7 @@ bitstream.</p>
         
       </li>
       <li>
-        <p data-kr-u="7.11.2.6-p17">pred[ i ][ j ] = Round2( smoothPred, 8 )로 설정한다.</p>
+        <p data-kr-u="7.11.2.6-p17">설정: pred[ i ][ j ] = Round2( smoothPred, 8 )</p>
       </li>
     </ol>
   </li>
@@ -19007,7 +19007,7 @@ bitstream.</p>
 
 <p data-kr-u="7.11.2.7-p1">이 프로세스는 3탭 필터를 사용하여 좌상단 모서리에 쓸 값을 계산한다.</p>
 
-<p data-kr-u="7.11.2.7-p2">변수 s = LeftCol[ 0 ] * 5 + AboveRow[ -1 ] * 6 + AboveRow[ 0 ] * 5로 설정한다.</p>
+<p data-kr-u="7.11.2.7-p2">설정: 변수 s = LeftCol[ 0 ] * 5 + AboveRow[ -1 ] * 6 + AboveRow[ 0 ] * 5</p>
 
 <p data-kr-u="7.11.2.7-p3">이 프로세스의 출력은 Round2(s, 4)이다.</p>
 
@@ -19085,9 +19085,9 @@ bitstream.</p>
 
 <p data-kr-u="7.11.2.9-p6">출력은 0부터 3까지(양 끝 포함)의 intra edge filter 세기이다.</p>
 
-<p data-kr-u="7.11.2.9-p7">변수 d = Abs( delta )로 설정한다.</p>
+<p data-kr-u="7.11.2.9-p7">설정: 변수 d = Abs( delta )</p>
 
-<p data-kr-u="7.11.2.9-p8">변수 blkWh(치수의 합을 담음) = w + h로 설정한다.</p>
+<p data-kr-u="7.11.2.9-p8">설정: 변수 blkWh(치수의 합을 담음) = w + h</p>
 
 <p data-kr-u="7.11.2.9-p9">출력 변수 strength는 다음과 같이 규정된다:</p>
 
@@ -19147,9 +19147,9 @@ bitstream.</p>
 
 <p data-kr-u="7.11.2.10-p6">출력은 가장자리에 업샘플링을 적용하는 경우에 참인 플래그 useUpsample이다.</p>
 
-<p data-kr-u="7.11.2.9-p7">변수 d = Abs( delta )로 설정한다.</p>
+<p data-kr-u="7.11.2.9-p7">설정: 변수 d = Abs( delta )</p>
 
-<p data-kr-u="7.11.2.9-p8">변수 blkWh(치수의 합을 담음) = w + h로 설정한다.</p>
+<p data-kr-u="7.11.2.9-p8">설정: 변수 blkWh(치수의 합을 담음) = w + h</p>
 
 <p data-kr-u="7.11.2.10-p9">출력 변수 useUpsample은 다음과 같이 규정된다:</p>
 
@@ -19241,20 +19241,20 @@ bitstream.</p>
 
 <ol>
   <li>
-    <p data-kr-u="7.11.2.12-p9">변수 s = 0으로 설정한다.</p>
+    <p data-kr-u="7.11.2.12-p9">설정: 변수 s = 0</p>
   </li>
   <li>
     <p data-kr-u="7.11.2.12-p10">이제 j = 0..INTRA_EDGE_TAPS-1에 대해 다음 단계가 적용된다.</p>
 
-    <p data-kr-u="7.11.2.12-p11">a. 변수 k = Clip3( 0, sz - 1, i - 2 + j )로 설정한다.</p>
+    <p data-kr-u="7.11.2.12-p11">a. 설정: 변수 k = Clip3( 0, sz - 1, i - 2 + j )</p>
 
     <p data-kr-u="7.11.2.12-p12">b. 변수 s에 Intra_Edge_Kernel[ strength - 1 ][ j ] * edge[ k ]를 더한다.</p>
   </li>
   <li>
-    <p data-kr-u="7.11.2.12-p13">left == 1이면, LeftCol[ i - 1 ] = ( s + 8 ) &gt;&gt; 4로 설정한다.</p>
+    <p data-kr-u="7.11.2.12-p13">left == 1이면, 설정: LeftCol[ i - 1 ] = ( s + 8 ) &gt;&gt; 4</p>
   </li>
   <li>
-    <p data-kr-u="7.11.2.12-p14">left == 0이면, AboveRow[ i - 1 ] = ( s + 8 ) &gt;&gt; 4로 설정한다.</p>
+    <p data-kr-u="7.11.2.12-p14">left == 0이면, 설정: AboveRow[ i - 1 ] = ( s + 8 ) &gt;&gt; 4</p>
   </li>
 </ol>
 
@@ -19293,7 +19293,7 @@ bitstream.</p>
 
 <p data-kr-u="7.11.3.1-p7">이 프로세스는 predict_inter 함수를 호출하면 시작된다.</p>
 
-<p data-kr-u="7.11.3.1-p8">변수 isCompound = RefFrames[ candRow ][ candCol ][ 1 ] &gt; INTRA_FRAME으로 설정한다.</p>
+<p data-kr-u="7.11.3.1-p8">설정: 변수 isCompound = RefFrames[ candRow ][ candCol ][ 1 ] &gt; INTRA_FRAME</p>
 
 <p data-kr-u="7.11.3.1-p9">예측 배열을 다음 순서의 단계로 만든다:</p>
 
@@ -19308,10 +19308,10 @@ bitstream.</p>
     <p data-kr-u="7.11.3.1-p12">plane == 0 및 motion_mode == LOCALWARP 및 LocalValid == 1이면, 호출: (LocalValid, ...) = <a href="#setup-shear-process">section 7.11.3.6</a> shear 설정 프로세스 (LocalWarpParams) (warpValid 외의 출력은 버린다)</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.1-p13">변수 refList = 0으로 설정한다.</p>
+    <p data-kr-u="7.11.3.1-p13">설정: 변수 refList = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.1-p14">변수 refFrame = RefFrames[ candRow ][ candCol ][ refList ]로 설정한다.</p>
+    <p data-kr-u="7.11.3.1-p14">설정: 변수 refFrame = RefFrames[ candRow ][ candCol ][ refList ]</p>
   </li>
   <li>
     <p data-kr-u="7.11.3.1-p15">(YMode == GLOBALMV || YMode == GLOBAL_GLOBALMV) 및 GmType[ refFrame ] &gt; TRANSLATION이면, 호출: (globalValid, ...) = <a href="#setup-shear-process">section 7.11.3.6</a> shear 설정 프로세스 (gm_params[ refFrame ]) (warpValid 외의 출력은 버린다)</p>
@@ -19321,16 +19321,16 @@ bitstream.</p>
 
     <ul>
       <li>
-        <p data-kr-u="7.11.3.1-p17">w &lt; 8 또는 h &lt; 8이면, useWarp = 0으로 설정한다.</p>
+        <p data-kr-u="7.11.3.1-p17">w &lt; 8 또는 h &lt; 8이면, 설정: useWarp = 0</p>
       </li>
       <li>
-        <p data-kr-u="7.11.3.1-p18">그렇지 않고 force_integer_mv == 1이면, useWarp = 0으로 설정한다.</p>
+        <p data-kr-u="7.11.3.1-p18">그렇지 않고 force_integer_mv == 1이면, 설정: useWarp = 0</p>
       </li>
       <li>
-        <p data-kr-u="7.11.3.1-p19">그렇지 않고 motion_mode == LOCALWARP 및 LocalValid == 1이면, useWarp = 1로 설정한다.</p>
+        <p data-kr-u="7.11.3.1-p19">그렇지 않고 motion_mode == LOCALWARP 및 LocalValid == 1이면, 설정: useWarp = 1</p>
       </li>
       <li>
-        <p data-kr-u="7.11.3.1-p20">그렇지 않고 다음이 모두 참이면, useWarp = 2로 설정한다.</p>
+        <p data-kr-u="7.11.3.1-p20">그렇지 않고 다음이 모두 참이면, 설정: useWarp = 2</p>
 
         <ul>
           <li>
@@ -19348,19 +19348,19 @@ bitstream.</p>
         </ul>
       </li>
       <li>
-        <p data-kr-u="7.11.3.1-p25">그렇지 않으면, useWarp = 0으로 설정한다.</p>
+        <p data-kr-u="7.11.3.1-p25">그렇지 않으면, 설정: useWarp = 0</p>
       </li>
     </ul>
   </li>
   <li>
-    <p data-kr-u="7.11.3.1-p26">모션 벡터 배열 mv = Mvs[ candRow ][ candCol ][ refList ]로 설정한다.</p>
+    <p data-kr-u="7.11.3.1-p26">설정: 모션 벡터 배열 mv = Mvs[ candRow ][ candCol ][ refList ]</p>
   </li>
   <li>
     <p data-kr-u="7.11.3.1-p27">어느 참조 프레임을 사용하는지를 지정하는 변수 refIdx를 다음과 같이 설정한다:</p>
 
     <ul>
       <li>
-        <p data-kr-u="7.11.3.1-p28">use_intrabc == 0이면, refIdx = ref_frame_idx[ refFrame - LAST_FRAME ]로 설정한다.</p>
+        <p data-kr-u="7.11.3.1-p28">use_intrabc == 0이면, 설정: refIdx = ref_frame_idx[ refFrame - LAST_FRAME ]</p>
       </li>
       <li>
         <p data-kr-u="7.11.3.1-p29">그렇지 않으면(use_intrabc == 1), refIdx = -1로 설정하고 RefFrameWidth[ -1 ] = FrameWidth, RefFrameHeight[ -1 ] = FrameHeight, RefUpscaledWidth[ -1 ] = UpscaledWidth로 설정한다. (이 값들은 모션 벡터 스케일링이 아무 영향도 주지 않음을 보장한다.)</p>
@@ -19371,7 +19371,7 @@ bitstream.</p>
     <p data-kr-u="7.11.3.1-p30">호출: (startX, startY, stepX, stepY) = <a href="#motion-vector-scaling-process">section 7.11.3.3</a> 모션 벡터 스케일링 프로세스 (plane, refIdx, x, y, mv)</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.1-p31">use_intrabc == 1이면, RefFrameWidth[ -1 ] = MiCols * MI_SIZE, RefFrameHeight[ -1 ] = MiRows * MI_SIZE, RefUpscaledWidth[ -1 ] = MiCols * MI_SIZE로 설정한다. (이 값들은 intrabc 예측이 프레임 경계로 잘리는 것을 피하는 데 필요하다.)</p>
+    <p data-kr-u="7.11.3.1-p31">use_intrabc == 1이면, 설정: RefFrameWidth[ -1 ] = MiCols * MI_SIZE, RefFrameHeight[ -1 ] = MiRows * MI_SIZE, RefUpscaledWidth[ -1 ] = MiCols * MI_SIZE. (이 값들은 intrabc 예측이 프레임 경계로 잘리는 것을 피하는 데 필요하다.)</p>
   </li>
   <li>
     <p data-kr-u="7.11.3.1-p32">useWarp != 0이면, i8 = 0..((h-1) &gt;&gt; 3), j8 = 0..((w-1) &gt;&gt; 3)에 대해 <a href="#block-warp-process">section 7.11.3.5</a>의 block warp 프로세스를 useWarp, plane, refList, x, y, i8, j8, w, h를 입력으로 하여 호출하고, 그 출력을 2차원 배열 preds[ refList ]에 병합한다. (각 호출은 x 오프셋 j8 * 8, y 오프셋 i8 * 8 위치에 w×h 크기의 출력 블록을 채운다.)</p>
@@ -19407,13 +19407,13 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.3.1-p42">isCompound == 0 및 IsInterIntra == 0이면, i = 0..h-1, j = 0..w-1에 대해 CurrFrame[ plane ][ y + i ][ x + j ] = Clip1( preds[ 0 ][ i ][ j ] )로 설정한다.</p>
+    <p data-kr-u="7.11.3.1-p42">isCompound == 0 및 IsInterIntra == 0이면, i = 0..h-1, j = 0..w-1에 대해 설정: CurrFrame[ plane ][ y + i ][ x + j ] = Clip1( preds[ 0 ][ i ][ j ] )</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.1-p43">그렇지 않고 compound_type == COMPOUND_AVERAGE이면, i = 0..h-1, j = 0..w-1에 대해 CurrFrame[ plane ][ y + i ][ x + j ] = Clip1( Round2( preds[ 0 ][ i ][ j ] + preds[ 1 ][ i ][ j ], 1 + InterPostRound ) )로 설정한다.</p>
+    <p data-kr-u="7.11.3.1-p43">그렇지 않고 compound_type == COMPOUND_AVERAGE이면, i = 0..h-1, j = 0..w-1에 대해 설정: CurrFrame[ plane ][ y + i ][ x + j ] = Clip1( Round2( preds[ 0 ][ i ][ j ] + preds[ 1 ][ i ][ j ], 1 + InterPostRound ) )</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.1-p44">그렇지 않고 compound_type == COMPOUND_DISTANCE이면, i = 0..h-1, j = 0..w-1에 대해 CurrFrame[ plane ][ y + i ][ x + j ] = Clip1( Round2( FwdWeight * preds[ 0 ][ i ][ j ] + BckWeight * preds[ 1 ][ i ][ j ], 4 + InterPostRound ) )로 설정한다.</p>
+    <p data-kr-u="7.11.3.1-p44">그렇지 않고 compound_type == COMPOUND_DISTANCE이면, i = 0..h-1, j = 0..w-1에 대해 설정: CurrFrame[ plane ][ y + i ][ x + j ] = Clip1( Round2( FwdWeight * preds[ 0 ][ i ][ j ] + BckWeight * preds[ 1 ][ i ][ j ], 4 + InterPostRound ) )</p>
   </li>
   <li>
     <p data-kr-u="7.11.3.1-p45">그렇지 않으면, 호출: _ = <a href="#mask-blend-process">section 7.11.3.14</a> 마스크 혼합 프로세스 (preds, plane, x, y, w, h)</p>
@@ -19430,19 +19430,19 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.3.2-p3">InterRound0(수평 필터링 뒤에 반올림할 양을 나타냄) = 3으로 설정한다.</p>
+    <p data-kr-u="7.11.3.2-p3">설정: InterRound0(수평 필터링 뒤에 반올림할 양을 나타냄) = 3</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.2-p4">InterRound1(수직 필터링 뒤에 반올림할 양을 나타냄) = ( isCompound ? 7 : 11)로 설정한다.</p>
+    <p data-kr-u="7.11.3.2-p4">설정: InterRound1(수직 필터링 뒤에 반올림할 양을 나타냄) = ( isCompound ? 7 : 11)</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.2-p5">BitDepth == 12이면, InterRound0 = InterRound0 + 2로 설정한다.</p>
+    <p data-kr-u="7.11.3.2-p5">BitDepth == 12이면, 설정: InterRound0 = InterRound0 + 2</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.2-p6">BitDepth == 12 및 isCompound == 0이면, InterRound1 = InterRound1 - 2로 설정한다.</p>
+    <p data-kr-u="7.11.3.2-p6">BitDepth == 12 및 isCompound == 0이면, 설정: InterRound1 = InterRound1 - 2</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.2-p7">InterPostRound(예측 프로세스의 끝에서 반올림할 양을 나타냄) = 2 * FILTER_BITS - ( InterRound0 + InterRound1 )로 설정한다.</p>
+    <p data-kr-u="7.11.3.2-p7">설정: InterPostRound(예측 프로세스의 끝에서 반올림할 양을 나타냄) = 2 * FILTER_BITS - ( InterRound0 + InterRound1 )</p>
   </li>
 </ul>
 
@@ -19490,9 +19490,9 @@ bitstream.</p>
   </li>
 </ul>
 
-<p data-kr-u="7.11.3.3-p14">변수 xScale = ( ( RefUpscaledWidth[ refIdx ] &lt;&lt; REF_SCALE_SHIFT ) + ( FrameWidth / 2 ) ) / FrameWidth로 설정한다.</p>
+<p data-kr-u="7.11.3.3-p14">설정: 변수 xScale = ( ( RefUpscaledWidth[ refIdx ] &lt;&lt; REF_SCALE_SHIFT ) + ( FrameWidth / 2 ) ) / FrameWidth</p>
 
-<p data-kr-u="7.11.3.3-p15">변수 yScale = ( ( RefFrameHeight[ refIdx ] &lt;&lt; REF_SCALE_SHIFT ) + ( FrameHeight / 2 ) ) / FrameHeight로 설정한다.</p>
+<p data-kr-u="7.11.3.3-p15">설정: 변수 yScale = ( ( RefFrameHeight[ refIdx ] &lt;&lt; REF_SCALE_SHIFT ) + ( FrameHeight / 2 ) ) / FrameHeight</p>
 
 <p data-kr-u="7.11.3.3-p16">(xScale과 yScale은 현재 프레임에 대한 참조 프레임의 상대 크기를, (1 &lt;&lt; 14)가 두 프레임의 크기가 같음에 해당하는 단위로 지정한다.)</p>
 
@@ -19500,38 +19500,38 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.3.3-p18">plane == 0이면, subX = 0, subY = 0으로 설정한다.</p>
+    <p data-kr-u="7.11.3.3-p18">plane == 0이면, 설정: subX = 0, subY = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.3-p19">그렇지 않으면, subX = subsampling_x, subY = subsampling_y로 설정한다.</p>
+    <p data-kr-u="7.11.3.3-p19">그렇지 않으면, 설정: subX = subsampling_x, subY = subsampling_y</p>
   </li>
 </ul>
 
-<p data-kr-u="7.11.3.3-p20">변수 halfSample(샘플 크기의 절반을 1/16 샘플 단위로 나타냄) = ( 1 &lt;&lt; ( SUBPEL_BITS - 1 ) )로 설정한다.</p>
+<p data-kr-u="7.11.3.3-p20">설정: 변수 halfSample(샘플 크기의 절반을 1/16 샘플 단위로 나타냄) = ( 1 &lt;&lt; ( SUBPEL_BITS - 1 ) )</p>
 
-<p data-kr-u="7.11.3.3-p21">변수 origX = ( (x &lt;&lt; SUBPEL_BITS) + ( ( 2 * mv[1] ) &gt;&gt; subX ) + halfSample )로 설정한다.</p>
+<p data-kr-u="7.11.3.3-p21">설정: 변수 origX = ( (x &lt;&lt; SUBPEL_BITS) + ( ( 2 * mv[1] ) &gt;&gt; subX ) + halfSample )</p>
 
-<p data-kr-u="7.11.3.3-p22">변수 origY = ( (y &lt;&lt; SUBPEL_BITS) + ( ( 2 * mv[0] ) &gt;&gt; subY ) + halfSample )로 설정한다.</p>
+<p data-kr-u="7.11.3.3-p22">설정: 변수 origY = ( (y &lt;&lt; SUBPEL_BITS) + ( ( 2 * mv[0] ) &gt;&gt; subY ) + halfSample )</p>
 
 <p data-kr-u="7.11.3.3-p23">(origX와 origY는 참조 블록의 좌상단 모서리에 있는 샘플의 중심 위치를, 현재 프레임의 좌표계에서 1/16 샘플 단위로, 즉 분수부 SUBPEL_BITS=4비트로 지정한다.)</p>
 
-<p data-kr-u="7.11.3.3-p24">변수 baseX = (origX * xScale - ( halfSample &lt;&lt; REF_SCALE_SHIFT ) )로 설정한다.</p>
+<p data-kr-u="7.11.3.3-p24">설정: 변수 baseX = (origX * xScale - ( halfSample &lt;&lt; REF_SCALE_SHIFT ) )</p>
 
-<p data-kr-u="7.11.3.3-p25">변수 baseY = (origY * yScale - ( halfSample &lt;&lt; REF_SCALE_SHIFT ) )로 설정한다.</p>
+<p data-kr-u="7.11.3.3-p25">설정: 변수 baseY = (origY * yScale - ( halfSample &lt;&lt; REF_SCALE_SHIFT ) )</p>
 
 <p data-kr-u="7.11.3.3-p26">(baseX와 baseY는 참조 프레임 안 블록의 좌상단 모서리 위치를 참조 프레임의 좌표계에서 분수부 18비트로 지정한다.)</p>
 
-<p data-kr-u="7.11.3.3-p27">변수 off(필터 탭 선택을 위한 반올림 오프셋을 담음) = ( ( 1 &lt;&lt; (SCALE_SUBPEL_BITS - SUBPEL_BITS) ) / 2 )로 설정한다.</p>
+<p data-kr-u="7.11.3.3-p27">설정: 변수 off(필터 탭 선택을 위한 반올림 오프셋을 담음) = ( ( 1 &lt;&lt; (SCALE_SUBPEL_BITS - SUBPEL_BITS) ) / 2 )</p>
 
-<p data-kr-u="7.11.3.3-p28">출력 변수 startX = (Round2Signed( baseX, REF_SCALE_SHIFT + SUBPEL_BITS - SCALE_SUBPEL_BITS) + off)로 설정한다.</p>
+<p data-kr-u="7.11.3.3-p28">설정: 출력 변수 startX = (Round2Signed( baseX, REF_SCALE_SHIFT + SUBPEL_BITS - SCALE_SUBPEL_BITS) + off)</p>
 
-<p data-kr-u="7.11.3.3-p29">출력 변수 startY = (Round2Signed( baseY, REF_SCALE_SHIFT + SUBPEL_BITS - SCALE_SUBPEL_BITS) + off)로 설정한다.</p>
+<p data-kr-u="7.11.3.3-p29">설정: 출력 변수 startY = (Round2Signed( baseY, REF_SCALE_SHIFT + SUBPEL_BITS - SCALE_SUBPEL_BITS) + off)</p>
 
 <p data-kr-u="7.11.3.3-p30">(startX와 startY는 참조 프레임 안 블록의 좌상단 모서리 위치를 참조 프레임의 좌표계에서 분수부 SCALE_SUBPEL_BITS=10비트로 지정한다.)</p>
 
-<p data-kr-u="7.11.3.3-p31">출력 변수 stepX = Round2Signed( xScale, REF_SCALE_SHIFT - SCALE_SUBPEL_BITS)로 설정한다.</p>
+<p data-kr-u="7.11.3.3-p31">설정: 출력 변수 stepX = Round2Signed( xScale, REF_SCALE_SHIFT - SCALE_SUBPEL_BITS)</p>
 
-<p data-kr-u="7.11.3.3-p32">출력 변수 stepY = Round2Signed( yScale, REF_SCALE_SHIFT - SCALE_SUBPEL_BITS)로 설정한다.</p>
+<p data-kr-u="7.11.3.3-p32">설정: 출력 변수 stepY = Round2Signed( yScale, REF_SCALE_SHIFT - SCALE_SUBPEL_BITS)</p>
 
 <p data-kr-u="7.11.3.3-p33">(stepX와 stepY는 참조 프레임의 좌표계에서 분수부 10비트로 나타낸, 현재 프레임 샘플 하나의 크기이다.)</p>
 
@@ -19566,10 +19566,10 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.3.4-p10">refIdx == -1이면, ref = CurrFrame으로 설정한다.</p>
+    <p data-kr-u="7.11.3.4-p10">refIdx == -1이면, 설정: ref = CurrFrame</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.4-p11">그렇지 않으면(refIdx &gt;= 0), ref = FrameStore[ refIdx ]로 설정한다.</p>
+    <p data-kr-u="7.11.3.4-p11">그렇지 않으면(refIdx &gt;= 0), 설정: ref = FrameStore[ refIdx ]</p>
   </li>
 </ul>
 
@@ -19577,20 +19577,20 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.3.3-p18">plane == 0이면, subX = 0, subY = 0으로 설정한다.</p>
+    <p data-kr-u="7.11.3.3-p18">plane == 0이면, 설정: subX = 0, subY = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.3-p19">그렇지 않으면, subX = subsampling_x, subY = subsampling_y로 설정한다.</p>
+    <p data-kr-u="7.11.3.3-p19">그렇지 않으면, 설정: subX = subsampling_x, subY = subsampling_y</p>
   </li>
 </ul>
 
-<p data-kr-u="7.11.3.4-p15">변수 lastX = ( (RefUpscaledWidth[ refIdx ] + subX) &gt;&gt; subX) - 1로 설정한다.</p>
+<p data-kr-u="7.11.3.4-p15">설정: 변수 lastX = ( (RefUpscaledWidth[ refIdx ] + subX) &gt;&gt; subX) - 1</p>
 
-<p data-kr-u="7.11.3.4-p16">변수 lastY = ( (RefFrameHeight[ refIdx ] + subY) &gt;&gt; subY) - 1로 설정한다.</p>
+<p data-kr-u="7.11.3.4-p16">설정: 변수 lastY = ( (RefFrameHeight[ refIdx ] + subY) &gt;&gt; subY) - 1</p>
 
 <p data-kr-u="7.11.3.4-p17">(lastX와 lastY는 참조 평면의 우하단 샘플의 좌표를 지정한다.)</p>
 
-<p data-kr-u="7.11.3.4-p18">intermediate 배열에 필요한 높이를 지정하는 변수 intermediateHeight = (((h - 1) * yStep + (1 &lt;&lt; SCALE_SUBPEL_BITS) - 1) &gt;&gt; SCALE_SUBPEL_BITS) + 8로 설정한다.</p>
+<p data-kr-u="7.11.3.4-p18">설정: intermediate 배열에 필요한 높이를 지정하는 변수 intermediateHeight = (((h - 1) * yStep + (1 &lt;&lt; SCALE_SUBPEL_BITS) - 1) &gt;&gt; SCALE_SUBPEL_BITS) + 8</p>
 
 <p data-kr-u="7.11.3.4-p19">분수 샘플 보간은 1차원 합성곱 두 번으로 이루어진다. 먼저 수평 필터로 임시 배열을 만든 다음, 이 배열을 수직으로 필터링하여 최종 예측을 얻는다. 모션 벡터의 분수부가 필터링 프로세스를 정한다. 분수부가 0이면, 필터링은 샘플을 그대로 복사하는 것과 같다.</p>
 
@@ -19794,30 +19794,30 @@ bitstream.</p>
 
 <p data-kr-u="7.11.3.5-p9">이 프로세스는 pred 배열의 한 구역만 갱신한다. 갱신되는 구역의 크기는 8x8 샘플이며, 블록 크기로 클리핑된다. 변수 i8과 j8이 갱신할 구역의 위치를 준다.</p>
 
-<p data-kr-u="7.11.3.5-p10">어느 참조 프레임을 사용하는지를 지정하는 변수 refIdx = ref_frame_idx[ RefFrame[ refList ] - LAST_FRAME ]로 설정한다.</p>
+<p data-kr-u="7.11.3.5-p10">설정: 어느 참조 프레임을 사용하는지를 지정하는 변수 refIdx = ref_frame_idx[ RefFrame[ refList ] - LAST_FRAME ]</p>
 
-<p data-kr-u="7.11.3.5-p11">참조 프레임 내용을 지정하는 변수 ref = FrameStore[ refIdx ]로 설정한다.</p>
+<p data-kr-u="7.11.3.5-p11">설정: 참조 프레임 내용을 지정하는 변수 ref = FrameStore[ refIdx ]</p>
 
 <p data-kr-u="7.11.3.3-p17">변수 subX와 subY를 다음과 같이 현재 평면의 서브샘플링 값으로 설정한다:</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.3.3-p18">plane == 0이면, subX = 0, subY = 0으로 설정한다.</p>
+    <p data-kr-u="7.11.3.3-p18">plane == 0이면, 설정: subX = 0, subY = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.3-p19">그렇지 않으면, subX = subsampling_x, subY = subsampling_y로 설정한다.</p>
+    <p data-kr-u="7.11.3.3-p19">그렇지 않으면, 설정: subX = subsampling_x, subY = subsampling_y</p>
   </li>
 </ul>
 
-<p data-kr-u="7.11.3.4-p15">변수 lastX = ( (RefUpscaledWidth[ refIdx ] + subX) &gt;&gt; subX) - 1로 설정한다.</p>
+<p data-kr-u="7.11.3.4-p15">설정: 변수 lastX = ( (RefUpscaledWidth[ refIdx ] + subX) &gt;&gt; subX) - 1</p>
 
-<p data-kr-u="7.11.3.4-p16">변수 lastY = ( (RefFrameHeight[ refIdx ] + subY) &gt;&gt; subY) - 1로 설정한다.</p>
+<p data-kr-u="7.11.3.4-p16">설정: 변수 lastY = ( (RefFrameHeight[ refIdx ] + subY) &gt;&gt; subY) - 1</p>
 
 <p data-kr-u="7.11.3.4-p17">(lastX와 lastY는 참조 평면의 우하단 샘플의 좌표를 지정한다.)</p>
 
-<p data-kr-u="7.11.3.5-p18">변수 srcX = (x + j8 * 8 + 4) &lt;&lt; subX로 설정한다.</p>
+<p data-kr-u="7.11.3.5-p18">설정: 변수 srcX = (x + j8 * 8 + 4) &lt;&lt; subX</p>
 
-<p data-kr-u="7.11.3.5-p19">변수 srcY = (y + i8 * 8 + 4) &lt;&lt; subY로 설정한다.</p>
+<p data-kr-u="7.11.3.5-p19">설정: 변수 srcY = (y + i8 * 8 + 4) &lt;&lt; subY</p>
 
 <p data-kr-u="7.11.3.5-p20">(srcX와 srcY는 warp 매개변수를 사용해 투영할, 루마 평면 안의 위치를 지정한다.)</p>
 
@@ -19825,16 +19825,16 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.3.5-p22">useWarp == 1이면, warpParams = LocalWarpParams로 설정한다.</p>
+    <p data-kr-u="7.11.3.5-p22">useWarp == 1이면, 설정: warpParams = LocalWarpParams</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.5-p23">그렇지 않으면(useWarp == 2), warpParams = gm_params[ RefFrame[ refList ] ]로 설정한다.</p>
+    <p data-kr-u="7.11.3.5-p23">그렇지 않으면(useWarp == 2), 설정: warpParams = gm_params[ RefFrame[ refList ] ]</p>
   </li>
 </ul>
 
-<p data-kr-u="7.11.3.5-p24">변수 dstX = warpParams[2] * srcX + warpParams[3] * srcY + warpParams[0]로 설정한다.</p>
+<p data-kr-u="7.11.3.5-p24">설정: 변수 dstX = warpParams[2] * srcX + warpParams[3] * srcY + warpParams[0]</p>
 
-<p data-kr-u="7.11.3.5-p25">변수 dstY = warpParams[4] * srcX + warpParams[5] * srcY + warpParams[1]로 설정한다.</p>
+<p data-kr-u="7.11.3.5-p25">설정: 변수 dstY = warpParams[4] * srcX + warpParams[5] * srcY + warpParams[1]</p>
 
 <p data-kr-u="7.11.3.5-p26">(dstX와 dstY는 루마 평면 안의 대상 위치를 WARPEDMODEL_PREC_BITS 비트의 정밀도로 지정한다).</p>
 
@@ -20004,19 +20004,19 @@ bitstream.</p>
 
 <p data-kr-u="7.11.3.6-p2">이 프로세스의 출력은 변수 warpValid, 그리고 합쳐서 완전한 affine 변환을 이루는 두 shear 연산을 나타내는 변수 alpha, beta, gamma, delta이다.</p>
 
-<p data-kr-u="7.11.3.6-p3">변수 alpha0 = Clip3( -32768, 32767, warpParams[ 2 ] - (1 &lt;&lt; WARPEDMODEL_PREC_BITS) )로 설정한다.</p>
+<p data-kr-u="7.11.3.6-p3">설정: 변수 alpha0 = Clip3( -32768, 32767, warpParams[ 2 ] - (1 &lt;&lt; WARPEDMODEL_PREC_BITS) )</p>
 
-<p data-kr-u="7.11.3.6-p4">변수 beta0 = Clip3( -32768, 32767, warpParams[ 3 ] )로 설정한다.</p>
+<p data-kr-u="7.11.3.6-p4">설정: 변수 beta0 = Clip3( -32768, 32767, warpParams[ 3 ] )</p>
 
 <p data-kr-u="7.11.3.6-p5">호출: (divShift, divFactor) = <a href="#resolve-divisor-process">section 7.11.3.7</a> 제수 분해 프로세스 (warpParams[ 2 ])</p>
 
-<p data-kr-u="7.11.3.6-p6">변수 v = ( warpParams[ 4 ] &lt;&lt; WARPEDMODEL_PREC_BITS )로 설정한다.</p>
+<p data-kr-u="7.11.3.6-p6">설정: 변수 v = ( warpParams[ 4 ] &lt;&lt; WARPEDMODEL_PREC_BITS )</p>
 
-<p data-kr-u="7.11.3.6-p7">변수 gamma0 = Clip3( -32768, 32767, Round2Signed( v * divFactor, divShift ) )로 설정한다.</p>
+<p data-kr-u="7.11.3.6-p7">설정: 변수 gamma0 = Clip3( -32768, 32767, Round2Signed( v * divFactor, divShift ) )</p>
 
-<p data-kr-u="7.11.3.6-p8">변수 w = ( warpParams[ 3 ] * warpParams[ 4 ] )로 설정한다.</p>
+<p data-kr-u="7.11.3.6-p8">설정: 변수 w = ( warpParams[ 3 ] * warpParams[ 4 ] )</p>
 
-<p data-kr-u="7.11.3.6-p9">변수 delta0 = Clip3( -32768, 32767, warpParams[ 5 ] - Round2Signed( w * divFactor, divShift ) - (1 &lt;&lt; WARPEDMODEL_PREC_BITS) )로 설정한다.</p>
+<p data-kr-u="7.11.3.6-p9">설정: 변수 delta0 = Clip3( -32768, 32767, warpParams[ 5 ] - Round2Signed( w * divFactor, divShift ) - (1 &lt;&lt; WARPEDMODEL_PREC_BITS) )</p>
 
 <p data-kr-u="7.11.3.6-p10">출력 변수 alpha, beta, gamma, delta를 다음과 같이 설정한다:</p>
 
@@ -20031,13 +20031,13 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.3.6-p12">4 * Abs( alpha ) + 7 * Abs( beta ) &gt;= (1 &lt;&lt; WARPEDMODEL_PREC_BITS)이면, warpValid = 0으로 설정한다.</p>
+    <p data-kr-u="7.11.3.6-p12">4 * Abs( alpha ) + 7 * Abs( beta ) &gt;= (1 &lt;&lt; WARPEDMODEL_PREC_BITS)이면, 설정: warpValid = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.6-p13">4 * Abs( gamma ) + 4 * Abs( delta ) &gt;= (1 &lt;&lt; WARPEDMODEL_PREC_BITS)이면, warpValid = 0으로 설정한다.</p>
+    <p data-kr-u="7.11.3.6-p13">4 * Abs( gamma ) + 4 * Abs( delta ) &gt;= (1 &lt;&lt; WARPEDMODEL_PREC_BITS)이면, 설정: warpValid = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.6-p14">그렇지 않으면, warpValid = 1로 설정한다.</p>
+    <p data-kr-u="7.11.3.6-p14">그렇지 않으면, 설정: warpValid = 1</p>
   </li>
 </ul>
 
@@ -20047,31 +20047,31 @@ bitstream.</p>
 
 <p data-kr-u="7.11.3.7-p2">이 프로세스의 출력은 divFactor를 곱하고 divShift만큼 오른쪽 시프트하여 d로 나누는 근사 나눗셈을 수행하는 데 쓸 수 있는 변수 divShift와 divFactor이다.</p>
 
-<p data-kr-u="7.11.3.7-p3">변수 n(Abs(d)의 최상위 비트 위치를 나타냄) = FloorLog2( Abs(d) )로 설정한다.</p>
+<p data-kr-u="7.11.3.7-p3">설정: 변수 n(Abs(d)의 최상위 비트 위치를 나타냄) = FloorLog2( Abs(d) )</p>
 
-<p data-kr-u="7.11.3.7-p4">변수 e = Abs( d ) - ( 1 &lt;&lt; n )으로 설정한다.</p>
+<p data-kr-u="7.11.3.7-p4">설정: 변수 e = Abs( d ) - ( 1 &lt;&lt; n )</p>
 
 <p data-kr-u="7.11.3.7-p5">변수 f를 다음과 같이 설정한다:</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.3.7-p6">n &gt; DIV_LUT_BITS이면, f = Round2( e, n - DIV_LUT_BITS )로 설정한다.</p>
+    <p data-kr-u="7.11.3.7-p6">n &gt; DIV_LUT_BITS이면, 설정: f = Round2( e, n - DIV_LUT_BITS )</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.7-p7">그렇지 않으면, f = e &lt;&lt; ( DIV_LUT_BITS - n )으로 설정한다.</p>
+    <p data-kr-u="7.11.3.7-p7">그렇지 않으면, 설정: f = e &lt;&lt; ( DIV_LUT_BITS - n )</p>
   </li>
 </ul>
 
-<p data-kr-u="7.11.3.7-p8">출력 변수 divShift = ( n + DIV_LUT_PREC_BITS )로 설정한다.</p>
+<p data-kr-u="7.11.3.7-p8">설정: 출력 변수 divShift = ( n + DIV_LUT_PREC_BITS )</p>
 
 <p data-kr-u="7.11.3.7-p9">출력 변수 divFactor를 다음과 같이 설정한다:</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.3.7-p10">d &lt; 0이면, divFactor = -Div_Lut[ f ]로 설정한다.</p>
+    <p data-kr-u="7.11.3.7-p10">d &lt; 0이면, 설정: divFactor = -Div_Lut[ f ]</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.7-p11">그렇지 않으면, divFactor = Div_Lut[ f ]로 설정한다.</p>
+    <p data-kr-u="7.11.3.7-p11">그렇지 않으면, 설정: divFactor = Div_Lut[ f ]</p>
   </li>
 </ul>
 
@@ -20157,16 +20157,16 @@ bitstream.</p>
 
 <p data-kr-u="7.11.3.8-p5" class="note" role="note"><span class="marker">참고:</span> 행렬 A는 대칭이므로 항목 A[1][0]은 생략한다.</p>
 
-<p data-kr-u="7.11.3.8-p6">변수 det(행렬 A의 행렬식을 담음) = A[0][0] * A[1][1] - A[0][1] * A[0][1]로 설정한다.</p>
+<p data-kr-u="7.11.3.8-p6">설정: 변수 det(행렬 A의 행렬식을 담음) = A[0][0] * A[1][1] - A[0][1] * A[0][1]</p>
 
 <p data-kr-u="7.11.3.8-p7">변수 LocalValid를 다음과 같이 설정한다:</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.3.8-p8">det == 0이면, LocalValid = 0으로 설정한다.</p>
+    <p data-kr-u="7.11.3.8-p8">det == 0이면, 설정: LocalValid = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.8-p9">그렇지 않으면, LocalValid = 1로 설정한다.</p>
+    <p data-kr-u="7.11.3.8-p9">그렇지 않으면, 설정: LocalValid = 1</p>
   </li>
 </ul>
 
@@ -20238,10 +20238,10 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.3.9-p9">plane == 0이면, subX = 0, subY = 0으로 설정한다.</p>
+    <p data-kr-u="7.11.3.9-p9">plane == 0이면, 설정: subX = 0, subY = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.9-p10">그렇지 않으면(plane != 0), subX = subsampling_x, subY = subsampling_y로 설정한다.</p>
+    <p data-kr-u="7.11.3.9-p10">그렇지 않으면(plane != 0), 설정: subX = subsampling_x, subY = subsampling_y</p>
   </li>
 </ul>
 
@@ -20300,16 +20300,16 @@ bitstream.</p>
 
 <ol>
   <li>
-    <p data-kr-u="7.11.3.9-p13">모션 벡터 mv = Mvs[ candRow ][ candCol ][ 0 ]로 설정한다.</p>
+    <p data-kr-u="7.11.3.9-p13">설정: 모션 벡터 mv = Mvs[ candRow ][ candCol ][ 0 ]</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.9-p14">변수 refIdx = ref_frame_idx[ RefFrames[ candRow ][ candCol ][ 0 ] - LAST_FRAME ]로 설정한다.</p>
+    <p data-kr-u="7.11.3.9-p14">설정: 변수 refIdx = ref_frame_idx[ RefFrames[ candRow ][ candCol ][ 0 ] - LAST_FRAME ]</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.9-p15">변수 predX = (x4 * 4) &gt;&gt; subX로 설정한다.</p>
+    <p data-kr-u="7.11.3.9-p15">설정: 변수 predX = (x4 * 4) &gt;&gt; subX</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.9-p16">변수 predY = (y4 * 4) &gt;&gt; subY로 설정한다.</p>
+    <p data-kr-u="7.11.3.9-p16">설정: 변수 predY = (y4 * 4) &gt;&gt; subY</p>
   </li>
   <li>
     <p data-kr-u="7.11.3.9-p17">호출: (startX, startY, stepX, stepY) = <a href="#motion-vector-scaling-process">section 7.11.3.3</a> 모션 벡터 스케일링 프로세스 (plane, refIdx, predX, predY, mv)</p>
@@ -20318,7 +20318,7 @@ bitstream.</p>
     <p data-kr-u="7.11.3.9-p18">호출: 2D 배열 obmcPred = <a href="#block-inter-prediction-process">section 7.11.3.4</a> 블록 인터 예측 프로세스 (plane, refIdx, startX, startY, stepX, stepY, predW, predH, candRow, candCol)</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.9-p19">i = 0..predH-1, j = 0..predW-1에 대해 obmcPred[ i ][ j ] = Clip1( obmcPred[ i ][ j ] )로 설정한다.</p>
+    <p data-kr-u="7.11.3.9-p19">i = 0..predH-1, j = 0..predW-1에 대해 설정: obmcPred[ i ][ j ] = Clip1( obmcPred[ i ][ j ] )</p>
   </li>
   <li>
     <p data-kr-u="7.11.3.9-p20">호출: _ = <a href="#overlap-blending-process">section 7.11.3.10</a> 혼합 프로세스 (plane, predX, predY, predW, predH, pass, obmcPred, mask)</p>
@@ -20396,15 +20396,15 @@ bitstream.</p>
 
     <ul>
       <li>
-        <p data-kr-u="7.11.3.10-p11">pass == 0이면(상단으로부터 혼합), m = mask[ i ]로 설정한다.</p>
+        <p data-kr-u="7.11.3.10-p11">pass == 0이면(상단으로부터 혼합), 설정: m = mask[ i ]</p>
       </li>
       <li>
-        <p data-kr-u="7.11.3.10-p12">그렇지 않으면(pass == 1, 즉 좌측으로부터 혼합), m = mask[ j ]로 설정한다.</p>
+        <p data-kr-u="7.11.3.10-p12">그렇지 않으면(pass == 1, 즉 좌측으로부터 혼합), 설정: m = mask[ j ]</p>
       </li>
     </ul>
   </li>
   <li>
-    <p data-kr-u="7.11.3.10-p13">CurrFrame[ plane ][ predY + i ][ predX + j ] = Round2( m * CurrFrame[ plane ][ predY + i ][ predX + j ] + (64 - m) * obmcPred[ i ][ j ], 6)으로 설정한다</p>
+    <p data-kr-u="7.11.3.10-p13">설정: CurrFrame[ plane ][ predY + i ][ predX + j ] = Round2( m * CurrFrame[ plane ][ predY + i ][ predX + j ] + (64 - m) * obmcPred[ i ][ j ], 6)</p>
   </li>
 </ol>
 
@@ -20702,10 +20702,10 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.3.9-p9">plane == 0이면, subX = 0, subY = 0으로 설정한다.</p>
+    <p data-kr-u="7.11.3.9-p9">plane == 0이면, 설정: subX = 0, subY = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.9-p10">그렇지 않으면(plane != 0), subX = subsampling_x, subY = subsampling_y로 설정한다.</p>
+    <p data-kr-u="7.11.3.9-p10">그렇지 않으면(plane != 0), 설정: subX = subsampling_x, subY = subsampling_y</p>
   </li>
 </ul>
 
@@ -20801,29 +20801,29 @@ bitstream.</p>
 
 <p data-kr-u="7.11.4-p3">이 프로세스의 출력은 현재 프레임 CurrFrame 안의 팔레트 예측된 샘플이다.</p>
 
-<p data-kr-u="7.11.4-p4">변환 블록의 폭을 지정하는 변수 w = Tx_Width[ txSz ]로 설정한다.</p>
+<p data-kr-u="7.11.4-p4">설정: 변환 블록의 폭을 지정하는 변수 w = Tx_Width[ txSz ]</p>
 
-<p data-kr-u="7.11.4-p5">변환 블록의 높이를 지정하는 변수 h = Tx_Height[ txSz ]로 설정한다.</p>
+<p data-kr-u="7.11.4-p5">설정: 변환 블록의 높이를 지정하는 변수 h = Tx_Height[ txSz ]</p>
 
 <p data-kr-u="7.11.4-p6">변수 palette는 다음과 같이 규정된다:</p>
 
 <ul>
-  <li><!--kr-u:7.11.4-t5-->plane == 0이면, palette = palette_colors_y로 설정한다.<!--/kr-u--></li>
-  <li><!--kr-u:7.11.4-t6-->그렇지 않고 plane == 1이면, palette = palette_colors_u로 설정한다.<!--/kr-u--></li>
-  <li><!--kr-u:7.11.4-t7-->그렇지 않으면(plane == 2), palette = palette_colors_v로 설정한다.<!--/kr-u--></li>
+  <li><!--kr-u:7.11.4-t5-->plane == 0이면, 설정: palette = palette_colors_y<!--/kr-u--></li>
+  <li><!--kr-u:7.11.4-t6-->그렇지 않고 plane == 1이면, 설정: palette = palette_colors_u<!--/kr-u--></li>
+  <li><!--kr-u:7.11.4-t7-->그렇지 않으면(plane == 2), 설정: palette = palette_colors_v<!--/kr-u--></li>
 </ul>
 
 <p data-kr-u="7.11.4-p7">변수 map은 다음과 같이 규정된다:</p>
 
 <ul>
-  <li><!--kr-u:7.11.4-t8-->plane == 0이면, map = ColorMapY로 설정한다.<!--/kr-u--></li>
-  <li><!--kr-u:7.11.4-t9-->그렇지 않으면(plane != 0), map = ColorMapUV로 설정한다.<!--/kr-u--></li>
+  <li><!--kr-u:7.11.4-t8-->plane == 0이면, 설정: map = ColorMapY<!--/kr-u--></li>
+  <li><!--kr-u:7.11.4-t9-->그렇지 않으면(plane != 0), 설정: map = ColorMapUV<!--/kr-u--></li>
 </ul>
 
 <p data-kr-u="7.11.2.1-p46">현재 프레임을 다음과 같이 갱신한다:</p>
 
 <ul>
-  <li><!--kr-u:7.11.4-t10-->i = 0..h-1, j = 0..w-1에 대해 CurrFrame[ plane ][ startY + i ][ startX + j ] = palette[ map[ y * 4 + i ][ x * 4 + j ] ]로 설정한다.<!--/kr-u--></li>
+  <li><!--kr-u:7.11.4-t10-->i = 0..h-1, j = 0..w-1에 대해 설정: CurrFrame[ plane ][ startY + i ][ startX + j ] = palette[ map[ y * 4 + i ][ x * 4 + j ] ]<!--/kr-u--></li>
 </ul>
 
 <h4 class="heading settled" data-level="7.11.5" id="predict-chroma-from-luma-process"><span class="secno">7.11.5. </span><span class="content">Predict chroma from luma process</span><a class="self-link" href="#predict-chroma-from-luma-process"></a></h4>
@@ -20846,22 +20846,22 @@ bitstream.</p>
 
 <p data-kr-u="7.11.5-p6">이 프로세스의 출력은 현재 프레임 CurrFrame 안의, 수정된 크로마 예측 샘플이다.</p>
 
-<p data-kr-u="7.11.4-p4">변환 블록의 폭을 지정하는 변수 w = Tx_Width[ txSz ]로 설정한다.</p>
+<p data-kr-u="7.11.4-p4">설정: 변환 블록의 폭을 지정하는 변수 w = Tx_Width[ txSz ]</p>
 
-<p data-kr-u="7.11.4-p5">변환 블록의 높이를 지정하는 변수 h = Tx_Height[ txSz ]로 설정한다.</p>
+<p data-kr-u="7.11.4-p5">설정: 변환 블록의 높이를 지정하는 변수 h = Tx_Height[ txSz ]</p>
 
-<p data-kr-u="7.11.5-p9">변수 subX = subsampling_x로 설정한다.</p>
+<p data-kr-u="7.11.5-p9">설정: 변수 subX = subsampling_x</p>
 
-<p data-kr-u="7.11.5-p10">변수 subY = subsampling_y로 설정한다.</p>
+<p data-kr-u="7.11.5-p10">설정: 변수 subY = subsampling_y</p>
 
 <p data-kr-u="7.11.5-p11">변수 alpha는 다음과 같이 평면에 따라 정해진다:</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.5-p12">plane == 1이면, alpha = CflAlphaU로 설정한다.</p>
+    <p data-kr-u="7.11.5-p12">plane == 1이면, 설정: alpha = CflAlphaU</p>
   </li>
   <li>
-    <p data-kr-u="7.11.5-p13">그렇지 않으면(plane == 2), alpha = CflAlphaV로 설정한다.</p>
+    <p data-kr-u="7.11.5-p13">그렇지 않으면(plane == 2), 설정: alpha = CflAlphaV</p>
   </li>
 </ul>
 
@@ -21098,13 +21098,13 @@ bitstream.</p>
 
     <ol>
       <li>
-        <p data-kr-u="7.12.2-p7">변수 data = FeatureData[ segmentId ][ SEG_LVL_ALT_Q ]로 설정한다.</p>
+        <p data-kr-u="7.12.2-p7">설정: 변수 data = FeatureData[ segmentId ][ SEG_LVL_ALT_Q ]</p>
       </li>
       <li>
-        <p data-kr-u="7.12.2-p8">qindex = base_q_idx + data로 설정한다.</p>
+        <p data-kr-u="7.12.2-p8">설정: qindex = base_q_idx + data</p>
       </li>
       <li>
-        <p data-kr-u="7.12.2-p9">ignoreDeltaQ == 0 및 delta_q_present == 1이면, qindex = CurrentQIndex + data로 설정한다.</p>
+        <p data-kr-u="7.12.2-p9">ignoreDeltaQ == 0 및 delta_q_present == 1이면, 설정: qindex = CurrentQIndex + data</p>
       </li>
       <li>
         <p data-kr-u="7.12.2-p10">Clip3( 0, 255, qindex )를 반환한다.</p>
@@ -21175,27 +21175,27 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.12.3-p9">txSz == TX_32X32, TX_16X32, TX_32X16, TX_16X64 또는 TX_64X16이면, dqDenom = 2로 설정한다.</p>
+    <p data-kr-u="7.12.3-p9">txSz == TX_32X32, TX_16X32, TX_32X16, TX_16X64 또는 TX_64X16이면, 설정: dqDenom = 2</p>
   </li>
   <li>
-    <p data-kr-u="7.12.3-p10">그렇지 않고 txSz == TX_64X64, TX_32X64 또는 TX_64X32이면, dqDenom = 4로 설정한다.</p>
+    <p data-kr-u="7.12.3-p10">그렇지 않고 txSz == TX_64X64, TX_32X64 또는 TX_64X32이면, 설정: dqDenom = 4</p>
   </li>
   <li>
-    <p data-kr-u="7.12.3-p11">그렇지 않으면, dqDenom = 1로 설정한다.</p>
+    <p data-kr-u="7.12.3-p11">그렇지 않으면, 설정: dqDenom = 1</p>
   </li>
 </ul>
 
-<p data-kr-u="7.12.3-p12">변수 log2W(변환 블록 폭의 밑이 2인 로그 값을 지정함) = Tx_Width_Log2[ txSz ]로 설정한다.</p>
+<p data-kr-u="7.12.3-p12">설정: 변수 log2W(변환 블록 폭의 밑이 2인 로그 값을 지정함) = Tx_Width_Log2[ txSz ]</p>
 
-<p data-kr-u="7.12.3-p13">변수 log2H(변환 블록 높이의 밑이 2인 로그 값을 지정함) = Tx_Height_Log2[ txSz ]로 설정한다.</p>
+<p data-kr-u="7.12.3-p13">설정: 변수 log2H(변환 블록 높이의 밑이 2인 로그 값을 지정함) = Tx_Height_Log2[ txSz ]</p>
 
-<p data-kr-u="7.12.3-p14">변수 w(변환 블록의 폭을 지정함) = 1 &lt;&lt; log2W로 설정한다.</p>
+<p data-kr-u="7.12.3-p14">설정: 변수 w(변환 블록의 폭을 지정함) = 1 &lt;&lt; log2W</p>
 
-<p data-kr-u="7.12.3-p15">변수 h(변환 블록의 높이를 지정함) = 1 &lt;&lt; log2H로 설정한다.</p>
+<p data-kr-u="7.12.3-p15">설정: 변수 h(변환 블록의 높이를 지정함) = 1 &lt;&lt; log2H</p>
 
-<p data-kr-u="7.12.3-p16">변수 tw = Min( 32, w )로 설정한다.</p>
+<p data-kr-u="7.12.3-p16">설정: 변수 tw = Min( 32, w )</p>
 
-<p data-kr-u="7.12.3-p17">변수 th = Min( 32, h )로 설정한다.</p>
+<p data-kr-u="7.12.3-p17">설정: 변수 th = Min( 32, h )</p>
 
 <p data-kr-u="7.12.3-p18">변수 flipUD를 다음과 같이 유도한다. PlaneTxType이 FLIPADST_DCT, FLIPADST_ADST, V_FLIPADST, FLIPADST_FLIPADST 중 어느 하나이면, flipUD = 1로 설정한다. 그렇지 않으면, flipUD = 0으로 설정한다.</p>
 
@@ -21211,10 +21211,10 @@ bitstream.</p>
 
     <ul>
       <li>
-        <p data-kr-u="7.12.3-p23">i == 0 및 j == 0이면, 변수 q = get_dc_quant( plane )으로 설정한다.</p>
+        <p data-kr-u="7.12.3-p23">i == 0 및 j == 0이면, 설정: 변수 q = get_dc_quant( plane )</p>
       </li>
       <li>
-        <p data-kr-u="7.12.3-p24">그렇지 않으면(i와 j 중 하나 또는 둘 다 0이 아님), 변수 q = get_ac_quant( plane )으로 설정한다.</p>
+        <p data-kr-u="7.12.3-p24">그렇지 않으면(i와 j 중 하나 또는 둘 다 0이 아님), 설정: 변수 q = get_ac_quant( plane )</p>
       </li>
     </ul>
 
@@ -21222,20 +21222,20 @@ bitstream.</p>
 
     <ul>
       <li>
-        <p data-kr-u="7.12.3-p26">using_qmatrix == 1 및 PlaneTxType &lt; IDTX 및 SegQMLevel[ plane ][ segment_id ] &lt; 15이면, q2 = Round2( q * Quantizer_Matrix[ SegQMLevel[ plane ][ segment_id ] ][ plane &gt; 0 ][ Qm_Offset[ txSz ] + i * tw + j ], 5 )로 설정한다.</p>
+        <p data-kr-u="7.12.3-p26">using_qmatrix == 1 및 PlaneTxType &lt; IDTX 및 SegQMLevel[ plane ][ segment_id ] &lt; 15이면, 설정: q2 = Round2( q * Quantizer_Matrix[ SegQMLevel[ plane ][ segment_id ] ][ plane &gt; 0 ][ Qm_Offset[ txSz ] + i * tw + j ], 5 )</p>
       </li>
       <li>
-        <p data-kr-u="7.12.3-p27">그렇지 않으면, q2 = q로 설정한다.</p>
+        <p data-kr-u="7.12.3-p27">그렇지 않으면, 설정: q2 = q</p>
       </li>
     </ul>
 
-    <p data-kr-u="7.12.3-p28">c. 변수 dq = Quant[ i * tw + j ] * q2로 설정한다.</p>
+    <p data-kr-u="7.12.3-p28">c. 설정: 변수 dq = Quant[ i * tw + j ] * q2</p>
 
-    <p data-kr-u="7.12.3-p29">d. 변수 sign = ( dq &lt; 0 ) ? -1 : 1로 설정한다.</p>
+    <p data-kr-u="7.12.3-p29">d. 설정: 변수 sign = ( dq &lt; 0 ) ? -1 : 1</p>
 
-    <p data-kr-u="7.12.3-p30">e. 변수 dq2 = sign * ( Abs( dq ) &amp; 0xFFFFFF ) / dqDenom으로 설정한다.</p>
+    <p data-kr-u="7.12.3-p30">e. 설정: 변수 dq2 = sign * ( Abs( dq ) &amp; 0xFFFFFF ) / dqDenom</p>
 
-    <p data-kr-u="7.12.3-p31">f. Dequant[ i ][ j ] = Clip3( - ( 1 &lt;&lt; ( 7 + BitDepth ) ), ( 1 &lt;&lt; ( 7 + BitDepth ) ) - 1, dq2 )로 설정한다.</p>
+    <p data-kr-u="7.12.3-p31">f. 설정: Dequant[ i ][ j ] = Clip3( - ( 1 &lt;&lt; ( 7 + BitDepth ) ), ( 1 &lt;&lt; ( 7 + BitDepth ) ) - 1, dq2 )</p>
   </li>
   <li>
     <p data-kr-u="7.12.3-p32"><a href="#2d-inverse-transform-process">section 7.13.3</a>에 정의된 2D 역변환 프로세스를 변수 txSz를 입력으로 하여 호출한다. 역변환 출력은 Residual 버퍼에 저장된다.</p>
@@ -21245,13 +21245,13 @@ bitstream.</p>
 
     <ul>
       <li>
-        <p data-kr-u="7.12.3-p34">변수 xx = flipLR ? ( w - j - 1 ) : j로 설정한다.</p>
+        <p data-kr-u="7.12.3-p34">설정: 변수 xx = flipLR ? ( w - j - 1 ) : j</p>
       </li>
       <li>
-        <p data-kr-u="7.12.3-p35">변수 yy = flipUD ? ( h - i - 1 ) : i로 설정한다.</p>
+        <p data-kr-u="7.12.3-p35">설정: 변수 yy = flipUD ? ( h - i - 1 ) : i</p>
       </li>
       <li>
-        <p data-kr-u="7.12.3-p36">CurrFrame[ plane ][ y + yy ][ x + xx ] = Clip1( CurrFrame[ plane ][ y + yy ][ x + xx ] + Residual[ i ][ j ] )로 설정한다.</p>
+        <p data-kr-u="7.12.3-p36">설정: CurrFrame[ plane ][ y + yy ][ x + xx ] = Clip1( CurrFrame[ plane ][ y + yy ][ x + xx ] + Residual[ i ][ j ] )</p>
       </li>
     </ul>
   </li>
@@ -21292,16 +21292,16 @@ bitstream.</p>
 
 <ol>
   <li>
-    <p data-kr-u="7.13.2.1-p5">변수 x = T[ a ] * cos128( angle ) - T[ b ] * sin128( angle )로 설정한다.</p>
+    <p data-kr-u="7.13.2.1-p5">설정: 변수 x = T[ a ] * cos128( angle ) - T[ b ] * sin128( angle )</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.1-p6">변수 y = T[ a ] * sin128( angle ) + T[ b ] * cos128( angle )로 설정한다.</p>
+    <p data-kr-u="7.13.2.1-p6">설정: 변수 y = T[ a ] * sin128( angle ) + T[ b ] * cos128( angle )</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.1-p7">T[ a ] = Round2( x, 12 )로 설정한다.</p>
+    <p data-kr-u="7.13.2.1-p7">설정: T[ a ] = Round2( x, 12 )</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.1-p8">T[ b ] = Round2( y, 12 )로 설정한다.</p>
+    <p data-kr-u="7.13.2.1-p8">설정: T[ b ] = Round2( y, 12 )</p>
   </li>
 </ol>
 
@@ -21311,7 +21311,7 @@ bitstream.</p>
 
 <ol>
   <li>
-    <p data-kr-u="7.13.2.1-p11">변수 angle2 = angle &amp; 255로 설정한다.</p>
+    <p data-kr-u="7.13.2.1-p11">설정: 변수 angle2 = angle &amp; 255</p>
   </li>
   <li>
     <p data-kr-u="7.13.2.1-p12">0 &lt;= angle2 &lt;= 64이면, Cos128_Lookup[ angle2 ]을 반환한다.</p>
@@ -21350,22 +21350,22 @@ bitstream.</p>
 
 <ol>
   <li>
-    <p data-kr-u="7.13.2.1-p20">변수 v = (angle &amp; 64) ? T[ a ] + T[ b ] : T[ a ] - T[ b ]로 설정한다.</p>
+    <p data-kr-u="7.13.2.1-p20">설정: 변수 v = (angle &amp; 64) ? T[ a ] + T[ b ] : T[ a ] - T[ b ]</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.1-p21">변수 w = (angle &amp; 64) ? -T[ a ] + T[ b ] : T[ a ] + T[ b ]로 설정한다.</p>
+    <p data-kr-u="7.13.2.1-p21">설정: 변수 w = (angle &amp; 64) ? -T[ a ] + T[ b ] : T[ a ] + T[ b ]</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.1-p22">변수 x = v * cos128( angle )로 설정한다.</p>
+    <p data-kr-u="7.13.2.1-p22">설정: 변수 x = v * cos128( angle )</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.1-p23">변수 y = w * cos128( angle )로 설정한다.</p>
+    <p data-kr-u="7.13.2.1-p23">설정: 변수 y = w * cos128( angle )</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.1-p7">T[ a ] = Round2( x, 12 )로 설정한다.</p>
+    <p data-kr-u="7.13.2.1-p7">설정: T[ a ] = Round2( x, 12 )</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.1-p8">T[ b ] = Round2( y, 12 )로 설정한다.</p>
+    <p data-kr-u="7.13.2.1-p8">설정: T[ b ] = Round2( y, 12 )</p>
   </li>
 </ol>
 
@@ -21386,16 +21386,16 @@ bitstream.</p>
 
 <ol>
   <li>
-    <p data-kr-u="7.13.2.1-p31">변수 x = T[ a ]로 설정한다.</p>
+    <p data-kr-u="7.13.2.1-p31">설정: 변수 x = T[ a ]</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.1-p32">변수 y = T[ b ]로 설정한다.</p>
+    <p data-kr-u="7.13.2.1-p32">설정: 변수 y = T[ b ]</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.1-p33">T[ a ] = Clip3( - ( 1 &lt;&lt; ( r - 1 ) ), ( 1 &lt;&lt; ( r - 1 ) ) - 1, x + y )로 설정한다.</p>
+    <p data-kr-u="7.13.2.1-p33">설정: T[ a ] = Clip3( - ( 1 &lt;&lt; ( r - 1 ) ), ( 1 &lt;&lt; ( r - 1 ) ) - 1, x + y )</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.1-p34">T[ b ] = Clip3( - ( 1 &lt;&lt; ( r - 1 ) ), ( 1 &lt;&lt; ( r - 1 ) ) - 1, x - y )로 설정한다.</p>
+    <p data-kr-u="7.13.2.1-p34">설정: T[ b ] = Clip3( - ( 1 &lt;&lt; ( r - 1 ) ), ( 1 &lt;&lt; ( r - 1 ) ) - 1, x - y )</p>
   </li>
 </ol>
 
@@ -21413,7 +21413,7 @@ bitstream.</p>
 
 <p data-kr-u="7.13.2.2-p3">copyT라는 이름의 임시 배열을 T로 설정한다.</p>
 
-<p data-kr-u="7.13.2.2-p4">i = 0..((1 &lt;&lt; n) - 1)에 대해 T[ i ] = copyT[ brev( n, i ) ]로 설정한다.</p>
+<p data-kr-u="7.13.2.2-p4">i = 0..((1 &lt;&lt; n) - 1)에 대해 설정: T[ i ] = copyT[ brev( n, i ) ]</p>
 
 <h5 class="heading settled" data-level="7.13.2.3" id="inverse-dct-process"><span class="secno">7.13.2.3. </span><span class="content">Inverse DCT process</span><a class="self-link" href="#inverse-dct-process"></a></h5>
 
@@ -21543,7 +21543,7 @@ bitstream.</p>
 
 <p data-kr-u="7.13.2.2-p2">이 프로세스의 입력은 입력 배열 길이의 밑이 2인 로그 값을 지정하는 변수 n이다.</p>
 
-<p data-kr-u="7.13.2.4-p3">변수 n0 = 1 &lt;&lt; n으로 설정한다.</p>
+<p data-kr-u="7.13.2.4-p3">설정: 변수 n0 = 1 &lt;&lt; n</p>
 
 <p data-kr-u="7.13.2.2-p3">copyT라는 이름의 임시 배열을 T로 설정한다.</p>
 
@@ -21551,10 +21551,10 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.13.2.4-p6">변수 idx = ( i &amp; 1 ) ? ( i - 1 ) : ( n0 - i - 1 )로 설정한다.</p>
+    <p data-kr-u="7.13.2.4-p6">설정: 변수 idx = ( i &amp; 1 ) ? ( i - 1 ) : ( n0 - i - 1 )</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.4-p7">T[ i ] = copyT[ idx ]로 설정한다.</p>
+    <p data-kr-u="7.13.2.4-p7">설정: T[ i ] = copyT[ idx ]</p>
   </li>
 </ul>
 
@@ -21564,7 +21564,7 @@ bitstream.</p>
 
 <p data-kr-u="7.13.2.2-p2">이 프로세스의 입력은 입력 배열 길이의 밑이 2인 로그 값을 지정하는 변수 n이다.</p>
 
-<p data-kr-u="7.13.2.4-p3">변수 n0 = 1 &lt;&lt; n으로 설정한다.</p>
+<p data-kr-u="7.13.2.4-p3">설정: 변수 n0 = 1 &lt;&lt; n</p>
 
 <p data-kr-u="7.13.2.2-p3">copyT라는 이름의 임시 배열을 T로 설정한다.</p>
 
@@ -21572,22 +21572,22 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.13.2.5-p6">변수 a = ( ( i &gt;&gt; 3 ) &amp; 1 )로 설정한다.</p>
+    <p data-kr-u="7.13.2.5-p6">설정: 변수 a = ( ( i &gt;&gt; 3 ) &amp; 1 )</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.5-p7">변수 b = ( ( i &gt;&gt; 2 ) &amp; 1 ) ^ ( ( i &gt;&gt; 3 ) &amp; 1 )로 설정한다.</p>
+    <p data-kr-u="7.13.2.5-p7">설정: 변수 b = ( ( i &gt;&gt; 2 ) &amp; 1 ) ^ ( ( i &gt;&gt; 3 ) &amp; 1 )</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.5-p8">변수 c = ( ( i &gt;&gt; 1 ) &amp; 1 ) ^ ( ( i &gt;&gt; 2 ) &amp; 1 )로 설정한다.</p>
+    <p data-kr-u="7.13.2.5-p8">설정: 변수 c = ( ( i &gt;&gt; 1 ) &amp; 1 ) ^ ( ( i &gt;&gt; 2 ) &amp; 1 )</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.5-p9">변수 d = ( i &amp; 1 ) ^ ( ( i &gt;&gt; 1 ) &amp; 1 )로 설정한다.</p>
+    <p data-kr-u="7.13.2.5-p9">설정: 변수 d = ( i &amp; 1 ) ^ ( ( i &gt;&gt; 1 ) &amp; 1 )</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.5-p10">변수 idx = ( ( d &lt;&lt; 3 ) | ( c &lt;&lt; 2 ) | ( b &lt;&lt; 1 ) | a ) &gt;&gt; ( 4 - n )으로 설정한다.</p>
+    <p data-kr-u="7.13.2.5-p10">설정: 변수 idx = ( ( d &lt;&lt; 3 ) | ( c &lt;&lt; 2 ) | ( b &lt;&lt; 1 ) | a ) &gt;&gt; ( 4 - n )</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.5-p11">T[ i ] = ( i &amp; 1 ) ? ( - copyT[ idx ] ) : copyT[ idx ]로 설정한다.</p>
+    <p data-kr-u="7.13.2.5-p11">설정: T[ i ] = ( i &amp; 1 ) ? ( - copyT[ idx ] ) : copyT[ idx ]</p>
   </li>
 </ul>
 
@@ -21850,21 +21850,21 @@ bitstream.</p>
 
 <p data-kr-u="7.13.3-p2">이 프로세스의 입력은 변환 크기를 지정하는 변수 txSz이다.</p>
 
-<p data-kr-u="7.13.3-p3">변수 log2W = Tx_Width_Log2[ txSz ]로 설정한다.</p>
+<p data-kr-u="7.13.3-p3">설정: 변수 log2W = Tx_Width_Log2[ txSz ]</p>
 
-<p data-kr-u="7.13.3-p4">변수 log2H = Tx_Height_Log2[ txSz ]로 설정한다.</p>
+<p data-kr-u="7.13.3-p4">설정: 변수 log2H = Tx_Height_Log2[ txSz ]</p>
 
-<p data-kr-u="7.13.3-p5">변수 w = 1 &lt;&lt; log2W로 설정한다.</p>
+<p data-kr-u="7.13.3-p5">설정: 변수 w = 1 &lt;&lt; log2W</p>
 
-<p data-kr-u="7.13.3-p6">변수 h = 1 &lt;&lt; log2H로 설정한다.</p>
+<p data-kr-u="7.13.3-p6">설정: 변수 h = 1 &lt;&lt; log2H</p>
 
-<p data-kr-u="7.13.3-p7">변수 rowShift = Lossless ? 0 : Transform_Row_Shift[ txSz ]로 설정한다.</p>
+<p data-kr-u="7.13.3-p7">설정: 변수 rowShift = Lossless ? 0 : Transform_Row_Shift[ txSz ]</p>
 
-<p data-kr-u="7.13.3-p8">변수 colShift = Lossless ? 0 : 4로 설정한다.</p>
+<p data-kr-u="7.13.3-p8">설정: 변수 colShift = Lossless ? 0 : 4</p>
 
-<p data-kr-u="7.13.3-p9">변수 rowClampRange = BitDepth + 8로 설정한다.</p>
+<p data-kr-u="7.13.3-p9">설정: 변수 rowClampRange = BitDepth + 8</p>
 
-<p data-kr-u="7.13.3-p10">변수 colClampRange = Max( BitDepth + 6, 16 )으로 설정한다.</p>
+<p data-kr-u="7.13.3-p10">설정: 변수 colClampRange = Max( BitDepth + 6, 16 )</p>
 
 <p data-kr-u="7.13.3-p11">i = 0..(h-1)에 대해 행 변환을 다음과 같이 적용한다:</p>
 
@@ -21874,15 +21874,15 @@ bitstream.</p>
 
     <ul>
       <li>
-        <p data-kr-u="7.13.3-p13">i &lt; 32 및 j &lt; 32이면, T[ j ] = Dequant[ i ][ j ]로 설정한다.</p>
+        <p data-kr-u="7.13.3-p13">i &lt; 32 및 j &lt; 32이면, 설정: T[ j ] = Dequant[ i ][ j ]</p>
       </li>
       <li>
-        <p data-kr-u="7.13.3-p14">그렇지 않으면, T[ j ] = 0으로 설정한다.</p>
+        <p data-kr-u="7.13.3-p14">그렇지 않으면, 설정: T[ j ] = 0</p>
       </li>
     </ul>
   </li>
   <li>
-    <p data-kr-u="7.13.3-p15">Abs( log2W - log2H ) == 1이면, j = 0..(w-1)에 대해 T[ j ] = Round2( T[ j ] * 2896, 12 )로 설정한다.</p>
+    <p data-kr-u="7.13.3-p15">Abs( log2W - log2H ) == 1이면, j = 0..(w-1)에 대해 설정: T[ j ] = Round2( T[ j ] * 2896, 12 )</p>
   </li>
   <li>
     <p data-kr-u="7.13.3-p16">Lossless == 1이면, 호출: _ = <a href="#inverse-walsh-hadamard-transform-process">section 7.13.2.10</a> 역 WHT 프로세스 (shift = 2)</p>
@@ -21897,17 +21897,17 @@ bitstream.</p>
     <p data-kr-u="7.13.3-p19">그렇지 않으면, 호출: _ = <a href="#inverse-identity-transform-process">section 7.13.2.15</a> 역 identity 변환 프로세스 (n = log2W)</p>
   </li>
   <li>
-    <p data-kr-u="7.13.3-p20">j = 0..(w-1)에 대해 Residual[ i ][ j ] = Round2( T[ j ], rowShift )로 설정한다.</p>
+    <p data-kr-u="7.13.3-p20">j = 0..(w-1)에 대해 설정: Residual[ i ][ j ] = Round2( T[ j ], rowShift )</p>
   </li>
 </ul>
 
-<p data-kr-u="7.13.3-p21">행 변환과 열 변환 사이에서, i = 0..(h-1), j = 0..(w-1)에 대해 Residual[ i ][ j ] = Clip3( - ( 1 &lt;&lt; ( colClampRange - 1 ) ), ( 1 &lt;&lt; ( colClampRange - 1 ) ) - 1, Residual[ i ][ j ] )로 설정한다.</p>
+<p data-kr-u="7.13.3-p21">행 변환과 열 변환 사이에서, i = 0..(h-1), j = 0..(w-1)에 대해 설정: Residual[ i ][ j ] = Clip3( - ( 1 &lt;&lt; ( colClampRange - 1 ) ), ( 1 &lt;&lt; ( colClampRange - 1 ) ) - 1, Residual[ i ][ j ] )</p>
 
 <p data-kr-u="7.13.3-p22">j = 0..(w-1)에 대해 열 변환을 다음과 같이 적용한다:</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.13.3-p23">i = 0..(h-1)에 대해 T[ i ] = Residual[ i ][ j ]로 설정한다.</p>
+    <p data-kr-u="7.13.3-p23">i = 0..(h-1)에 대해 설정: T[ i ] = Residual[ i ][ j ]</p>
   </li>
   <li>
     <p data-kr-u="7.13.3-p24">Lossless == 1이면, 호출: _ = <a href="#inverse-walsh-hadamard-transform-process">section 7.13.2.10</a> 역 WHT 프로세스 (shift = 0)</p>
@@ -21922,7 +21922,7 @@ bitstream.</p>
     <p data-kr-u="7.13.3-p27">그렇지 않으면, 호출: _ = <a href="#inverse-identity-transform-process">section 7.13.2.15</a> 역 identity 변환 프로세스 (n = log2H)</p>
   </li>
   <li>
-    <p data-kr-u="7.13.3-p28">i = 0..(h-1)에 대해 Residual[ i ][ j ] = Round2( T[ i ], colShift )로 설정한다.</p>
+    <p data-kr-u="7.13.3-p28">i = 0..(h-1)에 대해 설정: Residual[ i ][ j ] = Round2( T[ i ], colShift )</p>
   </li>
 </ul>
 
@@ -21990,10 +21990,10 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.3.9-p9">plane == 0이면, subX = 0, subY = 0으로 설정한다.</p>
+    <p data-kr-u="7.11.3.9-p9">plane == 0이면, 설정: subX = 0, subY = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.9-p10">그렇지 않으면(plane != 0), subX = subsampling_x, subY = subsampling_y로 설정한다.</p>
+    <p data-kr-u="7.11.3.9-p10">그렇지 않으면(plane != 0), 설정: subX = subsampling_x, subY = subsampling_y</p>
   </li>
 </ul>
 
@@ -22001,18 +22001,18 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.14.2-p10">pass == 0이면, dx = 1, dy = 0으로 설정한다.</p>
+    <p data-kr-u="7.14.2-p10">pass == 0이면, 설정: dx = 1, dy = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.14.2-p11">그렇지 않으면(pass == 1), dy = 1, dx = 0으로 설정한다.</p>
+    <p data-kr-u="7.14.2-p11">그렇지 않으면(pass == 1), 설정: dy = 1, dx = 0</p>
   </li>
 </ul>
 
 <p data-kr-u="7.14.2-p12">dx와 dy는 필터링할 샘플 사이의 오프셋을 지정한다.</p>
 
-<p data-kr-u="7.14.2-p13">변수 x = col * MI_SIZE로 설정한다.</p>
+<p data-kr-u="7.14.2-p13">설정: 변수 x = col * MI_SIZE</p>
 
-<p data-kr-u="7.14.2-p14">변수 y = row * MI_SIZE로 설정한다.</p>
+<p data-kr-u="7.14.2-p14">설정: 변수 y = row * MI_SIZE</p>
 
 <p data-kr-u="7.14.2-p15">x와 y는 루마 좌표에서의 위치를 담는다.</p>
 
@@ -22020,10 +22020,10 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.14.2-p17">row = ( row | subY )로 설정한다</p>
+    <p data-kr-u="7.14.2-p17">설정: row = ( row | subY )</p>
   </li>
   <li>
-    <p data-kr-u="7.14.2-p18">col = ( col | subX )로 설정한다</p>
+    <p data-kr-u="7.14.2-p18">설정: col = ( col | subX )</p>
   </li>
 </ul>
 
@@ -22031,19 +22031,19 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.14.2-p20">x &gt;= FrameWidth이면, onScreen = 0으로 설정한다.</p>
+    <p data-kr-u="7.14.2-p20">x &gt;= FrameWidth이면, 설정: onScreen = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.14.2-p21">그렇지 않고 y &gt;= FrameHeight이면, onScreen = 0으로 설정한다.</p>
+    <p data-kr-u="7.14.2-p21">그렇지 않고 y &gt;= FrameHeight이면, 설정: onScreen = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.14.2-p22">그렇지 않고 pass == 0 및 x == 0이면, onScreen = 0으로 설정한다.</p>
+    <p data-kr-u="7.14.2-p22">그렇지 않고 pass == 0 및 x == 0이면, 설정: onScreen = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.14.2-p23">그렇지 않고 pass == 1 및 y == 0이면, onScreen = 0으로 설정한다.</p>
+    <p data-kr-u="7.14.2-p23">그렇지 않고 pass == 1 및 y == 0이면, 설정: onScreen = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.14.2-p24">그렇지 않으면, onScreen = 1로 설정한다.</p>
+    <p data-kr-u="7.14.2-p24">그렇지 않으면, 설정: onScreen = 1</p>
   </li>
 </ul>
 
@@ -22053,10 +22053,10 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.14.2-p27">xP = x &gt;&gt; subX로 설정한다</p>
+    <p data-kr-u="7.14.2-p27">설정: xP = x &gt;&gt; subX</p>
   </li>
   <li>
-    <p data-kr-u="7.14.2-p28">yP = y &gt;&gt; subY로 설정한다</p>
+    <p data-kr-u="7.14.2-p28">설정: yP = y &gt;&gt; subY</p>
   </li>
 </ul>
 
@@ -22064,36 +22064,36 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.14.2-p30">prevRow = row - ( dy &lt;&lt; subY )로 설정한다</p>
+    <p data-kr-u="7.14.2-p30">설정: prevRow = row - ( dy &lt;&lt; subY )</p>
   </li>
   <li>
-    <p data-kr-u="7.14.2-p31">prevCol = col - ( dx &lt;&lt; subX )로 설정한다</p>
+    <p data-kr-u="7.14.2-p31">설정: prevCol = col - ( dx &lt;&lt; subX )</p>
   </li>
 </ul>
 
-<p data-kr-u="7.14.2-p32">변수 MiSize = MiSizes[ row ][ col ]로 설정한다.</p>
+<p data-kr-u="7.14.2-p32">설정: 변수 MiSize = MiSizes[ row ][ col ]</p>
 
-<p data-kr-u="7.14.2-p33">변수 txSz = LoopfilterTxSizes[ plane ][ row &gt;&gt; subY ][ col &gt;&gt; subX ]로 설정한다.</p>
+<p data-kr-u="7.14.2-p33">설정: 변수 txSz = LoopfilterTxSizes[ plane ][ row &gt;&gt; subY ][ col &gt;&gt; subX ]</p>
 
-<p data-kr-u="7.14.2-p34">변수 planeSize = get_plane_residual_size( MiSize, plane )으로 설정한다</p>
+<p data-kr-u="7.14.2-p34">설정: 변수 planeSize = get_plane_residual_size( MiSize, plane )</p>
 
-<p data-kr-u="7.14.2-p35">변수 skip = Skips[ row ][ col ]로 설정한다.</p>
+<p data-kr-u="7.14.2-p35">설정: 변수 skip = Skips[ row ][ col ]</p>
 
-<p data-kr-u="7.14.2-p36">변수 isIntra = RefFrames[ row ][ col ][ 0 ] &lt;= INTRA_FRAME으로 설정한다.</p>
+<p data-kr-u="7.14.2-p36">설정: 변수 isIntra = RefFrames[ row ][ col ][ 0 ] &lt;= INTRA_FRAME</p>
 
-<p data-kr-u="7.14.2-p37">변수 prevTxSz = LoopfilterTxSizes[ plane ][ prevRow &gt;&gt; subY ][ prevCol &gt;&gt; subX ]로 설정한다.</p>
+<p data-kr-u="7.14.2-p37">설정: 변수 prevTxSz = LoopfilterTxSizes[ plane ][ prevRow &gt;&gt; subY ][ prevCol &gt;&gt; subX ]</p>
 
 <p data-kr-u="7.14.2-p38">변수 isBlockEdge(샘플이 예측 블록 경계를 가로지르면 1)를 다음과 같이 유도한다:</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.14.2-p39">pass == 0이고 xP가 Block_Width[ planeSize ]의 정수배이면, isBlockEdge = 1로 설정한다.</p>
+    <p data-kr-u="7.14.2-p39">pass == 0이고 xP가 Block_Width[ planeSize ]의 정수배이면, 설정: isBlockEdge = 1</p>
   </li>
   <li>
-    <p data-kr-u="7.14.2-p40">그렇지 않고 pass == 1이고 yP가 Block_Height[ planeSize ]의 정수배이면, isBlockEdge = 1로 설정한다.</p>
+    <p data-kr-u="7.14.2-p40">그렇지 않고 pass == 1이고 yP가 Block_Height[ planeSize ]의 정수배이면, 설정: isBlockEdge = 1</p>
   </li>
   <li>
-    <p data-kr-u="7.14.2-p41">그렇지 않으면, isBlockEdge = 0으로 설정한다.</p>
+    <p data-kr-u="7.14.2-p41">그렇지 않으면, 설정: isBlockEdge = 0</p>
   </li>
 </ul>
 
@@ -22101,13 +22101,13 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.14.2-p43">pass == 0이고 xP가 Tx_Width[ txSz ]의 정수배이면, isTxEdge = 1로 설정한다.</p>
+    <p data-kr-u="7.14.2-p43">pass == 0이고 xP가 Tx_Width[ txSz ]의 정수배이면, 설정: isTxEdge = 1</p>
   </li>
   <li>
-    <p data-kr-u="7.14.2-p44">그렇지 않고 pass == 1이고 yP가 Tx_Height[ txSz ]의 정수배이면, isTxEdge = 1로 설정한다.</p>
+    <p data-kr-u="7.14.2-p44">그렇지 않고 pass == 1이고 yP가 Tx_Height[ txSz ]의 정수배이면, 설정: isTxEdge = 1</p>
   </li>
   <li>
-    <p data-kr-u="7.14.2-p45">그렇지 않으면, isTxEdge = 0으로 설정한다.</p>
+    <p data-kr-u="7.14.2-p45">그렇지 않으면, 설정: isTxEdge = 0</p>
   </li>
 </ul>
 
@@ -22115,13 +22115,13 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.14.2-p47">isTxEdge == 0이면, applyFilter = 0으로 설정한다.</p>
+    <p data-kr-u="7.14.2-p47">isTxEdge == 0이면, 설정: applyFilter = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.14.2-p48">그렇지 않고 isBlockEdge == 1 또는 skip == 0 또는 isIntra == 1이면, applyFilter = 1로 설정한다.</p>
+    <p data-kr-u="7.14.2-p48">그렇지 않고 isBlockEdge == 1 또는 skip == 0 또는 isIntra == 1이면, 설정: applyFilter = 1</p>
   </li>
   <li>
-    <p data-kr-u="7.14.2-p49">그렇지 않으면, applyFilter = 0으로 설정한다.</p>
+    <p data-kr-u="7.14.2-p49">그렇지 않으면, 설정: applyFilter = 0</p>
   </li>
 </ul>
 
@@ -22166,10 +22166,10 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.14.3-p9">pass == 0이면, baseSize = Min( Tx_Width[ prevTxSz ], Tx_Width[ txSz ] )로 설정한다,</p>
+    <p data-kr-u="7.14.3-p9">pass == 0이면, 설정: baseSize = Min( Tx_Width[ prevTxSz ], Tx_Width[ txSz ] ),</p>
   </li>
   <li>
-    <p data-kr-u="7.14.3-p10">그렇지 않으면(pass == 1), baseSize = Min( Tx_Height[ prevTxSz ], Tx_Height[ txSz ] )로 설정한다.</p>
+    <p data-kr-u="7.14.3-p10">그렇지 않으면(pass == 1), 설정: baseSize = Min( Tx_Height[ prevTxSz ], Tx_Height[ txSz ] )</p>
   </li>
 </ul>
 
@@ -22177,10 +22177,10 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.14.3-p12">plane == 0이면, filterSize = Min( 16, baseSize )로 설정한다,</p>
+    <p data-kr-u="7.14.3-p12">plane == 0이면, 설정: filterSize = Min( 16, baseSize ),</p>
   </li>
   <li>
-    <p data-kr-u="7.14.3-p13">그렇지 않으면(plane &gt; 0), filterSize = Min( 8, baseSize )로 설정한다.</p>
+    <p data-kr-u="7.14.3-p13">그렇지 않으면(plane &gt; 0), 설정: filterSize = Min( 8, baseSize )</p>
   </li>
 </ul>
 
@@ -22206,23 +22206,23 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.14.4-p7">변수 segment = SegmentIds[ row ][ col ]로 설정한다.</p>
+    <p data-kr-u="7.14.4-p7">설정: 변수 segment = SegmentIds[ row ][ col ]</p>
   </li>
   <li>
-    <p data-kr-u="7.14.4-p8">변수 ref = RefFrames[ row ][ col ][ 0 ]로 설정한다.</p>
+    <p data-kr-u="7.14.4-p8">설정: 변수 ref = RefFrames[ row ][ col ][ 0 ]</p>
   </li>
   <li>
-    <p data-kr-u="7.14.4-p9">변수 mode = YModes[ row ][ col ]로 설정한다.</p>
+    <p data-kr-u="7.14.4-p9">설정: 변수 mode = YModes[ row ][ col ]</p>
   </li>
   <li>
     <p data-kr-u="7.14.4-p10">변수 modeType을 다음과 같이 유도한다:</p>
 
     <ol>
       <li>
-        <p data-kr-u="7.14.4-p11">mode &gt;= NEARESTMV 및 mode != GLOBALMV 및 mode != GLOBAL_GLOBALMV이면, modeType = 1로 설정한다.</p>
+        <p data-kr-u="7.14.4-p11">mode &gt;= NEARESTMV 및 mode != GLOBALMV 및 mode != GLOBAL_GLOBALMV이면, 설정: modeType = 1</p>
       </li>
       <li>
-        <p data-kr-u="7.14.4-p12">그렇지 않으면(mode가 인트라 타입이거나 GLOBALMV 또는 GLOBAL_GLOBALMV이면), modeType = 0으로 설정한다.</p>
+        <p data-kr-u="7.14.4-p12">그렇지 않으면(mode가 인트라 타입이거나 GLOBALMV 또는 GLOBAL_GLOBALMV이면), 설정: modeType = 0</p>
       </li>
     </ol>
   </li>
@@ -22231,10 +22231,10 @@ bitstream.</p>
 
     <ol>
       <li>
-        <p data-kr-u="7.14.4-p14">delta_lf_multi == 0이면, deltaLF = DeltaLFs[ row ][ col ][ 0 ]로 설정한다.</p>
+        <p data-kr-u="7.14.4-p14">delta_lf_multi == 0이면, 설정: deltaLF = DeltaLFs[ row ][ col ][ 0 ]</p>
       </li>
       <li>
-        <p data-kr-u="7.14.4-p15">그렇지 않으면(delta_lf_multi == 1), deltaLF = DeltaLFs[ row ][ col ][ ( plane == 0 ) ? pass : ( plane + 1 ) ]로 설정한다.</p>
+        <p data-kr-u="7.14.4-p15">그렇지 않으면(delta_lf_multi == 1), 설정: deltaLF = DeltaLFs[ row ][ col ][ ( plane == 0 ) ? pass : ( plane + 1 ) ]</p>
       </li>
     </ol>
   </li>
@@ -22247,13 +22247,13 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.14.4-p18">loop_filter_sharpness &gt; 4이면, shift = 2로 설정한다.</p>
+    <p data-kr-u="7.14.4-p18">loop_filter_sharpness &gt; 4이면, 설정: shift = 2</p>
   </li>
   <li>
-    <p data-kr-u="7.14.4-p19">그렇지 않고 loop_filter_sharpness &gt; 0이면, shift = 1로 설정한다.</p>
+    <p data-kr-u="7.14.4-p19">그렇지 않고 loop_filter_sharpness &gt; 0이면, 설정: shift = 1</p>
   </li>
   <li>
-    <p data-kr-u="7.14.4-p20">그렇지 않으면, shift = 0으로 설정한다.</p>
+    <p data-kr-u="7.14.4-p20">그렇지 않으면, 설정: shift = 0</p>
   </li>
 </ul>
 
@@ -22261,16 +22261,16 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.14.4-p22">loop_filter_sharpness &gt; 0이면, limit = Clip3( 1, 9 - loop_filter_sharpness, lvl &gt;&gt; shift )로 설정한다.</p>
+    <p data-kr-u="7.14.4-p22">loop_filter_sharpness &gt; 0이면, 설정: limit = Clip3( 1, 9 - loop_filter_sharpness, lvl &gt;&gt; shift )</p>
   </li>
   <li>
-    <p data-kr-u="7.14.4-p23">그렇지 않으면, limit = Max( 1, lvl &gt;&gt; shift )로 설정한다.</p>
+    <p data-kr-u="7.14.4-p23">그렇지 않으면, 설정: limit = Max( 1, lvl &gt;&gt; shift )</p>
   </li>
 </ul>
 
-<p data-kr-u="7.14.4-p24">출력 변수 blimit = 2 * (lvl + 2) + limit으로 설정한다.</p>
+<p data-kr-u="7.14.4-p24">설정: 출력 변수 blimit = 2 * (lvl + 2) + limit</p>
 
-<p data-kr-u="7.14.4-p25">출력 변수 thresh = lvl &gt;&gt; 4로 설정한다.</p>
+<p data-kr-u="7.14.4-p25">설정: 출력 변수 thresh = lvl &gt;&gt; 4</p>
 
 <h4 class="heading settled" data-level="7.14.5" id="adaptive-filter-strength-selection-process"><span class="secno">7.14.5. </span><span class="content">Adaptive filter strength selection process</span><a class="self-link" href="#adaptive-filter-strength-selection-process"></a></h4>
 
@@ -22301,36 +22301,36 @@ bitstream.</p>
 
 <p data-kr-u="7.14.5-p9">이 프로세스는 루프 필터 세기 수준을 선택하기 위해 호출된다.</p>
 
-<p data-kr-u="7.14.5-p10">변수 i = ( plane == 0 ) ? pass : ( plane + 1 )로 설정한다.</p>
+<p data-kr-u="7.14.5-p10">설정: 변수 i = ( plane == 0 ) ? pass : ( plane + 1 )</p>
 
-<p data-kr-u="7.14.5-p11">변수 baseFilterLevel = Clip3( 0, MAX_LOOP_FILTER, deltaLF + loop_filter_level[ i ] )로 설정한다.</p>
+<p data-kr-u="7.14.5-p11">설정: 변수 baseFilterLevel = Clip3( 0, MAX_LOOP_FILTER, deltaLF + loop_filter_level[ i ] )</p>
 
 <p data-kr-u="7.10.2-p8">다음 순서의 단계가 적용된다:</p>
 
 <ol>
   <li>
-    <p data-kr-u="7.14.5-p13">변수 lvlSeg = baseFilterLevel로 설정한다.</p>
+    <p data-kr-u="7.14.5-p13">설정: 변수 lvlSeg = baseFilterLevel</p>
   </li>
   <li>
-    <p data-kr-u="7.14.5-p14">변수 feature = SEG_LVL_ALT_LF_Y_V + i로 설정한다.</p>
+    <p data-kr-u="7.14.5-p14">설정: 변수 feature = SEG_LVL_ALT_LF_Y_V + i</p>
   </li>
   <li>
     <p data-kr-u="7.14.5-p15">seg_feature_active_idx( segment, feature ) == 1이면, 다음 순서의 단계가 적용된다:</p>
 
-    <p data-kr-u="7.14.5-p16">a. lvlSeg = FeatureData[ segment ][ feature ] + lvlSeg로 설정한다.</p>
+    <p data-kr-u="7.14.5-p16">a. 설정: lvlSeg = FeatureData[ segment ][ feature ] + lvlSeg</p>
 
-    <p data-kr-u="7.14.5-p17">b. lvlSeg = Clip3( 0, MAX_LOOP_FILTER, lvlSeg )로 설정한다.</p>
+    <p data-kr-u="7.14.5-p17">b. 설정: lvlSeg = Clip3( 0, MAX_LOOP_FILTER, lvlSeg )</p>
   </li>
   <li>
     <p data-kr-u="7.14.5-p18">loop_filter_delta_enabled == 1이면, 다음 순서의 단계가 적용된다:</p>
 
-    <p data-kr-u="7.14.5-p19">a. 변수 nShift = lvlSeg &gt;&gt; 5로 설정한다.</p>
+    <p data-kr-u="7.14.5-p19">a. 설정: 변수 nShift = lvlSeg &gt;&gt; 5</p>
 
-    <p data-kr-u="7.14.5-p20">b. ref == INTRA_FRAME이면, lvlSeg = lvlSeg + ( loop_filter_ref_deltas[ INTRA_FRAME ] &lt;&lt; nShift )로 설정한다.</p>
+    <p data-kr-u="7.14.5-p20">b. ref == INTRA_FRAME이면, 설정: lvlSeg = lvlSeg + ( loop_filter_ref_deltas[ INTRA_FRAME ] &lt;&lt; nShift )</p>
 
-    <p data-kr-u="7.14.5-p21">c. 그렇지 않고 ref != INTRA_FRAME이면, lvlSeg = lvlSeg + ( loop_filter_ref_deltas[ ref ] &lt;&lt; nShift ) + ( loop_filter_mode_deltas[ modeType ] &lt;&lt; nShift )로 설정한다.</p>
+    <p data-kr-u="7.14.5-p21">c. 그렇지 않고 ref != INTRA_FRAME이면, 설정: lvlSeg = lvlSeg + ( loop_filter_ref_deltas[ ref ] &lt;&lt; nShift ) + ( loop_filter_mode_deltas[ modeType ] &lt;&lt; nShift )</p>
 
-    <p data-kr-u="7.14.5-p22">d. lvlSeg = Clip3(0, MAX_LOOP_FILTER, lvlSeg)로 설정한다.</p>
+    <p data-kr-u="7.14.5-p22">d. 설정: lvlSeg = Clip3(0, MAX_LOOP_FILTER, lvlSeg)</p>
   </li>
   <li>
     <p data-kr-u="7.14.5-p23">lvlSeg를 반환한다.</p>
@@ -22455,16 +22455,16 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.14.6.2-p16">filterSize == 4이면, filterLen = 4로 설정한다.</p>
+    <p data-kr-u="7.14.6.2-p16">filterSize == 4이면, 설정: filterLen = 4</p>
   </li>
   <li>
-    <p data-kr-u="7.14.6.2-p17">그렇지 않고 plane != 0이면, filterLen = 6으로 설정한다.</p>
+    <p data-kr-u="7.14.6.2-p17">그렇지 않고 plane != 0이면, 설정: filterLen = 6</p>
   </li>
   <li>
-    <p data-kr-u="7.14.6.2-p18">그렇지 않고 filterSize == 8이면, filterLen = 8로 설정한다.</p>
+    <p data-kr-u="7.14.6.2-p18">그렇지 않고 filterSize == 8이면, 설정: filterLen = 8</p>
   </li>
   <li>
-    <p data-kr-u="7.14.6.2-p19">그렇지 않으면, filterLen = 16으로 설정한다.</p>
+    <p data-kr-u="7.14.6.2-p19">그렇지 않으면, 설정: filterLen = 16</p>
   </li>
 </ul>
 
@@ -22613,13 +22613,13 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.14.6.4-p8">log2Size == 4이면, n = 6으로 설정한다.</p>
+    <p data-kr-u="7.14.6.4-p8">log2Size == 4이면, 설정: n = 6</p>
   </li>
   <li>
-    <p data-kr-u="7.14.6.4-p9">그렇지 않고 plane == 0이면, n = 3으로 설정한다.</p>
+    <p data-kr-u="7.14.6.4-p9">그렇지 않고 plane == 0이면, 설정: n = 3</p>
   </li>
   <li>
-    <p data-kr-u="7.14.6.4-p10">그렇지 않으면(log2Size == 3 및 plane &gt; 0), n = 2로 설정한다.</p>
+    <p data-kr-u="7.14.6.4-p10">그렇지 않으면(log2Size == 3 및 plane &gt; 0), 설정: n = 2</p>
   </li>
 </ul>
 
@@ -22627,10 +22627,10 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.14.6.4-p12">log2Size == 3 및 plane == 0이면, n2 = 0으로 설정한다.</p>
+    <p data-kr-u="7.14.6.4-p12">log2Size == 3 및 plane == 0이면, 설정: n2 = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.14.6.4-p13">그렇지 않으면(log2Size == 4 또는 plane &gt; 0), n2 = 1로 설정한다.</p>
+    <p data-kr-u="7.14.6.4-p13">그렇지 않으면(log2Size == 4 또는 plane &gt; 0), 설정: n2 = 1</p>
   </li>
 </ul>
 
@@ -22723,9 +22723,9 @@ bitstream.</p>
 
 <p data-kr-u="7.15.1-p6">idx == -1이면, 이 프로세스는 이 복사를 수행한 뒤 즉시 종료한다.</p>
 
-<p data-kr-u="7.15.1-p7">변수 coeffShift = BitDepth - 8로 설정한다.</p>
+<p data-kr-u="7.15.1-p7">설정: 변수 coeffShift = BitDepth - 8</p>
 
-<p data-kr-u="7.15.1-p8">변수 skip = ( Skips[ r ][ c ] &amp;&amp; Skips[ r + 1 ][ c ] &amp;&amp; Skips[ r ][ c + 1 ] &amp;&amp; Skips[ r + 1 ][ c + 1 ] )로 설정한다.</p>
+<p data-kr-u="7.15.1-p8">설정: 변수 skip = ( Skips[ r ][ c ] &amp;&amp; Skips[ r + 1 ][ c ] &amp;&amp; Skips[ r ][ c + 1 ] &amp;&amp; Skips[ r + 1 ][ c + 1 ] )</p>
 
 <p data-kr-u="7.15.1-p9">skip == 0이면, 호출: (yDir, var) = <a href="#cdef-direction-process">section 7.15.2</a> CDEF 방향 프로세스 (r, c)</p>
 
@@ -22733,22 +22733,22 @@ bitstream.</p>
 
 <ol>
   <li>
-    <p data-kr-u="7.15.1-p11">변수 priStr = cdef_y_pri_strength[ idx ] &lt;&lt; coeffShift로 설정한다.</p>
+    <p data-kr-u="7.15.1-p11">설정: 변수 priStr = cdef_y_pri_strength[ idx ] &lt;&lt; coeffShift</p>
   </li>
   <li>
-    <p data-kr-u="7.15.1-p12">변수 secStr = cdef_y_sec_strength[ idx ] &lt;&lt; coeffShift로 설정한다.</p>
+    <p data-kr-u="7.15.1-p12">설정: 변수 secStr = cdef_y_sec_strength[ idx ] &lt;&lt; coeffShift</p>
   </li>
   <li>
-    <p data-kr-u="7.15.1-p13">변수 dir = ( priStr == 0 ) ? 0 : yDir로 설정한다.</p>
+    <p data-kr-u="7.15.1-p13">설정: 변수 dir = ( priStr == 0 ) ? 0 : yDir</p>
   </li>
   <li>
-    <p data-kr-u="7.15.1-p14">변수 varStr = ( var &gt;&gt; 6 ) ? Min( FloorLog2( var &gt;&gt; 6 ), 12) : 0으로 설정한다.</p>
+    <p data-kr-u="7.15.1-p14">설정: 변수 varStr = ( var &gt;&gt; 6 ) ? Min( FloorLog2( var &gt;&gt; 6 ), 12) : 0</p>
   </li>
   <li>
-    <p data-kr-u="7.15.1-p15">변수 priStr = ( var ? ( priStr * ( 4 + varStr ) + 8 ) &gt;&gt; 4 : 0 )으로 설정한다.</p>
+    <p data-kr-u="7.15.1-p15">설정: 변수 priStr = ( var ? ( priStr * ( 4 + varStr ) + 8 ) &gt;&gt; 4 : 0 )</p>
   </li>
   <li>
-    <p data-kr-u="7.15.1-p16">변수 damping = CdefDamping + coeffShift로 설정한다.</p>
+    <p data-kr-u="7.15.1-p16">설정: 변수 damping = CdefDamping + coeffShift</p>
   </li>
   <li>
     <p data-kr-u="7.15.1-p17">호출: _ = <a href="#cdef-filter-process">section 7.15.3</a> CDEF 필터 프로세스 (plane = 0, r, c, priStr, secStr, damping, dir)</p>
@@ -22757,16 +22757,16 @@ bitstream.</p>
     <p data-kr-u="7.15.1-p18">NumPlanes == 1이면, 이 프로세스는 이 지점에서 종료한다(즉, U와 V 평면에는 필터링을 하지 않는다).</p>
   </li>
   <li>
-    <p data-kr-u="7.15.1-p19">변수 priStr = cdef_uv_pri_strength[ idx ] &lt;&lt; coeffShift로 설정한다.</p>
+    <p data-kr-u="7.15.1-p19">설정: 변수 priStr = cdef_uv_pri_strength[ idx ] &lt;&lt; coeffShift</p>
   </li>
   <li>
-    <p data-kr-u="7.15.1-p20">변수 secStr = cdef_uv_sec_strength[ idx ] &lt;&lt; coeffShift로 설정한다.</p>
+    <p data-kr-u="7.15.1-p20">설정: 변수 secStr = cdef_uv_sec_strength[ idx ] &lt;&lt; coeffShift</p>
   </li>
   <li>
-    <p data-kr-u="7.15.1-p21">변수 dir = ( priStr == 0 ) ? 0 : Cdef_Uv_Dir[ subsampling_x ][ subsampling_y ][ yDir ]로 설정한다.</p>
+    <p data-kr-u="7.15.1-p21">설정: 변수 dir = ( priStr == 0 ) ? 0 : Cdef_Uv_Dir[ subsampling_x ][ subsampling_y ][ yDir ]</p>
   </li>
   <li>
-    <p data-kr-u="7.15.1-p22">변수 damping = CdefDamping + coeffShift - 1로 설정한다.</p>
+    <p data-kr-u="7.15.1-p22">설정: 변수 damping = CdefDamping + coeffShift - 1</p>
   </li>
   <li>
     <p data-kr-u="7.15.1-p23">호출: _ = <a href="#cdef-filter-process">section 7.15.3</a> CDEF 필터 프로세스 (plane = 1, r, c, priStr, secStr, damping, dir)</p>
@@ -22904,7 +22904,7 @@ bitstream.</p>
 
 <p data-kr-u="7.15.3-p10" class="note" role="note"><span class="marker">참고:</span> 이 변수들은 is_inside_filter_region 함수가 어느 샘플을 필터링에 이용할 수 있는지를 정하는 데 쓰인다.</p>
 
-<p data-kr-u="7.15.1-p7">변수 coeffShift = BitDepth - 8로 설정한다.</p>
+<p data-kr-u="7.15.1-p7">설정: 변수 coeffShift = BitDepth - 8</p>
 
 <p data-kr-u="7.11.3.4-p20">필터링을 다음과 같이 적용한다:</p>
 
@@ -23100,7 +23100,7 @@ bitstream.</p>
 
 <p data-kr-u="7.17-p3" class="note" role="note"><span class="marker">참고:</span> 이 프로세스는 4x4 블록 단위로 반복하지만, 루프 복원은 추가 줄 버퍼 없이 높이 64 루마 샘플의 stripe 단위로 동작하도록 설계되어 있다. 현재 stripe 안의 샘플은 UpscaledCdefFrame에서 가져온다. 현재 stripe 밖의 샘플은 UpscaledCurrFrame에서 가져온다(이 샘플은 디블로킹은 되어 있지만 CDEF 필터링은 적용되지 않은 상태다).</p>
 
-<p data-kr-u="7.17-p4">배열 LrFrame = UpscaledCdefFrame의 사본으로 설정한다. (복원 필터링이 필요한 블록에 대해서는 LrFrame의 내용이 나중에 덮어쓰인다.)</p>
+<p data-kr-u="7.17-p4">설정: 배열 LrFrame = UpscaledCdefFrame의 사본. (복원 필터링이 필요한 블록에 대해서는 LrFrame의 내용이 나중에 덮어쓰인다.)</p>
 
 <p data-kr-u="7.17-p5">UsesLr == 0이면, 이 프로세스는 이 복사를 수행한 뒤 즉시 종료한다.</p>
 
@@ -23137,9 +23137,9 @@ bitstream.</p>
 
 <p data-kr-u="7.17.1-p4">이 프로세스의 출력은 LrFrame[ plane ]의 샘플이다.</p>
 
-<p data-kr-u="7.17.1-p5">변수 lumaY = row * MI_SIZE로 설정한다.</p>
+<p data-kr-u="7.17.1-p5">설정: 변수 lumaY = row * MI_SIZE</p>
 
-<p data-kr-u="7.17.1-p6">변수 stripeNum(현재 stripe의, 0부터 시작하는 인덱스를 지정함) = (lumaY + 8) / 64로 설정한다.</p>
+<p data-kr-u="7.17.1-p6">설정: 변수 stripeNum(현재 stripe의, 0부터 시작하는 인덱스를 지정함) = (lumaY + 8) / 64</p>
 
 <p data-kr-u="7.17.1-p7" class="note" role="note"><span class="marker">참고:</span> stripe는 파이프라인 구현을 더 효율적으로 만들기 위해 8 루마 샘플만큼 위로 옮겨져 있다. superblock 한 행을 받으면, 대응하는 stripe의 루프 복원을 할 수 있을 만큼의 디블로킹된 출력 행을 만들 수 있다.</p>
 
@@ -23147,50 +23147,50 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.3.3-p18">plane == 0이면, subX = 0, subY = 0으로 설정한다.</p>
+    <p data-kr-u="7.11.3.3-p18">plane == 0이면, 설정: subX = 0, subY = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.3-p19">그렇지 않으면, subX = subsampling_x, subY = subsampling_y로 설정한다.</p>
+    <p data-kr-u="7.11.3.3-p19">그렇지 않으면, 설정: subX = subsampling_x, subY = subsampling_y</p>
   </li>
 </ul>
 
-<p data-kr-u="7.17.1-p11">변수 StripeStartY(stripe의 시작을 현재 평면의 샘플 단위로 지정함) = ( (-8 + stripeNum * 64) &gt;&gt; subY )로 설정한다.</p>
+<p data-kr-u="7.17.1-p11">설정: 변수 StripeStartY(stripe의 시작을 현재 평면의 샘플 단위로 지정함) = ( (-8 + stripeNum * 64) &gt;&gt; subY )</p>
 
-<p data-kr-u="7.17.1-p12">변수 StripeEndY(stripe의 끝을 현재 평면의 샘플 단위로 지정함) = StripeStartY + (64 &gt;&gt; subY) - 1로 설정한다.</p>
+<p data-kr-u="7.17.1-p12">설정: 변수 StripeEndY(stripe의 끝을 현재 평면의 샘플 단위로 지정함) = StripeStartY + (64 &gt;&gt; subY) - 1</p>
 
 <p data-kr-u="7.17.1-p13" class="note" role="note"><span class="marker">참고:</span> StripeStartY와 StripeEndY는 소스 샘플 구하기 프로세스가 UpscaledCurrFrame과 UpscaledCdefFrame 중 어디에서 가져올지를 정하는 데 쓰인다.</p>
 
-<p data-kr-u="7.17.1-p14">변수 unitSize(복원 단위의 크기를 현재 평면의 샘플 단위로 지정함) = LoopRestorationSize[ plane ]로 설정한다.</p>
+<p data-kr-u="7.17.1-p14">설정: 변수 unitSize(복원 단위의 크기를 현재 평면의 샘플 단위로 지정함) = LoopRestorationSize[ plane ]</p>
 
-<p data-kr-u="7.17.1-p15">변수 unitRows(프레임 세로 방향의 복원 단위 수를 지정함) = count_units_in_frame( unitSize, Round2( FrameHeight, subY) )로 설정한다.</p>
+<p data-kr-u="7.17.1-p15">설정: 변수 unitRows(프레임 세로 방향의 복원 단위 수를 지정함) = count_units_in_frame( unitSize, Round2( FrameHeight, subY) )</p>
 
-<p data-kr-u="7.17.1-p16">변수 unitCols(프레임 가로 방향의 복원 단위 수를 지정함) = count_units_in_frame( unitSize, Round2( UpscaledWidth, subX ) )로 설정한다.</p>
+<p data-kr-u="7.17.1-p16">설정: 변수 unitCols(프레임 가로 방향의 복원 단위 수를 지정함) = count_units_in_frame( unitSize, Round2( UpscaledWidth, subX ) )</p>
 
 <p data-kr-u="7.17.1-p17" class="note" role="note"><span class="marker">참고:</span> 한 프레임의 복원 단위 수는 크로마와 루마에서 다를 수 있다.</p>
 
-<p data-kr-u="7.17.1-p18">변수 unitRow(현재 루프 복원 단위의 세로 인덱스를 지정함) = Min( unitRows - 1, ( ( row * MI_SIZE + 8) &gt;&gt; subY ) / unitSize )로 설정한다.</p>
+<p data-kr-u="7.17.1-p18">설정: 변수 unitRow(현재 루프 복원 단위의 세로 인덱스를 지정함) = Min( unitRows - 1, ( ( row * MI_SIZE + 8) &gt;&gt; subY ) / unitSize )</p>
 
-<p data-kr-u="7.17.1-p19">변수 unitCol(현재 루프 복원 단위의 가로 인덱스를 지정함) = Min( unitCols - 1, ( col * MI_SIZE &gt;&gt; subX ) / unitSize )로 설정한다.</p>
+<p data-kr-u="7.17.1-p19">설정: 변수 unitCol(현재 루프 복원 단위의 가로 인덱스를 지정함) = Min( unitCols - 1, ( col * MI_SIZE &gt;&gt; subX ) / unitSize )</p>
 
 <p data-kr-u="7.17.1-p20">필터링에 허용되는 공간의 가로 범위는 다음과 같이 규정된다:</p>
 
-<p data-kr-u="7.17.1-p21">변수 PlaneEndX(필터링에 허용되는 공간의 가로 범위를 지정함) = Round2( UpscaledWidth, subX ) - 1로 설정한다.</p>
+<p data-kr-u="7.17.1-p21">설정: 변수 PlaneEndX(필터링에 허용되는 공간의 가로 범위를 지정함) = Round2( UpscaledWidth, subX ) - 1</p>
 
-<p data-kr-u="7.17.1-p22">변수 PlaneEndY(필터링에 허용되는 공간의 세로 범위를 지정함) = Round2( FrameHeight, subY ) - 1로 설정한다.</p>
+<p data-kr-u="7.17.1-p22">설정: 변수 PlaneEndY(필터링에 허용되는 공간의 세로 범위를 지정함) = Round2( FrameHeight, subY ) - 1</p>
 
-<p data-kr-u="7.17.1-p23">변수 x = ( col * MI_SIZE &gt;&gt; subX )로 설정한다.</p>
+<p data-kr-u="7.17.1-p23">설정: 변수 x = ( col * MI_SIZE &gt;&gt; subX )</p>
 
-<p data-kr-u="7.17.1-p24">변수 y = ( row * MI_SIZE &gt;&gt; subY )로 설정한다.</p>
+<p data-kr-u="7.17.1-p24">설정: 변수 y = ( row * MI_SIZE &gt;&gt; subY )</p>
 
-<p data-kr-u="7.17.1-p25">변수 w = Min( MI_SIZE &gt;&gt; subX, PlaneEndX - x + 1 )로 설정한다.</p>
+<p data-kr-u="7.17.1-p25">설정: 변수 w = Min( MI_SIZE &gt;&gt; subX, PlaneEndX - x + 1 )</p>
 
-<p data-kr-u="7.17.1-p26">변수 h = Min( MI_SIZE &gt;&gt; subY, PlaneEndY - y + 1 )로 설정한다.</p>
+<p data-kr-u="7.17.1-p26">설정: 변수 h = Min( MI_SIZE &gt;&gt; subY, PlaneEndY - y + 1 )</p>
 
 <p data-kr-u="7.17.1-p27">(변수 x와 y는 현재 평면의 좌상단 모서리를 기준으로 한 블록의 위치를 샘플 단위로 나타낸다. 변수 w와 h는 블록의 크기를 샘플 단위로 나타낸다.)</p>
 
 <p data-kr-u="7.17.1-p28" class="note" role="note"><span class="marker">참고:</span> 필터는 작은 블록에서 동작하는 것으로 기술되어 있지만, 더 큰 블록을 쓰더라도 그 안의 모든 샘플이 같은 루프 복원 단위에 속하기만 하면 출력은 같다.</p>
 
-<p data-kr-u="7.17.1-p29">변수 rType(루프 복원 타입을 지정함) = LrType[ plane ][ unitRow ][ unitCol ]으로 설정한다.</p>
+<p data-kr-u="7.17.1-p29">설정: 변수 rType(루프 복원 타입을 지정함) = LrType[ plane ][ unitRow ][ unitCol ]</p>
 
 <p data-kr-u="7.17.1-p30">사용할 필터는 다음과 같이 rType에 따라 정해진다:</p>
 
@@ -23229,16 +23229,16 @@ bitstream.</p>
 
 <ol>
   <li>
-    <p data-kr-u="7.17.2-p7">변수 set = LrSgrSet[ plane ][ unitRow ][ unitCol ]으로 설정한다.</p>
+    <p data-kr-u="7.17.2-p7">설정: 변수 set = LrSgrSet[ plane ][ unitRow ][ unitCol ]</p>
   </li>
   <li>
-    <p data-kr-u="7.17.2-p8">변수 pass = 0으로 설정한다.</p>
+    <p data-kr-u="7.17.2-p8">설정: 변수 pass = 0</p>
   </li>
   <li>
     <p data-kr-u="7.17.2-p9">호출: flt0 = <a href="#box-filter-process">section 7.17.3</a> 박스 필터 프로세스 (plane, x, y, w, h, set, pass)</p>
   </li>
   <li>
-    <p data-kr-u="7.17.2-p10">변수 pass = 1로 설정한다.</p>
+    <p data-kr-u="7.17.2-p10">설정: 변수 pass = 1</p>
   </li>
   <li>
     <p data-kr-u="7.17.2-p11">호출: flt1 = <a href="#box-filter-process">section 7.17.3</a> 박스 필터 프로세스 (plane, x, y, w, h, set, pass)</p>
@@ -23295,11 +23295,11 @@ bitstream.</p>
 
 <p data-kr-u="7.17.3-p7">이 프로세스의 출력은 2차원 배열 F이다.</p>
 
-<p data-kr-u="7.17.3-p8">변수 r(박스 필터의 변의 길이가 2*r+1임을 지정함) = Sgr_Params[ set ][ pass * 2 + 0 ]로 설정한다.</p>
+<p data-kr-u="7.17.3-p8">설정: 변수 r(박스 필터의 변의 길이가 2*r+1임을 지정함) = Sgr_Params[ set ][ pass * 2 + 0 ]</p>
 
 <p data-kr-u="7.17.3-p9">r == 0이면, 이 프로세스는 즉시 종료한다.</p>
 
-<p data-kr-u="7.17.3-p10">변수 eps(출력에 대한 스케일링을 지정함) = Sgr_Params[ set ][ pass * 2 + 1 ]로 설정한다.</p>
+<p data-kr-u="7.17.3-p10">설정: 변수 eps(출력에 대한 스케일링을 지정함) = Sgr_Params[ set ][ pass * 2 + 1 ]</p>
 
 <p data-kr-u="7.17.3-p11">2차원 배열 A와 B(이 배열들은 경계 둘레의 샘플 하나를 더 포함한 좌표에 대해 유효함에 유의한다)를 다음과 같이 준비한다:</p>
 
@@ -23548,16 +23548,16 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.18.2-p3">변수 w = RefUpscaledWidth[ frame_to_show_map_idx ]로 설정한다.</p>
+    <p data-kr-u="7.18.2-p3">설정: 변수 w = RefUpscaledWidth[ frame_to_show_map_idx ]</p>
   </li>
   <li>
-    <p data-kr-u="7.18.2-p4">변수 h = RefFrameHeight[ frame_to_show_map_idx ]로 설정한다.</p>
+    <p data-kr-u="7.18.2-p4">설정: 변수 h = RefFrameHeight[ frame_to_show_map_idx ]</p>
   </li>
   <li>
-    <p data-kr-u="7.18.2-p5">변수 subX = RefSubsamplingX[ frame_to_show_map_idx ]로 설정한다.</p>
+    <p data-kr-u="7.18.2-p5">설정: 변수 subX = RefSubsamplingX[ frame_to_show_map_idx ]</p>
   </li>
   <li>
-    <p data-kr-u="7.18.2-p6">변수 subY = RefSubsamplingY[ frame_to_show_map_idx ]로 설정한다.</p>
+    <p data-kr-u="7.18.2-p6">설정: 변수 subY = RefSubsamplingY[ frame_to_show_map_idx ]</p>
   </li>
   <li>
     <p data-kr-u="7.18.2-p7">배열 OutY는 가로 w 샘플, 세로 h 샘플 크기이며, 가로 x 샘플, 세로 y 샘플 위치의 샘플은 x = 0..w - 1, y = 0..h - 1에 대해 OutY[ y ][ x ] = FrameStore[ frame_to_show_map_idx ][ 0 ][ y ][ x ]로 주어진다.</p>
@@ -23569,7 +23569,7 @@ bitstream.</p>
     <p data-kr-u="7.18.2-p9">배열 OutV는 가로 (w + subX) &gt;&gt; subX 샘플, 세로 (h + subY) &gt;&gt; subY 샘플 크기이며, 가로 x 샘플, 세로 y 샘플 위치의 샘플은 x = 0..((w + subX) &gt;&gt; subX) - 1, y = 0..((h + subY) &gt;&gt; subY) - 1에 대해 OutV[ y ][ x ] = FrameStore[ frame_to_show_map_idx ][ 2 ][ x ][ y ]로 주어진다.</p>
   </li>
   <li>
-    <p data-kr-u="7.18.2-p10">변수 BitDepth = RefBitDepth[ frame_to_show_map_idx ]로 설정한다.</p>
+    <p data-kr-u="7.18.2-p10">설정: 변수 BitDepth = RefBitDepth[ frame_to_show_map_idx ]</p>
   </li>
   <li>
     <p data-kr-u="7.18.2-p11">각 샘플의 비트 깊이는 BitDepth이다.</p>
@@ -23580,16 +23580,16 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.18.2-p13">변수 w = UpscaledWidth로 설정한다.</p>
+    <p data-kr-u="7.18.2-p13">설정: 변수 w = UpscaledWidth</p>
   </li>
   <li>
-    <p data-kr-u="7.18.2-p14">변수 h = FrameHeight로 설정한다.</p>
+    <p data-kr-u="7.18.2-p14">설정: 변수 h = FrameHeight</p>
   </li>
   <li>
-    <p data-kr-u="7.11.5-p9">변수 subX = subsampling_x로 설정한다.</p>
+    <p data-kr-u="7.11.5-p9">설정: 변수 subX = subsampling_x</p>
   </li>
   <li>
-    <p data-kr-u="7.11.5-p10">변수 subY = subsampling_y로 설정한다.</p>
+    <p data-kr-u="7.11.5-p10">설정: 변수 subY = subsampling_y</p>
   </li>
   <li>
     <p data-kr-u="7.18.2-p17">배열 OutY는 가로 w 샘플, 세로 h 샘플 크기이며, 가로 x 샘플, 세로 y 샘플 위치의 샘플은 x = 0..w - 1, y = 0..h - 1에 대해 OutY[ y ][ x ] = LrFrame[ 0 ][ y ][ x ]으로 주어진다.</p>
@@ -23626,16 +23626,16 @@ bitstream.</p>
 
 <ol>
   <li>
-    <p data-kr-u="7.18.3.1-p5">변수 RandomRegister(의사난수 생성에 쓰임) = grain_seed로 설정한다.</p>
+    <p data-kr-u="7.18.3.1-p5">설정: 변수 RandomRegister(의사난수 생성에 쓰임) = grain_seed</p>
   </li>
   <li>
-    <p data-kr-u="7.18.3.1-p6">변수 GrainCenter = 128 &lt;&lt; (BitDepth - 8)로 설정한다.</p>
+    <p data-kr-u="7.18.3.1-p6">설정: 변수 GrainCenter = 128 &lt;&lt; (BitDepth - 8)</p>
   </li>
   <li>
-    <p data-kr-u="7.18.3.1-p7">변수 GrainMin = = -GrainCenter로 설정한다.</p>
+    <p data-kr-u="7.18.3.1-p7">설정: 변수 GrainMin = = -GrainCenter</p>
   </li>
   <li>
-    <p data-kr-u="7.18.3.1-p8">변수 GrainMax = (256 &lt;&lt; (BitDepth - 8)) - 1 - GrainCenter로 설정한다.</p>
+    <p data-kr-u="7.18.3.1-p8">설정: 변수 GrainMax = (256 &lt;&lt; (BitDepth - 8)) - 1 - GrainCenter</p>
   </li>
   <li>
     <p data-kr-u="7.18.3.1-p9">호출: _ = <a href="#generate-grain-process">section 7.18.3.3</a> grain 생성 프로세스 ( )</p>
@@ -23715,9 +23715,9 @@ bitstream.</p>
 
 <p data-kr-u="7.18.3.3-p5">mono_chrome == 0이면, 크로마 grain을 비슷한 방식으로 생성하되, 필터링에 루마 grain과의 상관관계를 도입하는 계수가 포함된다는 점이 다르다.</p>
 
-<p data-kr-u="7.18.3.3-p6">변수 chromaW(크로마 잡음 배열의 폭을 나타냄) = (subsampling_x ? 44 : 82)로 설정한다.</p>
+<p data-kr-u="7.18.3.3-p6">설정: 변수 chromaW(크로마 잡음 배열의 폭을 나타냄) = (subsampling_x ? 44 : 82)</p>
 
-<p data-kr-u="7.18.3.3-p7">변수 chromaH(크로마 잡음 배열의 높이를 나타냄) = (subsampling_y ? 38 : 73)으로 설정한다.</p>
+<p data-kr-u="7.18.3.3-p7">설정: 변수 chromaH(크로마 잡음 배열의 높이를 나타냄) = (subsampling_y ? 38 : 73)</p>
 
 <p data-kr-u="7.18.3.3-p8">폭 chromaW 샘플, 높이 chromaH 샘플의 백색 잡음 배열 CbGrain과 CrGrain을 다음과 같이 생성한다:</p>
 
@@ -24079,64 +24079,64 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.20-p5">RefValid[ i ] = 1로 설정한다.</p>
+    <p data-kr-u="7.20-p5">설정: RefValid[ i ] = 1</p>
   </li>
   <li>
-    <p data-kr-u="7.20-p6">RefFrameId[ i ] = current_frame_id로 설정한다.</p>
+    <p data-kr-u="7.20-p6">설정: RefFrameId[ i ] = current_frame_id</p>
   </li>
   <li>
-    <p data-kr-u="7.20-p7">RefUpscaledWidth[ i ] = UpscaledWidth로 설정한다.</p>
+    <p data-kr-u="7.20-p7">설정: RefUpscaledWidth[ i ] = UpscaledWidth</p>
   </li>
   <li>
-    <p data-kr-u="7.20-p8">RefFrameWidth[ i ] = FrameWidth로 설정한다.</p>
+    <p data-kr-u="7.20-p8">설정: RefFrameWidth[ i ] = FrameWidth</p>
   </li>
   <li>
-    <p data-kr-u="7.20-p9">RefFrameHeight[ i ] = FrameHeight로 설정한다.</p>
+    <p data-kr-u="7.20-p9">설정: RefFrameHeight[ i ] = FrameHeight</p>
   </li>
   <li>
-    <p data-kr-u="7.20-p10">RefRenderWidth[ i ] = RenderWidth로 설정한다.</p>
+    <p data-kr-u="7.20-p10">설정: RefRenderWidth[ i ] = RenderWidth</p>
   </li>
   <li>
-    <p data-kr-u="7.20-p11">RefRenderHeight[ i ] = RenderHeight로 설정한다.</p>
+    <p data-kr-u="7.20-p11">설정: RefRenderHeight[ i ] = RenderHeight</p>
   </li>
   <li>
-    <p data-kr-u="7.20-p12">RefMiCols[ i ] = MiCols로 설정한다.</p>
+    <p data-kr-u="7.20-p12">설정: RefMiCols[ i ] = MiCols</p>
   </li>
   <li>
-    <p data-kr-u="7.20-p13">RefMiRows[ i ] = MiRows로 설정한다.</p>
+    <p data-kr-u="7.20-p13">설정: RefMiRows[ i ] = MiRows</p>
   </li>
   <li>
-    <p data-kr-u="7.20-p14">RefFrameType[ i ] = frame_type으로 설정한다.</p>
+    <p data-kr-u="7.20-p14">설정: RefFrameType[ i ] = frame_type</p>
   </li>
   <li>
-    <p data-kr-u="7.20-p15">RefSubsamplingX[ i ] = subsampling_x로 설정한다.</p>
+    <p data-kr-u="7.20-p15">설정: RefSubsamplingX[ i ] = subsampling_x</p>
   </li>
   <li>
-    <p data-kr-u="7.20-p16">RefSubsamplingY[ i ] = subsampling_y로 설정한다.</p>
+    <p data-kr-u="7.20-p16">설정: RefSubsamplingY[ i ] = subsampling_y</p>
   </li>
   <li>
-    <p data-kr-u="7.20-p17">RefBitDepth[ i ] = BitDepth로 설정한다.</p>
+    <p data-kr-u="7.20-p17">설정: RefBitDepth[ i ] = BitDepth</p>
   </li>
   <li>
-    <p data-kr-u="7.20-p18">j = 0..REFS_PER_FRAME-1에 대해 SavedOrderHints[ i ][ j + LAST_FRAME ] = OrderHints[ j + LAST_FRAME ]로 설정한다.</p>
+    <p data-kr-u="7.20-p18">j = 0..REFS_PER_FRAME-1에 대해 설정: SavedOrderHints[ i ][ j + LAST_FRAME ] = OrderHints[ j + LAST_FRAME ]</p>
   </li>
   <li>
-    <p data-kr-u="7.20-p19">x = 0..UpscaledWidth-1, y = 0..FrameHeight-1에 대해 FrameStore[ i ][ 0 ][ y ][ x ] = LrFrame[ 0 ][ y ][ x ]으로 설정한다.</p>
+    <p data-kr-u="7.20-p19">x = 0..UpscaledWidth-1, y = 0..FrameHeight-1에 대해 설정: FrameStore[ i ][ 0 ][ y ][ x ] = LrFrame[ 0 ][ y ][ x ]</p>
   </li>
   <li>
-    <p data-kr-u="7.20-p20">plane = 1..2, x = 0..((UpscaledWidth + subsampling_x) &gt;&gt; subsampling_x) - 1, y = 0..((FrameHeight + subsampling_y) &gt;&gt; subsampling_y) - 1에 대해 FrameStore[ i ][ plane ][ y ][ x ] = LrFrame[ plane ][ y ][ x ]으로 설정한다.</p>
+    <p data-kr-u="7.20-p20">plane = 1..2, x = 0..((UpscaledWidth + subsampling_x) &gt;&gt; subsampling_x) - 1, y = 0..((FrameHeight + subsampling_y) &gt;&gt; subsampling_y) - 1에 대해 설정: FrameStore[ i ][ plane ][ y ][ x ] = LrFrame[ plane ][ y ][ x ]</p>
   </li>
   <li>
-    <p data-kr-u="7.20-p21">row = 0..MiRows-1, col = 0..MiCols-1에 대해 SavedRefFrames[ i ][ row ][ col ] = MfRefFrames[ row ][ col ]로 설정한다.</p>
+    <p data-kr-u="7.20-p21">row = 0..MiRows-1, col = 0..MiCols-1에 대해 설정: SavedRefFrames[ i ][ row ][ col ] = MfRefFrames[ row ][ col ]</p>
   </li>
   <li>
-    <p data-kr-u="7.20-p22">comp = 0..1, row = 0..MiRows-1, col = 0..MiCols-1에 대해 SavedMvs[ i ][ row ][ col ][ comp ] = MfMvs[ row ][ col ][ comp ]로 설정한다.</p>
+    <p data-kr-u="7.20-p22">comp = 0..1, row = 0..MiRows-1, col = 0..MiCols-1에 대해 설정: SavedMvs[ i ][ row ][ col ][ comp ] = MfMvs[ row ][ col ][ comp ]</p>
   </li>
   <li>
-    <p data-kr-u="7.20-p23">ref = LAST_FRAME..ALTREF_FRAME, j = 0..5에 대해 SavedGmParams[ i ][ ref ][ j ] = gm_params[ ref ][ j ]로 설정한다.</p>
+    <p data-kr-u="7.20-p23">ref = LAST_FRAME..ALTREF_FRAME, j = 0..5에 대해 설정: SavedGmParams[ i ][ ref ][ j ] = gm_params[ ref ][ j ]</p>
   </li>
   <li>
-    <p data-kr-u="7.20-p24">row = 0..MiRows-1, col = 0..MiCols-1에 대해 SavedSegmentIds[ i ][ row ][ col ] = SegmentIds[ row ][ col ]로 설정한다.</p>
+    <p data-kr-u="7.20-p24">row = 0..MiRows-1, col = 0..MiCols-1에 대해 설정: SavedSegmentIds[ i ][ row ][ col ] = SegmentIds[ row ][ col ]</p>
   </li>
   <li>
     <p data-kr-u="7.20-p25">함수 save_cdfs( i )를 호출한다(아래 참조).</p>
@@ -24155,7 +24155,7 @@ bitstream.</p>
 <p data-kr-u="7.20-p4">0부터 NUM_REF_FRAMES - 1까지 i의 각 값에 대해, refresh_frame_flags의 비트 i가 1이면(즉, (refresh_frame_flags &gt;&gt; i) &amp; 1 == 1이면) 다음이 적용된다:</p>
 
 <ul>
-  <li><!--kr-u:7.20-t1-->RefOrderHint[ i ] = OrderHint로 설정한다.<!--/kr-u--></li>
+  <li><!--kr-u:7.20-t1-->설정: RefOrderHint[ i ] = OrderHint<!--/kr-u--></li>
 </ul>
 
 <p data-kr-u="7.20-p30">save_cdfs( ctx )는 모든 CDF 배열을 0 &lt;= ctx &lt;= (NUM_REF_FRAMES - 1)인 프레임 콘텍스트 번호 ctx에 저장함을 나타내는 함수 호출이다. 이 함수가 호출되면 다음이 일어난다:</p>
@@ -24178,61 +24178,61 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.21-p2">current_frame_id = RefFrameId[ i ]로 설정한다.</p>
+    <p data-kr-u="7.21-p2">설정: current_frame_id = RefFrameId[ i ]</p>
   </li>
   <li>
-    <p data-kr-u="7.21-p3">UpscaledWidth = RefUpscaledWidth[ frame_to_show_map_idx ]로 설정한다.</p>
+    <p data-kr-u="7.21-p3">설정: UpscaledWidth = RefUpscaledWidth[ frame_to_show_map_idx ]</p>
   </li>
   <li>
-    <p data-kr-u="7.21-p4">FrameWidth = RefFrameWidth[ frame_to_show_map_idx ]로 설정한다.</p>
+    <p data-kr-u="7.21-p4">설정: FrameWidth = RefFrameWidth[ frame_to_show_map_idx ]</p>
   </li>
   <li>
-    <p data-kr-u="7.21-p5">FrameHeight = RefFrameHeight[ frame_to_show_map_idx ]로 설정한다.</p>
+    <p data-kr-u="7.21-p5">설정: FrameHeight = RefFrameHeight[ frame_to_show_map_idx ]</p>
   </li>
   <li>
-    <p data-kr-u="7.21-p6">RenderWidth = RefRenderWidth[ frame_to_show_map_idx ]로 설정한다.</p>
+    <p data-kr-u="7.21-p6">설정: RenderWidth = RefRenderWidth[ frame_to_show_map_idx ]</p>
   </li>
   <li>
-    <p data-kr-u="7.21-p7">RenderHeight = RefRenderHeight[ frame_to_show_map_idx ]로 설정한다.</p>
+    <p data-kr-u="7.21-p7">설정: RenderHeight = RefRenderHeight[ frame_to_show_map_idx ]</p>
   </li>
   <li>
-    <p data-kr-u="7.21-p8">MiCols = RefMiCols[ frame_to_show_map_idx ]로 설정한다.</p>
+    <p data-kr-u="7.21-p8">설정: MiCols = RefMiCols[ frame_to_show_map_idx ]</p>
   </li>
   <li>
-    <p data-kr-u="7.21-p9">MiRows = RefMiRows[ frame_to_show_map_idx ]로 설정한다.</p>
+    <p data-kr-u="7.21-p9">설정: MiRows = RefMiRows[ frame_to_show_map_idx ]</p>
   </li>
   <li>
-    <p data-kr-u="7.21-p10">subsampling_x = RefSubsamplingX[ frame_to_show_map_idx ]로 설정한다.</p>
+    <p data-kr-u="7.21-p10">설정: subsampling_x = RefSubsamplingX[ frame_to_show_map_idx ]</p>
   </li>
   <li>
-    <p data-kr-u="7.21-p11">subsampling_y = RefSubsamplingY[ frame_to_show_map_idx ]로 설정한다.</p>
+    <p data-kr-u="7.21-p11">설정: subsampling_y = RefSubsamplingY[ frame_to_show_map_idx ]</p>
   </li>
   <li>
-    <p data-kr-u="7.21-p12">BitDepth = RefBitDepth[ frame_to_show_map_idx ]로 설정한다.</p>
+    <p data-kr-u="7.21-p12">설정: BitDepth = RefBitDepth[ frame_to_show_map_idx ]</p>
   </li>
   <li>
-    <p data-kr-u="7.21-p13">OrderHint = RefOrderHint[ frame_to_show_map_idx ]로 설정한다.</p>
+    <p data-kr-u="7.21-p13">설정: OrderHint = RefOrderHint[ frame_to_show_map_idx ]</p>
   </li>
   <li>
-    <p data-kr-u="7.21-p14">j = 0..REFS_PER_FRAME-1에 대해 OrderHints[ j + LAST_FRAME ] = SavedOrderHints[ frame_to_show_map_idx ][ j + LAST_FRAME ]로 설정한다.</p>
+    <p data-kr-u="7.21-p14">j = 0..REFS_PER_FRAME-1에 대해 설정: OrderHints[ j + LAST_FRAME ] = SavedOrderHints[ frame_to_show_map_idx ][ j + LAST_FRAME ]</p>
   </li>
   <li>
-    <p data-kr-u="7.21-p15">x = 0..UpscaledWidth-1, y = 0..FrameHeight-1에 대해 LrFrame[ 0 ][ y ][ x ] = FrameStore[ frame_to_show_map_idx ][ 0 ][ y ][ x ]로 설정한다.</p>
+    <p data-kr-u="7.21-p15">x = 0..UpscaledWidth-1, y = 0..FrameHeight-1에 대해 설정: LrFrame[ 0 ][ y ][ x ] = FrameStore[ frame_to_show_map_idx ][ 0 ][ y ][ x ]</p>
   </li>
   <li>
-    <p data-kr-u="7.21-p16">plane = 1..2, x = 0..((UpscaledWidth + subsampling_x) &gt;&gt; subsampling_x) - 1, y = 0..((FrameHeight + subsampling_y) &gt;&gt; subsampling_y) - 1에 대해 LrFrame[ plane ][ y ][ x ] = FrameStore[ frame_to_show_map_idx ][ plane ][ y ][ x ]로 설정한다.</p>
+    <p data-kr-u="7.21-p16">plane = 1..2, x = 0..((UpscaledWidth + subsampling_x) &gt;&gt; subsampling_x) - 1, y = 0..((FrameHeight + subsampling_y) &gt;&gt; subsampling_y) - 1에 대해 설정: LrFrame[ plane ][ y ][ x ] = FrameStore[ frame_to_show_map_idx ][ plane ][ y ][ x ]</p>
   </li>
   <li>
-    <p data-kr-u="7.21-p17">row = 0..MiRows-1, col = 0..MiCols-1에 대해 MfRefFrames[ row ][ col ] = SavedRefFrames[ frame_to_show_map_idx ][ row ][ col ]로 설정한다.</p>
+    <p data-kr-u="7.21-p17">row = 0..MiRows-1, col = 0..MiCols-1에 대해 설정: MfRefFrames[ row ][ col ] = SavedRefFrames[ frame_to_show_map_idx ][ row ][ col ]</p>
   </li>
   <li>
-    <p data-kr-u="7.21-p18">comp = 0..1, row = 0..MiRows-1, col = 0..MiCols-1에 대해 MfMvs[ row ][ col ][ comp ] = SavedMvs[ frame_to_show_map_idx ][ row ][ col ][ comp ]로 설정한다.</p>
+    <p data-kr-u="7.21-p18">comp = 0..1, row = 0..MiRows-1, col = 0..MiCols-1에 대해 설정: MfMvs[ row ][ col ][ comp ] = SavedMvs[ frame_to_show_map_idx ][ row ][ col ][ comp ]</p>
   </li>
   <li>
-    <p data-kr-u="7.21-p19">ref = LAST_FRAME..ALTREF_FRAME, j = 0..5에 대해 gm_params[ ref ][ j ] = SavedGmParams[ frame_to_show_map_idx ][ ref ][ j ]로 설정한다.</p>
+    <p data-kr-u="7.21-p19">ref = LAST_FRAME..ALTREF_FRAME, j = 0..5에 대해 설정: gm_params[ ref ][ j ] = SavedGmParams[ frame_to_show_map_idx ][ ref ][ j ]</p>
   </li>
   <li>
-    <p data-kr-u="7.21-p20">row = 0..MiRows-1, col = 0..MiCols-1에 대해 SegmentIds[ row ][ col ] = SavedSegmentIds[ frame_to_show_map_idx ][ row ][ col ]로 설정한다.</p>
+    <p data-kr-u="7.21-p20">row = 0..MiRows-1, col = 0..MiCols-1에 대해 설정: SegmentIds[ row ][ col ] = SavedSegmentIds[ frame_to_show_map_idx ][ row ][ col ]</p>
   </li>
   <li>
     <p data-kr-u="7.21-p21">함수 load_cdfs( frame_to_show_map_idx )를 호출한다.</p>
