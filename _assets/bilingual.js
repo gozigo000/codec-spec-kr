@@ -2964,7 +2964,7 @@
 		return b;
 	}
 
-	// 제목이 "General"인 절은 제목만으로는 무슨 절인지 알 수 없으므로 상위 절의 번호·제목을 윗줄에 흐리게 덧붙여 두 줄로 적는다
+	// 제목이 "General"인 절은 제목만으로는 무슨 절인지 알 수 없으므로 상위 절의 번호·제목을 윗줄에 덧붙여 두 줄로 적는다
 	// (아랫줄이 그 절 자신). 한 줄만 들어가는 자리(oneLine — 접힌 띠의 머리줄)는 "번호 상위 제목 (General)"로 적는다.
 	function label(node, into, oneLine) {
 		var title = node.title, up = null;

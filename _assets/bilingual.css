@@ -495,11 +495,10 @@ ul.kr-ch-out .kr-ch-row { margin-left: calc((var(--kr-ch-top, 0) + var(--d, 1)) 
 	background: #2c7a7b;
 	border-color: #285e61;
 }
-/* 제목이 General인 절의 윗줄 — 상위 절의 번호·제목(흐리게, 한 줄을 차지) */
+/* 제목이 General인 절의 윗줄 — 상위 절의 번호·제목(한 줄을 차지, 굵게 하지 않음 — 지금 절 줄에서는 굵은 아랫줄이 그 절 자신) */
 .kr-ch-upline {
 	display: block;
 	font-weight: 400;
-	opacity: .7;
 }
 a.kr-ch-title.kr-ch-rootlbl {
 	flex: 1 1 auto;
