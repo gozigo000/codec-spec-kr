@@ -524,6 +524,8 @@ a.kr-ch-title.kr-ch-rootlbl {
 button.kr-ch-tw { cursor: pointer; }
 button.kr-ch-tw::before { content: "▸"; }
 button.kr-ch-tw[aria-expanded="true"]::before { content: "▾"; }
+/* 위쪽(이 절을 호출하는 절)은 펼친 내용이 항목 위에 나오므로 펼친 세모가 위를 향한다 */
+ul.kr-ch-in button.kr-ch-tw[aria-expanded="true"]::before { content: "▴"; }
 button.kr-ch-tw:hover { background: rgba(0, 0, 0, .08); }
 a.kr-ch-lbl {
 	flex: 1 1 auto;
