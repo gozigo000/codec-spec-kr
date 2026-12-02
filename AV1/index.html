@@ -16386,10 +16386,10 @@ bitstream.</p>
 
 <ol>
   <li>
-    <p data-kr-u="7.4-p4">loop_filter_level[ 0 ] != 0 또는 loop_filter_level[ 1 ] != 0이면, 호출: _ = <a href="#loop-filter-process">section 7.14</a> 루프 필터 프로세스 ( ) (이 프로세스는 CurrFrame의 내용을 수정한다)</p>
+    <p data-kr-u="7.4-p4">loop_filter_level[ 0 ] != 0 또는 loop_filter_level[ 1 ] != 0이면, 호출: <a href="#loop-filter-process">section 7.14</a> 루프 필터 프로세스 ( ) (이 프로세스는 CurrFrame의 내용을 수정한다)</p>
   </li>
   <li>
-    <p data-kr-u="7.4-p5">호출: _ = <a href="#cdef-process">section 7.15</a> CDEF 프로세스 ( ) (이 프로세스는 CurrFrame을 받아 CdefFrame을 만든다)</p>
+    <p data-kr-u="7.4-p5">호출: <a href="#cdef-process">section 7.15</a> CDEF 프로세스 ( ) (이 프로세스는 CurrFrame을 받아 CdefFrame을 만든다)</p>
   </li>
   <li>
     <p data-kr-u="7.4-p6">호출: UpscaledCdefFrame = <a href="#upscaling-process">section 7.16</a> 업스케일링 프로세스 (CdefFrame)</p>
@@ -16398,26 +16398,26 @@ bitstream.</p>
     <p data-kr-u="7.4-p7">호출: UpscaledCurrFrame = <a href="#upscaling-process">section 7.16</a> 업스케일링 프로세스 (CurrFrame)</p>
   </li>
   <li>
-    <p data-kr-u="7.4-p8">호출: _ = <a href="#loop-restoration-process">section 7.17</a> 루프 복원 프로세스 ( ) (이 프로세스는 UpscaledCurrFrame과 UpscaledCdefFrame을 받아 LrFrame을 만든다)</p>
+    <p data-kr-u="7.4-p8">호출: <a href="#loop-restoration-process">section 7.17</a> 루프 복원 프로세스 ( ) (이 프로세스는 UpscaledCurrFrame과 UpscaledCdefFrame을 받아 LrFrame을 만든다)</p>
   </li>
   <li>
-    <p data-kr-u="7.4-p9">호출: _ = <a href="#motion-field-motion-vector-storage-process">section 7.19</a> 모션 필드 모션 벡터 저장 프로세스 ( )</p>
+    <p data-kr-u="7.4-p9">호출: <a href="#motion-field-motion-vector-storage-process">section 7.19</a> 모션 필드 모션 벡터 저장 프로세스 ( )</p>
   </li>
   <li>
     <p data-kr-u="7.4-p10">segmentation_enabled == 1 및 segmentation_update_map == 0이면, row = 0..MiRows-1, col = 0..MiCols-1에 대해 설정: SegmentIds[ row ][ col ] = PrevSegmentIds[ row ][ col ]</p>
   </li>
 </ol>
 
-<p data-kr-u="7.4-p11">그렇지 않고(show_existing_frame == 1) frame_type == KEY_FRAME이면, 호출: _ = <a href="#reference-frame-loading-process">section 7.21</a> 참조 프레임 불러오기 프로세스 ( ) (이 프로세스는 참조 프레임에서 프레임 상태를 현재 프레임 상태 변수로 불러온다)</p>
+<p data-kr-u="7.4-p11">그렇지 않고(show_existing_frame == 1) frame_type == KEY_FRAME이면, 호출: <a href="#reference-frame-loading-process">section 7.21</a> 참조 프레임 불러오기 프로세스 ( ) (이 프로세스는 참조 프레임에서 프레임 상태를 현재 프레임 상태 변수로 불러온다)</p>
 
 <p data-kr-u="7.4-p12">이제 다음 순서의 단계가 적용된다:</p>
 
 <ol>
   <li>
-    <p data-kr-u="7.4-p13">호출: _ = <a href="#reference-frame-update-process">section 7.20</a> 참조 프레임 갱신 프로세스 ( ) (이 프로세스는 현재 프레임 상태를 참조 프레임에 저장한다)</p>
+    <p data-kr-u="7.4-p13">호출: <a href="#reference-frame-update-process">section 7.20</a> 참조 프레임 갱신 프로세스 ( ) (이 프로세스는 현재 프레임 상태를 참조 프레임에 저장한다)</p>
   </li>
   <li>
-    <p data-kr-u="7.4-p14">show_frame == 1 또는 show_existing_frame == 1이면, 호출: _ = <a href="#output-process">section 7.18</a> 출력 프로세스 ( ) (이 프로세스는 현재 프레임이나 저장된 프레임을 출력한다)</p>
+    <p data-kr-u="7.4-p14">show_frame == 1 또는 show_existing_frame == 1이면, 호출: <a href="#output-process">section 7.18</a> 출력 프로세스 ( ) (이 프로세스는 현재 프레임이나 저장된 프레임을 출력한다)</p>
   </li>
 </ol>
 
@@ -16835,7 +16835,7 @@ bitstream.</p>
 
 <p data-kr-u="7.9.1-p12">설정: 변수 useLast(LAST_FRAME의 모션 벡터를 투영할지를 나타냄) = ( lastAltOrderHint != curGoldOrderHint )</p>
 
-<p data-kr-u="7.9.1-p13">useLast == 1이면, 호출: _ = <a href="#projection-process">section 7.9.2</a> 투영 프로세스 (src = LAST_FRAME, dstSign = -1). (이 프로세스의 출력은 버린다.)</p>
+<p data-kr-u="7.9.1-p13">useLast == 1이면, 호출: <a href="#projection-process">section 7.9.2</a> 투영 프로세스 (src = LAST_FRAME, dstSign = -1). (이 프로세스의 출력은 버린다.)</p>
 
 <p data-kr-u="7.9.1-p14">설정: 변수 refStamp(투영해야 하는 참조 프레임의 개수를 제한함) = MFMV_STACK_SIZE - 2</p>
 
@@ -16878,7 +16878,7 @@ bitstream.</p>
   </li>
 </ul>
 
-<p data-kr-u="7.9.1-p27">( refStamp &gt;= 0 )이면, 호출: _ = <a href="#projection-process">section 7.9.2</a> 투영 프로세스 (src = LAST2_FRAME, dstSign = -1). (이 프로세스의 출력은 버린다.)</p>
+<p data-kr-u="7.9.1-p27">( refStamp &gt;= 0 )이면, 호출: <a href="#projection-process">section 7.9.2</a> 투영 프로세스 (src = LAST2_FRAME, dstSign = -1). (이 프로세스의 출력은 버린다.)</p>
 
 <h4 class="heading settled" data-level="7.9.2" id="projection-process"><span class="secno">7.9.2. </span><span class="content">Projection process</span><a class="self-link" href="#projection-process"></a></h4>
 
@@ -17083,19 +17083,19 @@ bitstream.</p>
     <p data-kr-u="7.10.2-p13">설정: 변수 FoundMatch = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p14">호출: _ = <a href="#scan-row-process">section 7.10.2.2</a> 스캔 행 프로세스 (deltaRow = -1, isCompound)</p>
+    <p data-kr-u="7.10.2-p14">호출: <a href="#scan-row-process">section 7.10.2.2</a> 스캔 행 프로세스 (deltaRow = -1, isCompound)</p>
   </li>
   <li>
     <p data-kr-u="7.10.2-p15">설정: 변수 foundAboveMatch = FoundMatch, FoundMatch = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p16">호출: _ = <a href="#scan-col-process">section 7.10.2.3</a> 스캔 열 프로세스 (deltaCol = -1, isCompound)</p>
+    <p data-kr-u="7.10.2-p16">호출: <a href="#scan-col-process">section 7.10.2.3</a> 스캔 열 프로세스 (deltaCol = -1, isCompound)</p>
   </li>
   <li>
     <p data-kr-u="7.10.2-p17">설정: 변수 foundLeftMatch = FoundMatch, FoundMatch = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p18">Max( bw4, bh4 ) &lt;= 16이면, 호출: _ = <a href="#scan-point-process">section 7.10.2.4</a> 스캔 지점 프로세스 (deltaRow = -1, deltaCol = bw4, isCompound)</p>
+    <p data-kr-u="7.10.2-p18">Max( bw4, bh4 ) &lt;= 16이면, 호출: <a href="#scan-point-process">section 7.10.2.4</a> 스캔 지점 프로세스 (deltaRow = -1, deltaCol = bw4, isCompound)</p>
   </li>
   <li>
     <p data-kr-u="7.10.2-p19">FoundMatch == 1이면, 설정: 변수 foundAboveMatch = 1</p>
@@ -17116,19 +17116,10 @@ bitstream.</p>
     <p data-kr-u="7.10.2-p24">설정: 변수 ZeroMvContext = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p25">use_ref_frame_mvs == 1이면, 호출: _ = <a href="#temporal-scan-process">section 7.10.2.5</a> 시간 스캔 프로세스 (isCompound) (시간 스캔 프로세스는 ZeroMvContext에 영향을 준다)</p>
+    <p data-kr-u="7.10.2-p25">use_ref_frame_mvs == 1이면, 호출: <a href="#temporal-scan-process">section 7.10.2.5</a> 시간 스캔 프로세스 (isCompound) (시간 스캔 프로세스는 ZeroMvContext에 영향을 준다)</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p26">호출: _ = <a href="#scan-point-process">section 7.10.2.4</a> 스캔 지점 프로세스 (deltaRow = -1, deltaCol = -1, isCompound)</p>
-  </li>
-  <li>
-    <p data-kr-u="7.10.2-p19">FoundMatch == 1이면, 설정: 변수 foundAboveMatch = 1</p>
-  </li>
-  <li>
-    <p data-kr-u="7.10.2-p13">설정: 변수 FoundMatch = 0</p>
-  </li>
-  <li>
-    <p data-kr-u="7.10.2-p29">호출: _ = <a href="#scan-row-process">section 7.10.2.2</a> 스캔 행 프로세스 (deltaRow = -3, isCompound)</p>
+    <p data-kr-u="7.10.2-p26">호출: <a href="#scan-point-process">section 7.10.2.4</a> 스캔 지점 프로세스 (deltaRow = -1, deltaCol = -1, isCompound)</p>
   </li>
   <li>
     <p data-kr-u="7.10.2-p19">FoundMatch == 1이면, 설정: 변수 foundAboveMatch = 1</p>
@@ -17137,7 +17128,16 @@ bitstream.</p>
     <p data-kr-u="7.10.2-p13">설정: 변수 FoundMatch = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p32">호출: _ = <a href="#scan-col-process">section 7.10.2.3</a> 스캔 열 프로세스 (deltaCol = -3, isCompound)</p>
+    <p data-kr-u="7.10.2-p29">호출: <a href="#scan-row-process">section 7.10.2.2</a> 스캔 행 프로세스 (deltaRow = -3, isCompound)</p>
+  </li>
+  <li>
+    <p data-kr-u="7.10.2-p19">FoundMatch == 1이면, 설정: 변수 foundAboveMatch = 1</p>
+  </li>
+  <li>
+    <p data-kr-u="7.10.2-p13">설정: 변수 FoundMatch = 0</p>
+  </li>
+  <li>
+    <p data-kr-u="7.10.2-p32">호출: <a href="#scan-col-process">section 7.10.2.3</a> 스캔 열 프로세스 (deltaCol = -3, isCompound)</p>
   </li>
   <li>
     <p data-kr-u="7.10.2-p33">FoundMatch == 1이면, 설정: 변수 foundLeftMatch = 1</p>
@@ -17146,7 +17146,7 @@ bitstream.</p>
     <p data-kr-u="7.10.2-p13">설정: 변수 FoundMatch = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p35">bh4 &gt; 1이면, 호출: _ = <a href="#scan-row-process">section 7.10.2.2</a> 스캔 행 프로세스 (deltaRow = -5, isCompound)</p>
+    <p data-kr-u="7.10.2-p35">bh4 &gt; 1이면, 호출: <a href="#scan-row-process">section 7.10.2.2</a> 스캔 행 프로세스 (deltaRow = -5, isCompound)</p>
   </li>
   <li>
     <p data-kr-u="7.10.2-p19">FoundMatch == 1이면, 설정: 변수 foundAboveMatch = 1</p>
@@ -17155,7 +17155,7 @@ bitstream.</p>
     <p data-kr-u="7.10.2-p13">설정: 변수 FoundMatch = 0</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p38">bw4 &gt; 1이면, 호출: _ = <a href="#scan-col-process">section 7.10.2.3</a> 스캔 열 프로세스 (deltaCol = -5, isCompound)</p>
+    <p data-kr-u="7.10.2-p38">bw4 &gt; 1이면, 호출: <a href="#scan-col-process">section 7.10.2.3</a> 스캔 열 프로세스 (deltaCol = -5, isCompound)</p>
   </li>
   <li>
     <p data-kr-u="7.10.2-p33">FoundMatch == 1이면, 설정: 변수 foundLeftMatch = 1</p>
@@ -17164,16 +17164,16 @@ bitstream.</p>
     <p data-kr-u="7.10.2-p40">설정: 변수 TotalMatches(찾은 모든 후보를 나타냄) = foundAboveMatch + foundLeftMatch</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p41">호출: _ = <a href="#sorting-process">section 7.10.2.11</a> 정렬 프로세스 (start = 0, end = numNearest, isCompound)</p>
+    <p data-kr-u="7.10.2-p41">호출: <a href="#sorting-process">section 7.10.2.11</a> 정렬 프로세스 (start = 0, end = numNearest, isCompound)</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p42">호출: _ = <a href="#sorting-process">section 7.10.2.11</a> 정렬 프로세스 (start = numNearest, end = NumMvFound, isCompound)</p>
+    <p data-kr-u="7.10.2-p42">호출: <a href="#sorting-process">section 7.10.2.11</a> 정렬 프로세스 (start = numNearest, end = NumMvFound, isCompound)</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p43">NumMvFound &lt; 2이면, 호출: _ = <a href="#extra-search-process">section 7.10.2.12</a> 추가 검색 프로세스 (isCompound)</p>
+    <p data-kr-u="7.10.2-p43">NumMvFound &lt; 2이면, 호출: <a href="#extra-search-process">section 7.10.2.12</a> 추가 검색 프로세스 (isCompound)</p>
   </li>
   <li>
-    <p data-kr-u="7.10.2-p44">호출: _ = <a href="#context-and-clamping-process">section 7.10.2.14</a> 콘텍스트 및 클램프 프로세스 (isCompound, numNew)</p>
+    <p data-kr-u="7.10.2-p44">호출: <a href="#context-and-clamping-process">section 7.10.2.14</a> 콘텍스트 및 클램프 프로세스 (isCompound, numNew)</p>
   </li>
 </ol>
 
@@ -17350,7 +17350,7 @@ bitstream.</p>
 
 <p data-kr-u="7.10.2.4-p7">설정: 변수 weight = 4</p>
 
-<p data-kr-u="7.10.2.4-p8">is_inside( mvRow, mvCol ) == 1이고, 이 프레임에 대해 RefFrames[ mvRow ][ mvCol ][ 0 ]가 기록되었으면(이는 후보 위치가 복호화되었는지 확인한다), 호출: _ = <a href="#add-reference-motion-vector-process">section 7.10.2.7</a> 참조 모션 벡터 추가 프로세스 (mvRow, mvCol, isCompound, weight)</p>
+<p data-kr-u="7.10.2.4-p8">is_inside( mvRow, mvCol ) == 1이고, 이 프레임에 대해 RefFrames[ mvRow ][ mvCol ][ 0 ]가 기록되었으면(이는 후보 위치가 복호화되었는지 확인한다), 호출: <a href="#add-reference-motion-vector-process">section 7.10.2.7</a> 참조 모션 벡터 추가 프로세스 (mvRow, mvCol, isCompound, weight)</p>
 
 <h5 class="heading settled" data-level="7.10.2.5" id="temporal-scan-process"><span class="secno">7.10.2.5. </span><span class="content">Temporal scan process</span><a class="self-link" href="#temporal-scan-process"></a></h5>
 
@@ -17533,13 +17533,13 @@ bitstream.</p>
 <p data-kr-u="7.10.2.7-p7">isCompound == 0이면, candList = 0..1에 대해 다음이 적용된다:</p>
 
 <ol>
-  <li><!--kr-u:7.10.2.7-t1-->RefFrames[ mvRow ][ mvCol ][ candList ] == RefFrame[ 0 ]이면, 호출: _ = <a href="#search-stack-process">section 7.10.2.8</a> 스택 검색 프로세스 (mvRow, mvCol, weight, candList)<!--/kr-u--></li>
+  <li><!--kr-u:7.10.2.7-t1-->RefFrames[ mvRow ][ mvCol ][ candList ] == RefFrame[ 0 ]이면, 호출: <a href="#search-stack-process">section 7.10.2.8</a> 스택 검색 프로세스 (mvRow, mvCol, weight, candList)<!--/kr-u--></li>
 </ol>
 
 <p data-kr-u="7.10.2.7-p8">그렇지 않으면(isCompound == 1), 다음이 적용된다:</p>
 
 <ol>
-  <li><!--kr-u:7.10.2.7-t2-->RefFrames[ mvRow ][ mvCol ][ 0 ] == RefFrame[ 0 ] 및 RefFrames[ mvRow ][ mvCol ][ 1 ] == RefFrame[ 1 ]이면, 호출: _ = <a href="#compound-search-stack-process">section 7.10.2.9</a> 복합 스택 검색 프로세스 (mvRow, mvCol, weight)<!--/kr-u--></li>
+  <li><!--kr-u:7.10.2.7-t2-->RefFrames[ mvRow ][ mvCol ][ 0 ] == RefFrame[ 0 ] 및 RefFrames[ mvRow ][ mvCol ][ 1 ] == RefFrame[ 1 ]이면, 호출: <a href="#compound-search-stack-process">section 7.10.2.9</a> 복합 스택 검색 프로세스 (mvRow, mvCol, weight)<!--/kr-u--></li>
 </ol>
 
 <h5 class="heading settled" data-level="7.10.2.8" id="search-stack-process"><span class="secno">7.10.2.8. </span><span class="content">Search stack process</span><a class="self-link" href="#search-stack-process"></a></h5>
@@ -17577,7 +17577,7 @@ bitstream.</p>
   </li>
 </ul>
 
-<p data-kr-u="7.10.2.8-p12">호출: _ = <a href="#lower-precision-process">section 7.10.2.10</a> 정밀도 낮추기 프로세스 (candMv)</p>
+<p data-kr-u="7.10.2.8-p12">호출: <a href="#lower-precision-process">section 7.10.2.10</a> 정밀도 낮추기 프로세스 (candMv)</p>
 
 <p data-kr-u="7.10.2.8-p13">has_newmv( candMode ) == 1이면, 설정: NewMvCount = NewMvCount + 1</p>
 
@@ -17630,7 +17630,7 @@ bitstream.</p>
   <li><!--kr-u:7.10.2.9-t1-->GmType[ RefFrame[ refList ] ] &gt; TRANSLATION이면, 설정: candMvs[ refList ] = GlobalMvs[ refList ]<!--/kr-u--></li>
 </ul>
 
-<p data-kr-u="7.10.2.9-p9">i = 0..1에 대해, 호출: _ = <a href="#lower-precision-process">section 7.10.2.10</a> 정밀도 낮추기 프로세스 (candMvs[ i ])</p>
+<p data-kr-u="7.10.2.9-p9">i = 0..1에 대해, 호출: <a href="#lower-precision-process">section 7.10.2.10</a> 정밀도 낮추기 프로세스 (candMvs[ i ])</p>
 
 <p data-kr-u="7.10.2.8-p14">설정: 변수 FoundMatch = 1</p>
 
@@ -18540,7 +18540,7 @@ bitstream.</p>
                 <p data-kr-u="7.11.2.4-p25">설정: 변수 numPx = Min( w, ( maxX - x + 1 ) ) + ( pAngle &lt; 90 ? h : 0 ) + 1</p>
               </li>
               <li>
-                <p data-kr-u="7.11.2.4-p26">호출: _ = <a href="#intra-edge-filter-process">section 7.11.2.12</a> intra edge filter 프로세스 (numPx, strength, 0)</p>
+                <p data-kr-u="7.11.2.4-p26">호출: <a href="#intra-edge-filter-process">section 7.11.2.12</a> intra edge filter 프로세스 (numPx, strength, 0)</p>
               </li>
             </ul>
           </li>
@@ -18555,7 +18555,7 @@ bitstream.</p>
                 <p data-kr-u="7.11.2.4-p29">설정: 변수 numPx = Min( h, ( maxY - y + 1 ) ) + ( pAngle &gt; 180 ? w : 0 ) + 1</p>
               </li>
               <li>
-                <p data-kr-u="7.11.2.4-p30">호출: _ = <a href="#intra-edge-filter-process">section 7.11.2.12</a> intra edge filter 프로세스 (numPx, strength, 1)</p>
+                <p data-kr-u="7.11.2.4-p30">호출: <a href="#intra-edge-filter-process">section 7.11.2.12</a> intra edge filter 프로세스 (numPx, strength, 1)</p>
               </li>
             </ul>
           </li>
@@ -18568,7 +18568,7 @@ bitstream.</p>
         <p data-kr-u="7.11.2.4-p32">설정: 변수 numPx = ( w + (pAngle &lt; 90 ? h : 0) )</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.4-p33">upsampleAbove == 1이면, 호출: _ = <a href="#intra-edge-upsample-process">section 7.11.2.11</a> intra edge 업샘플 프로세스 (numPx, 0)</p>
+        <p data-kr-u="7.11.2.4-p33">upsampleAbove == 1이면, 호출: <a href="#intra-edge-upsample-process">section 7.11.2.11</a> intra edge 업샘플 프로세스 (numPx, 0)</p>
       </li>
       <li>
         <p data-kr-u="7.11.2.4-p34">호출: upsampleLeft = <a href="#intra-edge-upsample-selection-process">section 7.11.2.10</a> intra edge 업샘플 선택 프로세스 (w, h, filterType, pAngle - 180)</p>
@@ -18577,7 +18577,7 @@ bitstream.</p>
         <p data-kr-u="7.11.2.4-p35">설정: 변수 numPx = ( h + (pAngle &gt; 180 ? w : 0) )</p>
       </li>
       <li>
-        <p data-kr-u="7.11.2.4-p36">upsampleLeft == 1이면, 호출: _ = <a href="#intra-edge-upsample-process">section 7.11.2.11</a> intra edge 업샘플 프로세스 (numPx, 1)</p>
+        <p data-kr-u="7.11.2.4-p36">upsampleLeft == 1이면, 호출: <a href="#intra-edge-upsample-process">section 7.11.2.11</a> intra edge 업샘플 프로세스 (numPx, 1)</p>
       </li>
     </ul>
   </li>
@@ -19299,10 +19299,10 @@ bitstream.</p>
 
 <ol>
   <li>
-    <p data-kr-u="7.11.3.1-p10">호출: _ = <a href="#rounding-variables-derivation-process">section 7.11.3.2</a> 반올림 변수 유도 프로세스 (isCompound)</p>
+    <p data-kr-u="7.11.3.1-p10">호출: <a href="#rounding-variables-derivation-process">section 7.11.3.2</a> 반올림 변수 유도 프로세스 (isCompound)</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.1-p11">plane == 0 및 motion_mode == LOCALWARP이면, 호출: _ = <a href="#warp-estimation-process">section 7.11.3.8</a> warp 추정 프로세스 ( )</p>
+    <p data-kr-u="7.11.3.1-p11">plane == 0 및 motion_mode == LOCALWARP이면, 호출: <a href="#warp-estimation-process">section 7.11.3.8</a> warp 추정 프로세스 ( )</p>
   </li>
   <li>
     <p data-kr-u="7.11.3.1-p12">plane == 0 및 motion_mode == LOCALWARP 및 LocalValid == 1이면, 호출: (LocalValid, ...) = <a href="#setup-shear-process">section 7.11.3.6</a> shear 설정 프로세스 (LocalWarpParams) (warpValid 외의 출력은 버린다)</p>
@@ -19388,20 +19388,20 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.3.1-p36">compound_type == COMPOUND_WEDGE 및 plane == 0이면, 호출: _ = <a href="#wedge-mask-process">section 7.11.3.11</a> wedge 마스크 프로세스 (w, h)</p>
+    <p data-kr-u="7.11.3.1-p36">compound_type == COMPOUND_WEDGE 및 plane == 0이면, 호출: <a href="#wedge-mask-process">section 7.11.3.11</a> wedge 마스크 프로세스 (w, h)</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.1-p37">그렇지 않고 compound_type == COMPOUND_INTRA이면, 호출: _ = <a href="#intra-mode-variant-mask-process">section 7.11.3.13</a> 인트라 모드 변형 마스크 프로세스 (w, h)</p>
+    <p data-kr-u="7.11.3.1-p37">그렇지 않고 compound_type == COMPOUND_INTRA이면, 호출: <a href="#intra-mode-variant-mask-process">section 7.11.3.13</a> 인트라 모드 변형 마스크 프로세스 (w, h)</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.1-p38">그렇지 않고 compound_type == COMPOUND_DIFFWTD 및 plane == 0이면, 호출: _ = <a href="#difference-weight-mask-process">section 7.11.3.12</a> 차이 가중 마스크 프로세스 (preds, w, h)</p>
+    <p data-kr-u="7.11.3.1-p38">그렇지 않고 compound_type == COMPOUND_DIFFWTD 및 plane == 0이면, 호출: <a href="#difference-weight-mask-process">section 7.11.3.12</a> 차이 가중 마스크 프로세스 (preds, w, h)</p>
   </li>
   <li>
     <p data-kr-u="7.11.3.1-p39">그렇지 않으면, 마스크 배열이 필요하지 않다.</p>
   </li>
 </ul>
 
-<p data-kr-u="7.11.3.1-p40">compound_type == COMPOUND_DISTANCE이면, 호출: _ = <a href="#distance-weights-process">section 7.11.3.15</a> 거리 가중치 프로세스 (candRow, candCol)</p>
+<p data-kr-u="7.11.3.1-p40">compound_type == COMPOUND_DISTANCE이면, 호출: <a href="#distance-weights-process">section 7.11.3.15</a> 거리 가중치 프로세스 (candRow, candCol)</p>
 
 <p data-kr-u="7.11.3.1-p41">그런 다음 인터 예측된 샘플을 다음과 같이 유도한다:</p>
 
@@ -19416,11 +19416,11 @@ bitstream.</p>
     <p data-kr-u="7.11.3.1-p44">그렇지 않고 compound_type == COMPOUND_DISTANCE이면, i = 0..h-1, j = 0..w-1에 대해 설정: CurrFrame[ plane ][ y + i ][ x + j ] = Clip1( Round2( FwdWeight * preds[ 0 ][ i ][ j ] + BckWeight * preds[ 1 ][ i ][ j ], 4 + InterPostRound ) )</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.1-p45">그렇지 않으면, 호출: _ = <a href="#mask-blend-process">section 7.11.3.14</a> 마스크 혼합 프로세스 (preds, plane, x, y, w, h)</p>
+    <p data-kr-u="7.11.3.1-p45">그렇지 않으면, 호출: <a href="#mask-blend-process">section 7.11.3.14</a> 마스크 혼합 프로세스 (preds, plane, x, y, w, h)</p>
   </li>
 </ul>
 
-<p data-kr-u="7.11.3.1-p46">motion_mode == OBMC이면, 호출: _ = <a href="#overlapped-motion-compensation-process">section 7.11.3.9</a> 중첩 모션 보상 (plane, w, h)</p>
+<p data-kr-u="7.11.3.1-p46">motion_mode == OBMC이면, 호출: <a href="#overlapped-motion-compensation-process">section 7.11.3.9</a> 중첩 모션 보상 (plane, w, h)</p>
 
 <h5 class="heading settled" data-level="7.11.3.2" id="rounding-variables-derivation-process"><span class="secno">7.11.3.2. </span><span class="content">Rounding variables derivation process</span><a class="self-link" href="#rounding-variables-derivation-process"></a></h5>
 
@@ -20321,7 +20321,7 @@ bitstream.</p>
     <p data-kr-u="7.11.3.9-p19">i = 0..predH-1, j = 0..predW-1에 대해 설정: obmcPred[ i ][ j ] = Clip1( obmcPred[ i ][ j ] )</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.9-p20">호출: _ = <a href="#overlap-blending-process">section 7.11.3.10</a> 혼합 프로세스 (plane, predX, predY, predW, predH, pass, obmcPred, mask)</p>
+    <p data-kr-u="7.11.3.9-p20">호출: <a href="#overlap-blending-process">section 7.11.3.10</a> 혼합 프로세스 (plane, predX, predY, predW, predH, pass, obmcPred, mask)</p>
   </li>
 </ol>
 
@@ -21434,7 +21434,7 @@ bitstream.</p>
 
 <ol>
   <li>
-    <p data-kr-u="7.13.2.3-p6">호출: _ = <a href="#inverse-dct-array-permutation-process">section 7.13.2.2</a> 역 DCT 순열 프로세스 (n)</p>
+    <p data-kr-u="7.13.2.3-p6">호출: <a href="#inverse-dct-array-permutation-process">section 7.13.2.2</a> 역 DCT 순열 프로세스 (n)</p>
   </li>
   <li>
     <p data-kr-u="7.13.2.3-p7">n == 6이면, i = 0..15에 대해 B( 32 + i, 63 - i, 63 - 4 * brev( 4, i ), 0, r )을 호출한다.</p>
@@ -21676,7 +21676,7 @@ bitstream.</p>
 
 <ol>
   <li>
-    <p data-kr-u="7.13.2.7-p4">호출: _ = <a href="#inverse-adst-input-array-permutation-process">section 7.13.2.4</a> ADST 입력 배열 순열 프로세스 (n = 3)</p>
+    <p data-kr-u="7.13.2.7-p4">호출: <a href="#inverse-adst-input-array-permutation-process">section 7.13.2.4</a> ADST 입력 배열 순열 프로세스 (n = 3)</p>
   </li>
   <li>
     <p data-kr-u="7.13.2.7-p5">i = 0..3에 대해 B( 2 * i, 2 * i + 1, 60 - 16 * i, 1, r )을 호출한다.</p>
@@ -21694,7 +21694,7 @@ bitstream.</p>
     <p data-kr-u="7.13.2.7-p9">i = 0..1에 대해 B( 2 + 4 * i, 3 + 4 * i, 32, 1, r )을 호출한다.</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.7-p10">호출: _ = <a href="#inverse-adst-output-array-permutation-process">section 7.13.2.5</a> ADST 출력 배열 순열 프로세스 (n = 3)</p>
+    <p data-kr-u="7.13.2.7-p10">호출: <a href="#inverse-adst-output-array-permutation-process">section 7.13.2.5</a> ADST 출력 배열 순열 프로세스 (n = 3)</p>
   </li>
 </ol>
 
@@ -21708,7 +21708,7 @@ bitstream.</p>
 
 <ol>
   <li>
-    <p data-kr-u="7.13.2.8-p4">호출: _ = <a href="#inverse-adst-input-array-permutation-process">section 7.13.2.4</a> ADST 입력 배열 순열 프로세스 (n = 4)</p>
+    <p data-kr-u="7.13.2.8-p4">호출: <a href="#inverse-adst-input-array-permutation-process">section 7.13.2.4</a> ADST 입력 배열 순열 프로세스 (n = 4)</p>
   </li>
   <li>
     <p data-kr-u="7.13.2.8-p5">i = 0..7에 대해 B( 2 * i, 2 * i + 1, 62 - 8 * i, 1, r )을 호출한다.</p>
@@ -21732,7 +21732,7 @@ bitstream.</p>
     <p data-kr-u="7.13.2.8-p11">i = 0..3에 대해 B( 2 + 4 * i, 3 + 4 * i, 32, 1, r )을 호출한다.</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.8-p12">호출: _ = <a href="#inverse-adst-output-array-permutation-process">section 7.13.2.5</a> ADST 출력 배열 순열 프로세스 (n = 4)</p>
+    <p data-kr-u="7.13.2.8-p12">호출: <a href="#inverse-adst-output-array-permutation-process">section 7.13.2.5</a> ADST 출력 배열 순열 프로세스 (n = 4)</p>
   </li>
 </ol>
 
@@ -21755,13 +21755,13 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.13.2.9-p6">n == 2이면, 호출: _ = <a href="#inverse-adst4-process">section 7.13.2.6</a> 역 ADST4 프로세스 (r)</p>
+    <p data-kr-u="7.13.2.9-p6">n == 2이면, 호출: <a href="#inverse-adst4-process">section 7.13.2.6</a> 역 ADST4 프로세스 (r)</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.9-p7">그렇지 않고 n == 3이면, 호출: _ = <a href="#inverse-adst8-process">section 7.13.2.7</a> 역 ADST8 프로세스 (r)</p>
+    <p data-kr-u="7.13.2.9-p7">그렇지 않고 n == 3이면, 호출: <a href="#inverse-adst8-process">section 7.13.2.7</a> 역 ADST8 프로세스 (r)</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.9-p8">그렇지 않으면(n == 4), 호출: _ = <a href="#inverse-adst16-process">section 7.13.2.8</a> 역 ADST16 프로세스 (r)</p>
+    <p data-kr-u="7.13.2.9-p8">그렇지 않으면(n == 4), 호출: <a href="#inverse-adst16-process">section 7.13.2.8</a> 역 ADST16 프로세스 (r)</p>
   </li>
 </ul>
 
@@ -21831,16 +21831,16 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.13.2.15-p4">n == 2이면, 호출: _ = <a href="#inverse-identity-transform-4-process">section 7.13.2.11</a> 역 identity 변환 4 프로세스 ( )</p>
+    <p data-kr-u="7.13.2.15-p4">n == 2이면, 호출: <a href="#inverse-identity-transform-4-process">section 7.13.2.11</a> 역 identity 변환 4 프로세스 ( )</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.15-p5">그렇지 않고 n == 3이면, 호출: _ = <a href="#inverse-identity-transform-8-process">section 7.13.2.12</a> 역 identity 변환 8 프로세스 ( )</p>
+    <p data-kr-u="7.13.2.15-p5">그렇지 않고 n == 3이면, 호출: <a href="#inverse-identity-transform-8-process">section 7.13.2.12</a> 역 identity 변환 8 프로세스 ( )</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.15-p6">그렇지 않고 n == 4이면, 호출: _ = <a href="#inverse-identity-transform-16-process">section 7.13.2.13</a> 역 identity 변환 16 프로세스 ( )</p>
+    <p data-kr-u="7.13.2.15-p6">그렇지 않고 n == 4이면, 호출: <a href="#inverse-identity-transform-16-process">section 7.13.2.13</a> 역 identity 변환 16 프로세스 ( )</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.15-p7">그렇지 않으면(n == 5), 호출: _ = <a href="#inverse-identity-transform-32-process">section 7.13.2.14</a> 역 identity 변환 32 프로세스 ( )</p>
+    <p data-kr-u="7.13.2.15-p7">그렇지 않으면(n == 5), 호출: <a href="#inverse-identity-transform-32-process">section 7.13.2.14</a> 역 identity 변환 32 프로세스 ( )</p>
   </li>
 </ul>
 
@@ -21885,16 +21885,16 @@ bitstream.</p>
     <p data-kr-u="7.13.3-p15">Abs( log2W - log2H ) == 1이면, j = 0..(w-1)에 대해 설정: T[ j ] = Round2( T[ j ] * 2896, 12 )</p>
   </li>
   <li>
-    <p data-kr-u="7.13.3-p16">Lossless == 1이면, 호출: _ = <a href="#inverse-walsh-hadamard-transform-process">section 7.13.2.10</a> 역 WHT 프로세스 (shift = 2)</p>
+    <p data-kr-u="7.13.3-p16">Lossless == 1이면, 호출: <a href="#inverse-walsh-hadamard-transform-process">section 7.13.2.10</a> 역 WHT 프로세스 (shift = 2)</p>
   </li>
   <li>
-    <p data-kr-u="7.13.3-p17">그렇지 않고 PlaneTxType이 DCT_DCT, ADST_DCT, FLIPADST_DCT, H_DCT 중 어느 하나이면, 호출: _ = <a href="#inverse-dct-process">section 7.13.2.3</a> 역 DCT 프로세스 (n = log2W, r = rowClampRange)</p>
+    <p data-kr-u="7.13.3-p17">그렇지 않고 PlaneTxType이 DCT_DCT, ADST_DCT, FLIPADST_DCT, H_DCT 중 어느 하나이면, 호출: <a href="#inverse-dct-process">section 7.13.2.3</a> 역 DCT 프로세스 (n = log2W, r = rowClampRange)</p>
   </li>
   <li>
-    <p data-kr-u="7.13.3-p18">그렇지 않고 PlaneTxType이 DCT_ADST, ADST_ADST, DCT_FLIPADST, FLIPADST_FLIPADST, ADST_FLIPADST, FLIPADST_ADST, H_ADST, H_FLIPADST 중 어느 하나이면, 호출: _ = <a href="#inverse-adst-process">section 7.13.2.9</a> 역 ADST 프로세스 (n = log2W, r = rowClampRange)</p>
+    <p data-kr-u="7.13.3-p18">그렇지 않고 PlaneTxType이 DCT_ADST, ADST_ADST, DCT_FLIPADST, FLIPADST_FLIPADST, ADST_FLIPADST, FLIPADST_ADST, H_ADST, H_FLIPADST 중 어느 하나이면, 호출: <a href="#inverse-adst-process">section 7.13.2.9</a> 역 ADST 프로세스 (n = log2W, r = rowClampRange)</p>
   </li>
   <li>
-    <p data-kr-u="7.13.3-p19">그렇지 않으면, 호출: _ = <a href="#inverse-identity-transform-process">section 7.13.2.15</a> 역 identity 변환 프로세스 (n = log2W)</p>
+    <p data-kr-u="7.13.3-p19">그렇지 않으면, 호출: <a href="#inverse-identity-transform-process">section 7.13.2.15</a> 역 identity 변환 프로세스 (n = log2W)</p>
   </li>
   <li>
     <p data-kr-u="7.13.3-p20">j = 0..(w-1)에 대해 설정: Residual[ i ][ j ] = Round2( T[ j ], rowShift )</p>
@@ -21910,16 +21910,16 @@ bitstream.</p>
     <p data-kr-u="7.13.3-p23">i = 0..(h-1)에 대해 설정: T[ i ] = Residual[ i ][ j ]</p>
   </li>
   <li>
-    <p data-kr-u="7.13.3-p24">Lossless == 1이면, 호출: _ = <a href="#inverse-walsh-hadamard-transform-process">section 7.13.2.10</a> 역 WHT 프로세스 (shift = 0)</p>
+    <p data-kr-u="7.13.3-p24">Lossless == 1이면, 호출: <a href="#inverse-walsh-hadamard-transform-process">section 7.13.2.10</a> 역 WHT 프로세스 (shift = 0)</p>
   </li>
   <li>
-    <p data-kr-u="7.13.3-p25">그렇지 않고 PlaneTxType이 DCT_DCT, DCT_ADST, DCT_FLIPADST, V_DCT 중 어느 하나이면, 호출: _ = <a href="#inverse-dct-process">section 7.13.2.3</a> 역 DCT 프로세스 (n = log2H, r = colClampRange)</p>
+    <p data-kr-u="7.13.3-p25">그렇지 않고 PlaneTxType이 DCT_DCT, DCT_ADST, DCT_FLIPADST, V_DCT 중 어느 하나이면, 호출: <a href="#inverse-dct-process">section 7.13.2.3</a> 역 DCT 프로세스 (n = log2H, r = colClampRange)</p>
   </li>
   <li>
-    <p data-kr-u="7.13.3-p26">그렇지 않고 PlaneTxType이 ADST_DCT, ADST_ADST, FLIPADST_DCT, FLIPADST_FLIPADST, ADST_FLIPADST, FLIPADST_ADST, V_ADST, V_FLIPADST 중 어느 하나이면, 호출: _ = <a href="#inverse-adst-process">section 7.13.2.9</a> 역 ADST 프로세스 (n = log2H, r = colClampRange)</p>
+    <p data-kr-u="7.13.3-p26">그렇지 않고 PlaneTxType이 ADST_DCT, ADST_ADST, FLIPADST_DCT, FLIPADST_FLIPADST, ADST_FLIPADST, FLIPADST_ADST, V_ADST, V_FLIPADST 중 어느 하나이면, 호출: <a href="#inverse-adst-process">section 7.13.2.9</a> 역 ADST 프로세스 (n = log2H, r = colClampRange)</p>
   </li>
   <li>
-    <p data-kr-u="7.13.3-p27">그렇지 않으면, 호출: _ = <a href="#inverse-identity-transform-process">section 7.13.2.15</a> 역 identity 변환 프로세스 (n = log2H)</p>
+    <p data-kr-u="7.13.3-p27">그렇지 않으면, 호출: <a href="#inverse-identity-transform-process">section 7.13.2.15</a> 역 identity 변환 프로세스 (n = log2H)</p>
   </li>
   <li>
     <p data-kr-u="7.13.3-p28">i = 0..(h-1)에 대해 설정: Residual[ i ][ j ] = Round2( T[ i ], colShift )</p>
@@ -21962,7 +21962,7 @@ bitstream.</p>
 </pre>
 
 
-<p data-kr-u="7.14.1-p5">함수 loop_filter_edge가 호출되면, 호출: _ = <a href="#edge-loop-filter-process">section 7.14.2</a> 경계 루프 필터 프로세스 (plane, pass, row, col)</p>
+<p data-kr-u="7.14.1-p5">함수 loop_filter_edge가 호출되면, 호출: <a href="#edge-loop-filter-process">section 7.14.2</a> 경계 루프 필터 프로세스 (plane, pass, row, col)</p>
 
 <p data-kr-u="7.14.1-p6" class="note" role="note"><span class="marker">참고:</span> 루프 필터링의 결과가 이후 프레임의 예측에 쓰인다는 점에서, 루프 필터는 복호화 프로세스의 필수적인 부분이다.</p>
 
@@ -22134,7 +22134,7 @@ bitstream.</p>
 <p data-kr-u="7.14.2-p53">0부터 MI_SIZE - 1까지의 값을 취하는 변수 i에 대해, 다음이 적용된다:</p>
 
 <ul>
-  <li><!--kr-u:7.14.2-t1-->applyFilter == 1 및 lvl &gt; 0이면, 호출: _ = <a href="#sample-filtering-process">section 7.14.6</a> 샘플 필터링 프로세스 (x = xP + dy * i, y = yP + dx * i, plane, limit, blimit, thresh, dx, dy, filterSize)<!--/kr-u--></li>
+  <li><!--kr-u:7.14.2-t1-->applyFilter == 1 및 lvl &gt; 0이면, 호출: <a href="#sample-filtering-process">section 7.14.6</a> 샘플 필터링 프로세스 (x = xP + dy * i, y = yP + dx * i, plane, limit, blimit, thresh, dx, dy, filterSize)<!--/kr-u--></li>
 </ul>
 
 <p data-kr-u="7.14.2-p54" class="note" role="note"><span class="marker">참고:</span> 벡터 (dx,dy)는 필터의 방향을 나타내고, (dy,dx)는 경계의 방향을 나타낸다.</p>
@@ -22678,7 +22678,7 @@ bitstream.</p>
 </pre>
 
 
-<p data-kr-u="7.15-p6">cdef_block 함수가 호출되면, 호출: _ = <a href="#cdef-block-process">section 7.15.1</a> CDEF 블록 프로세스 (r, c, idx)</p>
+<p data-kr-u="7.15-p6">cdef_block 함수가 호출되면, 호출: <a href="#cdef-block-process">section 7.15.1</a> CDEF 블록 프로세스 (r, c, idx)</p>
 
 <h4 class="heading settled" data-level="7.15.1" id="cdef-block-process"><span class="secno">7.15.1. </span><span class="content">CDEF block process</span><a class="self-link" href="#cdef-block-process"></a></h4>
 
@@ -22751,7 +22751,7 @@ bitstream.</p>
     <p data-kr-u="7.15.1-p16">설정: 변수 damping = CdefDamping + coeffShift</p>
   </li>
   <li>
-    <p data-kr-u="7.15.1-p17">호출: _ = <a href="#cdef-filter-process">section 7.15.3</a> CDEF 필터 프로세스 (plane = 0, r, c, priStr, secStr, damping, dir)</p>
+    <p data-kr-u="7.15.1-p17">호출: <a href="#cdef-filter-process">section 7.15.3</a> CDEF 필터 프로세스 (plane = 0, r, c, priStr, secStr, damping, dir)</p>
   </li>
   <li>
     <p data-kr-u="7.15.1-p18">NumPlanes == 1이면, 이 프로세스는 이 지점에서 종료한다(즉, U와 V 평면에는 필터링을 하지 않는다).</p>
@@ -22769,10 +22769,10 @@ bitstream.</p>
     <p data-kr-u="7.15.1-p22">설정: 변수 damping = CdefDamping + coeffShift - 1</p>
   </li>
   <li>
-    <p data-kr-u="7.15.1-p23">호출: _ = <a href="#cdef-filter-process">section 7.15.3</a> CDEF 필터 프로세스 (plane = 1, r, c, priStr, secStr, damping, dir)</p>
+    <p data-kr-u="7.15.1-p23">호출: <a href="#cdef-filter-process">section 7.15.3</a> CDEF 필터 프로세스 (plane = 1, r, c, priStr, secStr, damping, dir)</p>
   </li>
   <li>
-    <p data-kr-u="7.15.1-p24">호출: _ = <a href="#cdef-filter-process">section 7.15.3</a> CDEF 필터 프로세스 (plane = 2, r, c, priStr, secStr, damping, dir)</p>
+    <p data-kr-u="7.15.1-p24">호출: <a href="#cdef-filter-process">section 7.15.3</a> CDEF 필터 프로세스 (plane = 2, r, c, priStr, secStr, damping, dir)</p>
   </li>
 </ol>
 
@@ -23120,7 +23120,7 @@ bitstream.</p>
 </pre>
 
 
-<p data-kr-u="7.17-p7">loop_restore_block이 호출되면, 호출: _ = <a href="#loop-restore-block-process">section 7.17.1</a> 루프 복원 블록 프로세스 (plane, row, col)</p>
+<p data-kr-u="7.17-p7">loop_restore_block이 호출되면, 호출: <a href="#loop-restore-block-process">section 7.17.1</a> 루프 복원 블록 프로세스 (plane, row, col)</p>
 
 <h4 class="heading settled" data-level="7.17.1" id="loop-restore-block-process"><span class="secno">7.17.1. </span><span class="content">Loop restore block process</span><a class="self-link" href="#loop-restore-block-process"></a></h4>
 
@@ -23196,10 +23196,10 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.17.1-p31">rType == RESTORE_WIENER이면, 호출: _ = <a href="#wiener-filter-process">section 7.17.4</a> Wiener 필터 프로세스 (plane, unitRow, unitCol, x, y, w, h)</p>
+    <p data-kr-u="7.17.1-p31">rType == RESTORE_WIENER이면, 호출: <a href="#wiener-filter-process">section 7.17.4</a> Wiener 필터 프로세스 (plane, unitRow, unitCol, x, y, w, h)</p>
   </li>
   <li>
-    <p data-kr-u="7.17.1-p32">그렇지 않고 rType == RESTORE_SGRPROJ이면, 호출: _ = <a href="#self-guided-filter-process">section 7.17.2</a> self guided filter 프로세스 (plane, unitRow, unitCol, x, y, w, h)</p>
+    <p data-kr-u="7.17.1-p32">그렇지 않고 rType == RESTORE_SGRPROJ이면, 호출: <a href="#self-guided-filter-process">section 7.17.2</a> self guided filter 프로세스 (plane, unitRow, unitCol, x, y, w, h)</p>
   </li>
   <li>
     <p data-kr-u="7.17.1-p33">그렇지 않으면(rType == RESTORE_NONE), 필터링을 적용하지 않는다.</p>
@@ -23408,7 +23408,7 @@ bitstream.</p>
 
 <p data-kr-u="7.17.4-p7">분수 샘플 보간은 1차원 합성곱 두 번으로 이루어진다. 먼저 수평 필터로 임시 배열을 만든 다음, 이 배열을 수직으로 필터링하여 최종 예측을 얻는다.</p>
 
-<p data-kr-u="7.17.4-p8">호출: _ = <a href="#rounding-variables-derivation-process">section 7.11.3.2</a> 반올림 변수 유도 프로세스 (isCompound = 0)</p>
+<p data-kr-u="7.17.4-p8">호출: <a href="#rounding-variables-derivation-process">section 7.11.3.2</a> 반올림 변수 유도 프로세스 (isCompound = 0)</p>
 
 <p data-kr-u="7.17.4-p9">호출: vfilter = <a href="#wiener-coefficient-process">section 7.17.5</a> Wiener 계수 프로세스 (LrWiener[ plane ][ unitRow ][ unitCol ][ 0 ])</p>
 
@@ -23530,7 +23530,7 @@ bitstream.</p>
 
 <p data-kr-u="7.18.1-p4"><a href="#intermediate-output-preparation-process">section 7.18.2</a>에 규정된 중간 출력 준비 프로세스를 호출하여 배열 OutY, OutU, OutV를 준비하고, 그 출력을 w, h, subX, subY에 할당한다.</p>
 
-<p data-kr-u="7.18.1-p5">film_grain_params_present == 1 및 apply_grain == 1이면, 호출: _ = <a href="#film-grain-synthesis-process">section 7.18.3</a> film grain 합성 프로세스 (w, h, subX, subY). (이 프로세스는 출력 배열 OutY, OutU, OutV를 수정한다).</p>
+<p data-kr-u="7.18.1-p5">film_grain_params_present == 1 및 apply_grain == 1이면, 호출: <a href="#film-grain-synthesis-process">section 7.18.3</a> film grain 합성 프로세스 (w, h, subX, subY). (이 프로세스는 출력 배열 OutY, OutU, OutV를 수정한다).</p>
 
 <p data-kr-u="7.18.1-p6">마지막으로, 출력할 프레임은 각 샘플의 비트 깊이가 BitDepth인 배열 OutY, OutU, OutV로 정의된다.</p>
 
@@ -23638,13 +23638,13 @@ bitstream.</p>
     <p data-kr-u="7.18.3.1-p8">설정: 변수 GrainMax = (256 &lt;&lt; (BitDepth - 8)) - 1 - GrainCenter</p>
   </li>
   <li>
-    <p data-kr-u="7.18.3.1-p9">호출: _ = <a href="#generate-grain-process">section 7.18.3.3</a> grain 생성 프로세스 ( )</p>
+    <p data-kr-u="7.18.3.1-p9">호출: <a href="#generate-grain-process">section 7.18.3.3</a> grain 생성 프로세스 ( )</p>
   </li>
   <li>
-    <p data-kr-u="7.18.3.1-p10">호출: _ = <a href="#scaling-lookup-initialization-process">section 7.18.3.4</a> 스케일링 룩업 초기화 프로세스 ( )</p>
+    <p data-kr-u="7.18.3.1-p10">호출: <a href="#scaling-lookup-initialization-process">section 7.18.3.4</a> 스케일링 룩업 초기화 프로세스 ( )</p>
   </li>
   <li>
-    <p data-kr-u="7.18.3.1-p11">호출: _ = <a href="#add-noise-synthesis-process">section 7.18.3.5</a> 잡음 추가 합성 프로세스 (w, h, subX, subY)</p>
+    <p data-kr-u="7.18.3.1-p11">호출: <a href="#add-noise-synthesis-process">section 7.18.3.5</a> 잡음 추가 합성 프로세스 (w, h, subX, subY)</p>
   </li>
 </ol>
 
