@@ -960,13 +960,22 @@
  *        둔 용어의 낱말(window.KR_KEEP — spec_kr.py build가 용어집에서 뽑아 영문 데이터 파일에 적음)은 뺀다
  *        (mode info의 mode, atlas segment의 segment 등).
  *   영어로 둔 용어(film grain, temporal unit …)와 약어(OBU, TIP …)는 칠하지 않는다.
+ *   입력·출력 선언 이름은 위 판별·종류와 무관하게 변수다 — 프로세스가 입력·출력으로 내놓는 이름은 KR_KEEP 낱말(mode,
+ *        weight …)이거나 한 글자이거나 코드에서 함수로도 불려도 그 자리에서는 변수이기 때문이다. 자리는 머리 문단
+ *        ("…의 입력은/출력은 다음과 같다:" — 앞에 다른 문장이 붙어도 됨) 바로 다음 목록의 직속 항목과, 한 줄짜리 입력·출력
+ *        문장("이 프로세스의 출력은 … 변수 posValid이다.") 단위다. 자리 판정은 단위의 영문 원문(KR_EN)으로 하므로 한/영
+ *        상태와 무관하다. 이름은 도입 낱말(변수·배열·크기·세기·방향·모션 벡터 / variable(s)·array(s)·motion vector·
+ *        a·an 뒤의 size·strength·direction) 바로 뒤의 이름과 그에 및·와·과·쉼표(and·쉼표)로 이어진 이름들, 그리고
+ *        "pred라는 이름의"·"named pred"다(declIn). 항목 설명 속의 다른 낱말(CurrFrame[ plane ]의 plane, warp, TIP …)은
+ *        그대로 둔다.
  *   한/영 전환의 영어 상태에서는 꼴로 알 수 있는 낱말만 칠한다(코드 집합에만 기대는 낱말은 영어 문장의 일반 낱말과 겹침).
+ *   입력·출력 선언 이름은 영어 상태에서도 변수로 칠한다.
  *   전환할 때마다 문서의 번역 단위를 다시 칠한다(코드는 전환과 무관해 그대로 둔다). 링크 글자와 Note 머리(.marker)는 제 색을
  *   두려고 뺀다.
  * CSS Custom Highlight API(`CSS.highlights`)로 칠한다 — 글자 구간(Range)에 색만 입히고 토큰에는 class만 달므로 DOM 구조와
  * 배치가 그대로다. 하이라이트는 글자색만 주고 찾기·정의 표시·호출 자리 하이라이트는 바탕색만 주므로 겹쳐도 둘 다 보인다.
  * 이 API가 없는 브라우저에서는 아무것도 칠하지 않는다(코드 블록은 원래 색).
- * 확인용으로 window.KR_IDENT.stat에 이름 수·칠한 자리 수·시간을 둔다.
+ * 확인용으로 window.KR_IDENT.stat에 이름 수·칠한 자리 수·시간·본문의 입력·출력 선언 이름 자리 수(decl)를 둔다.
  */
 (function () {
 	'use strict';
@@ -986,7 +995,7 @@
 
 	var HB = { 'var': new Highlight(), fn: new Highlight(), 'const': new Highlight() };  // 번역 단위
 	var HC = { 'var': new Highlight(), fn: new Highlight(), 'const': new Highlight() };  // 토큰 없는 코드
-	var stat = { ms: 0, codeMs: 0, bodyMs: 0, names: { fn: 0, 'const': 0, 'var': 0 }, tokens: { fn: 0, 'const': 0, 'var': 0 } };
+	var stat = { ms: 0, codeMs: 0, bodyMs: 0, decl: 0, names: { fn: 0, 'const': 0, 'var': 0 }, tokens: { fn: 0, 'const': 0, 'var': 0 } };
 
 	// 글자 구간 — StaticRange를 쓴다. 문서는 살아 있는 Range를 모두 들고 있다가 DOM이 바뀔 때마다 하나하나 고치므로, 수천 개를
 	// 등록해 두면 한/영 전환처럼 노드를 많이 바꾸는 일이 몇 배 느려진다. 칠한 글자 노드는 바뀌지 않고, 내용이 바뀌면 다시 칠한다.
@@ -1166,15 +1175,118 @@
 		return !en && codeNames.has(w) && !keep.has(w);
 	}
 
+	// ------------------------------------------------------------ 입력·출력 선언 이름
+
+	// 판정은 단위의 영문 원문(KR_EN)으로 하므로 한/영 상태와 무관하다. 머리 문단은 그 앞에 다른 문장이 붙어도 된다.
+	var EN_SRC = window.KR_EN || {};
+	var IO_HEAD = /(?:^|\.\s+)The (?:inputs?|outputs?) (?:to|of|from) this (?:process|filter|block) (?:is|are)(?: the variables)?:?\s*$/;
+	var IO_SENT = /(?:^|\.\s+|\(\s*)The (?:inputs?|outputs?) (?:to|of|from) this (?:process|filter|block) (?:is|are)\s/;
+	var D_NAME = /[A-Za-z_][A-Za-z0-9_]*(?![A-Za-z0-9_])/y;
+	// 한글 — 도입 낱말 뒤의 이름과 및·와·과·쉼표로 이어진 이름들. 이름 사이에 괄호 풀이가 끼어도 된다. 마지막 이름 뒤가
+	// 조사(에·의·를 …)이면 선언이 아니다(배열 OutY, OutU, OutV에 담긴 …). "pred라는 이름의"도 선언이다.
+	var KO_INTRO = /(?:^|[^가-힣])(?:변수|배열|크기|세기|방향|모션 벡터)[ \t\n]+(?=[A-Za-z_])/g;
+	var KO_JOIN = /(?:\([^()]*\))?(?:[ \t\n]*(?:와|과)[ \t\n]*|[ \t\n]+및[ \t\n]+|[ \t\n]*,[ \t\n]*)(?=[A-Za-z_])/y;
+	var KO_END = /(?:\([^()]*\))?(?:$|[\s,.:;()]|이다|가다|이며|이고)/y;
+	var KO_NAMED = /([A-Za-z_][A-Za-z0-9_]*)라는 이름의/g;
+	// 영어 — 관사·is·are·and(또는 문단 첫머리) 뒤에 꾸밈말 네 낱말까지(length 2·8 by 8·2D·filter 등 — 기능어는 꾸밈말이
+	// 아님), 도입 낱말, 이름. 관사 앞이 전치사이면 선언이 아니다(values in the array CurrFrame, data in arrays OutY — 한글 쪽의
+	// 조사 규칙과 같은 자리). 이름은 영어 문장의 기능어가 아니어야 하고(the size of …, a filter strength between …), 이어지는
+	// 이름 자리에서는 다음 선언의 도입 낱말도 아니어야 한다(the variable warpValid and variables alpha …).
+	var EN_INTRO = /(?:^|(?<!\b(?:of|in|on|at|to|for|from|with|by|into)\s)\b(?:a|an|the|The|is|are|and)\s+)(?:\d+ by \d+\s+|(?!(?:of|in|on|at|to|for|from|with|by|into|the|a|an|and|or|is|are)\s)[\w-]+\s+){0,4}?(?:variables?|arrays?|motion vector|(?<=\ban?\s(?:\S+\s+){0,4})(?:size|strength|direction))\s+(?=[A-Za-z_])/g;
+	var EN_JOIN = /(?:\s*,\s*(?:and\s+)?|\s+and\s+)(?=[A-Za-z_])/y;
+	var EN_NAMED = /\bnamed\s+([A-Za-z_][A-Za-z0-9_]*)/g;
+	var EN_STOP = /^(?:of|between|that|which|specifying|specifies|specify|containing|giving|representing|describing|indicating|proportional|equal|with|to|for|in|on|at|from|by|the|a|an|and|or|is|are|be|used|produced|level|named)$/;
+	var EN_KW = /^(?:variables?|arrays?|size|strength|direction|named)$/;
+
+	function enName(w, next) { return !EN_STOP.test(w) && !(next && EN_KW.test(w)); }
+
+	// 글자 s에서 선언 이름의 자리 [[시작, 끝], …]를 찾는다(lang 'ko'·'en').
+	function declIn(s, lang) {
+		var out = [], m, list, i, at;
+		var ko = lang !== 'en', intro = ko ? KO_INTRO : EN_INTRO, join = ko ? KO_JOIN : EN_JOIN;
+		intro.lastIndex = 0;
+		while ((m = intro.exec(s))) {
+			at = intro.lastIndex;
+			list = [];
+			for (;;) {
+				D_NAME.lastIndex = at;
+				var n = D_NAME.exec(s);
+				if (!n || (!ko && !enName(n[0]))) break;
+				list.push([at, at + n[0].length]);
+				at += n[0].length;
+				join.lastIndex = at;
+				var j = join.exec(s);
+				if (!j) break;
+				D_NAME.lastIndex = join.lastIndex;
+				var nx = D_NAME.exec(s);
+				if (!nx || (!ko && !enName(nx[0], true))) break;
+				at = join.lastIndex;
+			}
+			if (!list.length) continue;
+			if (ko) { KO_END.lastIndex = list[list.length - 1][1]; if (!KO_END.test(s)) continue; }
+			for (i = 0; i < list.length; i++) out.push(list[i]);
+		}
+		var named = ko ? KO_NAMED : EN_NAMED;
+		named.lastIndex = 0;
+		while ((m = named.exec(s))) {
+			at = ko ? m.index : m.index + m[0].length - m[1].length;
+			if (ko || enName(m[1])) out.push([at, at + m[1].length]);
+		}
+		return out;
+	}
+
+	function enText(id) { return id && EN_SRC[id] != null ? EN_SRC[id].replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim() : ''; }
+
+	// 글자 노드가 든 번역 단위의 id — 문단 단위(data-kr-u)나 같은 부모 아래 앞쪽의 여는 주석
+	function unitOf(t) {
+		for (var n = t; n && n !== body; n = n.parentNode) {
+			if (n.nodeType === 1 && n.hasAttribute('data-kr-u')) return n.getAttribute('data-kr-u');
+			for (var s = n.previousSibling; s; s = s.previousSibling) {
+				if (s.nodeType !== 8) continue;
+				if (s.data.lastIndexOf('kr-u:', 0) === 0) return s.data.slice(5);
+				if (s.data === '/kr-u') break;
+			}
+		}
+		return null;
+	}
+
+	// 입력·출력을 선언하는 자리인가 — 머리 문단 바로 다음 목록의 직속 항목이거나 한 줄짜리 입력·출력 문장 단위
+	var itemMemo = new WeakMap(), sentMemo = new Map();
+	function declScope(t) {
+		var li = t.parentNode.closest('li');
+		if (li) {
+			var v = itemMemo.get(li);
+			if (v === undefined) {
+				var h = li.parentElement && li.parentElement.previousElementSibling;
+				v = !!(h && h.hasAttribute('data-kr-u') && IO_HEAD.test(enText(h.getAttribute('data-kr-u'))));
+				itemMemo.set(li, v);
+			}
+			if (v) return true;
+		}
+		var id = unitOf(t);
+		if (!id) return false;
+		if (!sentMemo.has(id)) { var e = enText(id); sentMemo.set(id, IO_SENT.test(e) && !IO_HEAD.test(e)); }
+		return sentMemo.get(id);
+	}
+
+	var DECL_HINT = /변수|배열|크기|세기|방향|모션 벡터|라는 이름의|variable|array|size|strength|direction|motion vector|named/;
+
 	// 글자 노드의 식별자를 칠한다 — out이 있으면 등록한 [하이라이트, Range]를 넣는다(복제본을 닫을 때 떼려고).
+	// 입력·출력 선언 이름은 식별자 판별·종류와 무관하게 변수다.
 	function paintText(t, out) {
 		var p = t.parentNode;
 		if (!p || p.nodeType !== 1 || p.closest(SKIP)) return;
-		var s = t.data, m;
+		var s = t.data, m, decl = null;
+		if (DECL_HINT.test(s) && declScope(t)) {
+			var d = declIn(s, en ? 'en' : 'ko');
+			if (d.length) { decl = new Set(); for (var k = 0; k < d.length; k++) decl.add(d[k][0]); }
+		}
 		WORD.lastIndex = 0;
 		while ((m = WORD.exec(s))) {
-			if (!/^[A-Za-z_]/.test(m[0]) || !isIdent(m[0])) continue;
-			var h = HB[kind(m[0])], r = mkRange(t, m.index, m.index + m[0].length);
+			var dv = decl && decl.has(m.index);
+			if (!dv && (!/^[A-Za-z_]/.test(m[0]) || !isIdent(m[0]))) continue;
+			var h = dv ? HB['var'] : HB[kind(m[0])], r = mkRange(t, m.index, m.index + m[0].length);
+			if (dv && !out) stat.decl++;
 			h.add(r);
 			if (out) out.push([h, r]);
 		}
@@ -1196,6 +1308,7 @@
 		HB['var'].clear();
 		HB.fn.clear();
 		HB['const'].clear();
+		stat.decl = 0;
 		var els = doc.querySelectorAll('[data-kr-u]'), j;
 		for (j = 0; j < els.length; j++) eachText(els[j], paintText);
 		var cw = doc.createTreeWalker(body, NodeFilter.SHOW_COMMENT, null), c, open = null;
@@ -1225,13 +1338,15 @@
 	doc.addEventListener('kr-lang', function (e) { en = e.detail.lang === 'en'; paintAll(); });
 
 	// 다른 장치가 쓰는 것 — 정의 팝업은 복제한 번역 단위를 paint로, 복제한 토큰 없는 코드를 paintCode로 칠하고 닫을 때
-	// unpaint로 뗀다(지금 상태의 언어 규칙을 따름). 식별자 찾기는 언어와 무관한 판별(꼴 shape, 코드 식별자 code)을 쓴다.
+	// unpaint로 뗀다(지금 상태의 언어 규칙을 따름). 식별자 찾기는 언어와 무관한 판별(꼴 shape, 코드 식별자 code)을 쓴다 —
+	// 입력·출력 선언 이름이라는 것만으로는 찾기 대상이 되지 않는다. decl(글자, 'ko'|'en')·declScope(글자 노드)는 확인용이다.
 	window.KR_IDENT = {
 		isIdent: isIdent, kind: kind, skip: SKIP, range: mkRange, stat: stat,
 		highlights: { body: HB, code: HC },
 		paint: paintText,
 		paintCode: paintCodeIn,
 		unpaint: function (out) { for (var i = 0; i < out.length; i++) out[i][0]['delete'](out[i][1]); out.length = 0; },
+		decl: declIn, declScope: declScope,
 		shape: function (w) { return SHAPE.test(w); },
 		code: function (w) { return codeNames.has(w) && !keep.has(w); }
 	};

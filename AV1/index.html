@@ -4346,7 +4346,7 @@ use of arithmetic encoding.</p>
     <tr>
       <td><code>PALETTE_UV_MODE_CONTEXTS</code></td>
       <td style="text-align: center">2</td>
-      <td><!--kr-u:3-t248-->팔레트 U와 V 평면 모드 콘텍스트 값의 수<!--/kr-u--></td>
+      <td><!--kr-u:3-t248-->팔레트 U 및 V 평면 모드 콘텍스트 값의 수<!--/kr-u--></td>
     </tr>
     <tr>
       <td><code>PALETTE_SIZES</code></td>
@@ -4381,7 +4381,7 @@ use of arithmetic encoding.</p>
     <tr>
       <td><code>MAX_ANGLE_DELTA</code></td>
       <td style="text-align: center">3</td>
-      <td><!--kr-u:3-t269-->AngleDeltaY와 AngleDeltaUV의 최대 크기<!--/kr-u--></td>
+      <td><!--kr-u:3-t269-->AngleDeltaY 및 AngleDeltaUV의 최대 크기<!--/kr-u--></td>
     </tr>
     <tr>
       <td><code>DIRECTIONAL_MODES</code></td>
@@ -4581,7 +4581,7 @@ use of arithmetic encoding.</p>
     <tr>
       <td><code>CFL_ALPHABET_SIZE</code></td>
       <td style="text-align: center">16</td>
-      <td><!--kr-u:3-t389--><code>cfl_alpha_u</code>와 <code>cfl_alpha_v</code> 값의 수<!--/kr-u--></td>
+      <td><!--kr-u:3-t389--><code>cfl_alpha_u</code> 및 <code>cfl_alpha_v</code> 값의 수<!--/kr-u--></td>
     </tr>
     <tr>
       <td><code>COMP_INTER_CONTEXTS</code></td>
@@ -4596,7 +4596,7 @@ use of arithmetic encoding.</p>
     <tr>
       <td><code>CFL_ALPHA_CONTEXTS</code></td>
       <td style="text-align: center">6</td>
-      <td><!--kr-u:3-t398--><code>cfl_alpha_u</code>와 <code>cfl_alpha_v</code>용 콘텍스트의 수<!--/kr-u--></td>
+      <td><!--kr-u:3-t398--><code>cfl_alpha_u</code> 및 <code>cfl_alpha_v</code>용 콘텍스트의 수<!--/kr-u--></td>
     </tr>
     <tr>
       <td><code>INTRA_MODE_CONTEXTS</code></td>
@@ -4786,7 +4786,7 @@ use of arithmetic encoding.</p>
     <tr>
       <td><code>SIG_REF_DIFF_OFFSET_NUM</code></td>
       <td style="text-align: center">5</td>
-      <td><!--kr-u:3-t512--><code>coeff_base</code>와 <code>coeff_base_eob</code>의 콘텍스트 인덱스를 정할 때 쓸 콘텍스트 샘플의 최대 수.<!--/kr-u--></td>
+      <td><!--kr-u:3-t512--><code>coeff_base</code> 및 <code>coeff_base_eob</code>의 콘텍스트 인덱스를 정할 때 쓸 콘텍스트 샘플의 최대 수.<!--/kr-u--></td>
     </tr>
     <tr>
       <td><code>SUPERRES_NUM</code></td>
@@ -4836,7 +4836,7 @@ use of arithmetic encoding.</p>
     <tr>
       <td><code>SUPERRES_EXTRA_BITS</code></td>
       <td style="text-align: center">8</td>
-      <td><!--kr-u:3-t542-->SUPERRES_SCALE_BITS와 SUPERRES_FILTER_BITS 사이의 정밀도 차이<!--/kr-u--></td>
+      <td><!--kr-u:3-t542-->SUPERRES_SCALE_BITS 및 SUPERRES_FILTER_BITS 사이의 정밀도 차이<!--/kr-u--></td>
     </tr>
     <tr>
       <td><code>TXB_SKIP_CONTEXTS</code></td>
@@ -10636,7 +10636,7 @@ bitstream.</p>
 
 <p data-kr-u="6.2.3-p4">spatial_id == 0 및 temporal_id == 0인 타일 그룹 OBU 데이터를 base layer라 하고, spatial_id &gt; 0 또는 temporal_id &gt; 0인 타일 그룹 OBU 데이터를 enhancement layer라 한다.</p>
 
-<p data-kr-u="6.2.3-p5">temporal_id가 T인 temporal level과 spatial_id가 S인 spatial level의 부호화된 비디오 데이터는 temporal_id가 T’이고 spatial_id가 S’인, 앞서 부호화된 비디오 데이터만 참조하도록 허용된다. 여기서 T’ &lt;= T 및 S’ &lt;= S이다.</p>
+<p data-kr-u="6.2.3-p5">temporal_id가 T인 temporal level 및 spatial_id가 S인 spatial level의 부호화된 비디오 데이터는 temporal_id가 T’이고 spatial_id가 S’인, 앞서 부호화된 비디오 데이터만 참조하도록 허용된다. 여기서 T’ &lt;= T 및 S’ &lt;= S이다.</p>
 
 <p data-kr-u="6.2.3-p6"><strong>extension_header_reserved_3bits</strong>는 0으로 설정되어야 한다. 복호화기는 그 값을 무시한다.</p>
 
@@ -10777,7 +10777,7 @@ bitstream.</p>
 
 <p data-kr-u="6.4.1-p39"><strong>delta_frame_id_length_minus_2</strong>는 delta_frame_id 신택스 요소를 부호화하는 데 쓰는 비트 수 빼기 2를 지정한다.</p>
 
-<p data-kr-u="6.4.1-p40"><strong>use_128x128_superblock</strong>은 1일 때 superblock이 128x128 루마 샘플을 포함함을 나타낸다. 0일 때는 superblock이 64x64 루마 샘플을 포함함을 나타낸다. (포함되는 크로마 샘플의 수는 subsampling_x와 subsampling_y에 따라 달라진다.)</p>
+<p data-kr-u="6.4.1-p40"><strong>use_128x128_superblock</strong>은 1일 때 superblock이 128x128 루마 샘플을 포함함을 나타낸다. 0일 때는 superblock이 64x64 루마 샘플을 포함함을 나타낸다. (포함되는 크로마 샘플의 수는 subsampling_x 및 subsampling_y에 따라 달라진다.)</p>
 
 <p data-kr-u="6.4.1-p41"><strong>enable_filter_intra</strong> == 1은 use_filter_intra 신택스 요소가 존재할 수 있음을 지정한다. enable_filter_intra == 0은 use_filter_intra 신택스 요소가 존재하지 않음을 지정한다.</p>
 
@@ -10825,9 +10825,9 @@ bitstream.</p>
 
 <h4 class="heading settled" data-level="6.4.2" id="color-config-semantics"><span class="secno">6.4.2. </span><span class="content">Color config semantics</span><a class="self-link" href="#color-config-semantics"></a></h4>
 
-<p data-kr-u="6.4.2-p1"><strong>high_bitdepth</strong>와 <strong>twelve_bit</strong>는 seq_profile과 함께 비트 깊이를 정하는 신택스 요소이다.</p>
+<p data-kr-u="6.4.2-p1"><strong>high_bitdepth</strong> 및 <strong>twelve_bit</strong>는 seq_profile과 함께 비트 깊이를 정하는 신택스 요소이다.</p>
 
-<p data-kr-u="6.4.2-p2"><strong>mono_chrome</strong> == 1은 비디오가 U와 V 색 평면을 포함하지 않음을 나타낸다. mono_chrome == 0은 비디오가 Y, U, V 색 평면을 포함함을 나타낸다.</p>
+<p data-kr-u="6.4.2-p2"><strong>mono_chrome</strong> == 1은 비디오가 U 및 V 색 평면을 포함하지 않음을 나타낸다. mono_chrome == 0은 비디오가 Y, U, V 색 평면을 포함함을 나타낸다.</p>
 
 <p data-kr-u="6.4.2-p3"><strong>color_description_present_flag</strong> == 1은 color_primaries, transfer_characteristics, matrix_coefficients가 존재함을 지정한다. color_description_present_flag == 0은 color_primaries, transfer_characteristics, matrix_coefficients가 존재하지 않음을 지정한다.</p>
 
@@ -11210,7 +11210,7 @@ bitstream.</p>
 
 <h4 class="heading settled" data-level="6.4.4" id="decoder-model-info-semantics"><span class="secno">6.4.4. </span><span class="content">Decoder model info semantics</span><a class="self-link" href="#decoder-model-info-semantics"></a></h4>
 
-<p data-kr-u="6.4.4-p1"><strong>buffer_delay_length_minus_1</strong> 더하기 1은 decoder_buffer_delay와 encoder_buffer_delay 신택스 요소의 길이를 비트 단위로 지정한다.</p>
+<p data-kr-u="6.4.4-p1"><strong>buffer_delay_length_minus_1</strong> 더하기 1은 decoder_buffer_delay 및 encoder_buffer_delay 신택스 요소의 길이를 비트 단위로 지정한다.</p>
 
 <p data-kr-u="6.4.4-p2"><strong>num_units_in_decoding_tick</strong>은 클럭 틱 카운터의 1 증가에 해당하는, 주파수 time_scale Hz로 동작하는 복호화 클럭의 시간 단위 수이다:</p>
 
@@ -11232,7 +11232,7 @@ bitstream.</p>
 
 <p data-kr-u="6.4.5-p2"><strong>encoder_buffer_delay[ op ]</strong>는 decoder_buffer_delay[ op ] 신택스 요소와 함께, 복호화할 프레임들의 스무딩 버퍼로의 첫 비트 도착 시각을 지정한다. encoder_buffer_delay는 1/90000초 단위로 측정된다.</p>
 
-<p data-kr-u="6.4.5-p3">임의 접근점을 하나 이상 포함하는 비디오 시퀀스에 대해 decoder_buffer_delay와 encoder_buffer_delay의 합은 일정하게 유지되어야 한다.</p>
+<p data-kr-u="6.4.5-p3">임의 접근점을 하나 이상 포함하는 비디오 시퀀스에 대해 decoder_buffer_delay 및 encoder_buffer_delay의 합은 일정하게 유지되어야 한다.</p>
 
 <p data-kr-u="6.4.5-p4"><strong>low_delay_mode_flag[ op ]</strong> == 1은 동작점 op에 대해 스무딩 버퍼가 저지연 모드로 동작함을 나타낸다. 저지연 모드에서는 늦은 복호화 시각과 버퍼 언더플로가 모두 허용된다. low_delay_mode_flag[ op ] == 0은 스무딩 버퍼가 엄격 모드로 동작하며 버퍼 언더플로가 허용되지 않음을 나타낸다.</p>
 
@@ -11777,7 +11777,7 @@ bitstream.</p>
 
 <p data-kr-u="6.7.6.1-p3"><strong>spatial_layer_description_present_flag</strong>는 1로 설정되면 (spatial_layers_cnt_minus_1 + 1)개 레이어 각각에 대해 spatial_layer_ref_id가 존재함을, 0으로 설정되면 존재하지 않음을 나타낸다.</p>
 
-<p data-kr-u="6.7.6.1-p4"><strong>spatial_layer_dimensions_present_flag</strong>는 1로 설정되면 (spatial_layers_cnt_minus_1 + 1)개 레이어 각각에 대해 spatial_layer_max_width와 spatial_layer_max_height 매개변수가 존재함을, 0으로 설정되면 존재하지 않음을 나타낸다.</p>
+<p data-kr-u="6.7.6.1-p4"><strong>spatial_layer_dimensions_present_flag</strong>는 1로 설정되면 (spatial_layers_cnt_minus_1 + 1)개 레이어 각각에 대해 spatial_layer_max_width 및 spatial_layer_max_height 매개변수가 존재함을, 0으로 설정되면 존재하지 않음을 나타낸다.</p>
 
 <p data-kr-u="6.7.6.1-p5"><strong>temporal_group_description_present_flag</strong>는 1로 설정되면 시간 의존 정보가 존재함을, 0으로 설정되면 존재하지 않음을 나타낸다. coded video sequence의 temporal unit 가운데 하나라도 서로 같지 않은 temporal_id 값을 가진 OBU 확장 헤더를 포함하면, temporal_group_description_present_flag == 0이어야 한다.</p>
 
@@ -11789,7 +11789,7 @@ bitstream.</p>
 
 <p data-kr-u="6.7.6.1-p9"><strong>spatial_layer_ref_id[ i ]</strong>는 레이어 i의 프레임이 참조로 쓰는, 현재 temporal unit 안 프레임의 spatial_id 값을 지정한다. 현재 temporal unit 안의 어느 프레임도 참조로 쓰이지 않으면 그 값은 255여야 한다.</p>
 
-<p data-kr-u="6.7.6.1-p10"><strong>temporal_group_size</strong>는 시간 픽처 그룹 안의 픽처 수를 나타낸다. temporal_group_size &gt; 0이면, 확장성 구조 데이터는 coded video sequence의 픽처 간 시간 의존 구조를 지정할 수 있게 한다. temporal_group_size &gt; 0이면, 시간 그룹 안의 temporal_group_size개 픽처에 대해 각 픽처의 temporal layer id(temporal_id), 상향 전환 지점(temporal_group_temporal_switching_up_point_flag와 temporal_group_spatial_switching_up_point_flag), 참조 픽처 인덱스(temporal_group_ref_pic_diff)가 지정된다.</p>
+<p data-kr-u="6.7.6.1-p10"><strong>temporal_group_size</strong>는 시간 픽처 그룹 안의 픽처 수를 나타낸다. temporal_group_size &gt; 0이면, 확장성 구조 데이터는 coded video sequence의 픽처 간 시간 의존 구조를 지정할 수 있게 한다. temporal_group_size &gt; 0이면, 시간 그룹 안의 temporal_group_size개 픽처에 대해 각 픽처의 temporal layer id(temporal_id), 상향 전환 지점(temporal_group_temporal_switching_up_point_flag 및 temporal_group_spatial_switching_up_point_flag), 참조 픽처 인덱스(temporal_group_ref_pic_diff)가 지정된다.</p>
 
 <p data-kr-u="6.7.6.1-p11">시간 그룹에서 지정되는 첫 번째 픽처는 temporal_id == 0이어야 한다.</p>
 
@@ -13317,11 +13317,11 @@ bitstream.</p>
 
 <p data-kr-u="6.7.7-p8"><strong>n_frames</strong>는 clockTimestamp를 계산하는 데 쓰인다. timing_info_present_flag == 1이면, n_frames &lt; maxFps여야 하며, 여기서 maxFps는 maxFps = ceil( time_scale / ( 2 * num_units_in_display_tick ) )로 정해진다.</p>
 
-<p data-kr-u="6.7.7-p9"><strong>seconds_flag</strong> == 1은 full_timestamp_flag == 0일 때 seconds_value와 minutes_flag가 존재함을 지정한다. seconds_flag == 0은 seconds_value와 minutes_flag가 존재하지 않음을 지정한다.</p>
+<p data-kr-u="6.7.7-p9"><strong>seconds_flag</strong> == 1은 full_timestamp_flag == 0일 때 seconds_value 및 minutes_flag가 존재함을 지정한다. seconds_flag == 0은 seconds_value 및 minutes_flag가 존재하지 않음을 지정한다.</p>
 
 <p data-kr-u="6.7.7-p10"><strong>seconds_value</strong>는 clockTimestamp를 계산하는 데 쓰이며, 0 &lt;= seconds_value &lt;= 59여야 한다. seconds_value가 존재하지 않으면, 그 값은 복호화 순서상 이전 클럭 타임스탬프 신택스 요소 집합의 seconds_value 값으로 추론되며, 그러한 이전 seconds_value가 존재했어야 한다.</p>
 
-<p data-kr-u="6.7.7-p11"><strong>minutes_flag</strong> == 1은 full_timestamp_flag == 0 및 seconds_flag == 1일 때 minutes_value와 hours_flag가 존재함을 지정한다. minutes_flag == 0은 minutes_value와 hours_flag가 존재하지 않음을 지정한다.</p>
+<p data-kr-u="6.7.7-p11"><strong>minutes_flag</strong> == 1은 full_timestamp_flag == 0 및 seconds_flag == 1일 때 minutes_value 및 hours_flag가 존재함을 지정한다. minutes_flag == 0은 minutes_value 및 hours_flag가 존재하지 않음을 지정한다.</p>
 
 <p data-kr-u="6.7.7-p12"><strong>minutes_value</strong>는 clockTimestamp를 계산하는 데 쓰이는 mm의 값을 지정하며, 0 &lt;= minutes_value &lt;= 59여야 한다. minutes_value가 존재하지 않으면, 그 값은 복호화 순서상 이전 클럭 타임스탬프 신택스 요소 집합의 minutes_value 값으로 추론되며, 그러한 이전 minutes_value가 존재했어야 한다.</p>
 
@@ -13434,7 +13434,7 @@ bitstream.</p>
   </li>
 </ul>
 
-<p data-kr-u="6.8.2-p22"><strong>frame_size_override_flag</strong> == 0은 프레임 크기가 시퀀스 헤더의 크기와 같음을 지정한다. frame_size_override_flag == 1은 프레임 크기가 참조 프레임 중 하나의 크기로 정해지거나, frame_width_minus_1과 frame_height_minus_1 신택스 요소로부터 계산됨을 지정한다.</p>
+<p data-kr-u="6.8.2-p22"><strong>frame_size_override_flag</strong> == 0은 프레임 크기가 시퀀스 헤더의 크기와 같음을 지정한다. frame_size_override_flag == 1은 프레임 크기가 참조 프레임 중 하나의 크기로 정해지거나, frame_width_minus_1 및 frame_height_minus_1 신택스 요소로부터 계산됨을 지정한다.</p>
 
 <p data-kr-u="6.8.2-p23"><strong>order_hint</strong>는 OrderHint를 계산하는 데 쓰인다.</p>
 
@@ -13526,7 +13526,7 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="6.8.2-p67">i = 0..MAX_SEGMENTS-1, j = 0..SEG_LVL_MAX-1에 대해 FeatureData[ i ][ j ]와 FeatureEnabled[ i ][ j ]를 0으로 설정한다.</p>
+    <p data-kr-u="6.8.2-p67">i = 0..MAX_SEGMENTS-1, j = 0..SEG_LVL_MAX-1에 대해 FeatureData[ i ][ j ] 및 FeatureEnabled[ i ][ j ]를 0으로 설정한다.</p>
   </li>
   <li>
     <p data-kr-u="6.8.2-p68">row = 0..MiRows-1, col = 0..MiCols-1에 대해 설정: PrevSegmentIds[ row ][ col ] = 0</p>
@@ -13891,7 +13891,7 @@ bitstream.</p>
   </li>
 </ul>
 
-<p data-kr-u="6.8.2-p185"><strong>load_cdfs( ctx )</strong>는 0 &lt;= ctx &lt;= (NUM_REF_FRAMES - 1)인 프레임 콘텍스트 번호 ctx에서 CDF 테이블을 불러옴을 나타내는 함수 호출이다. 이 함수가 호출되면, init_coeff_cdfs와 init_non_coeff_cdfs의 의미에서 언급된 각 CDF 배열의 사본을 ctx로 색인되는 메모리 영역에서 불러온다. (이 프레임 콘텍스트들의 메모리 내용은 앞선 save_cdfs 호출로 초기화된 것이다.) CDF 배열을 불러오고 나면, 각 배열에서 그 콘텍스트의 심볼 수를 나타내는 마지막 항목을 0으로 설정한다.</p>
+<p data-kr-u="6.8.2-p185"><strong>load_cdfs( ctx )</strong>는 0 &lt;= ctx &lt;= (NUM_REF_FRAMES - 1)인 프레임 콘텍스트 번호 ctx에서 CDF 테이블을 불러옴을 나타내는 함수 호출이다. 이 함수가 호출되면, init_coeff_cdfs 및 init_non_coeff_cdfs의 의미에서 언급된 각 CDF 배열의 사본을 ctx로 색인되는 메모리 영역에서 불러온다. (이 프레임 콘텍스트들의 메모리 내용은 앞선 save_cdfs 호출로 초기화된 것이다.) CDF 배열을 불러오고 나면, 각 배열에서 그 콘텍스트의 심볼 수를 나타내는 마지막 항목을 0으로 설정한다.</p>
 
 <p data-kr-u="6.8.2-p186"><strong>load_previous( )</strong>는 이전 프레임의 정보를 현재 프레임의 복호화에 쓰도록 불러올 수 있음을 나타내는 함수 호출이다. 이 함수가 호출되면 다음 순서의 단계가 적용된다:</p>
 
@@ -13959,7 +13959,7 @@ bitstream.</p>
 
 <p data-kr-u="6.8.6-p2"><strong>found_ref</strong> == 1은 프레임 치수를 참조 프레임 i로부터 추론할 수 있음을 나타내며, 여기서 i는 frame_size_with_refs에 대한 신택스 파싱 프로세스의 루프 카운터이다. found_ref == 0은 프레임 치수를 참조 프레임 i로부터 추론하지 않음을 나타낸다.</p>
 
-<p data-kr-u="6.8.6-p3">인터 프레임에 대해 FrameWidth와 FrameHeight가 계산되고 나면, 0 &lt;= i &lt;= REFS_PER_FRAME - 1에 대해 다음 조건이 모두 참인 것은 비트스트림 적합성 요건이다:</p>
+<p data-kr-u="6.8.6-p3">인터 프레임에 대해 FrameWidth 및 FrameHeight가 계산되고 나면, 0 &lt;= i &lt;= REFS_PER_FRAME - 1에 대해 다음 조건이 모두 참인 것은 비트스트림 적합성 요건이다:</p>
 
 <ul>
   <li>2 * FrameWidth &gt;= RefUpscaledWidth[ ref_frame_idx[ i ] ]</li>
@@ -14025,7 +14025,7 @@ bitstream.</p>
 
 <p data-kr-u="6.8.10-p1"><strong>loop_filter_level</strong>은 루프 필터 세기 값을 담은 배열이다. 필터링되는 이미지 평면과, 필터링되는 경계 방향(수직 또는 수평)에 따라 배열에서 서로 다른 루프 필터 세기 값이 쓰인다.</p>
 
-<p data-kr-u="6.8.10-p2"><strong>loop_filter_sharpness</strong>는 선명도 수준을 나타낸다. loop_filter_level과 loop_filter_sharpness는 함께 블록 경계가 언제 필터링되는지와, 필터링이 샘플 값을 얼마나 바꿀 수 있는지를 결정한다.</p>
+<p data-kr-u="6.8.10-p2"><strong>loop_filter_sharpness</strong>는 선명도 수준을 나타낸다. loop_filter_level 및 loop_filter_sharpness는 함께 블록 경계가 언제 필터링되는지와, 필터링이 샘플 값을 얼마나 바꿀 수 있는지를 결정한다.</p>
 
 <p data-kr-u="6.8.10-p3">루프 필터 프로세스는 <a href="#loop-filter-process">section 7.14</a>에 기술되어 있다.</p>
 
@@ -14041,7 +14041,7 @@ bitstream.</p>
 
 <p data-kr-u="6.8.10-p9"><strong>loop_filter_mode_deltas</strong>는 선택된 모드에 따라 필터 수준에 필요한 조정 값을 담는다. 이 신택스 요소가 존재하지 않으면, 이전 값을 유지한다.</p>
 
-<p data-kr-u="6.8.10-p10" class="note" role="note"><span class="marker">참고:</span> loop_filter_mode_deltas와 loop_filter_ref_deltas의 이전 값은 처음에 setup_past_independence 함수가 설정하며, 이후 이전 프레임에서 부호화된 이 신택스 요소들에 의해 수정될 수 있다.</p>
+<p data-kr-u="6.8.10-p10" class="note" role="note"><span class="marker">참고:</span> loop_filter_mode_deltas 및 loop_filter_ref_deltas의 이전 값은 처음에 setup_past_independence 함수가 설정하며, 이후 이전 프레임에서 부호화된 이 신택스 요소들에 의해 수정될 수 있다.</p>
 
 <h4 class="heading settled" data-level="6.8.11" id="quantization-params-semantics"><span class="secno">6.8.11. </span><span class="content">Quantization params semantics</span><a class="self-link" href="#quantization-params-semantics"></a></h4>
 
@@ -14051,7 +14051,7 @@ bitstream.</p>
 
 <p data-kr-u="6.8.11-p3"><strong>DeltaQYDc</strong>는 base_q_idx를 기준으로 한 Y DC 양자화기를 나타낸다.</p>
 
-<p data-kr-u="6.8.11-p4"><strong>diff_uv_delta</strong> == 1은 U와 V의 델타 양자화기 값이 따로 부호화됨을 나타낸다. diff_uv_delta == 0은 U와 V의 델타 양자화기 값이 공통된 값을 공유함을 나타낸다.</p>
+<p data-kr-u="6.8.11-p4"><strong>diff_uv_delta</strong> == 1은 U 및 V의 델타 양자화기 값이 따로 부호화됨을 나타낸다. diff_uv_delta == 0은 U 및 V의 델타 양자화기 값이 공통된 값을 공유함을 나타낸다.</p>
 
 <p data-kr-u="6.8.11-p5"><strong>DeltaQUDc</strong>는 base_q_idx를 기준으로 한 U DC 양자화기를 나타낸다.</p>
 
@@ -14341,7 +14341,7 @@ bitstream.</p>
 
 <p data-kr-u="6.10.1-p1"><strong>NumTiles</strong>는 프레임 안의 타일 총수를 지정한다.</p>
 
-<p data-kr-u="6.10.1-p2"><strong>tile_start_and_end_present_flag</strong>는 tg_start와 tg_end가 존재하는지를 지정한다. tg_start와 tg_end가 존재하지 않으면, 이 타일 그룹은 프레임 전체를 덮는다.</p>
+<p data-kr-u="6.10.1-p2"><strong>tile_start_and_end_present_flag</strong>는 tg_start 및 tg_end가 존재하는지를 지정한다. tg_start 및 tg_end가 존재하지 않으면, 이 타일 그룹은 프레임 전체를 덮는다.</p>
 
 <p data-kr-u="6.10.1-p3">obu_type == OBU_FRAME이면, tile_start_and_end_present_flag == 0인 것은 비트스트림 적합성 요건이다.</p>
 
@@ -14735,9 +14735,9 @@ bitstream.</p>
 
 <h4 class="heading settled" data-level="6.10.12" id="quantizer-index-delta-semantics"><span class="secno">6.10.12. </span><span class="content">Quantizer index delta semantics</span><a class="self-link" href="#quantizer-index-delta-semantics"></a></h4>
 
-<p data-kr-u="6.10.12-p1"><strong>delta_q_abs</strong>는 복호화 중인 양자화기 인덱스 델타 값의 절댓값을 지정한다. delta_q_abs == DELTA_Q_SMALL이면, 그 값은 delta_q_rem_bits와 delta_q_abs_bits를 사용하여 부호화된다.</p>
+<p data-kr-u="6.10.12-p1"><strong>delta_q_abs</strong>는 복호화 중인 양자화기 인덱스 델타 값의 절댓값을 지정한다. delta_q_abs == DELTA_Q_SMALL이면, 그 값은 delta_q_rem_bits 및 delta_q_abs_bits를 사용하여 부호화된다.</p>
 
-<p data-kr-u="6.10.12-p2"><strong>delta_q_rem_bits</strong>와 <strong>delta_q_abs_bits</strong>는 복호화 중인 양자화기 인덱스 델타 값의 절댓값을 부호화하며, 여기서 양자화기 인덱스 델타 값의 절댓값은 다음 꼴이다:</p>
+<p data-kr-u="6.10.12-p2"><strong>delta_q_rem_bits</strong> 및 <strong>delta_q_abs_bits</strong>는 복호화 중인 양자화기 인덱스 델타 값의 절댓값을 부호화하며, 여기서 양자화기 인덱스 델타 값의 절댓값은 다음 꼴이다:</p>
 
 <pre class="language-c highlight"><c- p="">(</c-><c- mi="">1</c-> <c- o="">&lt;&lt;</c-> <c- n="">delta_q_rem_bits</c-><c- p="">)</c-> <c- o="">+</c-> <c- n="">delta_q_abs_bits</c-> <c- o="">+</c-> <c- mi="">1</c->
 </pre>
@@ -14747,9 +14747,9 @@ bitstream.</p>
 
 <h4 class="heading settled" data-level="6.10.13" id="loop-filter-delta-semantics"><span class="secno">6.10.13. </span><span class="content">Loop filter delta semantics</span><a class="self-link" href="#loop-filter-delta-semantics"></a></h4>
 
-<p data-kr-u="6.10.13-p1"><strong>delta_lf_abs</strong>는 복호화 중인 루프 필터 델타 값의 절댓값을 지정한다. delta_lf_abs == DELTA_LF_SMALL이면, 그 값은 delta_lf_rem_bits와 delta_lf_abs_bits를 사용하여 부호화된다.</p>
+<p data-kr-u="6.10.13-p1"><strong>delta_lf_abs</strong>는 복호화 중인 루프 필터 델타 값의 절댓값을 지정한다. delta_lf_abs == DELTA_LF_SMALL이면, 그 값은 delta_lf_rem_bits 및 delta_lf_abs_bits를 사용하여 부호화된다.</p>
 
-<p data-kr-u="6.10.13-p2"><strong>delta_lf_rem_bits</strong>와 <strong>delta_lf_abs_bits</strong>는 복호화 중인 루프 필터 델타 값의 절댓값을 부호화하며, 여기서 루프 필터 델타 값의 절댓값은 다음 꼴이다:</p>
+<p data-kr-u="6.10.13-p2"><strong>delta_lf_rem_bits</strong> 및 <strong>delta_lf_abs_bits</strong>는 복호화 중인 루프 필터 델타 값의 절댓값을 부호화하며, 여기서 루프 필터 델타 값의 절댓값은 다음 꼴이다:</p>
 
 <pre class="language-c highlight"><c- p="">(</c-> <c- mi="">1</c-> <c- o="">&lt;&lt;</c-> <c- p="">(</c-> <c- n="">delta_lf_rem_bits</c-> <c- o="">+</c-> <c- mi="">1</c-> <c- p="">)</c-> <c- p="">)</c-> <c- o="">+</c-> <c- n="">delta_lf_abs_bits</c-> <c- o="">+</c-> <c- mi="">1</c->
 </pre>
@@ -14763,9 +14763,9 @@ bitstream.</p>
 
 <p data-kr-u="6.10.14-p2"><strong>cdef_bits</strong>는 어느 CDEF 필터를 적용할지를 정하는 데 필요한 비트 수를 지정한다.</p>
 
-<p data-kr-u="6.10.14-p3"><strong>cdef_y_pri_strength</strong>와 <strong>cdef_uv_pri_strength</strong>는 primary 필터의 세기를 지정한다.</p>
+<p data-kr-u="6.10.14-p3"><strong>cdef_y_pri_strength</strong> 및 <strong>cdef_uv_pri_strength</strong>는 primary 필터의 세기를 지정한다.</p>
 
-<p data-kr-u="6.10.14-p4"><strong>cdef_y_sec_strength</strong>와 <strong>cdef_uv_sec_strength</strong>는 secondary 필터의 세기를 지정한다.</p>
+<p data-kr-u="6.10.14-p4"><strong>cdef_y_sec_strength</strong> 및 <strong>cdef_uv_sec_strength</strong>는 secondary 필터의 세기를 지정한다.</p>
 
 <h4 class="heading settled" data-level="6.10.15" id="loop-restoration-params-semantics"><span class="secno">6.10.15. </span><span class="content">Loop restoration params semantics</span><a class="self-link" href="#loop-restoration-params-semantics"></a></h4>
 
@@ -14914,7 +14914,7 @@ bitstream.</p>
 
 <p data-kr-u="6.10.17-p1"><strong>InterTxSizes</strong>는 인터 프레임 안의 변환 크기를 담는 배열이다.</p>
 
-<p data-kr-u="6.10.17-p2" class="note" role="note"><span class="marker">참고:</span> TxSizes와 InterTxSizes는 서로 다른 값을 담는다. 한 잔차 블록에 걸친 TxSizes의 값은 모두 같은 값을 공유하는 반면, InterTxSizes는 한 잔차 블록 안에서 서로 다른 여러 변환 크기를 나타낼 수 있다.</p>
+<p data-kr-u="6.10.17-p2" class="note" role="note"><span class="marker">참고:</span> TxSizes 및 InterTxSizes는 서로 다른 값을 담는다. 한 잔차 블록에 걸친 TxSizes의 값은 모두 같은 값을 공유하는 반면, InterTxSizes는 한 잔차 블록 안에서 서로 다른 여러 변환 크기를 나타낼 수 있다.</p>
 
 <h4 class="heading settled" data-level="6.10.18" id="var-tx-size-semantics"><span class="secno">6.10.18. </span><span class="content">Var TX size semantics</span><a class="self-link" href="#var-tx-size-semantics"></a></h4>
 
@@ -15328,13 +15328,13 @@ bitstream.</p>
   </tbody>
 </table>
 
-<p data-kr-u="6.10.24-p9"><strong>uni_comp_ref</strong>, <strong>uni_comp_ref_p1</strong>과 <strong>uni_comp_ref_p2</strong>는 두 참조 프레임이 모두 같은 그룹에서 올 때 어느 참조 프레임이 쓰이는지를 지정한다.</p>
+<p data-kr-u="6.10.24-p9"><strong>uni_comp_ref</strong>, <strong>uni_comp_ref_p1</strong> 및 <strong>uni_comp_ref_p2</strong>는 두 참조 프레임이 모두 같은 그룹에서 올 때 어느 참조 프레임이 쓰이는지를 지정한다.</p>
 
-<p data-kr-u="6.10.24-p10"><strong>comp_ref</strong>, <strong>comp_ref_p1</strong>과 <strong>comp_ref_p2</strong>는 두 참조 프레임이 서로 다른 그룹에서 올 때 첫 번째 참조 프레임을 지정한다.</p>
+<p data-kr-u="6.10.24-p10"><strong>comp_ref</strong>, <strong>comp_ref_p1</strong> 및 <strong>comp_ref_p2</strong>는 두 참조 프레임이 서로 다른 그룹에서 올 때 첫 번째 참조 프레임을 지정한다.</p>
 
-<p data-kr-u="6.10.24-p11"><strong>comp_bwdref</strong>와 <strong>comp_bwdref_p1</strong>은 두 참조 프레임이 서로 다른 그룹에서 올 때 두 번째 참조 프레임을 지정한다.</p>
+<p data-kr-u="6.10.24-p11"><strong>comp_bwdref</strong> 및 <strong>comp_bwdref_p1</strong>은 두 참조 프레임이 서로 다른 그룹에서 올 때 두 번째 참조 프레임을 지정한다.</p>
 
-<p data-kr-u="6.10.24-p12"><strong>single_ref_p1</strong>, <strong>single_ref_p2</strong>, <strong>single_ref_p3</strong>, <strong>single_ref_p4</strong>, <strong>single_ref_p5</strong>와 <strong>single_ref_p6</strong>는 단일 참조 프레임만 쓰일 때 그 참조 프레임을 지정한다.</p>
+<p data-kr-u="6.10.24-p12"><strong>single_ref_p1</strong>, <strong>single_ref_p2</strong>, <strong>single_ref_p3</strong>, <strong>single_ref_p4</strong>, <strong>single_ref_p5</strong> 및 <strong>single_ref_p6</strong>는 단일 참조 프레임만 쓰일 때 그 참조 프레임을 지정한다.</p>
 
 <p data-kr-u="6.10.24-p13"><strong>RefFrame[ 0 ]</strong>은 이 블록의 예측 샘플을 계산하는 데 어느 프레임이 쓰이는지를 지정한다:</p>
 
@@ -15430,7 +15430,7 @@ bitstream.</p>
   </tbody>
 </table>
 
-<p data-kr-u="6.10.24-p15" class="note" role="note"><span class="marker">참고:</span> RefFrame[0]과 RefFrame[1]의 모든 조합을 부호화할 수 있는 것은 아니다.</p>
+<p data-kr-u="6.10.24-p15" class="note" role="note"><span class="marker">참고:</span> RefFrame[0] 및 RefFrame[1]의 모든 조합을 부호화할 수 있는 것은 아니다.</p>
 
 <h4 class="heading settled" data-level="6.10.25" id="assign-mv-semantics"><span class="secno">6.10.25. </span><span class="content">Assign mv semantics</span><a class="self-link" href="#assign-mv-semantics"></a></h4>
 
@@ -15601,7 +15601,7 @@ bitstream.</p>
   </tbody>
 </table>
 
-<p data-kr-u="6.10.28-p4" class="note" role="note"><span class="marker">참고:</span> COMPOUND_AVERAGE, COMPOUND_INTRA와 COMPOUND_DISTANCE는 compound_type 신택스 요소로 직접 시그널링할 수 없으며 다른 신택스 요소로부터 추론된다.</p>
+<p data-kr-u="6.10.28-p4" class="note" role="note"><span class="marker">참고:</span> COMPOUND_AVERAGE, COMPOUND_INTRA 및 COMPOUND_DISTANCE는 compound_type 신택스 요소로 직접 시그널링할 수 없으며 다른 신택스 요소로부터 추론된다.</p>
 
 <p data-kr-u="6.10.27-p4"><strong>wedge_index</strong>는 혼합 중에 쓰이는 wedge 마스크의 방향과 오프셋을 유도하는 데 쓰인다.</p>
 
@@ -15750,13 +15750,13 @@ bitstream.</p>
 
 <p data-kr-u="6.10.31-p1">인터 블록과 인터-인트라 블록의 예측은 compute_prediction 안에서 시작된다. 그러나 인트라 예측은 변환 블록 단위로 이루어지므로 predict_intra는 transform_block에서도 호출된다.</p>
 
-<p data-kr-u="6.10.31-p2"><strong>predW</strong>와 <strong>predH</strong>는 인터 예측에 쓸 수 있는 가장 작은 크기를 담는 변수이다. (인터 예측을 사용하지 않는 블록이 있으면 크로마 블록에 대해 이 크기가 커질 수 있다.)</p>
+<p data-kr-u="6.10.31-p2"><strong>predW</strong> 및 <strong>predH</strong>는 인터 예측에 쓸 수 있는 가장 작은 크기를 담는 변수이다. (인터 예측을 사용하지 않는 블록이 있으면 크로마 블록에 대해 이 크기가 커질 수 있다.)</p>
 
 <p data-kr-u="6.10.31-p3"><strong>predict_inter</strong>는 인터 예측이 일어나는 개념상의 지점을 나타내는 함수 호출이다. 이 함수가 호출되면, <a href="#inter-prediction-process">section 7.11.3</a>에 규정된 인터 예측 프로세스를 호출한다.</p>
 
 <p data-kr-u="6.10.31-p4"><strong>predict_intra</strong>는 인트라 예측이 일어나는 개념상의 지점을 나타내는 함수 호출이다. 이 함수가 호출되면, <a href="#intra-prediction-process">section 7.11.2</a>에 규정된 인트라 예측 프로세스를 호출한다.</p>
 
-<p data-kr-u="6.10.31-p5" class="note" role="note"><span class="marker">참고:</span> predict_inter와 predict_intra 함수는 신택스 복호화 프로세스에 영향을 주지 않는다.</p>
+<p data-kr-u="6.10.31-p5" class="note" role="note"><span class="marker">참고:</span> predict_inter 및 predict_intra 함수는 신택스 복호화 프로세스에 영향을 주지 않는다.</p>
 
 <p data-kr-u="6.10.31-p6"><strong>someUseIntra</strong>는 이 잔차에 대응하는 블록 중 일부가 인트라 예측을 필요로 하는지를 나타내는 변수이다.</p>
 
@@ -15778,9 +15778,9 @@ bitstream.</p>
 
 <p data-kr-u="6.10.33-p3"><strong>predict_chroma_from_luma</strong>는 chroma from luma 예측이 일어나는 개념상의 지점을 나타내는 함수 호출이다. 이 함수가 호출되면, <a href="#predict-chroma-from-luma-process">section 7.11.5</a>에 규정된 chroma from luma 예측 프로세스를 호출한다.</p>
 
-<p data-kr-u="6.10.33-p4"><strong>MaxLumaW</strong>와 <strong>MaxLumaH</strong>는 chroma from luma 예측에 필요하며, 예측에 쓸 수 있는 루마 샘플의 범위를 저장한다.</p>
+<p data-kr-u="6.10.33-p4"><strong>MaxLumaW</strong> 및 <strong>MaxLumaH</strong>는 chroma from luma 예측에 필요하며, 예측에 쓸 수 있는 루마 샘플의 범위를 저장한다.</p>
 
-<p data-kr-u="6.10.33-p5"><strong>LoopfilterTxSizes</strong>는 루프 필터링에 쓰기 위해 평면과 위치마다 변환 크기를 저장하는 배열이다. LoopfilterTxSizes[ plane ][ row ][ col ]는 변환 크기를 저장하며, 여기서 row와 col은 4x4 샘플 단위이다.</p>
+<p data-kr-u="6.10.33-p5"><strong>LoopfilterTxSizes</strong>는 루프 필터링에 쓰기 위해 평면과 위치마다 변환 크기를 저장하는 배열이다. LoopfilterTxSizes[ plane ][ row ][ col ]는 변환 크기를 저장하며, 여기서 row 및 col은 4x4 샘플 단위이다.</p>
 
 <p data-kr-u="6.10.33-p6" class="note" role="note"><span class="marker">참고:</span> 평면 1과 평면 2의 변환 크기는 항상 같다.</p>
 
@@ -15796,7 +15796,7 @@ bitstream.</p>
 
 <p data-kr-u="6.10.34-p5" class="note" role="note"><span class="marker">참고:</span> 변환 타입은 이 블록이 루마 블록이고 all_zero == 0일 때에만 존재한다. 루마 블록에 대해 all_zero == 1이면, 변환 타입을 DCT_DCT로 설정한다.</p>
 
-<p data-kr-u="6.10.34-p6"><strong>eob_extra</strong>와 <strong>eob_extra_bit</strong>는 변수 eob를 계산하는 데 쓰임으로써 0이 아닌 마지막 계수의 위치를 지정한다.</p>
+<p data-kr-u="6.10.34-p6"><strong>eob_extra</strong> 및 <strong>eob_extra_bit</strong>는 변수 eob를 계산하는 데 쓰임으로써 0이 아닌 마지막 계수의 위치를 지정한다.</p>
 
 <p data-kr-u="6.10.34-p7"><strong>eob_pt_16</strong>, <strong>eob_pt_32</strong>, <strong>eob_pt_64</strong>, <strong>eob_pt_128</strong>, <strong>eob_pt_256</strong>, <strong>eob_pt_512</strong>, <strong>eob_pt_1024</strong>: eob를 계산하는 데 쓰이는 신택스 요소이다.</p>
 
@@ -15824,9 +15824,9 @@ bitstream.</p>
 
 <p data-kr-u="6.10.34-p19"><strong>golomb_data_bit</strong>는 추가 비트 중 하나의 값을 지정한다.</p>
 
-<p data-kr-u="6.10.34-p20"><strong>AboveLevelContext</strong>와 <strong>LeftLevelContext</strong>는 계수 수준의 누적 합을 4 샘플 단위로 저장하는 배열이다.</p>
+<p data-kr-u="6.10.34-p20"><strong>AboveLevelContext</strong> 및 <strong>LeftLevelContext</strong>는 계수 수준의 누적 합을 4 샘플 단위로 저장하는 배열이다.</p>
 
-<p data-kr-u="6.10.34-p21"><strong>AboveDcContext</strong>와 <strong>LeftDcContext</strong>는 DC 계수의 부호를 시그널링하는 2비트를 4 샘플 단위로 저장하는 배열이다(0은 별도의 부호로 센다).</p>
+<p data-kr-u="6.10.34-p21"><strong>AboveDcContext</strong> 및 <strong>LeftDcContext</strong>는 DC 계수의 부호를 시그널링하는 2비트를 4 샘플 단위로 저장하는 배열이다(0은 별도의 부호로 센다).</p>
 
 <h4 class="heading settled" data-level="6.10.35" id="intra-angle-info-semantics"><span class="secno">6.10.35. </span><span class="content">Intra angle info semantics</span><a class="self-link" href="#intra-angle-info-semantics"></a></h4>
 
@@ -15840,7 +15840,7 @@ bitstream.</p>
 
 <h4 class="heading settled" data-level="6.10.36" id="read-cfl-alphas-semantics"><span class="secno">6.10.36. </span><span class="content">Read CFL alphas semantics</span><a class="self-link" href="#read-cfl-alphas-semantics"></a></h4>
 
-<p data-kr-u="6.10.36-p1"><strong>cfl_alpha_signs</strong>는 U와 V에 대한 alpha 값의 부호를 가능한 값이 8개인 신택스 요소 하나로 묶어 담는다. (두 부호가 모두 0인 조합은 DC 인트라 예측과 중복되므로 금지된다.)</p>
+<p data-kr-u="6.10.36-p1"><strong>cfl_alpha_signs</strong>는 U 및 V에 대한 alpha 값의 부호를 가능한 값이 8개인 신택스 요소 하나로 묶어 담는다. (두 부호가 모두 0인 조합은 DC 인트라 예측과 중복되므로 금지된다.)</p>
 
 <table class="table table-sm table-bordered">
   <thead>
@@ -15975,7 +15975,7 @@ bitstream.</p>
 
 <p data-kr-u="6.10.38-p1"><strong>color_index_map_y</strong>는 블록의 Y 평면 좌상단 샘플에 대한 palette_colors_y 안의 인덱스를 담는다.</p>
 
-<p data-kr-u="6.10.38-p2"><strong>color_index_map_uv</strong>는 블록의 UV 평면 좌상단 샘플에 대한 palette_colors_u와 palette_colors_v 안의 인덱스를 담는다.</p>
+<p data-kr-u="6.10.38-p2"><strong>color_index_map_uv</strong>는 블록의 UV 평면 좌상단 샘플에 대한 palette_colors_u 및 palette_colors_v 안의 인덱스를 담는다.</p>
 
 <p data-kr-u="6.10.38-p3"><strong>palette_color_idx_y</strong>는 블록의 Y 평면에 있는 샘플에 대한 ColorOrder 안의 인덱스를 담는다.</p>
 
@@ -15985,7 +15985,7 @@ bitstream.</p>
 
 <p data-kr-u="6.10.39-p1"><strong>ColorOrder</strong>는 부호화된 인덱스에서 팔레트로의 매핑을 담는 배열이다. ColorOrder는 현재 블록의 이웃에서 각 색이 나타나는 빈도에 현재 블록과의 가까움으로 가중을 둔 순서로 순위가 매겨진다.</p>
 
-<p data-kr-u="6.10.39-p2"><strong>ColorContextHash</strong>는 현재 블록 이웃의 색 분포에서 유도되는 변수이며, palette_color_idx_y와 palette_color_idx_uv를 복호화하는 데 쓰이는 확률 콘텍스트를 결정하는 데 쓰인다.</p>
+<p data-kr-u="6.10.39-p2"><strong>ColorContextHash</strong>는 현재 블록 이웃의 색 분포에서 유도되는 변수이며, palette_color_idx_y 및 palette_color_idx_uv를 복호화하는 데 쓰이는 확률 콘텍스트를 결정하는 데 쓰인다.</p>
 
 <h4 class="heading settled" data-level="6.10.40" id="read-cdef-semantics"><span class="secno">6.10.40. </span><span class="content">Read CDEF semantics</span><a class="self-link" href="#read-cdef-semantics"></a></h4>
 
@@ -16398,7 +16398,7 @@ bitstream.</p>
     <p data-kr-u="7.4-p7">호출: UpscaledCurrFrame = <a href="#upscaling-process">section 7.16</a> 업스케일링 프로세스 (CurrFrame)</p>
   </li>
   <li>
-    <p data-kr-u="7.4-p8">호출: <a href="#loop-restoration-process">section 7.17</a> 루프 복원 프로세스 ( ) (이 프로세스는 UpscaledCurrFrame과 UpscaledCdefFrame을 받아 LrFrame을 만든다)</p>
+    <p data-kr-u="7.4-p8">호출: <a href="#loop-restoration-process">section 7.17</a> 루프 복원 프로세스 ( ) (이 프로세스는 UpscaledCurrFrame 및 UpscaledCdefFrame을 받아 LrFrame을 만든다)</p>
   </li>
   <li>
     <p data-kr-u="7.4-p9">호출: <a href="#motion-field-motion-vector-storage-process">section 7.19</a> 모션 필드 모션 벡터 저장 프로세스 ( )</p>
@@ -16421,7 +16421,7 @@ bitstream.</p>
   </li>
 </ol>
 
-<p data-kr-u="7.4-p15" class="note" role="note"><span class="marker">참고:</span> CurrFrame의 모든 샘플이 업스케일된다고 규정되어 있지만, 실제로 읽히게 되는 것은 각 stripe(StripeStartY와 StripeEndY로 정의됨)의 상단과 하단으로 최대 2줄뿐이다. 구현은 쓰이지 않는 줄의 업스케일링을 피하려 할 수 있다.</p>
+<p data-kr-u="7.4-p15" class="note" role="note"><span class="marker">참고:</span> CurrFrame의 모든 샘플이 업스케일된다고 규정되어 있지만, 실제로 읽히게 되는 것은 각 stripe(StripeStartY 및 StripeEndY로 정의됨)의 상단과 하단으로 최대 2줄뿐이다. 구현은 쓰이지 않는 줄의 업스케일링을 피하려 할 수 있다.</p>
 
 <h3 class="heading settled" data-level="7.5" id="ordering-of-obus"><span class="secno">7.5. </span><span class="content">Ordering of OBUs</span><a class="self-link" href="#ordering-of-obus"></a></h3>
 
@@ -16480,7 +16480,7 @@ bitstream.</p>
 
 <p data-kr-u="7.5-p20">temporal unit이 하나 이상의 시퀀스 헤더 OBU를 포함하면, 시퀀스 헤더 OBU가 처음 나타나는 자리는 첫 번째 프레임 헤더 OBU보다 앞이어야 한다.</p>
 
-<p data-kr-u="7.5-p21">하나 이상의 메타데이터 OBU와 padding OBU는 OBU 시퀀스 안에서 어떤 순서로든 나타날 수 있다(이 스펙의 다른 곳에 주어진 의미가 제약하지 않는 한). 특정 메타데이터 타입은, 해당 정의에 명시된 대로, 특정 위치에 두도록 요구되거나 권장될 수 있다.</p>
+<p data-kr-u="7.5-p21">하나 이상의 메타데이터 OBU 및 padding OBU는 OBU 시퀀스 안에서 어떤 순서로든 나타날 수 있다(이 스펙의 다른 곳에 주어진 의미가 제약하지 않는 한). 특정 메타데이터 타입은, 해당 정의에 명시된 대로, 특정 위치에 두도록 요구되거나 권장될 수 있다.</p>
 
 <p data-kr-u="7.5-p22">이 스펙에 정의되지 않은 OBU 타입은 복호화기가 무시할 수 있다.</p>
 
@@ -16624,7 +16624,7 @@ bitstream.</p>
 
 <p data-kr-u="7.7-p2">프레임 CDF 배열은 다음과 같이 저장된 CDF 배열과 같게 설정한다.</p>
 
-<p data-kr-u="7.7-p3">init_coeff_cdfs와 init_non_coeff_cdfs에 대한 의미에서 언급된 각 CDF 배열에 대해, 저장된 CDF 값의 사본을 만든다. 복사 대상의 이름은 접두가 없는 CDF 배열 이름이다. 복사 원본의 이름은 CDF 배열 이름 앞에 “Saved”를 접두로 붙인 것이다. 예를 들어, 배열 YModeCdf는 SavedYModeCdf의 내용과 같은 값으로 갱신된다.</p>
+<p data-kr-u="7.7-p3">init_coeff_cdfs 및 init_non_coeff_cdfs에 대한 의미에서 언급된 각 CDF 배열에 대해, 저장된 CDF 값의 사본을 만든다. 복사 대상의 이름은 접두가 없는 CDF 배열 이름이다. 복사 원본의 이름은 CDF 배열 이름 앞에 “Saved”를 접두로 붙인 것이다. 예를 들어, 배열 YModeCdf는 SavedYModeCdf의 내용과 같은 값으로 갱신된다.</p>
 
 <h3 class="heading settled" data-level="7.8" id="set-frame-refs-process"><span class="secno">7.8. </span><span class="content">Set frame refs process</span><a class="self-link" href="#set-frame-refs-process"></a></h3>
 
@@ -16633,11 +16633,11 @@ bitstream.</p>
 <p data-kr-u="7.8-p2">ref_frame_idx 배열의 신택스 요소들은 다음을 바탕으로 계산된다:</p>
 
 <ul>
-  <li><!--kr-u:7.8-t1-->신택스 요소 last_frame_idx와 gold_frame_idx,<!--/kr-u--></li>
+  <li><!--kr-u:7.8-t1-->신택스 요소 last_frame_idx 및 gold_frame_idx,<!--/kr-u--></li>
   <li><!--kr-u:7.8-t2-->RefOrderHint 배열에 저장된 값(이 값들은 프레임의 예상 출력 순서의 최하위 비트들을 나타낸다).<!--/kr-u--></li>
 </ul>
 
-<p data-kr-u="7.8-p3">LAST_FRAME과 GOLDEN_FRAME 참조에 쓰이는 참조 프레임은 명시적으로 전송되며, 다음과 같이 ref_frame_idx의 해당 항목을 설정하는 데 쓰인다(다른 항목은 -1로 초기화되고 이 프로세스에서 나중에 덮어써진다):</p>
+<p data-kr-u="7.8-p3">LAST_FRAME 및 GOLDEN_FRAME 참조에 쓰이는 참조 프레임은 명시적으로 전송되며, 다음과 같이 ref_frame_idx의 해당 항목을 설정하는 데 쓰인다(다른 항목은 -1로 초기화되고 이 프로세스에서 나중에 덮어써진다):</p>
 
 <pre class="language-c highlight"><c- k="">for</c-> <c- p="">(</c-> <c- n="">i</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">&lt;</c-> <c- n="">REFS_PER_FRAME</c-><c- p="">;</c-> <c- n="">i</c-><c- o="">++</c-> <c- p="">)</c->
   <c- n="">ref_frame_idx</c-><c- p="">[</c-> <c- n="">i</c-> <c- p="">]</c-> <c- o="">=</c-> <c- o="">-</c-><c- mi="">1</c->
@@ -16938,7 +16938,7 @@ bitstream.</p>
 
 <p data-kr-u="7.9.2-p11">함수 get_mv_projection이 호출되면, <a href="#get-mv-projection-process">section 7.9.3</a>에 규정된 MV 투영 구하기 프로세스를 호출하고 그 출력을 projMv에 할당한다.</p>
 
-<p data-kr-u="7.9.2-p12">함수 get_block_position이 호출되면, <a href="#get-block-position-process">section 7.9.4</a>에 규정된 블록 위치 구하기 프로세스를 호출하고 그 출력을 posValid에 할당한다. 이 프로세스는 또한 모션 필드에서 투영된 위치를 나타내는 변수 PosY8과 PosX8을 설정한다.</p>
+<p data-kr-u="7.9.2-p12">함수 get_block_position이 호출되면, <a href="#get-block-position-process">section 7.9.4</a>에 규정된 블록 위치 구하기 프로세스를 호출하고 그 출력을 posValid에 할당한다. 이 프로세스는 또한 모션 필드에서 투영된 위치를 나타내는 변수 PosY8 및 PosX8을 설정한다.</p>
 
 <p data-kr-u="7.9.2-p13">이제 이 프로세스는 출력을 1로 설정하고 종료한다.</p>
 
@@ -16995,7 +16995,7 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.9.4-p2">8x8 루마 샘플 단위로 위치를 지정하는 변수 x8과 y8,</p>
+    <p data-kr-u="7.9.4-p2">8x8 루마 샘플 단위로 위치를 지정하는 변수 x8 및 y8,</p>
   </li>
   <li>
     <p data-kr-u="7.9.4-p3">모션 벡터 방향에 대한 부호 반전 승수를 지정하는 변수 dstSign,</p>
@@ -17005,7 +17005,7 @@ bitstream.</p>
   </li>
 </ul>
 
-<p data-kr-u="7.9.4-p5">이 프로세스는 투영된 위치를 8x8 루마 샘플 단위로 나타내는 전역 변수 PosX8과 PosY8을 생성한다.</p>
+<p data-kr-u="7.9.4-p5">이 프로세스는 투영된 위치를 8x8 루마 샘플 단위로 나타내는 전역 변수 PosX8 및 PosY8을 생성한다.</p>
 
 <p data-kr-u="7.9.4-p6">이 프로세스는 그 위치를 사용할지를 나타내는 플래그 posValid를 반환한다.</p>
 
@@ -17421,7 +17421,7 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.10.2.6-p2">후보 위치까지의 오프셋을 (4x4 루마 샘플 단위로) 지정하는 변수 deltaRow와 deltaCol,</p>
+    <p data-kr-u="7.10.2.6-p2">후보 위치까지의 오프셋을 (4x4 루마 샘플 단위로) 지정하는 변수 deltaRow 및 deltaCol,</p>
   </li>
   <li>
     <p data-kr-u="7.10.2.2-p3">단일 예측이면 0을, 복합 예측을 나타내려면 1을 담는 변수 isCompound.</p>
@@ -17440,7 +17440,7 @@ bitstream.</p>
 
 <p data-kr-u="7.10.2.6-p9">설정: 변수 y8 = mvRow &gt;&gt; 1</p>
 
-<p data-kr-u="7.10.2.6-p10">(x8과 y8은 후보의 위치를 8x8 루마 샘플 단위로 나타낸다.)</p>
+<p data-kr-u="7.10.2.6-p10">(x8 및 y8은 후보의 위치를 8x8 루마 샘플 단위로 나타낸다.)</p>
 
 <p data-kr-u="7.10.2.6-p11">이 프로세스는 다음과 같이 규정된다:</p>
 
@@ -17516,7 +17516,7 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.10.2.7-p2">후보 위치를 (4x4 루마 샘플 단위로) 지정하는 변수 mvRow와 mvCol,</p>
+    <p data-kr-u="7.10.2.7-p2">후보 위치를 (4x4 루마 샘플 단위로) 지정하는 변수 mvRow 및 mvCol,</p>
   </li>
   <li>
     <p data-kr-u="7.10.2.7-p3">단일 예측이면 0을, 복합 예측을 나타내려면 1을 담는 변수 isCompound,</p>
@@ -17548,7 +17548,7 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.10.2.7-p2">후보 위치를 (4x4 루마 샘플 단위로) 지정하는 변수 mvRow와 mvCol,</p>
+    <p data-kr-u="7.10.2.7-p2">후보 위치를 (4x4 루마 샘플 단위로) 지정하는 변수 mvRow 및 mvCol,</p>
   </li>
   <li>
     <p data-kr-u="7.10.2.8-p3">후보의 어느 목록이 현재 블록의 참조 프레임과 일치하는지를 지정하는 변수 candList,</p>
@@ -17609,7 +17609,7 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.10.2.7-p2">후보 위치를 (4x4 루마 샘플 단위로) 지정하는 변수 mvRow와 mvCol,</p>
+    <p data-kr-u="7.10.2.7-p2">후보 위치를 (4x4 루마 샘플 단위로) 지정하는 변수 mvRow 및 mvCol,</p>
   </li>
   <li>
     <p data-kr-u="7.10.2.9-p3">후보 모션 벡터 쌍에 대응하는 블록의 폭 또는 높이에 비례하는 변수 weight.</p>
@@ -17734,7 +17734,7 @@ bitstream.</p>
 </pre>
 
 
-<p data-kr-u="7.10.2.11-p8">함수 swap_stack이 호출되면, WeightStack과 RefStackMv에서 위치 idx와 idx - 1의 항목을 다음과 같이 맞바꾼다:</p>
+<p data-kr-u="7.10.2.11-p8">함수 swap_stack이 호출되면, WeightStack 및 RefStackMv에서 위치 idx 및 idx - 1의 항목을 다음과 같이 맞바꾼다:</p>
 
 <pre class="language-c highlight"><c- n="">swap_stack</c-><c- p="">(</c-> <c- n="">i</c-><c- p="">,</c-> <c- n="">j</c-> <c- p="">)</c-> <c- p="">{</c->
   <c- n="">temp</c-> <c- o="">=</c-> <c- n="">WeightStack</c-><c- p="">[</c-> <c- n="">i</c-> <c- p="">]</c->
@@ -17804,7 +17804,7 @@ bitstream.</p>
 
 <p data-kr-u="7.10.2.12-p8">add_extra_mv_candidate 함수 호출은 <a href="#add-extra-mv-candidate-process">section 7.10.2.13</a>에 규정된 추가 MV 후보 추가 프로세스를 mvRow, mvCol, isCompound를 입력으로 하여 호출한다.</p>
 
-<p data-kr-u="7.10.2.12-p9">isCompound == 1이면, RefIdMvs와 RefDiffMvs 배열의 후보를 (임시 배열 combinedMvs를 사용하여) 다음과 같이 스택에 추가한다:</p>
+<p data-kr-u="7.10.2.12-p9">isCompound == 1이면, RefIdMvs 및 RefDiffMvs 배열의 후보를 (임시 배열 combinedMvs를 사용하여) 다음과 같이 스택에 추가한다:</p>
 
 <pre class="language-c highlight"><c- k="">for</c-> <c- p="">(</c-> <c- n="">list</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">list</c-> <c- o="">&lt;</c-> <c- mi="">2</c-><c- p="">;</c-> <c- n="">list</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
   <c- n="">compCount</c-> <c- o="">=</c-> <c- mi="">0</c->
@@ -17859,7 +17859,7 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.10.2.7-p2">후보 위치를 (4x4 루마 샘플 단위로) 지정하는 변수 mvRow와 mvCol,</p>
+    <p data-kr-u="7.10.2.7-p2">후보 위치를 (4x4 루마 샘플 단위로) 지정하는 변수 mvRow 및 mvCol,</p>
   </li>
   <li>
     <p data-kr-u="7.10.2.2-p3">단일 예측이면 0을, 복합 예측을 나타내려면 1을 담는 변수 isCompound.</p>
@@ -17933,7 +17933,7 @@ bitstream.</p>
 
 <p data-kr-u="7.10.2.1-p6">설정: 변수 bh(블록의 높이를 루마 샘플 단위로 나타냄) = Block_Height[ MiSize ]</p>
 
-<p data-kr-u="7.10.2.14-p7" class="note" role="note"><span class="marker">참고:</span> 값은 사용될 때 1로 클리핑되므로, numNew가 0인지 0이 아닌지만 중요하다. 따라서 구현은 numNew와 NewMvCount를 카운터 대신 불리언으로 구현하도록 선택할 수 있다.</p>
+<p data-kr-u="7.10.2.14-p7" class="note" role="note"><span class="marker">참고:</span> 값은 사용될 때 1로 클리핑되므로, numNew가 0인지 0이 아닌지만 중요하다. 따라서 구현은 numNew 및 NewMvCount를 카운터 대신 불리언으로 구현하도록 선택할 수 있다.</p>
 
 <p data-kr-u="7.10.2.14-p8">설정: 변수 numLists(이 블록에 쓰이는 참조 프레임의 수를 지정함) = ( isCompound ? 2 : 1 )</p>
 
@@ -17970,7 +17970,7 @@ bitstream.</p>
 </pre>
 
 
-<p data-kr-u="7.10.2.14-p11">변수 RefMvContext와 NewMvContext를 다음과 같이 설정한다:</p>
+<p data-kr-u="7.10.2.14-p11">변수 RefMvContext 및 NewMvContext를 다음과 같이 설정한다:</p>
 
 <pre class="language-c highlight"><c- k="">if</c-> <c- p="">(</c-> <c- n="">CloseMatches</c-> <c- o="">==</c-> <c- mi="">0</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- n="">NewMvContext</c-> <c- o="">=</c-> <c- n="">Min</c-><c- p="">(</c-> <c- n="">TotalMatches</c-><c- p="">,</c-> <c- mi="">1</c-> <c- p="">)</c->       <c- c1="">// 0,1
@@ -18141,7 +18141,7 @@ bitstream.</p>
 
 <p data-kr-u="7.10.4.2-p22">설정: 변수 valid = ( ( mvDiffRow + mvDiffCol ) &lt;= threshold )</p>
 
-<p data-kr-u="7.10.4.2-p23" class="note" role="note"><span class="marker">참고:</span> candRow와 candCol은 후보 블록의 좌상단 위치를 4x4 블록 단위로 준다. midX와 midY는 후보 블록의 가운데 위치를 루마 샘플 단위로 준다.</p>
+<p data-kr-u="7.10.4.2-p23" class="note" role="note"><span class="marker">참고:</span> candRow 및 candCol은 후보 블록의 좌상단 위치를 4x4 블록 단위로 준다. midX 및 midY는 후보 블록의 가운데 위치를 루마 샘플 단위로 준다.</p>
 
 <p data-kr-u="7.10.4.2-p24">후보 배열(소스 위치와 대상 위치를 1/8 루마 샘플 단위로 나타냄)은 다음과 같이 규정된다:</p>
 
@@ -18192,7 +18192,7 @@ bitstream.</p>
     <p data-kr-u="7.11.2.1-p4">어느 평면을 예측하는지를 지정하는 변수 plane,</p>
   </li>
   <li>
-    <p data-kr-u="7.11.2.1-p5">현재 변환 블록의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x와 y,</p>
+    <p data-kr-u="7.11.2.1-p5">현재 변환 블록의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x 및 y,</p>
   </li>
   <li>
     <p data-kr-u="7.11.2.1-p6">이 변환 블록의 좌측에 유효한 샘플이 있으면 값이 1인 변수 haveLeft,</p>
@@ -18346,7 +18346,7 @@ bitstream.</p>
 
 <p data-kr-u="7.11.2.2-p4">이 프로세스의 출력은 인트라 예측된 샘플을 담는, pred라는 이름의 2차원 배열이다.</p>
 
-<p data-kr-u="7.11.2.2-p5">이 프로세스는 LeftCol과 AboveRow의 샘플로부터 필터링된 샘플을 다음과 같이 생성한다:</p>
+<p data-kr-u="7.11.2.2-p5">이 프로세스는 LeftCol 및 AboveRow의 샘플로부터 필터링된 샘플을 다음과 같이 생성한다:</p>
 
 <ul>
   <li>
@@ -18465,7 +18465,7 @@ bitstream.</p>
     <p data-kr-u="7.11.2.1-p4">어느 평면을 예측하는지를 지정하는 변수 plane,</p>
   </li>
   <li>
-    <p data-kr-u="7.11.2.1-p5">현재 변환 블록의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x와 y,</p>
+    <p data-kr-u="7.11.2.1-p5">현재 변환 블록의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x 및 y,</p>
   </li>
   <li>
     <p data-kr-u="7.11.2.1-p6">이 변환 블록의 좌측에 유효한 샘플이 있으면 값이 1인 변수 haveLeft,</p>
@@ -18492,7 +18492,7 @@ bitstream.</p>
 
 <p data-kr-u="7.11.2.2-p4">이 프로세스의 출력은 인트라 예측된 샘플을 담는, pred라는 이름의 2차원 배열이다.</p>
 
-<p data-kr-u="7.11.2.4-p12">이 프로세스는 방향성 필터를 사용하여 LeftCol과 AboveRow의 샘플로부터 필터링된 샘플을 생성한다.</p>
+<p data-kr-u="7.11.2.4-p12">이 프로세스는 방향성 필터를 사용하여 LeftCol 및 AboveRow의 샘플로부터 필터링된 샘플을 생성한다.</p>
 
 <p data-kr-u="7.10.2-p8">다음 순서의 단계가 적용된다:</p>
 
@@ -18524,7 +18524,7 @@ bitstream.</p>
 
         <ul>
           <li>
-            <p data-kr-u="7.11.2.4-p21">(pAngle &gt; 90) 및 (pAngle &lt; 180) 및 (w + h) &gt;= 24)이면, <a href="#filter-corner-process">section 7.11.2.7</a>에 규정된 모서리 필터 프로세스를 호출하고, 그 출력을 LeftCol[ -1 ]과 AboveRow[ -1 ] 둘 다에 할당한다.</p>
+            <p data-kr-u="7.11.2.4-p21">(pAngle &gt; 90) 및 (pAngle &lt; 180) 및 (w + h) &gt;= 24)이면, <a href="#filter-corner-process">section 7.11.2.7</a>에 규정된 모서리 필터 프로세스를 호출하고, 그 출력을 LeftCol[ -1 ] 및 AboveRow[ -1 ] 둘 다에 할당한다.</p>
           </li>
           <li>
             <p data-kr-u="7.11.2.4-p22">호출: filterType = <a href="#intra-filter-type-process">section 7.11.2.8</a> 인트라 필터 타입 프로세스 (plane)</p>
@@ -18732,11 +18732,11 @@ bitstream.</p>
 
 <p data-kr-u="7.11.2.2-p4">이 프로세스의 출력은 인트라 예측된 샘플을 담는, pred라는 이름의 2차원 배열이다.</p>
 
-<p data-kr-u="7.11.2.5-p9">이 프로세스는 LeftCol과 AboveRow에서 이용 가능한 가장자리 샘플을 평균하여 다음과 같이 예측을 생성한다:</p>
+<p data-kr-u="7.11.2.5-p9">이 프로세스는 LeftCol 및 AboveRow에서 이용 가능한 가장자리 샘플을 평균하여 다음과 같이 예측을 생성한다:</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.11.2.5-p10">haveLeft == 1 및 haveAbove == 1이면, i = 0..h-1, j = 0..w-1에 대해 설정: pred[ i ][ j ] = avg. 변수 avg(AboveRow와 LeftCol을 합친 샘플의 평균)는 다음과 같이 규정된다:</p>
+    <p data-kr-u="7.11.2.5-p10">haveLeft == 1 및 haveAbove == 1이면, i = 0..h-1, j = 0..w-1에 대해 설정: pred[ i ][ j ] = avg. 변수 avg(AboveRow 및 LeftCol을 합친 샘플의 평균)는 다음과 같이 규정된다:</p>
 
     <pre class="language-c highlight"><c- n="">sum</c-> <c- o="">=</c-> <c- mi="">0</c->
 <c- k="">for</c-> <c- p="">(</c-> <c- n="">k</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">k</c-> <c- o="">&lt;</c-> <c- n="">h</c-><c- p="">;</c-> <c- n="">k</c-><c- o="">++</c-> <c- p="">)</c->
@@ -18807,7 +18807,7 @@ bitstream.</p>
 
 <p data-kr-u="7.11.2.2-p4">이 프로세스의 출력은 인트라 예측된 샘플을 담는, pred라는 이름의 2차원 배열이다.</p>
 
-<p data-kr-u="7.11.2.6-p8">이 프로세스는 선형 보간을 사용하여 LeftCol과 AboveRow의 샘플로부터 필터링된 샘플을 다음과 같이 생성한다:</p>
+<p data-kr-u="7.11.2.6-p8">이 프로세스는 선형 보간을 사용하여 LeftCol 및 AboveRow의 샘플로부터 필터링된 샘플을 다음과 같이 생성한다:</p>
 
 <ul>
   <li>
@@ -19279,13 +19279,13 @@ bitstream.</p>
     <p data-kr-u="7.11.2.1-p4">어느 평면을 예측하는지를 지정하는 변수 plane,</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.1-p3">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x와 y,</p>
+    <p data-kr-u="7.11.3.1-p3">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x 및 y,</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.1-p4">예측할 영역의 폭과 높이를 지정하는 변수 w와 h,</p>
+    <p data-kr-u="7.11.3.1-p4">예측할 영역의 폭과 높이를 지정하는 변수 w 및 h,</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.1-p5">사용할 모션 벡터 정보의 위치를 (4x4 블록 단위로) 지정하는 변수 candRow와 candCol.</p>
+    <p data-kr-u="7.11.3.1-p5">사용할 모션 벡터 정보의 위치를 (4x4 블록 단위로) 지정하는 변수 candRow 및 candCol.</p>
   </li>
 </ul>
 
@@ -19460,14 +19460,14 @@ bitstream.</p>
     <p data-kr-u="7.11.3.3-p3">어느 참조 프레임을 사용하는지를 지정하는 변수 refIdx,</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.1-p3">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x와 y,</p>
+    <p data-kr-u="7.11.3.1-p3">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x 및 y,</p>
   </li>
   <li>
     <p data-kr-u="7.11.3.3-p5">클램프된 모션 벡터를 (루마 샘플의 1/8 단위로, 즉 분수부 3비트로) 지정하는 변수 mv.</p>
   </li>
 </ul>
 
-<p data-kr-u="7.11.3.3-p6">이 프로세스의 출력은 참조 블록 위치를 1/1024 샘플 단위로 주는 변수 startX와 startY, 그리고 스텝 크기를 1/1024 샘플 단위로 주는 변수 xStep과 yStep이다.</p>
+<p data-kr-u="7.11.3.3-p6">이 프로세스의 출력은 참조 블록 위치를 1/1024 샘플 단위로 주는 변수 startX 및 startY, 그리고 스텝 크기를 1/1024 샘플 단위로 주는 변수 xStep 및 yStep이다.</p>
 
 <p data-kr-u="7.11.3.3-p7">이 프로세스는 모션 벡터를 바탕으로 참조 프레임 안의 샘플링 위치를 계산하는 일을 맡는다. 또한 현재 프레임과 비교한 참조 프레임 크기의 차이가 있으면 그 차이를 보상하도록 샘플링 위치를 조정한다.</p>
 
@@ -19494,9 +19494,9 @@ bitstream.</p>
 
 <p data-kr-u="7.11.3.3-p15">설정: 변수 yScale = ( ( RefFrameHeight[ refIdx ] &lt;&lt; REF_SCALE_SHIFT ) + ( FrameHeight / 2 ) ) / FrameHeight</p>
 
-<p data-kr-u="7.11.3.3-p16">(xScale과 yScale은 현재 프레임에 대한 참조 프레임의 상대 크기를, (1 &lt;&lt; 14)가 두 프레임의 크기가 같음에 해당하는 단위로 지정한다.)</p>
+<p data-kr-u="7.11.3.3-p16">(xScale 및 yScale은 현재 프레임에 대한 참조 프레임의 상대 크기를, (1 &lt;&lt; 14)가 두 프레임의 크기가 같음에 해당하는 단위로 지정한다.)</p>
 
-<p data-kr-u="7.11.3.3-p17">변수 subX와 subY를 다음과 같이 현재 평면의 서브샘플링 값으로 설정한다:</p>
+<p data-kr-u="7.11.3.3-p17">변수 subX 및 subY를 다음과 같이 현재 평면의 서브샘플링 값으로 설정한다:</p>
 
 <ul>
   <li>
@@ -19513,13 +19513,13 @@ bitstream.</p>
 
 <p data-kr-u="7.11.3.3-p22">설정: 변수 origY = ( (y &lt;&lt; SUBPEL_BITS) + ( ( 2 * mv[0] ) &gt;&gt; subY ) + halfSample )</p>
 
-<p data-kr-u="7.11.3.3-p23">(origX와 origY는 참조 블록의 좌상단 모서리에 있는 샘플의 중심 위치를, 현재 프레임의 좌표계에서 1/16 샘플 단위로, 즉 분수부 SUBPEL_BITS=4비트로 지정한다.)</p>
+<p data-kr-u="7.11.3.3-p23">(origX 및 origY는 참조 블록의 좌상단 모서리에 있는 샘플의 중심 위치를, 현재 프레임의 좌표계에서 1/16 샘플 단위로, 즉 분수부 SUBPEL_BITS=4비트로 지정한다.)</p>
 
 <p data-kr-u="7.11.3.3-p24">설정: 변수 baseX = (origX * xScale - ( halfSample &lt;&lt; REF_SCALE_SHIFT ) )</p>
 
 <p data-kr-u="7.11.3.3-p25">설정: 변수 baseY = (origY * yScale - ( halfSample &lt;&lt; REF_SCALE_SHIFT ) )</p>
 
-<p data-kr-u="7.11.3.3-p26">(baseX와 baseY는 참조 프레임 안 블록의 좌상단 모서리 위치를 참조 프레임의 좌표계에서 분수부 18비트로 지정한다.)</p>
+<p data-kr-u="7.11.3.3-p26">(baseX 및 baseY는 참조 프레임 안 블록의 좌상단 모서리 위치를 참조 프레임의 좌표계에서 분수부 18비트로 지정한다.)</p>
 
 <p data-kr-u="7.11.3.3-p27">설정: 변수 off(필터 탭 선택을 위한 반올림 오프셋을 담음) = ( ( 1 &lt;&lt; (SCALE_SUBPEL_BITS - SUBPEL_BITS) ) / 2 )</p>
 
@@ -19527,13 +19527,13 @@ bitstream.</p>
 
 <p data-kr-u="7.11.3.3-p29">설정: 출력 변수 startY = (Round2Signed( baseY, REF_SCALE_SHIFT + SUBPEL_BITS - SCALE_SUBPEL_BITS) + off)</p>
 
-<p data-kr-u="7.11.3.3-p30">(startX와 startY는 참조 프레임 안 블록의 좌상단 모서리 위치를 참조 프레임의 좌표계에서 분수부 SCALE_SUBPEL_BITS=10비트로 지정한다.)</p>
+<p data-kr-u="7.11.3.3-p30">(startX 및 startY는 참조 프레임 안 블록의 좌상단 모서리 위치를 참조 프레임의 좌표계에서 분수부 SCALE_SUBPEL_BITS=10비트로 지정한다.)</p>
 
 <p data-kr-u="7.11.3.3-p31">설정: 출력 변수 stepX = Round2Signed( xScale, REF_SCALE_SHIFT - SCALE_SUBPEL_BITS)</p>
 
 <p data-kr-u="7.11.3.3-p32">설정: 출력 변수 stepY = Round2Signed( yScale, REF_SCALE_SHIFT - SCALE_SUBPEL_BITS)</p>
 
-<p data-kr-u="7.11.3.3-p33">(stepX와 stepY는 참조 프레임의 좌표계에서 분수부 10비트로 나타낸, 현재 프레임 샘플 하나의 크기이다.)</p>
+<p data-kr-u="7.11.3.3-p33">(stepX 및 stepY는 참조 프레임의 좌표계에서 분수부 10비트로 나타낸, 현재 프레임 샘플 하나의 크기이다.)</p>
 
 <h5 class="heading settled" data-level="7.11.3.4" id="block-inter-prediction-process"><span class="secno">7.11.3.4. </span><span class="content">Block inter prediction process</span><a class="self-link" href="#block-inter-prediction-process"></a></h5>
 
@@ -19547,16 +19547,16 @@ bitstream.</p>
     <p data-kr-u="7.11.3.4-p3">어느 참조 프레임을 사용하는지를 지정하는 변수 refIdx(인트라 블록 복사이면 -1),</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.4-p4">블록 위치를 1/1024 샘플 단위로 주는 변수 x와 y,</p>
+    <p data-kr-u="7.11.3.4-p4">블록 위치를 1/1024 샘플 단위로 주는 변수 x 및 y,</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.4-p5">스텝 크기를 1/1024 샘플 단위로 주는 변수 xStep과 yStep,</p>
+    <p data-kr-u="7.11.3.4-p5">스텝 크기를 1/1024 샘플 단위로 주는 변수 xStep 및 yStep,</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.4-p6">블록의 폭과 높이를 샘플 단위로 주는 변수 w와 h,</p>
+    <p data-kr-u="7.11.3.4-p6">블록의 폭과 높이를 샘플 단위로 주는 변수 w 및 h,</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.1-p5">사용할 모션 벡터 정보의 위치를 (4x4 블록 단위로) 지정하는 변수 candRow와 candCol.</p>
+    <p data-kr-u="7.11.3.1-p5">사용할 모션 벡터 정보의 위치를 (4x4 블록 단위로) 지정하는 변수 candRow 및 candCol.</p>
   </li>
 </ul>
 
@@ -19573,7 +19573,7 @@ bitstream.</p>
   </li>
 </ul>
 
-<p data-kr-u="7.11.3.3-p17">변수 subX와 subY를 다음과 같이 현재 평면의 서브샘플링 값으로 설정한다:</p>
+<p data-kr-u="7.11.3.3-p17">변수 subX 및 subY를 다음과 같이 현재 평면의 서브샘플링 값으로 설정한다:</p>
 
 <ul>
   <li>
@@ -19588,7 +19588,7 @@ bitstream.</p>
 
 <p data-kr-u="7.11.3.4-p16">설정: 변수 lastY = ( (RefFrameHeight[ refIdx ] + subY) &gt;&gt; subY) - 1</p>
 
-<p data-kr-u="7.11.3.4-p17">(lastX와 lastY는 참조 평면의 우하단 샘플의 좌표를 지정한다.)</p>
+<p data-kr-u="7.11.3.4-p17">(lastX 및 lastY는 참조 평면의 우하단 샘플의 좌표를 지정한다.)</p>
 
 <p data-kr-u="7.11.3.4-p18">설정: intermediate 배열에 필요한 높이를 지정하는 변수 intermediateHeight = (((h - 1) * yStep + (1 &lt;&lt; SCALE_SUBPEL_BITS) - 1) &gt;&gt; SCALE_SUBPEL_BITS) + 8</p>
 
@@ -19780,25 +19780,25 @@ bitstream.</p>
     <p data-kr-u="7.11.3.5-p4">이 프로세스가 RefFrame[ refList ]에서 예측하도록 지정하는 변수 refList,</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.1-p3">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x와 y,</p>
+    <p data-kr-u="7.11.3.1-p3">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x 및 y,</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.5-p6">좌상단 샘플을 기준으로 한 오프셋을 (8 샘플 단위로) 지정하는 변수 i8과 j8,</p>
+    <p data-kr-u="7.11.3.5-p6">좌상단 샘플을 기준으로 한 오프셋을 (8 샘플 단위로) 지정하는 변수 i8 및 j8,</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.5-p7">블록의 폭과 높이를 샘플 단위로 주는 변수 w와 h.</p>
+    <p data-kr-u="7.11.3.5-p7">블록의 폭과 높이를 샘플 단위로 주는 변수 w 및 h.</p>
   </li>
 </ul>
 
 <p data-kr-u="7.11.3.5-p8">이 프로세스의 출력은 warp된 인터 예측 샘플을 담는, pred라는 이름의 2차원 배열이다.</p>
 
-<p data-kr-u="7.11.3.5-p9">이 프로세스는 pred 배열의 한 구역만 갱신한다. 갱신되는 구역의 크기는 8x8 샘플이며, 블록 크기로 클리핑된다. 변수 i8과 j8이 갱신할 구역의 위치를 준다.</p>
+<p data-kr-u="7.11.3.5-p9">이 프로세스는 pred 배열의 한 구역만 갱신한다. 갱신되는 구역의 크기는 8x8 샘플이며, 블록 크기로 클리핑된다. 변수 i8 및 j8이 갱신할 구역의 위치를 준다.</p>
 
 <p data-kr-u="7.11.3.5-p10">설정: 어느 참조 프레임을 사용하는지를 지정하는 변수 refIdx = ref_frame_idx[ RefFrame[ refList ] - LAST_FRAME ]</p>
 
 <p data-kr-u="7.11.3.5-p11">설정: 참조 프레임 내용을 지정하는 변수 ref = FrameStore[ refIdx ]</p>
 
-<p data-kr-u="7.11.3.3-p17">변수 subX와 subY를 다음과 같이 현재 평면의 서브샘플링 값으로 설정한다:</p>
+<p data-kr-u="7.11.3.3-p17">변수 subX 및 subY를 다음과 같이 현재 평면의 서브샘플링 값으로 설정한다:</p>
 
 <ul>
   <li>
@@ -19813,13 +19813,13 @@ bitstream.</p>
 
 <p data-kr-u="7.11.3.4-p16">설정: 변수 lastY = ( (RefFrameHeight[ refIdx ] + subY) &gt;&gt; subY) - 1</p>
 
-<p data-kr-u="7.11.3.4-p17">(lastX와 lastY는 참조 평면의 우하단 샘플의 좌표를 지정한다.)</p>
+<p data-kr-u="7.11.3.4-p17">(lastX 및 lastY는 참조 평면의 우하단 샘플의 좌표를 지정한다.)</p>
 
 <p data-kr-u="7.11.3.5-p18">설정: 변수 srcX = (x + j8 * 8 + 4) &lt;&lt; subX</p>
 
 <p data-kr-u="7.11.3.5-p19">설정: 변수 srcY = (y + i8 * 8 + 4) &lt;&lt; subY</p>
 
-<p data-kr-u="7.11.3.5-p20">(srcX와 srcY는 warp 매개변수를 사용해 투영할, 루마 평면 안의 위치를 지정한다.)</p>
+<p data-kr-u="7.11.3.5-p20">(srcX 및 srcY는 warp 매개변수를 사용해 투영할, 루마 평면 안의 위치를 지정한다.)</p>
 
 <p data-kr-u="7.11.3.5-p21">배열 warpParams는 다음과 같이 규정된다:</p>
 
@@ -19836,7 +19836,7 @@ bitstream.</p>
 
 <p data-kr-u="7.11.3.5-p25">설정: 변수 dstY = warpParams[4] * srcX + warpParams[5] * srcY + warpParams[1]</p>
 
-<p data-kr-u="7.11.3.5-p26">(dstX와 dstY는 루마 평면 안의 대상 위치를 WARPEDMODEL_PREC_BITS 비트의 정밀도로 지정한다).</p>
+<p data-kr-u="7.11.3.5-p26">(dstX 및 dstY는 루마 평면 안의 대상 위치를 WARPEDMODEL_PREC_BITS 비트의 정밀도로 지정한다).</p>
 
 <p data-kr-u="7.11.3.5-p27">호출: (warpValid, alpha, beta, gamma, delta) = <a href="#setup-shear-process">section 7.11.3.6</a> shear 설정 프로세스 (warpParams). (이 시점에서는 항상 warpValid == 1이다.)</p>
 
@@ -20045,7 +20045,7 @@ bitstream.</p>
 
 <p data-kr-u="7.11.3.7-p1">이 프로세스의 입력은 변수 d이다.</p>
 
-<p data-kr-u="7.11.3.7-p2">이 프로세스의 출력은 divFactor를 곱하고 divShift만큼 오른쪽 시프트하여 d로 나누는 근사 나눗셈을 수행하는 데 쓸 수 있는 변수 divShift와 divFactor이다.</p>
+<p data-kr-u="7.11.3.7-p2">이 프로세스의 출력은 divFactor를 곱하고 divShift만큼 오른쪽 시프트하여 d로 나누는 근사 나눗셈을 수행하는 데 쓸 수 있는 변수 divShift 및 divFactor이다.</p>
 
 <p data-kr-u="7.11.3.7-p3">설정: 변수 n(Abs(d)의 최상위 비트 위치를 나타냄) = FloorLog2( Abs(d) )</p>
 
@@ -20112,7 +20112,7 @@ bitstream.</p>
 
 <p data-kr-u="7.11.3.8-p2">이 프로세스는 또한 프로세스의 성공 여부를 나타내는 변수 LocalValid를 만든다.</p>
 
-<p data-kr-u="7.11.3.8-p3">2x2 행렬 A와, 길이가 2인 배열 두 개 Bx와 By를 다음과 같이 구성한다:</p>
+<p data-kr-u="7.11.3.8-p3">2x2 행렬 A와, 길이가 2인 배열 두 개 Bx 및 By를 다음과 같이 구성한다:</p>
 
 <pre class="language-c highlight"><c- k="">for</c-> <c- p="">(</c-> <c- n="">i</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">&lt;</c-> <c- mi="">2</c-><c- p="">;</c-> <c- n="">i</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- k="">for</c-> <c- p="">(</c-> <c- n="">j</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">j</c-> <c- o="">&lt;</c-> <c- mi="">2</c-><c- p="">;</c-> <c- n="">j</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -20197,7 +20197,7 @@ bitstream.</p>
 </pre>
 
 
-<p data-kr-u="7.11.3.8-p13">여기서 diag와 nondiag는 divFactor와 divShift를 사용해 나누고 클램프하도록 다음과 같이 규정된다:</p>
+<p data-kr-u="7.11.3.8-p13">여기서 diag 및 nondiag는 divFactor 및 divShift를 사용해 나누고 클램프하도록 다음과 같이 규정된다:</p>
 
 <pre class="language-c highlight"><c- n="">nondiag</c-><c- p="">(</c-><c- n="">v</c-><c- p="">)</c-> <c- p="">{</c->
     <c- k="">return</c-> <c- n="">Clip3</c-><c- p="">(</c-><c- o="">-</c-><c- n="">WARPEDMODEL_NONDIAGAFFINE_CLAMP</c-> <c- o="">+</c-> <c- mi="">1</c-><c- p="">,</c->
@@ -20222,7 +20222,7 @@ bitstream.</p>
     <p data-kr-u="7.11.2.1-p4">어느 평면을 예측하는지를 지정하는 변수 plane,</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.9-p3">예측할 영역의 폭과 높이를 지정하는 변수 w와 h.</p>
+    <p data-kr-u="7.11.3.9-p3">예측할 영역의 폭과 높이를 지정하는 변수 w 및 h.</p>
   </li>
 </ul>
 
@@ -20234,7 +20234,7 @@ bitstream.</p>
 
 <p data-kr-u="7.11.3.9-p7">작은 블록에서는 좌측 이웃만 예측을 만드는 데 사용된다.</p>
 
-<p data-kr-u="7.11.3.9-p8">현재 평면의 서브샘플링을 나타내는 변수 subX와 subY를 다음과 같이 유도한다:</p>
+<p data-kr-u="7.11.3.9-p8">현재 평면의 서브샘플링을 나타내는 변수 subX 및 subY를 다음과 같이 유도한다:</p>
 
 <ul>
   <li>
@@ -20370,10 +20370,10 @@ bitstream.</p>
     <p data-kr-u="7.11.2.1-p4">어느 평면을 예측하는지를 지정하는 변수 plane,</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.10-p3">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 predX와 predY,</p>
+    <p data-kr-u="7.11.3.10-p3">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 predX 및 predY,</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.10-p4">예측할 영역의 폭과 높이를 지정하는 변수 predW와 predH,</p>
+    <p data-kr-u="7.11.3.10-p4">예측할 영역의 폭과 높이를 지정하는 변수 predW 및 predH,</p>
   </li>
   <li>
     <p data-kr-u="7.11.3.10-p5">상단 샘플을 혼합하면 0, 좌측 샘플을 혼합하면 1인 변수 pass,</p>
@@ -20413,7 +20413,7 @@ bitstream.</p>
 <p data-kr-u="7.11.3.11-p1">이 프로세스의 입력은 다음과 같다:</p>
 
 <ul>
-  <li><!--kr-u:7.11.3.11-t1-->예측할 영역의 폭과 높이를 지정하는 변수 w와 h.<!--/kr-u--></li>
+  <li><!--kr-u:7.11.3.11-t1-->예측할 영역의 폭과 높이를 지정하는 변수 w 및 h.<!--/kr-u--></li>
 </ul>
 
 <p data-kr-u="7.11.3.11-p2">이 프로세스는 루마 샘플에 대한 마스크 배열을 설정한다.</p>
@@ -20611,7 +20611,7 @@ bitstream.</p>
     <p data-kr-u="7.11.3.12-p2">예측된 샘플을 담는 배열 preds,</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.9-p3">예측할 영역의 폭과 높이를 지정하는 변수 w와 h.</p>
+    <p data-kr-u="7.11.3.9-p3">예측할 영역의 폭과 높이를 지정하는 변수 w 및 h.</p>
   </li>
 </ul>
 
@@ -20639,7 +20639,7 @@ bitstream.</p>
 <p data-kr-u="7.11.3.11-p1">이 프로세스의 입력은 다음과 같다:</p>
 
 <ul>
-  <li><!--kr-u:7.11.3.11-t1-->예측할 영역의 폭과 높이를 지정하는 변수 w와 h.<!--/kr-u--></li>
+  <li><!--kr-u:7.11.3.11-t1-->예측할 영역의 폭과 높이를 지정하는 변수 w 및 h.<!--/kr-u--></li>
 </ul>
 
 <p data-kr-u="7.11.3.12-p4">이 프로세스는 루마 샘플에 대한 혼합 가중치를 담는 배열 Mask를 준비한다.</p>
@@ -20689,16 +20689,16 @@ bitstream.</p>
     <p data-kr-u="7.11.2.1-p4">어느 평면을 예측하는지를 지정하는 변수 plane,</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.14-p4">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 dstX와 dstY,</p>
+    <p data-kr-u="7.11.3.14-p4">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 dstX 및 dstY,</p>
   </li>
   <li>
-    <p data-kr-u="7.11.3.9-p3">예측할 영역의 폭과 높이를 지정하는 변수 w와 h.</p>
+    <p data-kr-u="7.11.3.9-p3">예측할 영역의 폭과 높이를 지정하는 변수 w 및 h.</p>
   </li>
 </ul>
 
 <p data-kr-u="7.11.3.14-p6">이 프로세스는 마스크에 따라 두 예측을 결합한다. 이 프로세스는 적용할 혼합 가중치를 담는 배열 Mask를 사용한다(가중치는 compound_type == COMPOUND_INTRA이면 현재 평면의 샘플에 대해, 그렇지 않으면 루마 평면에 대해 정의된다).</p>
 
-<p data-kr-u="7.11.3.9-p8">현재 평면의 서브샘플링을 나타내는 변수 subX와 subY를 다음과 같이 유도한다:</p>
+<p data-kr-u="7.11.3.9-p8">현재 평면의 서브샘플링을 나타내는 변수 subX 및 subY를 다음과 같이 유도한다:</p>
 
 <ul>
   <li>
@@ -20740,7 +20740,7 @@ bitstream.</p>
 
 <h5 class="heading settled" data-level="7.11.3.15" id="distance-weights-process"><span class="secno">7.11.3.15. </span><span class="content">Distance weights process</span><a class="self-link" href="#distance-weights-process"></a></h5>
 
-<p data-kr-u="7.11.3.15-p1">이 프로세스의 입력은 사용할 모션 벡터 정보의 위치를 (4x4 블록 단위로) 지정하는 변수 candRow와 candCol이다.</p>
+<p data-kr-u="7.11.3.15-p1">이 프로세스의 입력은 사용할 모션 벡터 정보의 위치를 (4x4 블록 단위로) 지정하는 변수 candRow 및 candCol이다.</p>
 
 <p data-kr-u="7.11.3.15-p2">이 프로세스는 참조 프레임들의 예상 출력 시각을 바탕으로, 예측들을 서로 혼합하는 데 쓰일 가중치를 계산한다.</p>
 
@@ -20774,7 +20774,7 @@ bitstream.</p>
 </pre>
 
 
-<p data-kr-u="7.11.3.15-p4">여기서 테이블 Quant_Dist_Lookup과 Quant_Dist_Weight는 다음과 같이 규정된다:</p>
+<p data-kr-u="7.11.3.15-p4">여기서 테이블 Quant_Dist_Lookup 및 Quant_Dist_Weight는 다음과 같이 규정된다:</p>
 
 <pre class="language-c highlight"><c- n="">Quant_Dist_Weight</c-><c- p="">[</c-> <c- mi="">4</c-> <c- p="">][</c-> <c- mi="">2</c-> <c- p="">]</c-> <c- o="">=</c-> <c- p="">{</c->
   <c- p="">{</c-> <c- mi="">2</c-><c- p="">,</c-> <c- mi="">3</c-> <c- p="">},</c-> <c- p="">{</c-> <c- mi="">2</c-><c- p="">,</c-> <c- mi="">5</c-> <c- p="">},</c-> <c- p="">{</c-> <c- mi="">2</c-><c- p="">,</c-> <c- mi="">7</c-> <c- p="">},</c-> <c- p="">{</c-> <c- mi="">1</c-><c- p="">,</c-> <c- n="">MAX_FRAME_DISTANCE</c-> <c- p="">}</c->
@@ -20794,8 +20794,8 @@ bitstream.</p>
 
 <ul>
   <li><!--kr-u:7.11.4-t1-->어느 평면을 예측하는지를 지정하는 변수 plane,<!--/kr-u--></li>
-  <li><!--kr-u:7.11.4-t2-->현재 변환 블록의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 startX와 startY,<!--/kr-u--></li>
-  <li><!--kr-u:7.11.4-t3-->현재 변환 블록의 좌상단 샘플을 기준으로 한 위치를 4x4 단위로 지정하는 변수 x와 y,<!--/kr-u--></li>
+  <li><!--kr-u:7.11.4-t2-->현재 변환 블록의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 startX 및 startY,<!--/kr-u--></li>
+  <li><!--kr-u:7.11.4-t3-->현재 변환 블록의 좌상단 샘플을 기준으로 한 위치를 4x4 단위로 지정하는 변수 x 및 y,<!--/kr-u--></li>
   <li><!--kr-u:7.11.4-t4-->현재 변환 블록의 크기를 지정하는 변수 txSz.<!--/kr-u--></li>
 </ul>
 
@@ -20837,7 +20837,7 @@ bitstream.</p>
     <p data-kr-u="7.11.5-p3">어느 평면을 예측하는지를 지정하는 변수 plane(&gt;0),</p>
   </li>
   <li>
-    <p data-kr-u="7.11.5-p4">현재 변환 블록의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 startX와 startY,</p>
+    <p data-kr-u="7.11.5-p4">현재 변환 블록의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 startX 및 startY,</p>
   </li>
   <li>
     <p data-kr-u="7.11.5-p5">현재 변환 블록의 크기를 지정하는 변수 txSz.</p>
@@ -20908,7 +20908,7 @@ bitstream.</p>
 
 <h4 class="heading settled" data-level="7.12.2" id="dequantization-functions"><span class="secno">7.12.2. </span><span class="content">Dequantization functions</span><a class="self-link" href="#dequantization-functions"></a></h4>
 
-<p data-kr-u="7.12.2-p1">이 절은 역양자화 프로세스에 필요한 함수 get_dc_quant와 get_ac_quant를 정의한다.</p>
+<p data-kr-u="7.12.2-p1">이 절은 역양자화 프로세스에 필요한 함수 get_dc_quant 및 get_ac_quant를 정의한다.</p>
 
 <p data-kr-u="7.12.2-p2">양자화 매개변수는 룩업 테이블로부터 유도된다.</p>
 
@@ -21160,7 +21160,7 @@ bitstream.</p>
     <p data-kr-u="7.12.3-p3">어느 평면을 복원하는지를 지정하는 변수 plane,</p>
   </li>
   <li>
-    <p data-kr-u="7.11.2.1-p5">현재 변환 블록의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x와 y,</p>
+    <p data-kr-u="7.11.2.1-p5">현재 변환 블록의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x 및 y,</p>
   </li>
   <li>
     <p data-kr-u="7.12.3-p5">변환 블록의 크기를 지정하는 변수 txSz.</p>
@@ -21214,7 +21214,7 @@ bitstream.</p>
         <p data-kr-u="7.12.3-p23">i == 0 및 j == 0이면, 설정: 변수 q = get_dc_quant( plane )</p>
       </li>
       <li>
-        <p data-kr-u="7.12.3-p24">그렇지 않으면(i와 j 중 하나 또는 둘 다 0이 아님), 설정: 변수 q = get_ac_quant( plane )</p>
+        <p data-kr-u="7.12.3-p24">그렇지 않으면(i 및 j 중 하나 또는 둘 다 0이 아님), 설정: 변수 q = get_ac_quant( plane )</p>
       </li>
     </ul>
 
@@ -21271,7 +21271,7 @@ bitstream.</p>
 
 <h5 class="heading settled" data-level="7.13.2.1" id="butterfly-functions"><span class="secno">7.13.2.1. </span><span class="content">Butterfly functions</span><a class="self-link" href="#butterfly-functions"></a></h5>
 
-<p data-kr-u="7.13.2.1-p1">이 절은 1D 변환 프로세스에서 쓰이는 버터플라이 함수 B와 H를 정의한다.</p>
+<p data-kr-u="7.13.2.1-p1">이 절은 1D 변환 프로세스에서 쓰이는 버터플라이 함수 B 및 H를 정의한다.</p>
 
 <p data-kr-u="7.13.2.1-p2">역변환 프로세스는 배열 T에 값을 기록하는 방식으로 동작한다.</p>
 
@@ -21378,7 +21378,7 @@ bitstream.</p>
     <p data-kr-u="7.13.2.1-p28">함수 B( a, b, angle, 0, r )을 호출한다.</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.1-p29">T[ a ]와 T[ b ]의 내용을 서로 바꾼다.</p>
+    <p data-kr-u="7.13.2.1-p29">T[ a ] 및 T[ b ]의 내용을 서로 바꾼다.</p>
   </li>
 </ol>
 
@@ -21660,7 +21660,7 @@ bitstream.</p>
   </tbody>
 </table>
 
-<p data-kr-u="7.13.2.6-p5">이 프로세스가 배열 s와 x에 저장하는 모든 값이 (r + 12)비트 정밀도의 부호 있는 정수로 표현 가능한 것은 비트스트림 적합성 요건이다.</p>
+<p data-kr-u="7.13.2.6-p5">이 프로세스가 배열 s 및 x에 저장하는 모든 값이 (r + 12)비트 정밀도의 부호 있는 정수로 표현 가능한 것은 비트스트림 적합성 요건이다.</p>
 
 <p data-kr-u="7.13.2.6-p6">이 프로세스가 변수 a7에 저장하는 값이 (r + 1)비트 정밀도의 부호 있는 정수로 표현 가능한 것은 비트스트림 적합성 요건이다.</p>
 
@@ -21717,7 +21717,7 @@ bitstream.</p>
     <p data-kr-u="7.13.2.8-p6">i = 0..7에 대해 H( i, 8 + i, 0, r )을 호출한다.</p>
   </li>
   <li>
-    <p data-kr-u="7.13.2.8-p7">i = 0..1에 대해 B( 8 + 2 * i, 9 + 2 * i, 56 - 32 * i, 1, r )과 B( 13 + 2 * i, 12 + 2 * i, 8 + 32 * i, 1, r )을 호출한다.</p>
+    <p data-kr-u="7.13.2.8-p7">i = 0..1에 대해 B( 8 + 2 * i, 9 + 2 * i, 56 - 32 * i, 1, r ) 및 B( 13 + 2 * i, 12 + 2 * i, 8 + 32 * i, 1, r )을 호출한다.</p>
   </li>
   <li>
     <p data-kr-u="7.13.2.8-p8">i = 0..3, j = 0..1에 대해 H( 8 * j + i, 4 + 8 * j + i, 0, r )을 호출한다.</p>
@@ -21980,13 +21980,13 @@ bitstream.</p>
     <p data-kr-u="7.14.2-p3">경계의 방향을 지정하는 변수 pass. pass == 0은 이 프로세스가 수직 블록 경계를 필터링함을 뜻하고, pass == 1은 이 프로세스가 수평 블록 경계를 필터링함을 뜻한다,</p>
   </li>
   <li>
-    <p data-kr-u="7.14.2-p4">루마 평면에서 경계의 위치를 4x4 블록 단위로 지정하는 변수 row와 col.</p>
+    <p data-kr-u="7.14.2-p4">루마 평면에서 경계의 위치를 4x4 블록 단위로 지정하는 변수 row 및 col.</p>
   </li>
 </ul>
 
 <p data-kr-u="7.14.2-p5">이 프로세스의 출력은 배열 CurrFrame의 수정된 값이다.</p>
 
-<p data-kr-u="7.11.3.9-p8">현재 평면의 서브샘플링을 나타내는 변수 subX와 subY를 다음과 같이 유도한다:</p>
+<p data-kr-u="7.11.3.9-p8">현재 평면의 서브샘플링을 나타내는 변수 subX 및 subY를 다음과 같이 유도한다:</p>
 
 <ul>
   <li>
@@ -21997,7 +21997,7 @@ bitstream.</p>
   </li>
 </ul>
 
-<p data-kr-u="7.14.2-p9">변수 dx와 dy를 다음과 같이 유도한다:</p>
+<p data-kr-u="7.14.2-p9">변수 dx 및 dy를 다음과 같이 유도한다:</p>
 
 <ul>
   <li>
@@ -22008,15 +22008,15 @@ bitstream.</p>
   </li>
 </ul>
 
-<p data-kr-u="7.14.2-p12">dx와 dy는 필터링할 샘플 사이의 오프셋을 지정한다.</p>
+<p data-kr-u="7.14.2-p12">dx 및 dy는 필터링할 샘플 사이의 오프셋을 지정한다.</p>
 
 <p data-kr-u="7.14.2-p13">설정: 변수 x = col * MI_SIZE</p>
 
 <p data-kr-u="7.14.2-p14">설정: 변수 y = row * MI_SIZE</p>
 
-<p data-kr-u="7.14.2-p15">x와 y는 루마 좌표에서의 위치를 담는다.</p>
+<p data-kr-u="7.14.2-p15">x 및 y는 루마 좌표에서의 위치를 담는다.</p>
 
-<p data-kr-u="7.14.2-p16">변수 row와 col을 다음과 같이 조정한다:</p>
+<p data-kr-u="7.14.2-p16">변수 row 및 col을 다음과 같이 조정한다:</p>
 
 <ul>
   <li>
@@ -22049,7 +22049,7 @@ bitstream.</p>
 
 <p data-kr-u="7.14.2-p25">onScreen == 0이면, 이 프로세스는 즉시 종료하며 이 경계에는 필터링을 적용하지 않는다.</p>
 
-<p data-kr-u="7.14.2-p26">변수 xP와 yP(현재 평면에서의 위치를 담음)를 다음과 같이 유도한다:</p>
+<p data-kr-u="7.14.2-p26">변수 xP 및 yP(현재 평면에서의 위치를 담음)를 다음과 같이 유도한다:</p>
 
 <ul>
   <li>
@@ -22060,7 +22060,7 @@ bitstream.</p>
   </li>
 </ul>
 
-<p data-kr-u="7.14.2-p29">변수 prevRow와 prevCol(경계 반대편에 있는 mode info block의 위치를 담음)을 다음과 같이 유도한다:</p>
+<p data-kr-u="7.14.2-p29">변수 prevRow 및 prevCol(경계 반대편에 있는 mode info block의 위치를 담음)을 다음과 같이 유도한다:</p>
 
 <ul>
   <li>
@@ -22190,7 +22190,7 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.14.4-p2">루마 위치를 4x4 블록 단위로 지정하는 변수 row와 col,</p>
+    <p data-kr-u="7.14.4-p2">루마 위치를 4x4 블록 단위로 지정하는 변수 row 및 col,</p>
   </li>
   <li>
     <p data-kr-u="7.14.4-p3">이 프로세스가 Y, U, V 샘플 중 어느 것을 필터링하는지를 지정하는 변수 plane,</p>
@@ -22345,7 +22345,7 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.14.6.1-p2">CurrFrame[ plane ] 안의 위치를 지정하는 변수 x와 y,</p>
+    <p data-kr-u="7.14.6.1-p2">CurrFrame[ plane ] 안의 위치를 지정하는 변수 x 및 y,</p>
   </li>
   <li>
     <p data-kr-u="7.14.6.1-p3">블록이 Y, U, V 평면 중 어느 것인지를 지정하는 변수 plane,</p>
@@ -22354,7 +22354,7 @@ bitstream.</p>
     <p data-kr-u="7.14.6.1-p4">필터링 연산의 세기를 지정하는 변수 limit, blimit, thresh,</p>
   </li>
   <li>
-    <p data-kr-u="7.14.6.1-p5">필터링하는 경계에 수직인 방향을 지정하는 변수 dx와 dy,</p>
+    <p data-kr-u="7.14.6.1-p5">필터링하는 경계에 수직인 방향을 지정하는 변수 dx 및 dy,</p>
   </li>
   <li>
     <p data-kr-u="7.14.6.1-p6">허용되는 필터의 최대 크기를 지정하는 변수 filterSize.</p>
@@ -22388,7 +22388,7 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.14.6.1-p2">CurrFrame[ plane ] 안의 위치를 지정하는 변수 x와 y,</p>
+    <p data-kr-u="7.14.6.1-p2">CurrFrame[ plane ] 안의 위치를 지정하는 변수 x 및 y,</p>
   </li>
   <li>
     <p data-kr-u="7.14.6.1-p3">블록이 Y, U, V 평면 중 어느 것인지를 지정하는 변수 plane,</p>
@@ -22397,7 +22397,7 @@ bitstream.</p>
     <p data-kr-u="7.14.6.1-p4">필터링 연산의 세기를 지정하는 변수 limit, blimit, thresh,</p>
   </li>
   <li>
-    <p data-kr-u="7.14.6.1-p5">필터링하는 경계에 수직인 방향을 지정하는 변수 dx와 dy,</p>
+    <p data-kr-u="7.14.6.1-p5">필터링하는 경계에 수직인 방향을 지정하는 변수 dx 및 dy,</p>
   </li>
   <li>
     <p data-kr-u="7.14.6.1-p6">허용되는 필터의 최대 크기를 지정하는 변수 filterSize.</p>
@@ -22468,7 +22468,7 @@ bitstream.</p>
   </li>
 </ul>
 
-<p data-kr-u="7.14.6.2-p20">filterMask의 값은 경계에 가까운(지정된 경계 양쪽 각각 네 샘플 이내의) 인접 샘플들이 limit과 blimit으로 주어지는 한계보다 작게 변하는지를 나타낸다. 이 값은 필터링을 할지를 정하는 데 쓰이며, 다음과 같이 계산된다:</p>
+<p data-kr-u="7.14.6.2-p20">filterMask의 값은 경계에 가까운(지정된 경계 양쪽 각각 네 샘플 이내의) 인접 샘플들이 limit 및 blimit으로 주어지는 한계보다 작게 변하는지를 나타낸다. 이 값은 필터링을 할지를 정하는 데 쓰이며, 다음과 같이 계산된다:</p>
 
 <pre class="language-c highlight"><c- n="">limitBd</c-> <c- o="">=</c-> <c- n="">limit</c-> <c- o="">&lt;&lt;</c-> <c- p="">(</c-><c- n="">BitDepth</c-> <c- o="">-</c-> <c- mi="">8</c-><c- p="">)</c->
 <c- n="">blimitBd</c-> <c- o="">=</c-> <c- n="">blimit</c-> <c- o="">&lt;&lt;</c-> <c- p="">(</c-><c- n="">BitDepth</c-> <c- o="">-</c-> <c- mi="">8</c-><c- p="">)</c->
@@ -22537,7 +22537,7 @@ bitstream.</p>
     <p data-kr-u="7.14.6.1-p3">블록이 Y, U, V 평면 중 어느 것인지를 지정하는 변수 plane,</p>
   </li>
   <li>
-    <p data-kr-u="7.14.6.3-p5">필터링하는 경계에 수직인 방향을 지정하는 변수 dx와 dy.</p>
+    <p data-kr-u="7.14.6.3-p5">필터링하는 경계에 수직인 방향을 지정하는 변수 dx 및 dy.</p>
   </li>
 </ul>
 
@@ -22600,7 +22600,7 @@ bitstream.</p>
     <p data-kr-u="7.14.6.1-p3">블록이 Y, U, V 평면 중 어느 것인지를 지정하는 변수 plane,</p>
   </li>
   <li>
-    <p data-kr-u="7.14.6.1-p5">필터링하는 경계에 수직인 방향을 지정하는 변수 dx와 dy,</p>
+    <p data-kr-u="7.14.6.1-p5">필터링하는 경계에 수직인 방향을 지정하는 변수 dx 및 dy,</p>
   </li>
   <li>
     <p data-kr-u="7.14.6.4-p5">탭 수의 밑이 2인 로그 값을 지정하는 변수 log2Size.</p>
@@ -22686,7 +22686,7 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.15.1-p2">루마 평면에서 8x8 블록의 위치를 4x4 블록 단위로 지정하는 변수 r과 c,</p>
+    <p data-kr-u="7.15.1-p2">루마 평면에서 8x8 블록의 위치를 4x4 블록 단위로 지정하는 변수 r 및 c,</p>
   </li>
   <li>
     <p data-kr-u="7.15.1-p3">어느 CDEF 매개변수 집합을 사용할지를 지정하거나, -1로 필터링을 적용하지 않음을 알리는 변수 idx.</p>
@@ -22754,7 +22754,7 @@ bitstream.</p>
     <p data-kr-u="7.15.1-p17">호출: <a href="#cdef-filter-process">section 7.15.3</a> CDEF 필터 프로세스 (plane = 0, r, c, priStr, secStr, damping, dir)</p>
   </li>
   <li>
-    <p data-kr-u="7.15.1-p18">NumPlanes == 1이면, 이 프로세스는 이 지점에서 종료한다(즉, U와 V 평면에는 필터링을 하지 않는다).</p>
+    <p data-kr-u="7.15.1-p18">NumPlanes == 1이면, 이 프로세스는 이 지점에서 종료한다(즉, U 및 V 평면에는 필터링을 하지 않는다).</p>
   </li>
   <li>
     <p data-kr-u="7.15.1-p19">설정: 변수 priStr = cdef_uv_pri_strength[ idx ] &lt;&lt; coeffShift</p>
@@ -22789,7 +22789,7 @@ bitstream.</p>
 
 <h4 class="heading settled" data-level="7.15.2" id="cdef-direction-process"><span class="secno">7.15.2. </span><span class="content">CDEF direction process</span><a class="self-link" href="#cdef-direction-process"></a></h4>
 
-<p data-kr-u="7.15.2-p1">이 프로세스의 입력은 루마 평면에서 8x8 블록의 위치를 4x4 블록 단위로 지정하는 변수 r과 c이다.</p>
+<p data-kr-u="7.15.2-p1">이 프로세스의 입력은 루마 평면에서 8x8 블록의 위치를 4x4 블록 단위로 지정하는 변수 r 및 c이다.</p>
 
 <p data-kr-u="7.15.2-p2">이 프로세스의 출력은 다음과 같다:</p>
 
@@ -22882,7 +22882,7 @@ bitstream.</p>
     <p data-kr-u="7.11.2.1-p4">어느 평면을 예측하는지를 지정하는 변수 plane,</p>
   </li>
   <li>
-    <p data-kr-u="7.15.1-p2">루마 평면에서 8x8 블록의 위치를 4x4 블록 단위로 지정하는 변수 r과 c,</p>
+    <p data-kr-u="7.15.1-p2">루마 평면에서 8x8 블록의 위치를 4x4 블록 단위로 지정하는 변수 r 및 c,</p>
   </li>
   <li>
     <p data-kr-u="7.15.3-p4">primary 필터 세기를 지정하는 변수 priStr,</p>
@@ -22944,7 +22944,7 @@ bitstream.</p>
 </pre>
 
 
-<p data-kr-u="7.15.3-p13">여기서 Cdef_Pri_Taps와 Cdef_Sec_Taps는 다음과 같이 규정된 상수 룩업 테이블이다:</p>
+<p data-kr-u="7.15.3-p13">여기서 Cdef_Pri_Taps 및 Cdef_Sec_Taps는 다음과 같이 규정된 상수 룩업 테이블이다:</p>
 
 <pre class="language-c highlight"><c- n="">Cdef_Pri_Taps</c-><c- p="">[</c-><c- mi="">2</c-><c- p="">][</c-><c- mi="">2</c-><c- p="">]</c-> <c- o="">=</c-> <c- p="">{</c->
     <c- p="">{</c-> <c- mi="">4</c-><c- p="">,</c-> <c- mi="">2</c-> <c- p="">},</c-> <c- p="">{</c-> <c- mi="">3</c-><c- p="">,</c-> <c- mi="">3</c-> <c- p="">}</c->
@@ -23131,7 +23131,7 @@ bitstream.</p>
     <p data-kr-u="7.14.2-p2">이 프로세스가 Y, U, V 샘플 중 어느 것을 필터링하는지를 지정하는 변수 plane,</p>
   </li>
   <li>
-    <p data-kr-u="7.17.1-p3">업스케일된 루마 평면에서 블록의 위치를 4x4 블록 단위로 지정하는 변수 row와 col.</p>
+    <p data-kr-u="7.17.1-p3">업스케일된 루마 평면에서 블록의 위치를 4x4 블록 단위로 지정하는 변수 row 및 col.</p>
   </li>
 </ul>
 
@@ -23143,7 +23143,7 @@ bitstream.</p>
 
 <p data-kr-u="7.17.1-p7" class="note" role="note"><span class="marker">참고:</span> stripe는 파이프라인 구현을 더 효율적으로 만들기 위해 8 루마 샘플만큼 위로 옮겨져 있다. superblock 한 행을 받으면, 대응하는 stripe의 루프 복원을 할 수 있을 만큼의 디블로킹된 출력 행을 만들 수 있다.</p>
 
-<p data-kr-u="7.11.3.3-p17">변수 subX와 subY를 다음과 같이 현재 평면의 서브샘플링 값으로 설정한다:</p>
+<p data-kr-u="7.11.3.3-p17">변수 subX 및 subY를 다음과 같이 현재 평면의 서브샘플링 값으로 설정한다:</p>
 
 <ul>
   <li>
@@ -23158,7 +23158,7 @@ bitstream.</p>
 
 <p data-kr-u="7.17.1-p12">설정: 변수 StripeEndY(stripe의 끝을 현재 평면의 샘플 단위로 지정함) = StripeStartY + (64 &gt;&gt; subY) - 1</p>
 
-<p data-kr-u="7.17.1-p13" class="note" role="note"><span class="marker">참고:</span> StripeStartY와 StripeEndY는 소스 샘플 구하기 프로세스가 UpscaledCurrFrame과 UpscaledCdefFrame 중 어디에서 가져올지를 정하는 데 쓰인다.</p>
+<p data-kr-u="7.17.1-p13" class="note" role="note"><span class="marker">참고:</span> StripeStartY 및 StripeEndY는 소스 샘플 구하기 프로세스가 UpscaledCurrFrame 및 UpscaledCdefFrame 중 어디에서 가져올지를 정하는 데 쓰인다.</p>
 
 <p data-kr-u="7.17.1-p14">설정: 변수 unitSize(복원 단위의 크기를 현재 평면의 샘플 단위로 지정함) = LoopRestorationSize[ plane ]</p>
 
@@ -23186,7 +23186,7 @@ bitstream.</p>
 
 <p data-kr-u="7.17.1-p26">설정: 변수 h = Min( MI_SIZE &gt;&gt; subY, PlaneEndY - y + 1 )</p>
 
-<p data-kr-u="7.17.1-p27">(변수 x와 y는 현재 평면의 좌상단 모서리를 기준으로 한 블록의 위치를 샘플 단위로 나타낸다. 변수 w와 h는 블록의 크기를 샘플 단위로 나타낸다.)</p>
+<p data-kr-u="7.17.1-p27">(변수 x 및 y는 현재 평면의 좌상단 모서리를 기준으로 한 블록의 위치를 샘플 단위로 나타낸다. 변수 w 및 h는 블록의 크기를 샘플 단위로 나타낸다.)</p>
 
 <p data-kr-u="7.17.1-p28" class="note" role="note"><span class="marker">참고:</span> 필터는 작은 블록에서 동작하는 것으로 기술되어 있지만, 더 큰 블록을 쓰더라도 그 안의 모든 샘플이 같은 루프 복원 단위에 속하기만 하면 출력은 같다.</p>
 
@@ -23215,17 +23215,17 @@ bitstream.</p>
     <p data-kr-u="7.14.2-p2">이 프로세스가 Y, U, V 샘플 중 어느 것을 필터링하는지를 지정하는 변수 plane,</p>
   </li>
   <li>
-    <p data-kr-u="7.17.2-p3">루프 복원 단위의 위치를 지정하는 변수 unitRow와 unitCol,</p>
+    <p data-kr-u="7.17.2-p3">루프 복원 단위의 위치를 지정하는 변수 unitRow 및 unitCol,</p>
   </li>
   <li>
-    <p data-kr-u="7.17.2-p4">현재 평면의 좌상단 모서리를 기준으로 한 블록의 위치를 샘플 단위로 지정하는 변수 x와 y,</p>
+    <p data-kr-u="7.17.2-p4">현재 평면의 좌상단 모서리를 기준으로 한 블록의 위치를 샘플 단위로 지정하는 변수 x 및 y,</p>
   </li>
   <li>
-    <p data-kr-u="7.17.2-p5">블록의 크기를 샘플 단위로 지정하는 변수 w와 h.</p>
+    <p data-kr-u="7.17.2-p5">블록의 크기를 샘플 단위로 지정하는 변수 w 및 h.</p>
   </li>
 </ul>
 
-<p data-kr-u="7.17.2-p6">배열 flt0과 flt1을 다음 순서의 단계로 준비한다:</p>
+<p data-kr-u="7.17.2-p6">배열 flt0 및 flt1을 다음 순서의 단계로 준비한다:</p>
 
 <ol>
   <li>
@@ -23280,10 +23280,10 @@ bitstream.</p>
     <p data-kr-u="7.14.2-p2">이 프로세스가 Y, U, V 샘플 중 어느 것을 필터링하는지를 지정하는 변수 plane,</p>
   </li>
   <li>
-    <p data-kr-u="7.17.2-p4">현재 평면의 좌상단 모서리를 기준으로 한 블록의 위치를 샘플 단위로 지정하는 변수 x와 y,</p>
+    <p data-kr-u="7.17.2-p4">현재 평면의 좌상단 모서리를 기준으로 한 블록의 위치를 샘플 단위로 지정하는 변수 x 및 y,</p>
   </li>
   <li>
-    <p data-kr-u="7.17.3-p4">블록의 크기를 샘플 단위로 지정하는 변수 w와 h,</p>
+    <p data-kr-u="7.17.3-p4">블록의 크기를 샘플 단위로 지정하는 변수 w 및 h,</p>
   </li>
   <li>
     <p data-kr-u="7.17.3-p5">필터링의 세기를 지정하는 변수 set,</p>
@@ -23301,7 +23301,7 @@ bitstream.</p>
 
 <p data-kr-u="7.17.3-p10">설정: 변수 eps(출력에 대한 스케일링을 지정함) = Sgr_Params[ set ][ pass * 2 + 1 ]</p>
 
-<p data-kr-u="7.17.3-p11">2차원 배열 A와 B(이 배열들은 경계 둘레의 샘플 하나를 더 포함한 좌표에 대해 유효함에 유의한다)를 다음과 같이 준비한다:</p>
+<p data-kr-u="7.17.3-p11">2차원 배열 A 및 B(이 배열들은 경계 둘레의 샘플 하나를 더 포함한 좌표에 대해 유효함에 유의한다)를 다음과 같이 준비한다:</p>
 
 <pre class="language-c highlight"><c- n="">n</c-> <c- o="">=</c-> <c- p="">(</c-> <c- mi="">2</c-> <c- o="">*</c-> <c- n="">r</c-> <c- o="">+</c-> <c- mi="">1</c-> <c- p="">)</c-> <c- o="">*</c-> <c- p="">(</c-> <c- mi="">2</c-> <c- o="">*</c-> <c- n="">r</c-> <c- o="">+</c-> <c- mi="">1</c-> <c- p="">)</c->
 <c- n="">n2e</c-> <c- o="">=</c-> <c- n="">n</c-> <c- o="">*</c-> <c- n="">n</c-> <c- o="">*</c-> <c- n="">eps</c->
@@ -23336,11 +23336,11 @@ bitstream.</p>
 </pre>
 
 
-<p data-kr-u="7.17.3-p12" class="note" role="note"><span class="marker">참고:</span> pass == 0이면, 출력을 생성하는 데 홀수 행(즉 i가 홀수인 항목 A[ i ][ j ]와 B[ i ][ j ])만 쓰인다.</p>
+<p data-kr-u="7.17.3-p12" class="note" role="note"><span class="marker">참고:</span> pass == 0이면, 출력을 생성하는 데 홀수 행(즉 i가 홀수인 항목 A[ i ][ j ] 및 B[ i ][ j ])만 쓰인다.</p>
 
 <p data-kr-u="7.17.3-p13">여기서 get_source_sample 호출은 <a href="#get-source-sample-process">section 7.17.6</a>에 규정된 소스 샘플 구하기 프로세스를 호출하고 그 출력을 변수 c에 할당함을 지정한다.</p>
 
-<p data-kr-u="7.17.3-p14">A와 B를 준비한 뒤, 출력 배열 F를 다음과 같이 생성한다:</p>
+<p data-kr-u="7.17.3-p14">A 및 B를 준비한 뒤, 출력 배열 F를 다음과 같이 생성한다:</p>
 
 <pre class="language-c highlight"><c- k="">for</c-> <c- p="">(</c-> <c- n="">i</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">&lt;</c-> <c- n="">h</c-><c- p="">;</c-> <c- n="">i</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- n="">shift</c-> <c- o="">=</c-> <c- mi="">5</c->
@@ -23372,7 +23372,7 @@ bitstream.</p>
 </pre>
 
 
-<p data-kr-u="7.17.3-p15" class="note" role="note"><span class="marker">참고:</span> pass == 0이면, A와 B의 짝수 행에 대한 가중치는 항상 0이다.</p>
+<p data-kr-u="7.17.3-p15" class="note" role="note"><span class="marker">참고:</span> pass == 0이면, A 및 B의 짝수 행에 대한 가중치는 항상 0이다.</p>
 
 <p data-kr-u="7.17.3-p16">상수 룩업 테이블 Sgr_Params는 다음과 같이 규정된다:</p>
 
@@ -23394,13 +23394,13 @@ bitstream.</p>
     <p data-kr-u="7.14.2-p2">이 프로세스가 Y, U, V 샘플 중 어느 것을 필터링하는지를 지정하는 변수 plane,</p>
   </li>
   <li>
-    <p data-kr-u="7.17.2-p3">루프 복원 단위의 위치를 지정하는 변수 unitRow와 unitCol,</p>
+    <p data-kr-u="7.17.2-p3">루프 복원 단위의 위치를 지정하는 변수 unitRow 및 unitCol,</p>
   </li>
   <li>
-    <p data-kr-u="7.17.2-p4">현재 평면의 좌상단 모서리를 기준으로 한 블록의 위치를 샘플 단위로 지정하는 변수 x와 y,</p>
+    <p data-kr-u="7.17.2-p4">현재 평면의 좌상단 모서리를 기준으로 한 블록의 위치를 샘플 단위로 지정하는 변수 x 및 y,</p>
   </li>
   <li>
-    <p data-kr-u="7.17.2-p5">블록의 크기를 샘플 단위로 지정하는 변수 w와 h.</p>
+    <p data-kr-u="7.17.2-p5">블록의 크기를 샘플 단위로 지정하는 변수 w 및 h.</p>
   </li>
 </ul>
 
@@ -23479,7 +23479,7 @@ bitstream.</p>
 
 <p data-kr-u="7.17.5-p5">이 프로세스의 출력은 배열 filter이다.</p>
 
-<p data-kr-u="7.17.5-p6" class="note" role="note"><span class="marker">참고:</span> 크로마를 필터링할 때는 coeff[ 0 ]가 항상 0이므로, filter[ 0 ]와 filter[ 6 ]는 항상 0이다. 다시 말해 루마는 7탭 필터를 쓰고, 크로마는 5탭 필터를 쓴다.</p>
+<p data-kr-u="7.17.5-p6" class="note" role="note"><span class="marker">참고:</span> 크로마를 필터링할 때는 coeff[ 0 ]가 항상 0이므로, filter[ 0 ] 및 filter[ 6 ]는 항상 0이다. 다시 말해 루마는 7탭 필터를 쓰고, 크로마는 5탭 필터를 쓴다.</p>
 
 <h4 class="heading settled" data-level="7.17.6" id="get-source-sample-process"><span class="secno">7.17.6. </span><span class="content">Get source sample process</span><a class="self-link" href="#get-source-sample-process"></a></h4>
 
@@ -23490,7 +23490,7 @@ bitstream.</p>
     <p data-kr-u="7.14.2-p2">이 프로세스가 Y, U, V 샘플 중 어느 것을 필터링하는지를 지정하는 변수 plane,</p>
   </li>
   <li>
-    <p data-kr-u="7.17.6-p3">현재 평면에서의 위치를 샘플 단위로 지정하는 변수 x와 y.</p>
+    <p data-kr-u="7.17.6-p3">현재 평면에서의 위치를 샘플 단위로 지정하는 변수 x 및 y.</p>
   </li>
 </ul>
 
@@ -23615,10 +23615,10 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.18.3.1-p2">프레임의 폭과 높이를 지정하는 변수 w와 h,</p>
+    <p data-kr-u="7.18.3.1-p2">프레임의 폭과 높이를 지정하는 변수 w 및 h,</p>
   </li>
   <li>
-    <p data-kr-u="7.18.3.1-p3">프레임의 서브샘플링 매개변수를 지정하는 변수 subX와 subY.</p>
+    <p data-kr-u="7.18.3.1-p3">프레임의 서브샘플링 매개변수를 지정하는 변수 subX 및 subY.</p>
   </li>
 </ul>
 
@@ -23719,7 +23719,7 @@ bitstream.</p>
 
 <p data-kr-u="7.18.3.3-p7">설정: 변수 chromaH(크로마 잡음 배열의 높이를 나타냄) = (subsampling_y ? 38 : 73)</p>
 
-<p data-kr-u="7.18.3.3-p8">폭 chromaW 샘플, 높이 chromaH 샘플의 백색 잡음 배열 CbGrain과 CrGrain을 다음과 같이 생성한다:</p>
+<p data-kr-u="7.18.3.3-p8">폭 chromaW 샘플, 높이 chromaH 샘플의 백색 잡음 배열 CbGrain 및 CrGrain을 다음과 같이 생성한다:</p>
 
 <pre class="language-c highlight"><c- n="">shift</c-> <c- o="">=</c-> <c- mi="">12</c-> <c- o="">-</c-> <c- n="">BitDepth</c-> <c- o="">+</c-> <c- n="">grain_scale_shift</c->
 <c- n="">RandomRegister</c-> <c- o="">=</c-> <c- n="">grain_seed</c-> <c- o="">^</c-> <c- mh="">0xb524</c->
@@ -23825,7 +23825,7 @@ bitstream.</p>
 </pre>
 
 
-<p data-kr-u="7.18.3.4-p3">여기서 함수 get_x와 get_y는 특정 점의 좌표를 반환하며 다음과 같이 규정된다:</p>
+<p data-kr-u="7.18.3.4-p3">여기서 함수 get_x 및 get_y는 특정 점의 좌표를 반환하며 다음과 같이 규정된다:</p>
 
 <pre class="language-c highlight"><c- n="">get_x</c-><c- p="">(</c-> <c- n="">plane</c-><c- p="">,</c-> <c- n="">i</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- k="">if</c-> <c- p="">(</c-> <c- n="">plane</c-> <c- o="">==</c-> <c- mi="">0</c-> <c- o="">||</c-> <c- n="">chroma_scaling_from_luma</c-> <c- p="">)</c->
@@ -23853,10 +23853,10 @@ bitstream.</p>
 
 <ul>
   <li>
-    <p data-kr-u="7.18.3.1-p2">프레임의 폭과 높이를 지정하는 변수 w와 h,</p>
+    <p data-kr-u="7.18.3.1-p2">프레임의 폭과 높이를 지정하는 변수 w 및 h,</p>
   </li>
   <li>
-    <p data-kr-u="7.18.3.1-p3">프레임의 서브샘플링 매개변수를 지정하는 변수 subX와 subY.</p>
+    <p data-kr-u="7.18.3.1-p3">프레임의 서브샘플링 매개변수를 지정하는 변수 subX 및 subY.</p>
   </li>
 </ul>
 
@@ -23866,7 +23866,7 @@ bitstream.</p>
 
 <p data-kr-u="7.18.3.5-p6">noiseStripe[ lumaNum ][ 0 ]는 높이 34 샘플, 폭 w 샘플이며(실제로는 가로로 몇 개의 샘플이 배열에 더 기록되지만, 이 샘플들은 결코 읽히지 않는다), 루마 성분에 대한 잡음을 담는다.</p>
 
-<p data-kr-u="7.18.3.5-p7">noiseStripe[ lumaNum ][ 1 ]와 noiseStripe[ lumaNum ][ 2 ]는 높이 (34 &gt;&gt; subY) 샘플, 폭 Round2(w, subX) 샘플이며, 크로마 성분에 대한 잡음을 담는다.</p>
+<p data-kr-u="7.18.3.5-p7">noiseStripe[ lumaNum ][ 1 ] 및 noiseStripe[ lumaNum ][ 2 ]는 높이 (34 &gt;&gt; subY) 샘플, 폭 Round2(w, subX) 샘플이며, 크로마 성분에 대한 잡음을 담는다.</p>
 
 <p data-kr-u="7.18.3.5-p8">noiseStripe는 정사각형 grain 블록을 구성하고 가로로 인접한 블록들을 서로 혼합한 결과를 나타내며(단, 혼합은 overlap_flag == 1일 때만 적용된다), 다음과 같이 구성된다:</p>
 
@@ -24065,7 +24065,7 @@ bitstream.</p>
 </pre>
 
 
-<p data-kr-u="7.19-p3" class="note" role="note"><span class="marker">참고:</span> 이 프로세스는 모든 모션 벡터를 MfMvs에 저장하지만, row와 col이 모두 홀수인 값만 복호화 프로세스에 영향을 준다.</p>
+<p data-kr-u="7.19-p3" class="note" role="note"><span class="marker">참고:</span> 이 프로세스는 모든 모션 벡터를 MfMvs에 저장하지만, row 및 col이 모두 홀수인 값만 복호화 프로세스에 영향을 준다.</p>
 
 <h3 class="heading settled" data-level="7.20" id="reference-frame-update-process"><span class="secno">7.20. </span><span class="content">Reference frame update process</span><a class="self-link" href="#reference-frame-update-process"></a></h3>
 
@@ -24161,16 +24161,16 @@ bitstream.</p>
 <p data-kr-u="7.20-p30">save_cdfs( ctx )는 모든 CDF 배열을 0 &lt;= ctx &lt;= (NUM_REF_FRAMES - 1)인 프레임 콘텍스트 번호 ctx에 저장함을 나타내는 함수 호출이다. 이 함수가 호출되면 다음이 일어난다:</p>
 
 <ul>
-  <li><!--kr-u:7.20-t2-->init_coeff_cdfs와 init_non_coeff_cdfs의 의미에서 언급된 각 CDF 배열의 사본을 ctx로 색인되는 메모리 영역에 저장한다.<!--/kr-u--></li>
+  <li><!--kr-u:7.20-t2-->init_coeff_cdfs 및 init_non_coeff_cdfs의 의미에서 언급된 각 CDF 배열의 사본을 ctx로 색인되는 메모리 영역에 저장한다.<!--/kr-u--></li>
 </ul>
 
 <p data-kr-u="7.20-p31">save_grain_params( i )는 film_grain_params에서 읽을 수 있는 모든 신택스 요소를 i로 색인되는 메모리 영역에 저장함을 나타내는 함수 호출이다.</p>
 
 <p data-kr-u="7.20-p32">save_loop_filter_params( i )는 j = 0 .. TOTAL_REFS_PER_FRAME-1에 대한 loop_filter_ref_deltas[ j ]의 값과 j = 0 .. 1에 대한 loop_filter_mode_deltas[ j ]의 값을 i로 색인되는 메모리 영역에 저장함을 나타내는 함수 호출이다.</p>
 
-<p data-kr-u="7.20-p33">save_segmentation_params( i )는 j = 0 .. MAX_SEGMENTS-1, k = 0 .. SEG_LVL_MAX-1에 대한 FeatureEnabled[ j ][ k ]와 FeatureData[ j ][ k ]의 값을 i로 색인되는 메모리 영역에 저장함을 나타내는 함수 호출이다.</p>
+<p data-kr-u="7.20-p33">save_segmentation_params( i )는 j = 0 .. MAX_SEGMENTS-1, k = 0 .. SEG_LVL_MAX-1에 대한 FeatureEnabled[ j ][ k ] 및 FeatureData[ j ][ k ]의 값을 i로 색인되는 메모리 영역에 저장함을 나타내는 함수 호출이다.</p>
 
-<p data-kr-u="7.20-p34" class="note" role="note"><span class="marker">참고:</span> 이 프로세스는 모든 모션 벡터를 SavedMvs에 저장하지만, row와 col이 모두 홀수인 값만 복호화 프로세스에 영향을 준다.</p>
+<p data-kr-u="7.20-p34" class="note" role="note"><span class="marker">참고:</span> 이 프로세스는 모든 모션 벡터를 SavedMvs에 저장하지만, row 및 col이 모두 홀수인 값만 복호화 프로세스에 영향을 준다.</p>
 
 <h3 class="heading settled" data-level="7.21" id="reference-frame-loading-process"><span class="secno">7.21. </span><span class="content">Reference frame loading process</span><a class="self-link" href="#reference-frame-loading-process"></a></h3>
 
@@ -24250,7 +24250,7 @@ bitstream.</p>
 
 <p data-kr-u="7.21-p25">load_loop_filter_params( i )는 j = 0 .. TOTAL_REFS_PER_FRAME-1에 대한 loop_filter_ref_deltas[ j ]의 값과 j = 0 .. 1에 대한 loop_filter_mode_deltas[ j ]의 값을 i로 색인되는 메모리 영역에서 불러옴을 나타내는 함수 호출이다.</p>
 
-<p data-kr-u="7.21-p26">load_segmentation_params( i )는 j = 0 .. MAX_SEGMENTS-1, k = 0 .. SEG_LVL_MAX-1에 대한 FeatureEnabled[ j ][ k ]와 FeatureData[ j ][ k ]의 값을 i로 색인되는 메모리 영역에서 불러옴을 나타내는 함수 호출이다.</p>
+<p data-kr-u="7.21-p26">load_segmentation_params( i )는 j = 0 .. MAX_SEGMENTS-1, k = 0 .. SEG_LVL_MAX-1에 대한 FeatureEnabled[ j ][ k ] 및 FeatureData[ j ][ k ]의 값을 i로 색인되는 메모리 영역에서 불러옴을 나타내는 함수 호출이다.</p>
 
 <h2 class="heading settled" data-level="8" id="parsing-process"><span class="secno">8. </span><span class="content">Parsing process</span><a class="self-link" href="#parsing-process"></a></h2>
 
