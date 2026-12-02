@@ -537,6 +537,7 @@ a.kr-ch-lbl:hover { text-decoration: underline; }
 .kr-ch-ref > .kr-ch-row a.kr-ch-lbl { opacity: .6; }
 .kr-ch-tag {
 	flex: none;
+	align-self: center;
 	margin-top: 1px;
 	padding: 0 4px;
 	font-size: 11px;
@@ -550,6 +551,7 @@ a.kr-ch-lbl:hover { text-decoration: underline; }
 .kr-ch-tag.kr-ch-cyc { color: #805ad5; border-color: #d6bcfa; }
 .kr-ch-n {
 	flex: none;
+	align-self: center;  /* 줄이 두 줄(상위 절 + General)이어도 줄의 세로 가운데 */
 	min-width: 2.4em;
 	margin: 0;
 	padding: 0 4px;
