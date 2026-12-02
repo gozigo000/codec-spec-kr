@@ -342,7 +342,11 @@
 
 /* 호출 관계 — 넓은 화면은 본문 칼럼 오른쪽 여백에, 좁은 화면은 화면 아래에 붙는 띠로 화면에 고정된다(위치·폭·높이 상한은
  * bilingual.js가 정함). body 끝에 붙고 position: fixed라 본문 배치를 바꾸지 않는다. z-index는 식별자 정의 팝업 층(40)보다
- * 낮아 팝업이 패널 위에 뜬다. */
+ * 낮아 팝업이 패널 위에 뜬다.
+ * 목록은 한 줄기 호출 나무다 — 위쪽(이 절을 호출하는 절, ul.kr-ch-in), 가운데 지금 절 줄(.kr-ch-rootrow), 아래쪽(이 절이
+ * 호출하는 절, ul.kr-ch-out). 들여쓰기는 목록 그릇의 --kr-ch-top(위쪽에서 지금 보이는 가장 깊은 단계 수 D)과 항목의 --d(지금
+ * 절에서 몇 단계째)로 줄마다 왼쪽 여백을 정해, 위에서 아래로 읽으면 호출 순서대로 한 단(14px)씩 깊어진다. 위쪽은 (D − d)단,
+ * 지금 절은 D단, 아래쪽은 (D + d)단이다. 중첩 목록 자체에는 여백을 두지 않는다(위쪽은 거울상이라 중첩이 깊을수록 덜 들여 씀). */
 #kr-callh {
 	position: fixed;
 	z-index: 30;
@@ -395,6 +399,8 @@ a.kr-ch-title {
 	border: 0;
 }
 a.kr-ch-title[href]:hover { text-decoration: underline; }
+/* 머리줄의 지금 절 이름은 목록이 접혀 있을 때만 보인다(펴 있으면 목록 가운데 줄이 지금 절). */
+#kr-callh:not(.kr-ch-folded) .kr-ch-head a.kr-ch-title { display: none; }
 .kr-ch-no {
 	margin-right: .15em;
 	color: #2b6cb0;
@@ -431,21 +437,11 @@ a.kr-ch-title[href]:hover { text-decoration: underline; }
 .kr-ch-hold[hidden] { display: none; }
 .kr-ch-scroll {
 	flex: 1 1 auto;
+	box-sizing: border-box;  /* bilingual.js가 누른 항목을 붙잡으려고 정하는 높이가 clientHeight와 같은 값이 되게 */
 	min-height: 0;
 	overflow: auto;
 	overscroll-behavior: contain;
 	padding: 4px 6px 8px;
-}
-.kr-ch-gh {
-	margin: 8px 4px 2px;
-	font-size: 12px;
-	font-weight: 600;
-	color: #4a5568;
-}
-.kr-ch-gc {
-	margin-left: .5em;
-	font-weight: 400;
-	color: #718096;
 }
 .kr-ch-empty,
 .kr-ch-note {
@@ -453,12 +449,13 @@ a.kr-ch-title[href]:hover { text-decoration: underline; }
 	color: #718096;
 }
 .kr-ch-note { margin-left: 4px; }
+.kr-ch-empty.kr-ch-in { margin: 4px 4px 4px 22px; }
+.kr-ch-empty.kr-ch-out { margin: 4px 4px 4px calc((var(--kr-ch-top, 0) + 1) * 14px + 22px); }
 ul.kr-ch-list {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
-ul.kr-ch-list ul.kr-ch-list { margin-left: 14px; }
 .kr-ch-list li { margin: 0; padding: 0; }
 .kr-ch-row {
 	display: flex;
@@ -468,6 +465,20 @@ ul.kr-ch-list ul.kr-ch-list { margin-left: 14px; }
 	border-radius: 4px;
 }
 .kr-ch-row:hover { background: rgba(49, 130, 206, .08); }
+ul.kr-ch-in .kr-ch-row { margin-left: calc((var(--kr-ch-top, 0) - var(--d, 1)) * 14px); }
+ul.kr-ch-out .kr-ch-row { margin-left: calc((var(--kr-ch-top, 0) + var(--d, 1)) * 14px); }
+.kr-ch-row.kr-ch-rootrow {
+	margin: 3px 0 3px calc(var(--kr-ch-top, 0) * 14px);
+	padding: 3px 4px 3px 2px;
+	background: rgba(49, 130, 206, .12);
+	box-shadow: inset 3px 0 0 #2b6cb0;
+}
+.kr-ch-row.kr-ch-rootrow:hover { background: rgba(49, 130, 206, .18); }
+a.kr-ch-title.kr-ch-rootlbl {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
 .kr-ch-tw {
 	flex: none;
 	width: 16px;
