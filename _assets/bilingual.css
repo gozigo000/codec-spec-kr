@@ -474,6 +474,15 @@ ul.kr-ch-out .kr-ch-row { margin-left: calc((var(--kr-ch-top, 0) + var(--d, 1)) 
 	box-shadow: inset 3px 0 0 #2b6cb0;
 }
 .kr-ch-row.kr-ch-rootrow:hover { background: rgba(49, 130, 206, .18); }
+/* 지금 절 줄의 고정 단추 — 다른 줄의 자리 수 단추와 같은 칸·같은 크기 */
+.kr-ch-rootrow .kr-ch-pinbtn {
+	padding: 0 6px;
+	font-size: 11px;
+	line-height: 18px;
+	font-weight: 400;
+	margin-right: -2px;
+	border-radius: 9px;
+}
 a.kr-ch-title.kr-ch-rootlbl {
 	flex: 1 1 auto;
 	min-width: 0;

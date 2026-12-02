@@ -2338,7 +2338,7 @@
  *                4장(표기 규약 — 수학 함수·서술자)은 대응에서 뺀다.
  *   함수 간선    코드 블록(pre)·신택스 테이블 칸에서 대응이 있는 이름이 f( 꼴로 나오면 그 코드의 절 → f의 절 호출. 정의 줄과
  *                같은 절 안의 호출은 뺀다. 한 이름이 여러 절에 대응하면 모두 간선으로 넣고 "모호"를 단다.
- * 패널 — 머리줄은 단추(참조 보임, 고정)다. 그 아래가 한 줄기 호출 나무다. 가운데 줄이 지금 보고 있는 절(화면 위에서 화면
+ * 패널 — 머리줄은 단추(참조 보임)다. 고정 단추는 지금 절 줄의 오른쪽 끝에 둔다(placePin). 그 아래가 한 줄기 호출 나무다. 가운데 줄이 지금 보고 있는 절(화면 위에서 화면
  *   높이 × BASE 지점을 지난 마지막 절 제목 — 스크롤을 따라감)이고 굵은 글자·바탕으로 구별한다. 그 위에 이 절을 호출하는 절,
  *   아래에 이 절이 호출하는 절을 둔다. 묶음 머리말은 두지 않고 방향은 자리로 읽는다(펼침 단추의 title만 방향을 말함).
  *   항목은 번호·제목과 자리 수(×N)다. 호출이 있는 항목이 지금 절 쪽, 참조만 있는 항목(흐린 글자에 "참조" 표지)이 그 바깥이다
@@ -3133,6 +3133,13 @@
 		return ul;
 	}
 
+	// 고정 단추는 고정되는 대상인 지금 절 줄의 오른쪽 끝(다른 줄의 자리 수 단추 자리)에 둔다. 지금 절 줄이 없으면(관계 없는 절·
+	// 번호 있는 절 밖·모으는 중) 머리줄에 두어 고정을 풀 길을 남긴다.
+	function placePin() {
+		if (rootRow) rootRow.appendChild(pinBtn);
+		else panel.querySelector('.kr-ch-head').insertBefore(pinBtn, foldBtn);
+	}
+
 	function makeRootRow(n) {
 		var r = el('div', 'kr-ch-row kr-ch-rootrow'), a = el('a', 'kr-ch-title kr-ch-rootlbl');
 		r.appendChild(el('span', 'kr-ch-tw'));  // 펼침 단추 자리 — 지금 절의 글자를 항목 글자와 같은 칸에 맞춤
@@ -3208,6 +3215,7 @@
 		scroller.scrollTop = 0;
 		rootRow = inList = null;
 		needCenter = false;
+		placePin();
 		if (n) {
 			headTitle.href = '#' + n.id;
 			headTitle.title = '이 절의 제목으로 이동';
@@ -3243,6 +3251,7 @@
 		rootRow = makeRootRow(n);
 		scroller.appendChild(rootRow);
 		side('out', n);
+		placePin();
 		indentTop();
 		centerRoot();
 	}
