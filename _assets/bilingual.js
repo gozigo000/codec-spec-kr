@@ -2372,7 +2372,6 @@
 	var STORE_FOLD = 'kr-callh-fold';  // 화면 아래 띠를 접음
 	var GAP = 16;          // 본문 칼럼 오른쪽 끝과 패널 사이
 	var EDGE = 12;         // 화면 가장자리 여백
-	var MAX_W = 460;       // 여백 패널 폭 상한
 	var MIN_W = 220;       // 여백이 이보다 좁으면 화면 아래 띠
 	var SHEET_H = 0.42;    // 띠 높이 상한 = 화면 높이 × 이 값
 	var SHEET_W = 760;     // 띠 폭 상한(오른쪽 끝에 맞춤 — 항목 글자와 ×N이 멀어지지 않게, 왼쪽 목차 사이드바의 단추를 덮지 않게)
@@ -3046,7 +3045,7 @@
 		var bs = getComputedStyle(body), br = body.getBoundingClientRect();
 		var colRight = br.right - px(bs.paddingRight) - px(bs.borderRightWidth);
 		var vw = de.clientWidth, vh = window.innerHeight;
-		var left = Math.round(colRight + GAP), w = Math.min(MAX_W, Math.floor(vw - EDGE - left));
+		var left = Math.round(colRight + GAP), w = Math.floor(vw - EDGE - left);
 		narrow = w < MIN_W;
 		panel.classList.toggle('kr-ch-sheet', narrow);
 		panel.classList.toggle('kr-ch-side', !narrow);
