@@ -37013,7 +37013,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="6.17.10.2-p20"><strong>point_cr_value[ i ]</strong>는 cr <a data-link-type="dfn" href="#component" id="ref-for-component⑨">성분</a>에 대한 구간별 선형 스케일링 함수의 i번째 점의 x 좌표를 나타낸다. 값은 0..255의 척도로 시그널링된다.</p>
 <p data-kr-u="6.17.10.2-p21">i &gt; 0이면, point_cr_value[ i - 1 ] &lt; point_cr_value[ i ] &lt; 256인 것은 비트스트림 적합성 요건이다.</p>
 <p data-kr-u="6.17.10.2-p22"><strong>point_cr_scaling[ i ]</strong>은 cr <a data-link-type="dfn" href="#component" id="ref-for-component①⓪">성분</a>에 대한 구간별 선형 스케일링 함수의 i번째 점의 스케일링(출력) 값을 나타낸다.</p>
-<p data-kr-u="6.17.10.2-p23"><strong>grain_scaling_minus_8</strong>는 grain 값에 적용되는 시프트 빼기 8을 나타내며, grain 값은 grain 템플릿 값에 스케일링 함수 값을 곱하여 얻는다. grain_scaling_minus_8는 0..3의 값을 가질 수 있으며 film grain의 범위와 양자화 스텝을 결정한다.</p>
+<p data-kr-u="6.17.10.2-p23"><strong>grain_scaling_minus_8</strong>은 grain 값에 적용되는 시프트 빼기 8을 나타내며, grain 값은 grain 템플릿 값에 스케일링 함수 값을 곱하여 얻는다. grain_scaling_minus_8은 0..3의 값을 가질 수 있으며 film grain의 범위와 양자화 스텝을 결정한다.</p>
 <p data-kr-u="6.17.10.2-p24"><strong>ar_coeff_lag</strong>는 루마와 크로마에 대한 자기회귀 계수의 수를 지정한다.</p>
 <p data-kr-u="6.17.10.2-p25"><strong>bits_per_ar_coeff_y_minus_5</strong> 더하기 5는 신택스 요소 <code>ar_coeffs_y</code>의 비트 수를 지정한다.</p>
 <p data-kr-u="6.17.10.2-p26"><strong>bits_per_ar_coeff_cb_minus_5</strong> 더하기 5는 신택스 요소 <code>ar_coeffs_cb</code>의 비트 수를 지정한다.</p>
@@ -40356,7 +40356,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.11.4-p7" class="note" role="note"><span class="marker">참고:</span> 짝수 mode info 위치만 사용함으로써 warp 매개변수에 필요한 메모리를 줄이려는 의도이다.</p>
 <p data-kr-u="7.11.3-p6">변수 mvRow = MiRow + deltaRow로 설정한다.</p>
 <p data-kr-u="7.11.3-p7">변수 mvCol = MiCol + deltaCol로 설정한다.</p>
-<p data-kr-u="7.11.4-p10">is_inside( mvRow, mvCol ) == 1이고, 이 프레임에 대해 RefFrames[ mvRow ][ mvCol ][ 0 ]이 기록되었으며(이는 후보 위치가 복호화되었는지 확인한다), IsInters[ mvRow ][ mvCol ] == 1이면, 변수들을 다음과 같이 갱신한다:</p>
+<p data-kr-u="7.11.4-p10">is_inside( mvRow, mvCol ) == 1이고, 이 프레임에 대해 RefFrames[ mvRow ][ mvCol ][ 0 ]가 기록되었으며(이는 후보 위치가 복호화되었는지 확인한다), IsInters[ mvRow ][ mvCol ] == 1이면, 변수들을 다음과 같이 갱신한다:</p>
 <pre class="language-c highlight"><c- k="">if</c-> <c- p="">(</c-> <c- n="">RefFrames</c-><c- p="">[</c-> <c- n="">mvRow</c-> <c- p="">][</c-> <c- n="">mvCol</c-> <c- p="">][</c-> <c- mi="">0</c-> <c- p="">]</c-> <c- o="">==</c-> <c- n="">RefFrame</c-><c- p="">[</c-> <c- mi="">0</c-> <c- p="">]</c-> <c- o="">||</c->
      <c- n="">RefFrames</c-><c- p="">[</c-> <c- n="">mvRow</c-> <c- p="">][</c-> <c- n="">mvCol</c-> <c- p="">][</c-> <c- mi="">1</c-> <c- p="">]</c-> <c- o="">==</c-> <c- n="">RefFrame</c-><c- p="">[</c-> <c- mi="">0</c-> <c- p="">])</c-> <c- p="">{</c->
     <c- k="">if</c-> <c- p="">(</c-> <c- o="">!</c-><c- n="">WarpSampleFound</c-><c- p="">[</c-> <c- mi="">0</c-> <c- p="">]</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -40477,7 +40477,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.12.2.1-p1">이 프로세스의 입력은 어느 모션 벡터 집합을 예측할지를 지정하는 변수 refList이다.</p>
 <p data-kr-u="7.12.2.1-p2">이 프로세스의 출력은 이 블록의 전역 모션을 나타내는 모션 벡터 mv이다.</p>
 <p data-kr-u="7.12.2.1-p3">모션 벡터 mv를 (0, 0)으로 초기화한다.</p>
-<p data-kr-u="7.12.2.1-p4">변수 ref(참조 프레임을 지정함) = RefFrame[ refList ]로 설정한다.</p>
+<p data-kr-u="7.12.2.1-p4">변수 ref(참조 프레임을 지정함) = RefFrame[ refList ]으로 설정한다.</p>
 <p data-kr-u="7.12.2.1-p5">ref != INTRA_FRAME이고 ref != TIP_FRAME이면, <a href="#get_warp_motion_vector_process">§ 7.12.2.2 Get warp motion vector process</a>에 규정된 warp 모션 벡터 구하기 프로세스를 gm_params[ref], FrameMvPrecision을 입력으로 하여 호출하고, 그 출력을 mv에 할당한다.</p>
 <h5 class="heading settled" data-level="7.12.2.2" id="get_warp_motion_vector_process"><span class="secno">7.12.2.2. </span><span class="content">Get warp motion vector process</span><a class="self-link" href="#get_warp_motion_vector_process"></a></h5>
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
@@ -40677,7 +40677,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.12.2.6-p11">그렇지 않으면, weight = 1로 설정한다.</p>
 </li></li></li></ul>
-<p data-kr-u="7.12.2.6-p12">is_inside( mvRow, mvCol ) == 1이고, 이 프레임에 대해 RefFrames[ mvRow ][ mvCol ][ 0 ]이 기록되었으면(이는 후보 위치가 복호화되었는지 확인한다), 다음이 적용된다:</p>
+<p data-kr-u="7.12.2.6-p12">is_inside( mvRow, mvCol ) == 1이고, 이 프레임에 대해 RefFrames[ mvRow ][ mvCol ][ 0 ]가 기록되었으면(이는 후보 위치가 복호화되었는지 확인한다), 다음이 적용된다:</p>
 <ul>
 <li data-md="">
 <p data-kr-u="7.12.2.6-p13"><a href="#add_warp_motion_vector_process">§ 7.12.2.9 Add warp motion vector process</a>의 warp 모션 벡터 추가 프로세스를 mvRow와 mvCol을 입력으로 하여 호출한다.</p>
@@ -40789,7 +40789,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.12.2.9-p2">후보 위치를 (4x4 루마 샘플 단위로) 지정하는 변수 mvRow와 mvCol.</p>
 </li></ul>
 <p data-kr-u="7.12.2.9-p3">이 프로세스는 후보를 검사하여 warp 예측에 쓰기에 적합한 위치를 찾는다.</p>
-<p data-kr-u="7.12.2.9-p4">IsInters[ mvRow ][ mvCol ] == 1이고 DeriveWrl == 1이고 MotionModes[ mvRow ][ mvCol ] &gt;= LOCALWARP이고 RefFrames[ mvRow ][ mvCol ][ 0 ] == RefFrame[ 0 ]이면, <a href="#insert_warp_candidate_process">§ 7.12.2.11 Insert warp candidate process</a>의 warp 후보 삽입 프로세스를 WarpParams[ mvRow ][ mvCol ][ 0 ]을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2.9-p4">IsInters[ mvRow ][ mvCol ] == 1이고 DeriveWrl == 1이고 MotionModes[ mvRow ][ mvCol ] &gt;= LOCALWARP이고 RefFrames[ mvRow ][ mvCol ][ 0 ] == RefFrame[ 0 ]이면, <a href="#insert_warp_candidate_process">§ 7.12.2.11 Insert warp candidate process</a>의 warp 후보 삽입 프로세스를 WarpParams[ mvRow ][ mvCol ][ 0 ]를 입력으로 하여 호출한다.</p>
 <h5 class="heading settled" data-level="7.12.2.10" id="add_reference_motion_vector_process"><span class="secno">7.12.2.10. </span><span class="content">Add reference motion vector process</span><a class="self-link" href="#add_reference_motion_vector_process"></a></h5>
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
@@ -40809,7 +40809,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.12.2.10-p9">그렇지 않고 RefFrames[ mvRow ][ mvCol ][ 0 ] == TIP_FRAME이고 RefFrame[0] == <code>( candList ? ClosestFuture : ClosestPast )</code>이면, <a href="#derive_single_ref_mv_candidate_from_tip_mode_process">§ 7.12.2.17 Derive single ref mv candidate from TIP mode process</a>에 규정된 TIP 모드에서 단일 참조 MV 후보 유도 프로세스를 mvRow, mvCol, weight, candList를 입력으로 하여 호출한다.</p>
 <li data-md="">
-<p data-kr-u="7.12.2.10-p10">그렇지 않고 candList == 0이고 RefFrame[ 0 ] == TIP_FRAME이고 ClosestPast == RefFrames[ mvRow ][ mvCol ][ 0 ]이고 ClosestFuture == RefFrames[ mvRow ][ mvCol ][ 1 ]이면, <a href="#tip_add_derived_process">§ 7.12.2.18 TIP add derived process</a>에 규정된 TIP 유도 추가 프로세스를 mvRow와 mvCol을 입력으로 하여 호출한다.</p>
+<p data-kr-u="7.12.2.10-p10">그렇지 않고 candList == 0이고 RefFrame[ 0 ] == TIP_FRAME이고 ClosestPast == RefFrames[ mvRow ][ mvCol ][ 0 ]가고 ClosestFuture == RefFrames[ mvRow ][ mvCol ][ 1 ]이면, <a href="#tip_add_derived_process">§ 7.12.2.18 TIP add derived process</a>에 규정된 TIP 유도 추가 프로세스를 mvRow와 mvCol을 입력으로 하여 호출한다.</p>
 <li data-md="">
 <p data-kr-u="7.12.2.10-p11">그렇지 않고 use_intrabc == 0이고 is_derivable_ref_frame(RefFrames[ mvRow ][ mvCol ], candList) == 1이고 RefFrame[ 0 ] != TIP_FRAME이면, <a href="#single_add_derived_process">§ 7.12.2.16 Single add derived process</a>에 규정된 단일 유도 추가 프로세스를 mvRow, mvCol, candList를 입력으로 하여 호출한다.</p>
 </li></li></li></li></ul>
@@ -41568,7 +41568,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.12.3.2-p6">NumSamples[ ref ] &gt;= LEAST_SQUARES_SAMPLES_MAX이면, 이 프로세스는 즉시 종료한다.</p>
 <p data-kr-u="7.11.3-p6">변수 mvRow = MiRow + deltaRow로 설정한다.</p>
 <p data-kr-u="7.11.3-p7">변수 mvCol = MiCol + deltaCol로 설정한다.</p>
-<p data-kr-u="7.12.3.2-p9">이 프레임에 대해 RefFrames[ mvRow ][ mvCol ][ 0 ]이 기록되지 않았으면, 이 프로세스는 즉시 종료한다.</p>
+<p data-kr-u="7.12.3.2-p9">이 프레임에 대해 RefFrames[ mvRow ][ mvCol ][ 0 ]가 기록되지 않았으면, 이 프로세스는 즉시 종료한다.</p>
 <p data-kr-u="7.12.2.21-p3">후보를 다음과 같이 추가한다:</p>
 <pre class="language-c highlight"><c- k="">for</c-><c- p="">(</c-><c- n="">list</c-><c- o="">=</c-><c- mi="">0</c-><c- p="">;</c-><c- n="">list</c-><c- o="">&lt;</c-><c- mi="">2</c-><c- p="">;</c-><c- n="">list</c-><c- o="">++</c-><c- p="">)</c-> <c- p="">{</c->
     <c- k="">if</c-> <c- p="">(</c-> <c- n="">RefFrames</c-><c- p="">[</c-> <c- n="">mvRow</c-> <c- p="">][</c-> <c- n="">mvCol</c-> <c- p="">][</c-> <c- n="">list</c-> <c- p="">]</c-> <c- o="">==</c-> <c- n="">RefFrame</c-><c- p="">[</c-> <c- n="">ref</c-> <c- p="">]</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -41621,7 +41621,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.2.1-p12">예측할 영역 높이의 밑이 2인 로그 값을 지정하는 변수 log2H.</p>
 </li></li></li></li></li></li></li></li></li></ul>
-<p data-kr-u="7.13.2.1-p13">이 프로세스는 현재 프레임 CurrFrame에서 이미 복원 샘플을 사용하여 현재 블록에 대한 예측을 만든다.</p>
+<p data-kr-u="7.13.2.1-p13">이 프로세스는 현재 프레임 CurrFrame에서 이미 복원을 마친 샘플을 사용하여 현재 블록에 대한 예측을 만든다.</p>
 <p data-kr-u="7.13.2.1-p14">이 프로세스의 출력은 현재 프레임 CurrFrame 안의 인트라 예측된 샘플이다.</p>
 <p data-kr-u="7.13.2.1-p15">변수 w = <code>1 &lt;&lt; log2W</code>로 설정한다.</p>
 <p data-kr-u="7.13.2.1-p16">변수 h = <code>1 &lt;&lt; log2H</code>로 설정한다.</p>
@@ -43879,7 +43879,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.13.3.18-p2">변수 plane,</p>
 <li data-md="">
-<p data-kr-u="7.13.3.19-p5">이 프로세스가 예측에 RefFrame[ refList ]를 사용할 것임을 지정하는 변수 refList,</p>
+<p data-kr-u="7.13.3.19-p5">이 프로세스가 예측에 RefFrame[ refList ]을 사용할 것임을 지정하는 변수 refList,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.1-p4">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x와 y,</p>
 <li data-md="">
@@ -43908,7 +43908,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.13.3.19-p23">변수 srcX = <code>(x + j8 * 8 + 4) &lt;&lt; subX</code>로 설정한다.</p>
 <p data-kr-u="7.13.3.19-p24">변수 srcY = <code>(y + i8 * 8 + 4) &lt;&lt; subY</code>로 설정한다.</p>
 <p data-kr-u="7.13.3.19-p25">(srcX와 srcY는 warp 매개변수를 사용해 투영할, 루마 평면 안의 위치를 지정한다.)</p>
-<p data-kr-u="7.13.3.19-p26">변수 dstX = warpParams[2] * srcX + warpParams[3] * srcY + warpParams[0]으로 설정한다.</p>
+<p data-kr-u="7.13.3.19-p26">변수 dstX = warpParams[2] * srcX + warpParams[3] * srcY + warpParams[0]로 설정한다.</p>
 <p data-kr-u="7.13.3.19-p27">변수 dstY = warpParams[4] * srcX + warpParams[5] * srcY + warpParams[1]로 설정한다.</p>
 <p data-kr-u="7.13.3.19-p28">(dstX와 dstY는 루마 평면 안의 대상 위치를 WARPEDMODEL_PREC_BITS 비트의 정밀도로 지정한다).</p>
 <p data-kr-u="7.13.3.19-p29">plane == 0이고 useWarp == 1이면, warp된 모션 벡터를 다음과 같이 SubMvs 배열에 저장한다:</p>
@@ -43978,7 +43978,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.13.3.18-p2">변수 plane,</p>
 <li data-md="">
-<p data-kr-u="7.13.3.20-p4">이 프로세스가 예측에 RefFrame[ refList ]를 사용할 것임을 지정하는 변수 refList,</p>
+<p data-kr-u="7.13.3.20-p4">이 프로세스가 예측에 RefFrame[ refList ]을 사용할 것임을 지정하는 변수 refList,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.1-p4">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x와 y,</p>
 <li data-md="">
@@ -44024,7 +44024,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.13.3.20-p22">변수 srcX = <code>(x + j4 * 4 + 2) &lt;&lt; subX</code>로 설정한다.</p>
 <p data-kr-u="7.13.3.20-p23">변수 srcY = <code>(y + i4 * 4 + 2) &lt;&lt; subY</code>로 설정한다.</p>
 <p data-kr-u="7.13.3.19-p25">(srcX와 srcY는 warp 매개변수를 사용해 투영할, 루마 평면 안의 위치를 지정한다.)</p>
-<p data-kr-u="7.13.3.19-p26">변수 dstX = warpParams[2] * srcX + warpParams[3] * srcY + warpParams[0]으로 설정한다.</p>
+<p data-kr-u="7.13.3.19-p26">변수 dstX = warpParams[2] * srcX + warpParams[3] * srcY + warpParams[0]로 설정한다.</p>
 <p data-kr-u="7.13.3.19-p27">변수 dstY = warpParams[4] * srcX + warpParams[5] * srcY + warpParams[1]로 설정한다.</p>
 <p data-kr-u="7.13.3.19-p28">(dstX와 dstY는 루마 평면 안의 대상 위치를 WARPEDMODEL_PREC_BITS 비트의 정밀도로 지정한다).</p>
 <p data-kr-u="7.13.3.20-p28">분수 샘플 보간은 1차원 합성곱 두 번으로 이루어진다. 다음과 같이, 먼저 수평 필터로 intermediate 배열을 만든 다음 이 배열을 수직으로 필터링하여 최종 예측을 얻는다:</p>
@@ -44119,7 +44119,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 </pre>
 <p data-kr-u="7.13.3.20-p29" class="note" role="note"><span class="marker">참고:</span> 이 프로세스와 block warp 프로세스의 차이는, extended warp는 4x4 블록을 고정 위상으로 예측하는 반면 block warp는 8x8 블록을 가변 위상으로 예측한다는 점이다. 이는 extended warp가 평행 이동과 같고, block warp는 affine 변환을 근사함을 뜻한다.</p>
 <h5 class="heading settled" data-level="7.13.3.21" id="setup_shear_process"><span class="secno">7.13.3.21. </span><span class="content">Setup shear process</span><a class="self-link" href="#setup_shear_process"></a></h5>
-<p data-kr-u="7.13.3.21-p1">이 프로세스의 입력은 affine 변환을 나타내는 배열 warpParams이다.</p>
+<p data-kr-u="7.13.3.21-p1">이 프로세스의 입력은 affine 변환을 나타내는 배열 warpParams가다.</p>
 <p data-kr-u="7.13.3.21-p2">이 프로세스의 출력은 변수 warpValid, 그리고 합쳐서 완전한 affine 변환을 이루는 두 shear 연산을 나타내는 변수 alpha, beta, gamma, delta이다.</p>
 <p data-kr-u="7.13.3.21-p3">변수 maxValue = <code>32767 - (1 &lt;&lt; (WARP_PARAM_REDUCE_BITS - 1))</code>로 설정한다.</p>
 <p data-kr-u="7.13.3.21-p4">변수 alpha0 = <code>Clip3( -32768, maxValue, warpParams[ 2 ] - (1 &lt;&lt; WARPEDMODEL_PREC_BITS) )</code>로 설정한다.</p>
@@ -44219,7 +44219,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
     <c- k="">return</c-> <c- p="">(</c-> <c- p="">(</c-><c- n="">a</c-> <c- o="">*</c-> <c- n="">b</c-><c- p="">)</c-> <c- o="">&gt;&gt;</c-> <c- mi="">2</c-><c- p="">)</c-> <c- o="">+</c-> <c- p="">(</c-><c- n="">a</c-> <c- o="">+</c-> <c- n="">b</c-><c- p="">)</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.13.3.23-p6" class="note" role="note"><span class="marker">참고:</span> 행렬 A는 대칭이므로 항목 A[1][0]은 생략한다.</p>
+<p data-kr-u="7.13.3.23-p6" class="note" role="note"><span class="marker">참고:</span> 행렬 A는 대칭이므로 항목 A[1][0]는 생략한다.</p>
 <p data-kr-u="7.13.3.23-p7">변수 det(행렬 A의 행렬식을 담음) = A[0][0] * A[1][1] - A[0][1] * A[0][1]로 설정한다.</p>
 <p data-kr-u="7.13.3.23-p8">det == 0이면, LocalWarpParams의 지역 warp 매개변수를 다음과 같이 유도한다:</p>
 <pre class="language-c highlight"><c- k="">if</c-> <c- p="">(</c-> <c- n="">det</c-> <c- o="">==</c-> <c- mi="">0</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -45139,7 +45139,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <c- p="">}</c->
 <c- n="">newParams</c-><c- p="">[</c-> <c- mi="">2</c-> <c- p="">]</c-> <c- o="">=</c-> <c- mi="">1</c-> <c- o="">&lt;&lt;</c-> <c- n="">MHCCP_BITS</c->
 </pre>
-<p data-kr-u="7.13.7-p7">count == 0이면, 이 프로세스의 출력은 배열 newParams이고 이 프로세스는 즉시 종료한다.</p>
+<p data-kr-u="7.13.7-p7">count == 0이면, 이 프로세스의 출력은 배열 newParams가고 이 프로세스는 즉시 종료한다.</p>
 <p data-kr-u="7.13.7-p8">그렇지 않으면(count &gt; 0), ata와 b를 다음과 같이 정규화한다:</p>
 <pre class="language-c highlight"><c- n="">matrixShift</c-> <c- o="">=</c-> <c- n="">MHCCP_BITS</c-> <c- o="">+</c-> <c- mi="">6</c-> <c- o="">-</c-> <c- mi="">2</c-> <c- o="">*</c-> <c- n="">BitDepth</c-> <c- o="">-</c-> <c- n="">CeilLog2</c-><c- p="">(</c-><c- n="">count</c-><c- p="">)</c->
 <c- k="">if</c-> <c- p="">(</c-><c- n="">matrixShift</c-> <c- o="">&gt;</c-> <c- mi="">0</c-><c- p="">)</c-> <c- p="">{</c->
@@ -45157,7 +45157,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <c- p="">}</c->
 </pre>
 <p data-kr-u="7.13.7-p9"><a href="#gauss_elimination_mhccp">§ 7.13.8 Gaussian elimination process</a>에 규정된 가우스 소거 프로세스를 ata와 b를 입력으로 하여 호출하고, 그 출력을 newParams에 할당한다.</p>
-<p data-kr-u="7.13.7-p10">이 프로세스의 출력은 배열 newParams이다.</p>
+<p data-kr-u="7.13.7-p10">이 프로세스의 출력은 배열 newParams가다.</p>
 <h4 class="heading settled" data-level="7.13.8" id="gauss_elimination_mhccp"><span class="secno">7.13.8. </span><span class="content">Gaussian elimination process</span><a class="self-link" href="#gauss_elimination_mhccp"></a></h4>
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
@@ -47110,7 +47110,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
     <c- k="">return</c-> <c- n="">CdefFrame</c-><c- p="">[</c-> <c- n="">plane</c-> <c- p="">][</c-> <c- n="">y</c-> <c- p="">][</c-> <c- n="">x</c-> <c- p="">]</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.20.2-p7" class="note" role="note"><span class="marker">참고:</span> 이 프로세스는 현재 stripe의 상단에 있는 줄과 하단에 있는 줄의 샘플에 대해서도 호출될 수 있다. 그러나 좌표를 잘라 내므로 stripe 바깥 상단과 하단의 두 줄씩만 가져오면 된다. 다시 말해 (상단 또는 하단의) 셋째 줄에 대한 요청에는 둘째 줄의 사본이 주어진다.</p>
+<p data-kr-u="7.20.2-p7" class="note" role="note"><span class="marker">참고:</span> 이 프로세스는 현재 stripe 바깥 상단에 있는 줄과 하단에 있는 줄의 샘플에 대해서도 호출될 수 있다. 그러나 좌표를 잘라 내므로 stripe 바깥 상단과 하단의 두 줄씩만 가져오면 된다. 다시 말해 (상단 또는 하단의) 셋째 줄에 대한 요청에는 둘째 줄의 사본이 주어진다.</p>
 <h4 class="heading settled" data-level="7.20.3" id="ns_wiener_filter_process"><span class="secno">7.20.3. </span><span class="content">Non-separable Wiener filter process</span><a class="self-link" href="#ns_wiener_filter_process"></a></h4>
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
@@ -47642,13 +47642,13 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.21.4-p4">함수 is_frame_eligible_for_output(refIdx)는 다음과 같이 규정된다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.21.4-p5">RefImplicitOutputFrame[ refIdx ]가 기록되었고 그 값이 1이며, RefValid[ refIdx ] == 1이고, 그 프레임이 <a href="#output_process">§ 7.21.1 Output process</a>에 규정된 출력 프로세스에 의해 아직 출력되지 않았고, RefOrderHint[ refIdx ] != RESTRICTED_OH이면, 이 함수는 1을 반환한다.</p>
+<p data-kr-u="7.21.4-p5">RefImplicitOutputFrame[ refIdx ]이 기록되었고 그 값이 1이며, RefValid[ refIdx ] == 1이고, 그 프레임이 <a href="#output_process">§ 7.21.1 Output process</a>에 규정된 출력 프로세스에 의해 아직 출력되지 않았고, RefOrderHint[ refIdx ] != RESTRICTED_OH이면, 이 함수는 1을 반환한다.</p>
 <li data-md="">
 <p data-kr-u="7.21.4-p6">그렇지 않으면(RefImplicitOutputFrame[ refIdx ] == 0이거나, RefValid[ refIdx ] == 0이거나, 그 프레임이 이미 출력되었거나, RefOrderHint[ refIdx ] == RESTRICTED_OH), 이 함수는 0을 반환한다.</p>
 </li></li></ul>
 <p data-kr-u="7.21.4-p7">그러나, 프레임이 출력 프로세스에 의해 출력되었는지를 따질 때, frameToShowMapIdx &lt; 0이고 ShowExistingFrame == 1인 출력 프로세스 호출은 무시한다.</p>
 <p data-kr-u="7.21.4-p8" class="note" role="note"><span class="marker">참고:</span> 이 요건은 프레임이 그 프레임의 정상적인 출력에 영향을 주지 않고 지정된 order hint로 표시될 수 있음을 뜻한다.</p>
-<p data-kr-u="7.21.4-p9" class="note" role="note"><span class="marker">참고:</span> RefImplicitOutputFrame[ refIdx ]가 기록되었어야 한다는 요건은 첫 키 프레임을 복호화할 때 초기화되지 않은 프레임 버퍼가 사용되는 것을 막는다. 이는 복호화를 시작하기 전에 배열 RefImplicitOutputFrame을 0으로 초기화하는 방식으로도 구현할 수 있다. 그러나 비디오에서 뒤에 오는 키 프레임이 프레임 출력을 일으킬 수 있음에 유의한다.</p>
+<p data-kr-u="7.21.4-p9" class="note" role="note"><span class="marker">참고:</span> RefImplicitOutputFrame[ refIdx ]이 기록되었어야 한다는 요건은 첫 키 프레임을 복호화할 때 초기화되지 않은 프레임 버퍼가 사용되는 것을 막는다. 이는 복호화를 시작하기 전에 배열 RefImplicitOutputFrame을 0으로 초기화하는 방식으로도 구현할 수 있다. 그러나 비디오에서 뒤에 오는 키 프레임이 프레임 출력을 일으킬 수 있음에 유의한다.</p>
 <p data-kr-u="7.21.4-p10" class="note" role="note"><span class="marker">참고:</span> 프레임이 여러 참조 프레임 버퍼에 저장되더라도, 그 프레임은 여전히 한 번만 출력될 자격이 있다.</p>
 <p data-kr-u="7.21.4-p11">이 프로세스의 출력은 일치하는 프레임이 출력되었는지를 나타내는 변수 madeOutput이다.</p>
 <h4 class="heading settled" data-level="7.21.5" id="flush_implicit_output_frames_process"><span class="secno">7.21.5. </span><span class="content">Flush implicit output frames process</span><a class="self-link" href="#flush_implicit_output_frames_process"></a></h4>
@@ -47921,7 +47921,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 </li></li></li></li></ul>
 <p data-kr-u="7.21.7.5-p6">이 프로세스는 film grain을 이미지 데이터와 결합한다.</p>
 <p data-kr-u="7.21.7.5-p7">먼저 이미지에서 높이 32 루마 샘플인 stripe마다 잡음 데이터 배열 noiseStripe를 생성한다.</p>
-<p data-kr-u="7.21.7.5-p8">noiseStripe[ lumaNum ][ 0 ]은 높이 34 샘플, 폭 w 샘플이며(실제로는 가로로 몇 개의 샘플이 배열에 더 기록되지만, 이 샘플들은 결코 읽히지 않는다), 루마 <a data-link-type="dfn" href="#component" id="ref-for-component①①">성분</a>에 대한 잡음을 담는다.</p>
+<p data-kr-u="7.21.7.5-p8">noiseStripe[ lumaNum ][ 0 ]는 높이 34 샘플, 폭 w 샘플이며(실제로는 가로로 몇 개의 샘플이 배열에 더 기록되지만, 이 샘플들은 결코 읽히지 않는다), 루마 <a data-link-type="dfn" href="#component" id="ref-for-component①①">성분</a>에 대한 잡음을 담는다.</p>
 <p data-kr-u="7.21.7.5-p9">noiseStripe[ lumaNum ][ 1 ]과 noiseStripe[ lumaNum ][ 2 ]는 높이 <code>(34 &gt;&gt; subY)</code> 샘플, 폭 Round2(w, subX) 샘플이며, 크로마 성분에 대한 잡음을 담는다.</p>
 <p data-kr-u="7.21.7.5-p10">noiseStripe는 정사각형 grain 블록을 구성하고 가로로 인접한 블록들을 서로 혼합한 결과를 나타내며(단, 혼합은 overlap_flag == 1일 때만 적용된다), 다음과 같이 구성된다:</p>
 <pre class="language-c highlight"><c- n="">lumaSize</c-> <c- o="">=</c-> <c- n="">film_grain_block_size</c-> <c- o="">?</c-> <c- mi="">32</c-> <c- o="">:</c-> <c- mi="">16</c->
@@ -48431,9 +48431,9 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.23-p40">j = 0..REFS_PER_FRAME-1에 대해 SavedOrderHints[ i ][ j ] = OrderHints[ j ]로 설정한다.</p>
 <li data-md="">
-<p data-kr-u="7.23-p41">x = 0..(MiCols * MI_SIZE-1), y = 0..(MiRows * MI_SIZE-1)에 대해 FrameStore[ i ][ 0 ][ y ][ x ] = LrFrame[ 0 ][ y ][ x ]로 설정한다.</p>
+<p data-kr-u="7.23-p41">x = 0..(MiCols * MI_SIZE-1), y = 0..(MiRows * MI_SIZE-1)에 대해 FrameStore[ i ][ 0 ][ y ][ x ] = LrFrame[ 0 ][ y ][ x ]으로 설정한다.</p>
 <li data-md="">
-<p data-kr-u="7.23-p42">plane = 1..2, x = 0..<code>(MiCols * MI_SIZE &gt;&gt; SubsamplingX) - 1</code>, y = 0..<code>((MiRows * MI_SIZE &gt;&gt; SubsamplingY) - 1)</code>에 대해 FrameStore[ i ][ plane ][ y ][ x ] = LrFrame[ plane ][ y ][ x ]로 설정한다.</p>
+<p data-kr-u="7.23-p42">plane = 1..2, x = 0..<code>(MiCols * MI_SIZE &gt;&gt; SubsamplingX) - 1</code>, y = 0..<code>((MiRows * MI_SIZE &gt;&gt; SubsamplingY) - 1)</code>에 대해 FrameStore[ i ][ plane ][ y ][ x ] = LrFrame[ plane ][ y ][ x ]으로 설정한다.</p>
 <li data-md="">
 <p data-kr-u="7.23-p43">y8 = 0..<code>(MiRows&gt;&gt;1)-1</code>, x8 = 0..<code>(MiCols&gt;&gt;1)-1</code>, list = 0..1에 대해 SavedRefFrames[ i ][ y8 ][ x8 ][ list ] = MfRefFrames[ y8 ][ x8 ][ list ]로 설정한다.</p>
 <li data-md="">
