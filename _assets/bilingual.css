@@ -205,8 +205,18 @@ body.mobile-optimized .section-toggle { display: block; }
 	#kr-bar, #kr-bi-toggle, #kr-bi-layer { display: none !important; }
 }
 
-/* 번역된 단위 안의 식별자 색 — 코드 블록의 식별자 색(c-[n])과 같다. bilingual.js가 구간을 kr-ident 하이라이트로 등록한다. */
-::highlight(kr-ident) { color: #0077aa; }
+/* 식별자 색 — 함수·상수·변수(그 밖의 식별자 전부)를 다른 색으로 칠한다. 변수 색은 코드 블록의 원래 식별자 색(c-[n])과 같다.
+ * 번역된 단위 안의 낱말(kr-ident·kr-ident-fn·kr-ident-const)과 토큰 없는 코드 — 신택스 테이블 칸 등(kr-code-*)은 bilingual.js가
+ * 하이라이트로 등록하고, 토큰 있는 코드 블록은 함수·상수 이름 토큰에 class(kr-fn·kr-const)를 단다(변수 토큰은 원래 색).
+ * 인쇄에서도 같은 색이다(코드 블록의 원래 토큰 색이 인쇄에 그대로 나오는 것과 같게). */
+::highlight(kr-ident),
+::highlight(kr-code-var) { color: #0077aa; }
+::highlight(kr-ident-fn),
+::highlight(kr-code-fn) { color: #8a4f00; }
+::highlight(kr-ident-const),
+::highlight(kr-code-const) { color: #004a6e; }
+pre c-.kr-fn { color: #8a4f00; }
+pre c-.kr-const { color: #004a6e; }
 
 /* 식별자 정의 팝업 — bilingual.js가 body 끝의 층(크기 0) 안에 문서 좌표로 띄운다. 위치·폭·높이 상한은 스크립트가 정한다.
  * 정의 내용(.kr-def-content 안 복제본)에는 글꼴·글자 크기·줄 간격·색을 주지 않는다 — body에서 물려받고 원본 스타일시트의
@@ -297,7 +307,7 @@ body.mobile-optimized .section-toggle { display: block; }
 
 /* 식별자 찾기 — 막대는 화면에 고정되어 버튼 줄 바로 아래 오른쪽에 뜬다(top은 bilingual.js가 버튼 줄 아래로 맞추고, 휴대폰에서
  * 확대·축소하면 버튼 줄과 같은 식으로 보이는 화면을 따라감).
- * 출현은 바탕색만 칠한다 — 식별자 글자색(kr-ident)과 함께 보이게 하기 위함이다. */
+ * 출현은 바탕색만 칠한다 — 식별자 글자색(kr-ident·kr-code-* 등)과 함께 보이게 하기 위함이다. */
 #kr-find {
 	position: fixed;
 	top: 48px;

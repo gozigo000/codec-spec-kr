@@ -934,41 +934,227 @@
 	init();
 })();
 
-/* 식별자 색 — 번역된 단위 안의 변수·상수·함수·신택스 요소 이름을 코드 블록의 식별자와 같은 색으로 칠한다.
+/* 식별자 색 — 번역된 단위 안의 식별자와 코드 블록·신택스 테이블의 식별자를 종류별 색으로 칠한다(코덱 공용).
  *
- * 식별자로 보는 낱말
+ * 종류와 색(bilingual.css)
+ *   함수   #8a4f00  코드에서 이름 바로 뒤(공백 허용)에 "("가 오는 이름 — 정의·호출, 수학 함수(Min·Clip3 …), 신택스 구조
+ *                   (frame_header_obu( ) …), 서술자(NS( n ) …)가 모두 든다.
+ *   상수   #004a6e  대문자·숫자·밑줄로만 된 두 글자 이상의 이름(OBU_MSDO, NONE, NEWMV …). 단 코드에서 값을 받는 이름(A·T·VBI
+ *                   처럼 "X = …"·"X[ i ] = …"·"X++"의 왼쪽에 오는 것)은 변수다.
+ *   변수   #0077aa  그 밖의 식별자 전부(신택스 요소 이름 포함) — 코드 블록의 원래 식별자 색(c-[n])과 같다.
+ *   if·for·while·return 같은 예약어와 주석은 칠하지 않는다.
+ * 코드 — 이름이 함수인지는 그 자리로 정한다. 같은 이름이 어떤 곳에서는 지역 변수이고 다른 곳에서는 함수 호출인 일이 있어서다
+ *   (min = …·min( a, b ), diag = …·diag( … ), L[ i ][ j ]·L( bits )). 대문자 상수 꼴에 밑줄이 든 이름(AUX_LAYER 등)은
+ *   뒤에 "("가 와도 상수다 — 이 꼴의 함수는 없고, 값 표기("AUX_LAYER (1)")에서 괄호가 뒤따른다.
+ *   토큰이 있는 코드 블록(pre.highlight의 <c- n> 등 이름 토큰)은 함수·상수 토큰에 class(kr-fn·kr-const)를 단다 — 변수 토큰은
+ *   원래 색 그대로이고, 정의 팝업이 코드 블록을 복제하면 class도 함께 복제되어 같은 색이 된다. 토큰이 없는 코드(신택스 테이블의
+ *   이름·코드 칸 th.sdl-syntax-name·td.sdl-code·td.sdl-var-with-descriptor, 토큰 없는 pre.highlight)는 글자를 낱말로 나눠
+ *   kr-code-var·kr-code-fn·kr-code-const 하이라이트로 칠한다. 블록 주석은 신택스 테이블의 여러 칸에 걸치므로 표 단위로 이어서
+ *   본다. 서술자 칸(td.sdl-descriptor — f(1)·su(1+n) 등)과 토큰 없는 맨 pre(값 표·예시 설명)는 칠하지 않는다.
+ * 본문 — 번역 단위 안에서 식별자로 보는 낱말은 아래 둘이고, 종류는 이름으로 정한다: 코드에서 함수 자리가 변수 자리보다
+ *   적지 않은 이름은 함수(Min·Max·Round2 …; min·max·diag처럼 주로 지역 변수로 쓰이는 이름은 변수), 그 밖은 상수 꼴이면 상수,
+ *   아니면 변수. 하이라이트는 kr-ident(변수)·kr-ident-fn·kr-ident-const.
  *   꼴   밑줄이 있거나(film_grain_params_present, OBU_MSDO), 소문자 뒤에 대문자가 오거나(isCompound),
  *        대문자가 둘 이상이면서 소문자가 섞였거나(NumSamples, OutY), 소문자와 숫자가 섞인 낱말(w8, x64).
- *   코드 그 밖의 낱말(count, idx, NONE …)은 이 문서의 코드 블록에 식별자로 나오는 것만. 단 번역문이 영어로
+ *   코드 그 밖의 낱말(count, idx, NONE …)은 이 문서의 코드 블록에 이름 토큰으로 나오는 것만. 단 번역문이 영어로
  *        둔 용어의 낱말(window.KR_KEEP — spec_kr.py build가 용어집에서 뽑아 영문 데이터 파일에 적음)은 뺀다
  *        (mode info의 mode, atlas segment의 segment 등).
- * 영어로 둔 용어(film grain, temporal unit …)와 약어(OBU, TIP …)는 칠하지 않는다.
- * 한/영 전환의 영어 상태에서는 꼴로 알 수 있는 낱말만 칠한다(코드 집합에만 기대는 낱말은 영어 문장의 일반 낱말과 겹침).
- *   전환할 때마다 문서의 번역 단위를 다시 칠한다.
- * CSS Custom Highlight API(`CSS.highlights`)로 칠한다 — 글자 구간(Range)에 색만 입히므로 본문 DOM과 배치가
- * 그대로다. 색은 bilingual.css의 `::highlight(kr-ident)`. 링크 글자와 Note 머리(.marker)는 제 색을 두려고 뺀다.
- * 이 API가 없는 브라우저에서는 칠하지 않는다.
+ *   영어로 둔 용어(film grain, temporal unit …)와 약어(OBU, TIP …)는 칠하지 않는다.
+ *   한/영 전환의 영어 상태에서는 꼴로 알 수 있는 낱말만 칠한다(코드 집합에만 기대는 낱말은 영어 문장의 일반 낱말과 겹침).
+ *   전환할 때마다 문서의 번역 단위를 다시 칠한다(코드는 전환과 무관해 그대로 둔다). 링크 글자와 Note 머리(.marker)는 제 색을
+ *   두려고 뺀다.
+ * CSS Custom Highlight API(`CSS.highlights`)로 칠한다 — 글자 구간(Range)에 색만 입히고 토큰에는 class만 달므로 DOM 구조와
+ * 배치가 그대로다. 하이라이트는 글자색만 주고 찾기·정의 표시·호출 자리 하이라이트는 바탕색만 주므로 겹쳐도 둘 다 보인다.
+ * 이 API가 없는 브라우저에서는 아무것도 칠하지 않는다(코드 블록은 원래 색).
+ * 확인용으로 window.KR_IDENT.stat에 이름 수·칠한 자리 수·시간을 둔다.
  */
 (function () {
 	'use strict';
 	var doc = document, body = doc.body;
 	if (!body || !window.CSS || !CSS.highlights || typeof Highlight !== 'function') return;
+	var t0 = performance.now();
 
 	var WORD = /[A-Za-z0-9_]+/g;  // 숫자로 시작하는 토막(8x8, 64x64)은 낱말로 보지 않는다
 	var SHAPE = /_|[a-z][A-Z]|[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*[A-Z]|[A-Z]{2,}[a-z]|[a-z][0-9]|[0-9][a-z]/;
 	var SKIP = 'a, .marker, script, style';
-	var hl = new Highlight();
+	var CODE_CELL = 'th.sdl-syntax-name, td.sdl-code, td.sdl-var-with-descriptor';
+	var KEYWORD = /^(?:if|else|for|while|do|switch|case|default|break|continue|return|sizeof)$/;
+	var CONST = /^[A-Z][A-Z0-9_]+$/;
+	var CONST_US = /^[A-Z][A-Z0-9]*_[A-Z0-9_]*$/;
+	// 값을 받는 자리 — 이름(과 첨자) 뒤에 대입 연산자나 ++·--가 온다
+	var ASSIGN = /^[ \t]*(?:\[[^\[\]\n]*(?:\[[^\[\]\n]*\][^\[\]\n]*)*\][ \t]*)*(?:(?:[-+*\/%&|^]|<<|>>)?=(?!=)|\+\+|--)/;
 
-	// 코드 블록의 식별자(<c- n>·<c- nf>·<c- vi> 등 이름 계열 토큰)
-	var codeNames = new Set(), toks = doc.querySelectorAll('pre.highlight > *'), i, k;
-	for (i = 0; i < toks.length; i++) {
-		var el = toks[i];
-		if (el.localName !== 'c-') continue;
-		for (k = 0; k < el.attributes.length; k++) {
-			var an = el.attributes[k].name;
-			if (an.charAt(0) === 'n' || an.charAt(0) === 'v') { codeNames.add(el.textContent); break; }
+	var HB = { 'var': new Highlight(), fn: new Highlight(), 'const': new Highlight() };  // 번역 단위
+	var HC = { 'var': new Highlight(), fn: new Highlight(), 'const': new Highlight() };  // 토큰 없는 코드
+	var stat = { ms: 0, codeMs: 0, bodyMs: 0, names: { fn: 0, 'const': 0, 'var': 0 }, tokens: { fn: 0, 'const': 0, 'var': 0 } };
+
+	// 글자 구간 — StaticRange를 쓴다. 문서는 살아 있는 Range를 모두 들고 있다가 DOM이 바뀔 때마다 하나하나 고치므로, 수천 개를
+	// 등록해 두면 한/영 전환처럼 노드를 많이 바꾸는 일이 몇 배 느려진다. 칠한 글자 노드는 바뀌지 않고, 내용이 바뀌면 다시 칠한다.
+	var mkRange = typeof StaticRange === 'function'
+		? function (t, a, b) { return new StaticRange({ startContainer: t, startOffset: a, endContainer: t, endOffset: b }); }
+		: function (t, a, b) { var r = doc.createRange(); r.setStart(t, a); r.setEnd(t, b); return r; };
+
+	// ------------------------------------------------------------ 코드의 이름
+
+	// 이름 토큰 — <c- n>·<c- nf>·<c- vi> 등 속성 이름이 n·v로 시작하는 토큰
+	function nameTok(el) {
+		if (el.localName !== 'c-') return false;
+		for (var k = 0; k < el.attributes.length; k++) {
+			var c = el.attributes[k].name.charAt(0);
+			if (c === 'n' || c === 'v') return true;
+		}
+		return false;
+	}
+
+	var codeNames = new Set(), fnSites = new Map(), varSites = new Map(), assigned = new Set();
+	var toks = [], words = [];
+	function count(m, w) { m.set(w, (m.get(w) || 0) + 1); }
+	function isCall(w, call) { return call && !CONST_US.test(w); }
+
+	// 토큰 뒤 같은 줄의 글자(대입 판정용, 최대 120자)
+	function tokAfter(el) {
+		var s = '';
+		for (var n = el.nextSibling; n && s.length < 120; n = n.nextSibling) {
+			var d = n.textContent, k = d.indexOf('\n');
+			if (k >= 0) return s + d.slice(0, k);
+			s += d;
+		}
+		return s;
+	}
+
+	// 토큰 뒤 첫 글자가 "("인가(공백 토막은 건너뜀)
+	function tokCall(el) {
+		for (var n = el.nextSibling; n; n = n.nextSibling) {
+			var d = n.textContent;
+			for (var i = 0; i < d.length; i++) {
+				var ch = d.charAt(i);
+				if (ch === ' ' || ch === '\t') continue;
+				return ch === '(';
+			}
+		}
+		return false;
+	}
+
+	function scanTokens(pre) {
+		for (var el = pre.firstElementChild; el; el = el.nextElementSibling) {
+			if (!nameTok(el)) continue;
+			var w = el.textContent;
+			codeNames.add(w);
+			var call = tokCall(el);
+			count(isCall(w, call) ? fnSites : varSites, w);
+			if (CONST.test(w) && ASSIGN.test(tokAfter(el))) assigned.add(w);
+			toks.push({ el: el, w: w, call: call });
 		}
 	}
+
+	// 토큰 없는 코드의 글자 노드 하나 — 주석(/* … */, // …)을 건너뛰며 낱말마다 fn(t, a, b, w, call)을 부른다.
+	// st.c는 앞 노드에서 이어지는 블록 주석 안인가(신택스 테이블의 주석은 여러 칸에 걸침).
+	function codeWords(t, st, fn) {
+		var s = t.data, n = s.length, i = 0;
+		while (i < n) {
+			if (st.c) {
+				var e = s.indexOf('*/', i);
+				if (e < 0) return;
+				st.c = false;
+				i = e + 2;
+				continue;
+			}
+			var a = s.indexOf('/*', i), b = s.indexOf('//', i), end = n, kind = 0;
+			if (a >= 0 && (b < 0 || a < b)) { end = a; kind = 1; } else if (b >= 0) { end = b; kind = 2; }
+			WORD.lastIndex = i;
+			var m;
+			while ((m = WORD.exec(s)) && m.index < end) {
+				var w = m[0];
+				if (!/^[A-Za-z_]/.test(w) || KEYWORD.test(w)) continue;
+				var j = m.index + w.length;
+				while (j < n && (s.charAt(j) === ' ' || s.charAt(j) === '\t')) j++;
+				fn(t, m.index, m.index + w.length, w, s.charAt(j) === '(');
+			}
+			if (kind === 1) { st.c = true; i = end + 2; }
+			else if (kind === 2) { var nl = s.indexOf('\n', end); if (nl < 0) return; i = nl; }
+			else return;
+		}
+	}
+
+	function eachText(el, fn) {
+		var w = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), t;
+		while ((t = w.nextNode())) fn(t);
+	}
+
+	// root 안(root 자신 포함)의 토큰 없는 코드 그릇을 문서 순서로 — [그릇, 주석 상태]. 신택스 테이블의 칸들은 상태를 함께 쓴다.
+	function codeBoxes(root) {
+		var out = [], i, k, st;
+		var sel = 'pre.highlight, table.sdl-syntax-table';
+		var list = [].slice.call(root.querySelectorAll(sel));
+		if (root.nodeType === 1 && root.matches(sel)) list.unshift(root);
+		for (i = 0; i < list.length; i++) {
+			var b = list[i];
+			if (b.tagName === 'PRE') {
+				if (!b.querySelector(':scope > c-')) out.push([b, { c: false }]);
+				continue;
+			}
+			var cells = b.querySelectorAll(CODE_CELL);
+			st = { c: false };
+			for (k = 0; k < cells.length; k++) out.push([cells[k], st]);
+		}
+		return out;
+	}
+
+	function scanCode() {
+		var pres = doc.querySelectorAll('pre.highlight'), i;
+		for (i = 0; i < pres.length; i++) scanTokens(pres[i]);
+		var boxes = codeBoxes(body);
+		function site(t, a, b, w, call) {
+			count(isCall(w, call) ? fnSites : varSites, w);
+			if (CONST.test(w) && ASSIGN.test(t.data.slice(b, b + 120))) assigned.add(w);
+			words.push({ t: t, a: a, b: b, w: w, call: call });
+		}
+		for (i = 0; i < boxes.length; i++) {
+			var st = boxes[i][1];
+			eachText(boxes[i][0], function (t) { codeWords(t, st, site); });
+		}
+	}
+
+	function isConst(w) { return CONST.test(w) && !assigned.has(w); }
+	// 코드 자리의 종류 — 뒤에 "("가 오면 함수
+	function siteKind(w, call) { return isCall(w, call) ? 'fn' : isConst(w) ? 'const' : 'var'; }
+	// 본문 낱말의 종류 — 이름으로 정한다
+	function kind(w) {
+		var f = fnSites.get(w) || 0;
+		if (f && f >= (varSites.get(w) || 0)) return 'fn';
+		return isConst(w) ? 'const' : 'var';
+	}
+
+	function paintCode() {
+		var i, k;
+		for (i = 0; i < toks.length; i++) {
+			k = siteKind(toks[i].w, toks[i].call);
+			stat.tokens[k]++;
+			if (k !== 'var') toks[i].el.classList.add(k === 'fn' ? 'kr-fn' : 'kr-const');
+		}
+		for (i = 0; i < words.length; i++) {
+			var s = words[i];
+			HC[siteKind(s.w, s.call)].add(mkRange(s.t, s.a, s.b));
+		}
+		toks = words = null;
+	}
+
+	// root 안의 토큰 없는 코드를 칠한다(정의 팝업의 복제본) — 등록한 [하이라이트, Range]를 out에 넣는다.
+	function paintCodeIn(root, out) {
+		var boxes = codeBoxes(root);
+		function site(t, a, b, w, call) {
+			var h = HC[siteKind(w, call)], r = mkRange(t, a, b);
+			h.add(r);
+			out.push([h, r]);
+		}
+		for (var i = 0; i < boxes.length; i++) {
+			var st = boxes[i][1];
+			eachText(boxes[i][0], function (t) { codeWords(t, st, site); });
+		}
+	}
+
+	// ------------------------------------------------------------ 번역 단위의 낱말
+
 	var keep = new Set(window.KR_KEEP || []);
 	// 한/영 전환의 영어 상태 — 원문 문장의 흔한 영어 낱말(count, mode, plane …)이 코드 식별자 집합과 겹치므로 꼴로 알 수 있는
 	// 낱말만 칠하고, 대문자 약어의 복수형(OBUs, MVs)은 꼴에 걸려도 코드 식별자가 아니면 칠하지 않는다.
@@ -980,26 +1166,18 @@
 		return !en && codeNames.has(w) && !keep.has(w);
 	}
 
-	// 글자 구간 — StaticRange를 쓴다. 문서는 살아 있는 Range를 모두 들고 있다가 DOM이 바뀔 때마다 하나하나 고치므로, 수천 개를
-	// 등록해 두면 한/영 전환처럼 노드를 많이 바꾸는 일이 몇 배 느려진다. 칠한 글자 노드는 바뀌지 않고, 내용이 바뀌면 다시 칠한다.
-	var mkRange = typeof StaticRange === 'function'
-		? function (t, a, b) { return new StaticRange({ startContainer: t, startOffset: a, endContainer: t, endOffset: b }); }
-		: function (t, a, b) { var r = doc.createRange(); r.setStart(t, a); r.setEnd(t, b); return r; };
-
-	function paintText(t) {
+	// 글자 노드의 식별자를 칠한다 — out이 있으면 등록한 [하이라이트, Range]를 넣는다(복제본을 닫을 때 떼려고).
+	function paintText(t, out) {
 		var p = t.parentNode;
 		if (!p || p.nodeType !== 1 || p.closest(SKIP)) return;
 		var s = t.data, m;
 		WORD.lastIndex = 0;
 		while ((m = WORD.exec(s))) {
 			if (!/^[A-Za-z_]/.test(m[0]) || !isIdent(m[0])) continue;
-			hl.add(mkRange(t, m.index, m.index + m[0].length));
+			var h = HB[kind(m[0])], r = mkRange(t, m.index, m.index + m[0].length);
+			h.add(r);
+			if (out) out.push([h, r]);
 		}
-	}
-
-	function paintElement(el) {
-		var w = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), t;
-		while ((t = w.nextNode())) paintText(t);
 	}
 
 	// 맨 텍스트 단위 — 주석 표지 <!--kr-u:id--> 와 <!--/kr-u--> 사이의 텍스트 노드
@@ -1014,23 +1192,46 @@
 
 	// 문서의 번역 단위를 모두 칠한다 — 한/영 전환으로 내용 노드가 바뀌면 옛 Range는 뜻을 잃으므로 비우고 다시 칠한다.
 	function paintAll() {
-		hl.clear();
+		var b0 = performance.now();
+		HB['var'].clear();
+		HB.fn.clear();
+		HB['const'].clear();
 		var els = doc.querySelectorAll('[data-kr-u]'), j;
-		for (j = 0; j < els.length; j++) paintElement(els[j]);
+		for (j = 0; j < els.length; j++) eachText(els[j], paintText);
 		var cw = doc.createTreeWalker(body, NodeFilter.SHOW_COMMENT, null), c, open = null;
 		while ((c = cw.nextNode())) {
 			if (c.data.lastIndexOf('kr-u:', 0) === 0) open = c;
 			else if (c.data === '/kr-u' && open) { paintBetween(open, c); open = null; }
 		}
+		stat.bodyMs = Math.round((performance.now() - b0) * 10) / 10;
 	}
 
+	var c0 = performance.now();
+	scanCode();
+	var seen = new Set();
+	function countName(n, w) { if (!seen.has(w)) { seen.add(w); stat.names[kind(w)]++; } }
+	fnSites.forEach(countName);
+	varSites.forEach(countName);
+	paintCode();
+	stat.codeMs = Math.round((performance.now() - c0) * 10) / 10;
 	paintAll();
-	CSS.highlights.set('kr-ident', hl);
+	CSS.highlights.set('kr-ident', HB['var']);
+	CSS.highlights.set('kr-ident-fn', HB.fn);
+	CSS.highlights.set('kr-ident-const', HB['const']);
+	CSS.highlights.set('kr-code-var', HC['var']);
+	CSS.highlights.set('kr-code-fn', HC.fn);
+	CSS.highlights.set('kr-code-const', HC['const']);
+	stat.ms = Math.round((performance.now() - t0) * 10) / 10;
 	doc.addEventListener('kr-lang', function (e) { en = e.detail.lang === 'en'; paintAll(); });
-	// 식별자 정의 팝업이 복제한 번역 단위를 같은 규칙으로 칠할 때 쓴다(지금 상태의 언어 규칙을 따름).
-	// 식별자 찾기는 언어와 무관한 판별(꼴, 코드 식별자)도 따로 쓴다.
+
+	// 다른 장치가 쓰는 것 — 정의 팝업은 복제한 번역 단위를 paint로, 복제한 토큰 없는 코드를 paintCode로 칠하고 닫을 때
+	// unpaint로 뗀다(지금 상태의 언어 규칙을 따름). 식별자 찾기는 언어와 무관한 판별(꼴 shape, 코드 식별자 code)을 쓴다.
 	window.KR_IDENT = {
-		isIdent: isIdent, highlight: hl, skip: SKIP, range: mkRange,
+		isIdent: isIdent, kind: kind, skip: SKIP, range: mkRange, stat: stat,
+		highlights: { body: HB, code: HC },
+		paint: paintText,
+		paintCode: paintCodeIn,
+		unpaint: function (out) { for (var i = 0; i < out.length; i++) out[i][0]['delete'](out[i][1]); out.length = 0; },
 		shape: function (w) { return SHAPE.test(w); },
 		code: function (w) { return codeNames.has(w) && !keep.has(w); }
 	};
@@ -1172,7 +1373,8 @@
  *   요구하므로(팝업은 body 끝의 층 안에 있음) 글꼴·표 줄무늬·테두리·코드 글꼴·링크 색이 그대로 나온다. 내용 폭은 6장
  *   본문 칼럼 폭과 같게 두어 줄바꿈도 같다(화면이 좁으면 줄이고, 넘치는 표는 팝업 안에서 가로로 스크롤). 복제본은 id를
  *   걷고(중복 방지), 번역 단위 표지(data-kr-u 속성, kr-u 주석)도 걷어 영문 병기 장치가 단위로 보지 않게 한다. 번역된 단위
- *   였던 부분은 걷기 전에 식별자 색(window.KR_IDENT)을 본문과 같은 규칙으로 칠한다.
+ *   였던 부분은 걷기 전에 식별자 색(window.KR_IDENT)을 본문과 같은 규칙으로 칠하고, 토큰 없는 코드(신택스 테이블 칸 등)도
+ *   코드와 같은 규칙으로 칠한다(토큰 있는 코드 블록은 복제된 토큰 class가 함수·상수 색을 정함).
  *   3장 상수 행은 표를 얕게 복제해 머리행과 그 행만 넣는다. 칸 폭은 행 하나로 다시 재지 않고 원래 표의 머리 칸 폭을
  *   비율로 옮겨(colgroup, table-layout: fixed) 원래 표와 같게 하고, 줄무늬(홀수 행에 바탕)는 원래 행의 홀짝이 같아지도록
  *   짝수 행 앞에 보이지 않는 빈 행을 하나 둔다.
@@ -1431,18 +1633,9 @@
 		}
 	}
 
-	// 텍스트 노드의 식별자를 식별자 색 장치와 같은 규칙으로 칠한다 — 등록한 Range를 cloneRanges에 모아 닫을 때 뗀다.
+	// 텍스트 노드의 식별자를 식별자 색 장치와 같은 규칙으로 칠한다 — 등록한 구간을 cloneRanges에 모아 닫을 때 뗀다.
 	function paintText(t) {
-		var p = t.parentNode;
-		if (!p || p.nodeType !== 1 || p.closest(KI.skip)) return;
-		var s = t.data, re = /[A-Za-z0-9_]+/g, m;
-		while ((m = re.exec(s))) {
-			var w = m[0];
-			if (!/^[A-Za-z_]/.test(w) || !KI.isIdent(w)) continue;
-			var r = KI.range(t, m.index, m.index + w.length);
-			KI.highlight.add(r);
-			cloneRanges.push(r);
-		}
+		KI.paint(t, cloneRanges);
 	}
 
 	// ------------------------------------------------------------ 가리킨 식별자 표시
@@ -1600,9 +1793,13 @@
 		return body.clientWidth - parseFloat(bs.paddingLeft) - parseFloat(bs.paddingRight);
 	}
 
-	// 복제본에서 id·번역 단위 표지를 걷는다 — 걷기 전에 번역 단위였던 글자를 본문과 같은 규칙으로 칠함
+	// 복제본에서 id·번역 단위 표지를 걷는다 — 걷기 전에 번역 단위였던 글자와 토큰 없는 코드(신택스 테이블 등)를 본문과 같은
+	// 규칙으로 칠함(토큰 있는 코드 블록은 복제된 토큰 class가 색을 정함)
 	function cleanClone(box) {
-		if (KI) eachUnitText(box, paintText);
+		if (KI) {
+			eachUnitText(box, paintText);
+			KI.paintCode(box, cloneRanges);
+		}
 		var all = box.querySelectorAll('[id], [data-kr-u]'), i;
 		for (i = 0; i < all.length; i++) {
 			all[i].removeAttribute('id');
@@ -1661,8 +1858,7 @@
 	}
 
 	function clearClones() {
-		for (var i = 0; i < cloneRanges.length; i++) KI.highlight.delete(cloneRanges[i]);
-		cloneRanges = [];
+		if (KI) KI.unpaint(cloneRanges);
 	}
 
 	function render(name) {
