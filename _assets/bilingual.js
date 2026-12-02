@@ -2338,20 +2338,11 @@
  *                4장(표기 규약 — 수학 함수·서술자)은 대응에서 뺀다.
  *   함수 간선    코드 블록(pre)·신택스 테이블 칸에서 대응이 있는 이름이 f( 꼴로 나오면 그 코드의 절 → f의 절 호출. 정의 줄과
  *                같은 절 안의 호출은 뺀다. 한 이름이 여러 절에 대응하면 모두 간선으로 넣고 "모호"를 단다.
- * 패널 — 머리줄은 단추(참조 보임, 고정)다. 그 아래가 한 줄기 호출 나무다. 가운데 줄이 지금 보고 있는 절(화면 위에서 화면
- *   높이 × BASE 지점을 지난 마지막 절 제목 — 스크롤을 따라감)이고 굵은 글자·바탕으로 구별한다. 그 위에 이 절을 호출하는 절,
- *   아래에 이 절이 호출하는 절을 둔다. 묶음 머리말은 두지 않고 방향은 자리로 읽는다(펼침 단추의 title만 방향을 말함).
- *   항목은 번호·제목과 자리 수(×N)다. 호출이 있는 항목이 지금 절 쪽, 참조만 있는 항목(흐린 글자에 "참조" 표지)이 그 바깥이다
- *   — 아래쪽은 호출 다음 참조, 위쪽은 거울상이라 참조 다음 호출이고, 같은 무리 안은 위에서 아래로 문서 순서다. 항목 글자를
- *   누르면 그 절로 가고, ×N을 누르면 그 호출 자리(링크, 또는 코드의 함수 이름)로 차례로 가서 잠시 짚는다. 호출 자리를 보는
- *   동안은 절을 따라가지 않고 사람이 스크롤하면 다시 따라간다. ▸로 한 단계씩 더 펼친다 — 아래쪽 항목은 그 항목이 호출하는
- *   절을 항목 아래에, 위쪽 항목은 그 항목을 호출하는 절을 항목 위에 낸다. 이미 사슬에 나온 절은 "순환"을 달고 펼치지 않는다.
- *   들여쓰기는 위에서 아래로 호출 순서대로 한 단(폭은 bilingual.css가 정함)씩 깊어진다. 위쪽에서 지금 보이는 가장 깊은 단계 수가 D면 위쪽 d단계
- *   항목은 (D − d)단, 지금 절은 D단, 아래쪽 d단계 항목은 (D + d)단이다 — 위쪽을 펼치면 지금 절과 아래쪽이 함께 밀리고 접으면
- *   돌아온다(목록 꼭대기의 --kr-ch-top이 D, 항목의 --d가 d). 펼치고 접을 때는 누른 항목이 화면에서 움직이지 않게 패널 안
- *   스크롤을 보정한다. 위쪽이 늘면 늘어난 만큼 내리고, 그럴 스크롤 여유가 없는 넓은 화면 패널(위에 붙어 아래로 자람)은 목록
- *   높이를 그만큼 줄여 여유를 만든다(다음 다시 그리기까지). 절이 바뀌어 다시 그리면 지금 절 줄이 보이게 한다(넘치면 지금 절을
- *   보이는 높이의 ROOT_AT 자리에 둠).
+ * 패널 — 머리줄은 지금 보고 있는 절(화면 위에서 화면 높이 × BASE 지점을 지난 마지막 절 제목 — 스크롤을 따라감)과 단추(참조
+ *   보임, 고정). 그 아래 "이 절을 호출하는 절"·"이 절이 호출하는 절" 두 묶음이 있고, 항목은 번호·제목과 자리 수(×N)다.
+ *   호출이 있는 항목이 먼저, 참조만 있는 항목은 흐린 글자에 "참조" 표지를 달고 뒤에 둔다. 항목 글자를 누르면 그 절로 가고,
+ *   ×N을 누르면 그 호출 자리(링크, 또는 코드의 함수 이름)로 차례로 가서 잠시 짚는다. 호출 자리를 보는 동안은 절을 따라가지
+ *   않고 사람이 스크롤하면 다시 따라간다. ▸로 한 단계씩 더 펼치고, 이미 위에 나온 절은 "순환"을 달고 펼치지 않는다.
  * 자리 — 넓은 화면은 본문 칼럼 오른쪽 여백에 화면 고정(position: fixed), 여백이 MIN_W보다 좁으면 화면 아래에 붙는 접이식
  *   띠다. body 끝에 붙고 흐름 밖이라 본문 배치가 바뀌지 않는다. 영문 병기와 같은 여백을 쓰므로 둘 가운데 하나만 켠다(켤 때
  *   kr-callh-on으로 알리고, 영문 병기가 켜지면 kr-bi-on을 받아 끔).
@@ -2377,8 +2368,6 @@
 	var BASE = 0.2;        // 지금 보고 있는 절의 기준선 = 화면 위에서 화면 높이 × 이 값
 	var SITE_AT = 0.3;     // 호출 자리로 갈 때 그 자리를 놓는 높이 = 화면 높이 × 이 값
 	var FLASH_MS = 1800;   // 이동한 자리를 짚어 두는 시간
-	var ROOT_AT = 0.4;     // 목록이 넘칠 때 지금 절 줄을 놓는 높이 = 목록의 보이는 높이 × 이 값(위쪽 가까운 호출자와 아래쪽이 함께 보이게)
-	var MIN_LIST = 80;     // 누른 항목을 붙잡으려고 목록 높이를 줄일 때의 하한
 	var EN = window.KR_EN || {};
 	var HL = !!(window.CSS && CSS.highlights && typeof Highlight === 'function');
 	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh';
@@ -2417,7 +2406,6 @@
 	var stat = window.KR_CALLH = { nodes: 0, pairs: 0, callPairs: 0, sites: { call: 0, ref: 0, decl: 0, fn: 0 }, fnCount: 0, ambiguous: 0, buildMs: 0 };
 	var on = false, pinned = false, hold = false, showRef = true, folded = false, narrow = false;
 	var btn = null, panel = null, headTitle = null, refBtn = null, pinBtn = null, foldBtn = null, holdEl = null, scroller = null;
-	var rootRow = null, inList = null, needCenter = false;
 	var rootIdx = -1, shownIdx = -2;
 	var pos = null, posDirty = true, frame = 0, lastX = 0, buildTimer = 0;
 	var ro = null, mo = null;
@@ -3047,7 +3035,6 @@
 			s.maxHeight = Math.max(120, vh - top - EDGE) + 'px';
 		}
 		paintButtons();
-		if (needCenter) centerRoot();
 	}
 
 	function note(text) {
@@ -3057,14 +3044,13 @@
 		return n;
 	}
 
-	// 보이는 짝을 위에서 아래로 놓을 차례 — 호출이 지금 절 쪽이므로 아래쪽(out)은 호출·참조, 위쪽(in)은 참조·호출.
-	function visible(pairs, dir) {
+	function visible(pairs) {
 		var calls = [], refs = [];
 		for (var i = 0; i < pairs.length; i++) {
 			if (pairs[i].calls) calls.push(pairs[i]);
 			else if (showRef) refs.push(pairs[i]);
 		}
-		return dir === 'in' ? refs.concat(calls) : calls.concat(refs);
+		return calls.concat(refs);
 	}
 
 	function tag(row, text, cls, title) {
@@ -3081,10 +3067,9 @@
 		li._dir = dir;
 		li._path = path;
 		li._k = -1;
-		li.style.setProperty('--d', String(path.length));  // 지금 절에서 몇 단계째인가(들여쓰기)
 		var row = el('div', 'kr-ch-row');
 		var cyc = path.indexOf(other.i) >= 0;
-		var kids = !cyc && visible(dir === 'in' ? G.inn[other.i] : G.out[other.i], dir).length > 0;
+		var kids = !cyc && visible(dir === 'in' ? G.inn[other.i] : G.out[other.i]).length > 0;
 		var tw = el(kids ? 'button' : 'span', 'kr-ch-tw');
 		if (kids) {
 			tw.type = 'button';
@@ -3099,7 +3084,7 @@
 		a.title = '이 절로 이동';
 		label(other, a);
 		row.appendChild(a);
-		if (cyc) tag(row, '순환', 'kr-ch-cyc', '이미 이 호출 사슬에 나온 절입니다 — 더 펼치지 않습니다');
+		if (cyc) tag(row, '순환', 'kr-ch-cyc', '이미 위에 나온 절입니다 — 더 펼치지 않습니다');
 		if (!p.calls) tag(row, '참조', 'kr-ch-reftag', '호출 표지 없이 가리키는 링크(설명·참조)만 있습니다');
 		if (p.amb) tag(row, '모호', 'kr-ch-amb', '여러 절에 대응하는 함수 이름으로 단 간선이 들어 있습니다');
 		var n = p.calls || p.refs;
@@ -3109,74 +3094,29 @@
 	}
 
 	function items(pairs, dir, path) {
-		var list = visible(pairs, dir);
+		var list = visible(pairs);
 		if (!list.length) return null;
 		var ul = el('ul', 'kr-ch-list');
 		for (var i = 0; i < list.length; i++) ul.appendChild(item(list[i], dir, path));
 		return ul;
 	}
 
-	// 한쪽(위 = 이 절을 호출하는 절, 아래 = 이 절이 호출하는 절). 짝이 없으면 비우고, 참조만 있는데 숨겼으면 그렇다고 알린다.
-	function side(dir, n) {
-		var pairs = dir === 'in' ? G.inn[n.i] : G.out[n.i];
+	function group(dir, n) {
+		var pairs = dir === 'in' ? G.inn[n.i] : G.out[n.i], calls = 0, refs = 0, i;
+		for (i = 0; i < pairs.length; i++) if (pairs[i].calls) calls++; else refs++;
+		var g = el('div', 'kr-ch-group kr-ch-' + dir), h = el('div', 'kr-ch-gh'), c = el('span', 'kr-ch-gc');
+		h.textContent = dir === 'in' ? '이 절을 호출하는 절' : '이 절이 호출하는 절';
+		c.textContent = calls + (refs ? ' · 참조 ' + refs : '');
+		h.appendChild(c);
+		g.appendChild(h);
 		var ul = items(pairs, dir, [n.i]);
-		if (ul) {
-			ul.classList.add('kr-ch-' + dir);
-			ul.setAttribute('aria-label', dir === 'in' ? '이 절을 호출하는 절' : '이 절이 호출하는 절');
-			scroller.appendChild(ul);
-		} else if (pairs.length) {
-			var e = el('div', 'kr-ch-empty kr-ch-' + dir);
-			e.textContent = (dir === 'in' ? '이 절을 가리키는' : '이 절이 가리키는') + ' 절은 참조만 있음 — "참조" 단추로 봅니다';
-			scroller.appendChild(e);
+		if (ul) g.appendChild(ul);
+		else {
+			var e = el('div', 'kr-ch-empty');
+			e.textContent = pairs.length ? '참조만 있음 — "참조" 단추로 봅니다' : '없음';
+			g.appendChild(e);
 		}
-		return ul;
-	}
-
-	function makeRootRow(n) {
-		var r = el('div', 'kr-ch-row kr-ch-rootrow'), a = el('a', 'kr-ch-title kr-ch-rootlbl');
-		r.appendChild(el('span', 'kr-ch-tw'));  // 펼침 단추 자리 — 지금 절의 글자를 항목 글자와 같은 칸에 맞춤
-		a.href = '#' + n.id;
-		a.lang = 'en';
-		a.title = '지금 보고 있는 절 — 이 절의 제목으로 이동';
-		label(n, a);
-		r.appendChild(a);
-		return r;
-	}
-
-	// 위쪽에서 지금 보이는 가장 깊은 단계 수 D — 지금 절은 D단, 위쪽 d단계는 (D − d)단, 아래쪽 d단계는 (D + d)단(CSS).
-	function indentTop() {
-		var d = 0;
-		if (inList) {
-			var lis = inList.getElementsByTagName('li');
-			for (var i = 0; i < lis.length; i++) if (lis[i]._path.length > d) d = lis[i]._path.length;
-		}
-		scroller.style.setProperty('--kr-ch-top', String(d));
-	}
-
-	// 지금 절 줄이 목록 안에서 보이게 한다 — 넘치면 보이는 높이의 ROOT_AT 자리에 둔다. 목록이 접혀 있거나 아직 붙지 않았으면
-	// 보일 때(place) 한다.
-	function centerRoot() {
-		if (!rootRow || !rootRow.isConnected || !scroller.clientHeight) { needCenter = !!rootRow; return; }
-		needCenter = false;
-		var top = rootRow.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
-		if (top + rootRow.offsetHeight <= scroller.clientHeight) { scroller.scrollTop = 0; return; }
-		scroller.scrollTop = Math.round(top - scroller.clientHeight * ROOT_AT);
-	}
-
-	// 펼치고 접은 뒤 누른 항목 줄(row)을 펼치기 전 화면 높이(before)에 돌려놓는다. 위쪽이 늘면 늘어난 만큼 목록을 내린다.
-	// 넓은 화면 패널은 위에 붙어 아래로 자라므로 내용이 패널에 다 들어가면 내릴 여유가 없다 — 그때는 목록 높이를 모자란 만큼
-	// 줄여 여유를 만든다(늘어난 항목은 누른 항목 바로 위라 보이고, 가장 먼 위쪽 항목이 위로 넘어감). 다음 다시 그리기에서 푼다.
-	function keepRow(row, before) {
-		scroller.style.height = '';
-		var d = row.getBoundingClientRect().top - before;
-		if (Math.abs(d) < 0.5) return;
-		var want = scroller.scrollTop + d, room = scroller.scrollHeight - scroller.clientHeight;
-		if (want > room && !narrow) {
-			scroller.style.height = Math.max(MIN_LIST, Math.floor(scroller.clientHeight - (want - room))) + 'px';
-		}
-		scroller.scrollTop = want;
-		d = row.getBoundingClientRect().top - before;
-		if (Math.abs(d) >= 0.5) scroller.scrollTop += d;
+		scroller.appendChild(g);
 	}
 
 	function related(n) { return G.inn[n.i].length + G.out[n.i].length > 0; }
@@ -3186,11 +3126,7 @@
 		var n = G && rootIdx >= 0 ? G.nodes[rootIdx] : null;
 		headTitle.textContent = '';
 		scroller.textContent = '';
-		scroller.style.height = '';
-		scroller.style.setProperty('--kr-ch-top', '0');
 		scroller.scrollTop = 0;
-		rootRow = inList = null;
-		needCenter = false;
 		if (n) {
 			headTitle.href = '#' + n.id;
 			headTitle.title = '이 절의 제목으로 이동';
@@ -3222,12 +3158,8 @@
 			}
 			return;
 		}
-		inList = side('in', n);
-		rootRow = makeRootRow(n);
-		scroller.appendChild(rootRow);
-		side('out', n);
-		indentTop();
-		centerRoot();
+		group('in', n);
+		group('out', n);
 	}
 
 	function setPinned(v) {
@@ -3239,25 +3171,18 @@
 		}
 	}
 
-	// 펼치기·접기 — 아래쪽 항목은 하위 목록을 항목 줄 아래에, 위쪽 항목은 줄 위에 둔다(위쪽은 거울상).
 	function toggleItem(li, tw) {
-		var row = li.querySelector(':scope > .kr-ch-row'), before = row.getBoundingClientRect().top;
 		var openNow = tw.getAttribute('aria-expanded') === 'true';
 		var sub = li.querySelector(':scope > .kr-ch-list');
 		if (openNow) {
 			if (sub) sub.remove();
 			tw.setAttribute('aria-expanded', 'false');
-		} else {
-			var p = li._pair, other = li._dir === 'in' ? p.src : p.dst;
-			var ul = items(li._dir === 'in' ? G.inn[other.i] : G.out[other.i], li._dir, li._path.concat(other.i));
-			if (ul) {
-				if (li._dir === 'in') li.insertBefore(ul, row);
-				else li.appendChild(ul);
-			}
-			tw.setAttribute('aria-expanded', 'true');
+			return;
 		}
-		if (li._dir === 'in') indentTop();
-		keepRow(row, before);
+		var p = li._pair, other = li._dir === 'in' ? p.src : p.dst;
+		var ul = items(li._dir === 'in' ? G.inn[other.i] : G.out[other.i], li._dir, li._path.concat(other.i));
+		if (ul) li.appendChild(ul);
+		tw.setAttribute('aria-expanded', 'true');
 	}
 
 	function onPanelClick(e) {
