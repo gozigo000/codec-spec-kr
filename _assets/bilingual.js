@@ -2338,7 +2338,7 @@
  *                4장(표기 규약 — 수학 함수·서술자)은 대응에서 뺀다.
  *   함수 간선    코드 블록(pre)·신택스 테이블 칸에서 대응이 있는 이름이 f( 꼴로 나오면 그 코드의 절 → f의 절 호출. 정의 줄과
  *                같은 절 안의 호출은 뺀다. 한 이름이 여러 절에 대응하면 모두 간선으로 넣고 "모호"를 단다.
- * 패널 — 머리줄은 단추(참조 보임, 모두 접기)다. 고정 단추는 지금 절 줄의 오른쪽 끝에 둔다(placePin). 그 아래가 한 줄기 호출 나무다. 가운데 줄이 지금 보고 있는 절(화면 위에서 화면
+ * 패널 — 머리줄은 단추(참조 보임, 모두 접기)다. 고정 단추는 지금 절 줄의 오른쪽 끝에 둔다(placePin). 관계가 없는 절은 지금 절 줄 하나만, 번호 없는 절(머리말·Index 등)은 그 제목 한 줄만 보인다. 그 아래가 한 줄기 호출 나무다. 가운데 줄이 지금 보고 있는 절(화면 위에서 화면
  *   높이 × BASE 지점을 지난 마지막 절 제목 — 스크롤을 따라감)이고 굵은 글자·바탕으로 구별한다. 그 위에 이 절을 호출하는 절,
  *   아래에 이 절이 호출하는 절을 둔다. 묶음 머리말은 두지 않고 방향은 자리로 읽는다(펼침 단추의 title만 방향을 말함).
  *   항목은 번호·제목과 자리 수(×N)다. 호출이 있는 항목이 지금 절 쪽, 참조만 있는 항목(흐린 글자에 "참조" 표지)이 그 바깥이다
@@ -2420,6 +2420,7 @@
 	var btn = null, panel = null, headTitle = null, refBtn = null, pinBtn = null, foldBtn = null, holdEl = null, scroller = null;
 	var rootRow = null, inList = null, needCenter = false;
 	var rootIdx = -1, shownIdx = -2;
+	var curHead = null, outEl = null, shownOut = null;  // 화면 기준 높이의 제목 요소, 번호 없는 절에 있을 때 그 제목(보일 것·보인 것)
 	var pos = null, posDirty = true, frame = 0, lastX = 0, buildTimer = 0;
 	var ro = null, mo = null;
 	var flashTimer = 0, flashed = [], hlSite = null;
@@ -2906,7 +2907,7 @@
 		for (var i = 0; i < G.heads.length; i++) {
 			var r = G.heads[i].el.getBoundingClientRect();
 			if (!r.width && !r.height) continue;  // 접혀 보이지 않는 제목
-			list.push({ top: r.top + sy, node: G.heads[i].node });
+			list.push({ top: r.top + sy, node: G.heads[i].node, el: G.heads[i].el });
 		}
 		pos = list;
 	}
@@ -2918,6 +2919,7 @@
 			var mid = (lo + hi) >> 1;
 			if (pos[mid].top <= y) { best = mid; lo = mid + 1; } else hi = mid - 1;
 		}
+		curHead = best < 0 ? null : pos[best].el;
 		return best < 0 ? null : pos[best].node;
 	}
 
@@ -2930,10 +2932,11 @@
 		if (!pinned && !hold) {
 			var n = currentNode();
 			rootIdx = n ? n.i : -1;
+			outEl = n ? null : curHead;
 		}
 		var t1 = performance.now();
 		stat.tickMs = Math.round((t1 - t0) * 100) / 100;
-		if (rootIdx !== shownIdx) {
+		if (rootIdx !== shownIdx || (rootIdx < 0 && outEl !== shownOut)) {
 			render();
 			stat.renderMs = Math.round((performance.now() - t1) * 100) / 100;
 		}
@@ -3134,11 +3137,23 @@
 		return ul;
 	}
 
-	// 고정 단추는 고정되는 대상인 지금 절 줄의 오른쪽 끝(다른 줄의 자리 수 단추 자리)에 둔다. 지금 절 줄이 없으면(관계 없는 절·
-	// 번호 있는 절 밖·모으는 중) 머리줄에 두어 고정을 풀 길을 남긴다.
+	// 고정 단추는 고정되는 대상인 지금 절 줄의 오른쪽 끝(다른 줄의 자리 수 단추 자리)에 둔다. 번호 있는 절이 아니면 고정할 절이
+	// 없으므로 숨긴다(머리줄에 붙여 둠).
 	function placePin() {
+		pinBtn.hidden = !rootRow;
 		if (rootRow) rootRow.appendChild(pinBtn);
 		else panel.querySelector('.kr-ch-head').insertBefore(pinBtn, foldBtn);
+	}
+
+	// 번호 없는 절(머리말·Index·References 등)의 줄 — 제목만 보인다. 첫 제목 앞이면 문서 제목(h1).
+	function makeOutRow(h) {
+		var r = el('div', 'kr-ch-row kr-ch-rootrow'), a = el('a', 'kr-ch-title kr-ch-rootlbl');
+		r.appendChild(el('span', 'kr-ch-tw'));
+		if (h.id) a.href = '#' + h.id;
+		a.lang = 'en';
+		a.textContent = titleOf(h);
+		r.appendChild(a);
+		return r;
 	}
 
 	function makeRootRow(n) {
@@ -3217,6 +3232,8 @@
 		rootRow = inList = null;
 		needCenter = false;
 		placePin();
+		shownOut = outEl;
+		var oh = n ? null : ((outEl && outEl.id !== 'subtitle' ? outEl : null) || doc.querySelector('h1') || outEl);  // 표지의 부제 줄은 문서 제목으로
 		if (n) {
 			headTitle.href = '#' + n.id;
 			headTitle.title = '이 절의 제목으로 이동';
@@ -3224,28 +3241,14 @@
 		} else {
 			headTitle.removeAttribute('href');
 			headTitle.removeAttribute('title');
-			headTitle.textContent = G ? '번호 있는 절 밖' : '';
+			headTitle.textContent = G && oh ? titleOf(oh) : '';
 		}
 		if (!G) { note('호출 관계를 모으는 중입니다…'); return; }
-		if (!n) { note('본문의 번호 있는 절로 가면 그 절의 호출 관계를 보입니다.'); return; }
-		if (!related(n)) {
-			note('이 절에는 다른 절과의 호출·참조 관계가 없습니다.');
-			var parts = n.level.split('.');
-			for (var k = parts.length - 1; k > 0; k--) {
-				var up = G.byLevel.get(parts.slice(0, k).join('.'));
-				if (up && related(up)) {
-					var b = button('kr-ch-up', '', '상위 절에 고정해 그 관계를 봅니다');
-					b.appendChild(doc.createTextNode('상위 절 '));
-					var s = el('span');
-					s.lang = 'en';
-					label(up, s);
-					b.appendChild(s);
-					b.appendChild(doc.createTextNode('의 관계 보기'));
-					b.setAttribute('data-i', String(up.i));
-					scroller.appendChild(b);
-					break;
-				}
-			}
+		if (!n) { if (oh) scroller.appendChild(makeOutRow(oh)); return; }  // 번호 없는 절 — 제목 한 줄
+		if (!related(n)) {  // 관계 없는 절 — 지금 절 한 줄
+			rootRow = makeRootRow(n);
+			scroller.appendChild(rootRow);
+			placePin();
 			return;
 		}
 		inList = side('in', n);
@@ -3305,16 +3308,8 @@
 			place();
 			return;
 		}
-		var up = t.closest('.kr-ch-up');
-		if (up) {
-			rootIdx = +up.getAttribute('data-i');
-			setPinned(true);
-			render();
-			return;
-		}
 		if (t.closest('.kr-ch-title')) {
-			e.preventDefault();
-			if (G && rootIdx >= 0) goSection(G.nodes[rootIdx]);
+			if (G && rootIdx >= 0) { e.preventDefault(); goSection(G.nodes[rootIdx]); }  // 번호 없는 절의 제목은 링크대로 간다
 			return;
 		}
 		var li = t.closest('.kr-ch-item');

@@ -548,19 +548,6 @@ a.kr-ch-lbl:hover { text-decoration: underline; }
 }
 .kr-ch-ref .kr-ch-n { color: #718096; background: transparent; border-color: #cbd5e0; }
 .kr-ch-n:hover { background: rgba(49, 130, 206, .18); }
-button.kr-ch-up {
-	display: block;
-	margin: 4px;
-	padding: 3px 8px;
-	font: inherit;
-	text-align: left;
-	color: #2b6cb0;
-	background: transparent;
-	border: 1px solid rgba(49, 130, 206, .35);
-	border-radius: 4px;
-	cursor: pointer;
-}
-button.kr-ch-up:hover { background: rgba(49, 130, 206, .08); }
 /* 호출 자리로 이동한 코드 속 함수 이름 — 바탕색만 칠한다(bilingual.js가 kr-callh-site 하이라이트로 등록). */
 ::highlight(kr-callh-site) { background-color: rgba(255, 150, 30, .55); }
 @media print {
