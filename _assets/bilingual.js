@@ -1522,8 +1522,9 @@ if (document.body) window.KR_UI();
 
 /* 목차 접기 — 하위 항목이 있는 목차 줄의 번호 왼쪽에 접기 단추를 달아 하위 목차를 접고 편다.
  *
- * 처음 상태는 window.KR_TOC_FOLD = { sections: [장 번호…], from: 장 번호 }가 정한다(spec_kr.py build가 config.json의
- * toc_fold를 영문 데이터 파일에 적음) — sections의 장과, from부터 그 뒤의 최상위 항목이 접힌 채 열린다.
+ * 처음 상태는 window.KR_TOC_FOLD = { sections: [장 번호…], from: 장 번호, depth: 깊이 }가 정한다(spec_kr.py build가
+ * config.json의 toc_fold를 영문 데이터 파일에 적음) — sections의 장과, from부터 그 뒤의 최상위 항목, 그리고 깊이(최상위 = 1)가
+ * depth 이상인 항목이 접힌 채 열린다. 셋은 함께 쓰이며 하나라도 걸리면 접힌다.
  * 사람이 접거나 편 상태는 localStorage에 기억하며 처음 상태보다 앞선다. 접힌 항목 안의 절로 이동하면
  * (목차·본문 링크, 주소의 #위치) 그 절까지 가는 길의 항목을 편다. 단추는 줄 위에 떠 있어 목차 글자의 자리는
  * 그대로다. 인쇄 때는 단추를 숨기고 전부 편다(bilingual.css).
@@ -1570,11 +1571,20 @@ if (document.body) window.KR_UI();
 		if (from || (no && sections.indexOf(no) >= 0)) defaults.add(top[i]);
 	}
 
+	// 깊이로 접기 — 목차 안에서 이 항목을 품은 목록의 수가 깊이다(최상위 항목 = 1).
+	var foldDepth = conf.depth != null ? Number(conf.depth) : 0;
+	function depthOf(li) {
+		var d = 0;
+		for (var p = li.parentNode; p && p !== toc; p = p.parentNode) if (p.tagName === 'OL' || p.tagName === 'UL') d++;
+		return d;
+	}
+
 	var items = toc.querySelectorAll('li'), byHref = {};
 	for (i = 0; i < items.length; i++) {
 		var li = items[i], a = childLink(li), href = a && a.getAttribute('href');
 		if (href) byHref[href] = li;
 		if (!childList(li) || !href) continue;
+		if (foldDepth > 0 && depthOf(li) >= foldDepth) defaults.add(li);
 		var btn = doc.createElement('button');
 		btn.type = 'button';
 		btn.className = 'kr-toc-tw';

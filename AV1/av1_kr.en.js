@@ -1,5 +1,5 @@
 // 영문 병기 데이터 — 번역 단위 id → 영문 원문 inner HTML(번역본 화면 장치가 읽음).
-window.KR_TOC_FOLD = {"sections": ["4"], "from": "9"};
+window.KR_TOC_FOLD = {"sections": ["4"], "from": "9", "depth": 3};
 window.KR_KEEP = ["AC", "ADST", "ADST4", "CDEF", "CDF", "D", "DC", "DCT", "Exp", "Golomb", "Hadamard", "ID", "MV", "N", "OBMC", "OBU", "PU", "WHT", "Walsh", "Wiener", "affine", "base", "bit", "bits", "bitstream", "block", "camera", "chroma", "coded", "damping", "delimiter", "delta", "dyadic", "edge", "embedded", "enhancement", "extend", "extended", "film", "filter", "from", "gain", "grain", "guided", "hint", "id", "identity", "info", "intra", "large", "layer", "level", "luma", "map", "mode", "open", "order", "padding", "primary", "profile", "scale", "secondary", "self", "sequence", "shear", "skip", "smooth", "spatial", "stack", "stripe", "superblock", "temporal", "tier", "tile", "trailing", "unit", "video", "warp", "wedge", "x", "x8"];
 window.KR_EN = {
 "3-p1": "Discrete Cosine Transform",
