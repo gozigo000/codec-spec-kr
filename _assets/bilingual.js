@@ -997,9 +997,12 @@ if (document.body) window.KR_UI();
  *   아니면 변수. 하이라이트는 kr-ident(변수)·kr-ident-fn·kr-ident-const.
  *   꼴   밑줄이 있거나(film_grain_params_present, OBU_MSDO), 소문자 뒤에 대문자가 오거나(isCompound),
  *        대문자가 둘 이상이면서 소문자가 섞였거나(NumSamples, OutY), 소문자와 숫자가 섞인 낱말(w8, x64).
- *   코드 그 밖의 낱말(count, idx, NONE …)은 이 문서의 코드 블록에 이름 토큰으로 나오는 것만. 단 번역문이 영어로
- *        둔 용어의 낱말(window.KR_KEEP — spec_kr.py build가 용어집에서 뽑아 영문 데이터 파일에 적음)은 뺀다
- *        (mode info의 mode, atlas segment의 segment 등).
+ *   코드 그 밖의 낱말(count, idx, NONE, NEWMV …)은 이 문서의 코드 블록에 이름 토큰으로 나오는 것과, 토큰 없는 코드
+ *        (신택스 테이블의 이름·코드 칸, 토큰 없는 pre.highlight)에 나오는 상수 꼴 낱말(대문자·숫자로만 된 두 글자 이상 —
+ *        AV1의 NEWMV·SIMPLE처럼 토큰 없는 코드에만 나오는 상수)만. 토큰 없는 코드의 소문자가 든 낱말은 넣지 않는다 —
+ *        코드를 칠하려고 나눈 낱말이라 본문에 색을 퍼뜨리면 안 된다. 단 번역문이 영어로 둔 용어의 낱말(window.KR_KEEP —
+ *        spec_kr.py build가 용어집에서 뽑아 영문 데이터 파일에 적음)은 뺀다(mode info의 mode, atlas segment의 segment,
+ *        약어 OBMC 등).
  *   영어로 둔 용어(film grain, temporal unit …)와 약어(OBU, TIP …)는 칠하지 않는다.
  *   입력·출력 선언 이름은 위 판별·종류와 무관하게 변수다 — 프로세스가 입력·출력으로 내놓는 이름은 KR_KEEP 낱말(mode,
  *        weight …)이거나 한 글자이거나 코드에서 함수로도 불려도 그 자리에서는 변수이기 때문이다. 자리는 머리 문단
@@ -1009,7 +1012,7 @@ if (document.body) window.KR_UI();
  *        a·an 뒤의 size·strength·direction) 바로 뒤의 이름과 그에 및·와·과·쉼표(and·쉼표)로 이어진 이름들, 그리고
  *        "pred라는 이름의"·"named pred"다(declIn). 항목 설명 속의 다른 낱말(CurrFrame[ plane ]의 plane, warp, TIP …)은
  *        그대로 둔다.
- *   한/영 전환의 영어 상태에서는 꼴로 알 수 있는 낱말과, 코드 그 밖의 낱말 가운데 종류가 상수인 것(LOCALWARP, NONE …)만
+ *   한/영 전환의 영어 상태에서는 꼴로 알 수 있는 낱말과, 코드 그 밖의 낱말 가운데 종류가 상수인 것(LOCALWARP, NONE, NEWMV …)만
  *   칠한다 — 코드 집합에만 기대는 낱말은 영어 문장의 일반 낱말(count, mode, left …)과 겹치지만, 상수는 대문자·숫자로만 된 두
  *   글자 이상이라 겹치지 않는다(대문자 약어는 KR_KEEP으로 빠지고, 한 글자 대문자 A·T는 상수 꼴이 아님).
  *   그래서 상수는 두 상태에서 같은 자리가 칠해진다. 입력·출력 선언 이름은 영어 상태에서도 변수로 칠한다.
@@ -1267,9 +1270,14 @@ if (document.body) window.KR_UI();
 		var pres = doc.querySelectorAll('pre.highlight'), i;
 		for (i = 0; i < pres.length; i++) scanTokens(pres[i]);
 		var boxes = codeBoxes(body);
+		// 토큰 없는 코드의 낱말은 상수 꼴(NEWMV …)만 코드 이름 집합에 넣는다 — 이 코드에서는 낱말을 토큰처럼 가를 수 없어 일반
+		// 낱말이 본문에 색을 퍼뜨리지 않게 하고, 상수는 대문자·숫자로만 되어 영어 낱말과 겹치지 않는다(약어는 KR_KEEP으로 빠짐).
 		function site(t, a, b, w, call) {
 			count(isCall(w, call) ? fnSites : varSites, w);
-			if (CONST.test(w) && ASSIGN.test(t.data.slice(b, b + 120))) assigned.add(w);
+			if (CONST.test(w)) {
+				codeNames.add(w);
+				if (ASSIGN.test(t.data.slice(b, b + 120))) assigned.add(w);
+			}
 			words.push({ t: t, a: a, b: b, w: w, call: call });
 		}
 		for (i = 0; i < boxes.length; i++) {
