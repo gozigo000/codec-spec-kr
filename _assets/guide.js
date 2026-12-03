@@ -107,7 +107,7 @@
 	var cur = null;                 // 떠 있는 카드(없으면 null)
 	var btn = null, card = null, cWhere = null, cTarget = null, cText = null, cBody = null, prevBtn = null, nextBtn = null;
 	var linkBtn = null, foldBtn = null, list = null, layer = null, hlLayer = null, zoom = null;
-	var markFrame = 0, marks = [], painted = [], zoomPainted = [], hashMode = false, userMoved = false;
+	var markFrame = 0, marks = [], painted = [], zoomPainted = [], hashMode = false, userMoved = false, glideUntil = 0, GLIDE_MS = 800;
 	var mode = '', folded = false, lastKey = '', lastSig = '';
 	var uiMo = null, sheetRo = null, sheetEl = null, bodyRo = null;
 	var shown = [];                 // 칠한 표시 [{ box: 상자 요소 또는 null, range: StaticRange 또는 null, m: 풀린 표시 }]
@@ -400,7 +400,12 @@
 	}
 
 	// 대상으로 스크롤한다(필요할 때만) — 대상을 찾지 못하면 false. force면 대상 위 끝을 보이는 자리 위쪽에 맞춘다.
-	function show(st, force) {
+	// glide면 미끄러지듯 옮긴다(같은 절 안의 카드로 넘길 때 — 어디로 얼마나 옮겨 갔는지 눈으로 따라갈 수 있게. 절이 바뀌면
+	// 거리가 멀어 곧바로 옮긴다). 움직임을 줄이라는 설정(prefers-reduced-motion)이면 곧바로 옮긴다.
+	function show(st, force, glide) {
+		// 미끄러지는 동안 카드 크기가 바뀌어 다시 불려도(곧바로 옮기는 호출) 미끄러짐을 끊지 않는다.
+		if (glide) glideUntil = Date.now() + GLIDE_MS;
+		else if (Date.now() < glideUntil) glide = true;
 		var A = window.KR_ADDR, cache = {}, t = A ? A.find(st.d, cache) : null;
 		if (!t) { clearMarks(); return false; }
 		var opened = reveal(t);
@@ -426,7 +431,8 @@
 		}
 		lastKey = key;
 		if (Math.abs(dy) >= 1) {
-			window.scrollTo({ left: window.pageXOffset, top: window.pageYOffset + dy, behavior: 'instant' });
+			var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			window.scrollTo({ left: window.pageXOffset, top: window.pageYOffset + dy, behavior: glide && !calm ? 'smooth' : 'instant' });
 			placeMarks();
 		}
 		return true;
@@ -434,14 +440,15 @@
 
 	function go(st) {
 		if (!st) return;
-		var fresh = !cur;
+		var fresh = !cur, glide = !!cur && cur.gi === st.gi && cur.d.sec === st.d.sec;
+		if (!glide) glideUntil = 0;
 		cur = st;
 		stat.cur = st.g.id + '-' + (st.ri + 1) + '.' + st.c;
 		save(st);
 		closeList();
 		openCard();
 		renderCard();
-		var ok = show(st, false);
+		var ok = show(st, false, glide);
 		cTarget.classList.toggle('kr-gd-lost', !ok);
 		cTarget.title = ok ? '대상으로 다시 가기' : '대상을 찾지 못함(접힌 곳이거나 원본 판이 바뀜)';
 		if (hashMode && history.replaceState) {
