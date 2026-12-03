@@ -167,8 +167,8 @@
 .kr-gd-foot {
 	display: flex;
 	flex: none;
-	justify-content: space-between;
-	gap: 8px;
+	justify-content: center;
+	gap: 12px;
 	padding: 5px 8px;
 	background: #effaf8;
 	border-top: 1px solid #d5efea;
