@@ -119,7 +119,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	var STORE_KEY = 'kr-lang';
 	// 위치 기준으로 삼지 않는 떠 있는 것 — 버튼 줄·목차·화면 장치의 층과 패널(코멘트 포함)·원본 페이지의 떠 있는 안내 상자
 	var SKIP_AT = '#kr-bar, #toc, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
-		'#kr-gd-bar, #kr-gd-list, #kr-gd-layer, .dfn-panel, .ref-hint';
+		'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer, .dfn-panel, .ref-hint';
 	var units = null, hosts = [], btn = null, anchorTimer = 0, anchorPrev = '';
 
 	function readStore() { try { return localStorage.getItem(STORE_KEY) === 'en' ? 'en' : 'ko'; } catch (e) { return 'ko'; } }
@@ -336,11 +336,13 @@ window.KR_ADDR = window.KR_ADDR || (function () {
  *   한글 단위에 마우스를 올리거나 누르면 그 단위의 영문을 떠 있는 상자로 보인다.
  * 성능 — 상자는 화면 근처 단위에만 만든다(IntersectionObserver). 창 크기·본문 크기(이미지·글꼴·수식 로드)·
  *   목차 사이드바 접힘(body class)이 바뀌면 다시 잰다. 스크롤 때는 다시 재지 않는다(상자가 문서 좌표라 함께 움직임).
- * 오른쪽 여백 규약 — 영문 병기·호출 관계·코멘트는 본문 칼럼 오른쪽 여백을 쓴다. 영문 병기는 여백을 단위마다 빈틈없이
- *   채우므로 혼자 쓰고, 호출 관계(화면 고정 패널)와 코멘트(문서 좌표 상자)는 함께 켤 수 있다 — 겹치는 자리에서는 패널이
- *   z 순서로 코멘트 상자를 가린다(bilingual.css #kr-callh). 켜는 장치는 문서에 kr-margin-on 이벤트(detail.by = 'bi'·'callh'·
- *   'cm')를 보낸다. 영문 병기는 다른 이름의 그 이벤트를 받으면, 호출 관계·코멘트는 'bi'를 받으면 스스로 끄고 기억한 상태도
- *   끈다. 장치끼리 서로의 버튼을 누르지 않아 어느 장치가 없는 화면(코멘트 없는 코덱)에서도 그대로 동작한다.
+ * 오른쪽 여백 규약 — 영문 병기·호출 관계·코멘트·길잡이 카드(여백 자리일 때)는 본문 칼럼 오른쪽 여백을 쓴다. 영문 병기는
+ *   여백을 단위마다 빈틈없이 채우므로 혼자 쓰고, 호출 관계(화면 고정 패널 — 여백 위쪽), 길잡이 카드(화면 고정 — 여백 아래쪽,
+ *   패널은 카드 위 끝에서 멈춤)와 코멘트(문서 좌표 상자)는 함께 켤 수 있다 — 겹치는 자리에서는 카드가 맨 위, 그 아래 패널이
+ *   z 순서로 코멘트 상자를 가린다(bilingual.css #kr-callh, guide.css #kr-gd-card). 켜는 장치는 문서에 kr-margin-on 이벤트
+ *   (detail.by = 'bi'·'callh'·'cm'·'guide')를 보낸다. 영문 병기는 다른 이름의 그 이벤트를 받으면, 호출 관계·코멘트는 'bi'를
+ *   받으면 스스로 끄고 기억한 상태도 끄며, 길잡이는 'bi'를 받으면 여백 자리의 카드를 닫는다. 장치끼리 서로의 버튼을 누르지 않아
+ *   어느 장치가 없는 화면(코멘트 없는 코덱)에서도 그대로 동작한다.
  */
 (function () {
 	'use strict';
@@ -452,7 +454,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 
 		var obs = [], cand = body.querySelectorAll(OBSTACLES);
 		for (i = 0; i < cand.length; i++) {
-			if (layer.contains(cand[i]) || cand[i].closest('#kr-def-layer, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, #kr-gd-bar, #kr-gd-list, #kr-gd-layer')) continue;
+			if (layer.contains(cand[i]) || cand[i].closest('#kr-def-layer, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, #kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer')) continue;
 			r = cand[i].getBoundingClientRect();
 			if (r.width && r.height && r.right + sx > colRight + 1) {
 				obs.push({ top: r.top + sy, bottom: r.bottom + sy, right: r.right + sx });
@@ -1793,11 +1795,11 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	var CONST_HEAD = /^([A-Z][A-Z0-9_]*)(?![A-Za-z0-9_])/;  // 이름 칸 글자의 앞머리 대문자 상수(NONE (this block …) → NONE)
 	var CONST_ALL = /^[A-Z][A-Z0-9]*_[A-Z0-9_]*$/;          // 칸 전체가 밑줄 든 대문자 상수
 	// 누르거나 가리켜도 식별자로 보지 않는 곳 — 링크·조작부·목차·영문 병기 상자·호출 관계 패널·다른 떠 있는 상자·팝업
-	// 머리줄·코멘트 그림 크게 보기·길잡이 목록과 절 표지. 코멘트 상자(#kr-cm-layer·#kr-cm-pop)와 길잡이 띠(#kr-gd-bar)의 글은
+	// 머리줄·코멘트와 길잡이의 그림 크게 보기·길잡이 목록과 절 표지. 코멘트 상자(#kr-cm-layer·#kr-cm-pop)와 길잡이 카드(#kr-gd-card)의 글은
 	// 넣지 않는다 — 해설·이어 주는 글이 식별자를 들어 설명하므로 거기서 정의를 바로 보는 것이 쓸모 있다(팝업 층이 코멘트 떠 있는
-	// 상자·길잡이 띠보다 위에 뜸 — bilingual.css #kr-def-layer).
+	// 상자·길잡이 카드보다 위에 뜸 — bilingual.css #kr-def-layer).
 	var IGNORE = 'a, button, input, select, textarea, summary, label, #toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, ' +
-		'.dfn-panel, .ref-hint, .table-modal-overlay, .kr-def-head, #kr-cm-zoom, #kr-gd-list, #kr-gd-layer';
+		'.dfn-panel, .ref-hint, .table-modal-overlay, .kr-def-head, #kr-cm-zoom, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer';
 	var EN = window.KR_EN || {};
 	var KI = window.KR_IDENT || null;  // 식별자 색 장치(없는 브라우저에서는 복제본을 칠하지 않음)
 	var HL = !!(window.CSS && CSS.highlights && typeof Highlight === 'function');
@@ -2530,7 +2532,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
  *   식별자 꼴이 아니면(한글·공백·기호가 섞임) 부분 문자열·대소문자 무시로 찾고, 검색어의 공백은 스페이스와 줄어들지 않는
  *   공백(U+00A0·U+202F 등) 어느 것과도 맞는다(SPACE_CH). 텍스트 노드 하나 안에서만 맞춘다.
  * 범위 — body의 텍스트 전부(번역문·원문·코드·표·열린 정의 팝업). 목차, 장치 자신(버튼 줄·찾기 막대·영문 병기 상자·호출 관계
- *   패널·코멘트 상자·길잡이 띠·목록·절 표지 — 이 장치들 안에서는 더블클릭으로 찾기를 열지도 않음), 문서의
+ *   패널·코멘트 상자·길잡이 카드·목록·절 표지 — 이 장치들 안에서는 더블클릭으로 찾기를 열지도 않음), 문서의
  *   단추·떠 있는 안내 상자·스크립트·hidden 요소·수식의 보조 MathML은 뺀다. 좁은 화면에서 접힌 장(div.section-content)과 닫힌
  *   details는 세고, 그 안의 출현으로 이동할 때 편다.
  * 칠하기 — CSS Custom Highlight(kr-find 전체, kr-find-cur 현재 — 바탕색만 주어 식별자 글자색과 함께 보임). StaticRange라 본문
@@ -2560,14 +2562,14 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	var GAP = 6;       // 버튼 줄과 막대 사이
 	var IDENT = /^[A-Za-z_][A-Za-z0-9_]*$/;
 	var WORD_CH = /[A-Za-z0-9_]/;
-	// 세지 않는 곳 — 목차·장치 자신(버튼 줄·찾기 막대·영문 병기 상자·호출 관계 패널·코멘트 상자·길잡이 띠·목록·절 표지)·문서의
-	// 단추·떠 있는 안내 상자 등. 코멘트 상자·길잡이 띠의 글은 해설이라 본문의 출현이 아니고, 켜고 끔에 따라 건수가 달라지지 않게 뺀다.
+	// 세지 않는 곳 — 목차·장치 자신(버튼 줄·찾기 막대·영문 병기 상자·호출 관계 패널·코멘트 상자·길잡이 카드·목록·절 표지)·문서의
+	// 단추·떠 있는 안내 상자 등. 코멘트 상자·길잡이 카드의 글은 해설이라 본문의 출현이 아니고, 켜고 끔에 따라 건수가 달라지지 않게 뺀다.
 	var EXCLUDE = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
-		'#kr-gd-bar, #kr-gd-list, #kr-gd-layer, ' +
+		'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer, ' +
 		'script, style, noscript, template, button, .dfn-panel, .ref-hint, [hidden], mjx-assistive-mml';
 	// 더블클릭해도 찾지 않는 곳 — 링크(첫 클릭이 이동함)·조작부·목차·장치(세지 않는 장치 글에서 찾기를 열면 누른 출현이 목록에 없음)
 	var NO_DBL = 'a, button, input, select, textarea, label, #toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, ' +
-		'#kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, #kr-gd-bar, #kr-gd-list, #kr-gd-layer, .kr-def-head';
+		'#kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, #kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer, .kr-def-head';
 
 	var hlAll = new Highlight(), hlCur = new Highlight();
 	hlCur.priority = 1;
@@ -2980,6 +2982,8 @@ window.KR_ADDR = window.KR_ADDR || (function () {
  *   kr-margin-on(detail.by = 'callh')을 보내고, 영문 병기의 것('bi')을 받으면 끈다. 코멘트와는 함께 켜지며, 패널이 코멘트
  *   층(여백 상자·표지)보다 위에 뜨고 코멘트의 떠 있는 상자·그림 크게 보기보다는 아래다(z-index — bilingual.css #kr-callh).
  *   그래서 좁은 화면의 띠가 떠 있는 상자를 가리지 않는다. Esc는 떠 있는 상자·그림 크게 보기가 열려 있으면 그쪽이 먼저 받는다.
+ *   길잡이 카드와는 함께 켜진다 — 카드가 여백 아래쪽에 떠 있으면(window.KR_GUIDE.sideTop()) 넓은 화면 패널의 아래 끝을 카드 위로
+ *   올리고(그래도 MIN_H는 둠 — 그때는 카드가 패널 위에 겹쳐 뜸), 카드가 들고 나거나 크기가 바뀌면(kr-guide-card) 다시 놓는다.
  * 그래프·절 위치는 본문에서만 모은다 — 화면 장치의 층·패널(코멘트 상자의 § 링크 포함)은 SKIP으로 건너뛴다.
  * 성능 — 절 제목 위치를 재어 두고 스크롤 때는 이분 탐색만 한다(rAF로 묶음). 본문 크기·창 크기·body class·한/영 전환으로
  *   배치가 바뀌면 다시 잰다. 패널은 절이 바뀔 때만 다시 그린다.
@@ -3002,11 +3006,13 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	var BASE = 0.2;        // 지금 보고 있는 절의 기준선 = 화면 위에서 화면 높이 × 이 값
 	var SITE_AT = 0.3;     // 호출 자리로 갈 때 그 자리를 놓는 높이 = 화면 높이 × 이 값
 	var FLASH_MS = 1800;   // 이동한 자리를 짚어 두는 시간
+	var MIN_H = 120;       // 넓은 화면 패널 높이 상한의 하한(길잡이 카드 위로 줄일 때도 이 높이는 둠)
+	var GUIDE_GAP = 8;     // 패널 아래 끝과 길잡이 카드 사이
 	var ROOT_AT = 0.4;     // 목록이 넘칠 때 지금 절 줄을 놓는 높이 = 목록의 보이는 높이 × 이 값(위쪽 가까운 호출자와 아래쪽이 함께 보이게)
 	var EN = window.KR_EN || {};
 	var HL = !!(window.CSS && CSS.highlights && typeof Highlight === 'function');
 	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
-		'#kr-gd-bar, #kr-gd-list, #kr-gd-layer';
+		'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer';
 	var BLOCK = 'p, li, td, th, dd, dt, figcaption, caption, blockquote';
 	var BLOCK_TAG = /^(?:P|LI|TD|TH|DD|DT|DIV|FIGCAPTION|CAPTION|BLOCKQUOTE|SECTION|BODY|UL|OL|TABLE|TR|PRE)$/;
 	var NO_FN = /^4(?:\.|$)/;  // 함수 대응에서 빼는 장(표기 규약)
@@ -3684,13 +3690,15 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			s.bottom = '0px';
 			s.maxHeight = Math.round(vh * SHEET_H) + 'px';
 		} else {
-			var top = topLine();
+			// 아래 끝 — 화면 아래, 길잡이 카드가 여백 아래쪽에 떠 있으면 그 위(카드를 가리지 않게). 그래도 MIN_H보다 낮아지면
+			// 그 높이를 두고 카드가 패널 위에 겹쳐 뜬다(guide.css z-index).
+			var top = topLine(), G = window.KR_GUIDE, gt = G && G.sideTop ? G.sideTop() : null;
 			s.left = left + 'px';
 			s.right = '';
 			s.width = w + 'px';
 			s.top = top + 'px';
 			s.bottom = '';
-			s.maxHeight = Math.max(120, vh - top - EDGE) + 'px';
+			s.maxHeight = Math.max(MIN_H, (gt == null ? vh - EDGE : gt - GUIDE_GAP) - top) + 'px';
 		}
 		paintButtons();
 		if (needCenter) centerRoot();
@@ -3988,10 +3996,11 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 
 	function onEsc(e) {
 		if (e.key !== 'Escape' || !on || !narrow || folded) return;
-		// 정의 팝업·찾기 막대·코멘트의 떠 있는 상자·그림 크게 보기·길잡이 목록이 열려 있으면 그쪽이 Esc를 맡는다(이 처리는 그보다 먼저
+		// 정의 팝업·찾기 막대·코멘트의 떠 있는 상자·그림 크게 보기(코멘트·길잡이)·길잡이 목록이 열려 있으면 그쪽이 Esc를 맡는다(이 처리는 그보다 먼저
 		// 불리므로 열린 상태를 그대로 봄 — 띠보다 위에 뜬, 사람이 방금 연 것부터 닫히게).
 		if (doc.getElementById('kr-def-layer') || doc.getElementById('kr-find') ||
-			doc.getElementById('kr-cm-pop') || doc.getElementById('kr-cm-zoom') || doc.getElementById('kr-gd-list')) return;
+			doc.getElementById('kr-cm-pop') || doc.getElementById('kr-cm-zoom') || doc.getElementById('kr-gd-zoom') ||
+			doc.getElementById('kr-gd-list')) return;
 		folded = true;
 		writeFlag(STORE_FOLD, true);
 		place();
@@ -4091,6 +4100,8 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		doc.addEventListener('kr-lang', onLang);
 		doc.addEventListener('kr-find-open', function () { if (on) setTimeout(place, 0); });
 		doc.addEventListener('kr-find-close', function () { if (on) place(); });
+		// 길잡이 카드가 오른쪽 여백 아래쪽에 들고 나거나 크기가 바뀜 — 패널의 높이 상한을 다시 정한다(place).
+		doc.addEventListener('kr-guide-card', function () { if (on) place(); });
 		window.addEventListener('keydown', onEsc, true);
 		window.addEventListener('keydown', release, true);
 		window.addEventListener('wheel', release, { passive: true, capture: true });
@@ -4142,7 +4153,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	var EDGE = 4;  // 뷰포트 오른쪽 끝 여백
 	var SEL = 'table, pre, mjx-container[display="true"]';
 	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
-		'#kr-gd-bar, #kr-gd-list, #kr-gd-layer';
+		'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer';
 	var marked = [], timer = 0;
 	var stat = window.KR_WIDE = { count: 0, ms: 0 };
 

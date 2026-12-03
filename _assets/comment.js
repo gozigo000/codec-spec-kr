@@ -18,10 +18,9 @@
  *   표에만 kr-cm-table-wide를 달고(배치할 때·떠 있는 상자를 놓을 때 잼), 데스크톱에서 그 표를 누르면 그림 크게 보기와 같은 층에
  *   표를 복제해 크게 보인다(층의 빈 곳을 누르거나 Esc로 닫음). 표 안 식별자를 누른 클릭(정의 팝업이 맡음 — krDef 표지)·링크·
  *   글자 고르기·더블클릭은 크게 보기를 열지 않는다. 표 안 글자도 상자 글과 같이 식별자 색을 칠하고 정의 팝업이 뜬다.
- * 길잡이와의 관계 — 길잡이(guide.js)가 단계로 옮겨 갈 때 데스크톱(여백 상자를 둘 폭)이면 이 장치를 켜도록 window.KR_CM.ctl
- *   (on()·side()·show())을 둔다. show()는 버튼을 누른 것과 같이 켜고 기억한다(오른쪽 여백 규약의 kr-margin-on을 보냄). 떠 있는
- *   상자는 길잡이 띠(window.KR_GUIDE.reserve()가 돌려주는 화면 아래 높이)를 가리지 않게 높이를 줄이고, 띠가 나타나고 사라지면
- *   (kr-guide-bar) 다시 놓는다.
+ * 길잡이와의 관계 — 코멘트는 그 절(요소)의 일반 설명이고, 길잡이(guide.js)는 카드가 설명을 갖고 코멘트에 기대지 않는다(카드로
+ *   옮겨 가도 코멘트를 켜지 않음). 둘은 함께 켜진다. 떠 있는 상자는 길잡이의 아래쪽 시트(window.KR_GUIDE.reserve()가 돌려주는 화면
+ *   아래 높이)를 가리지 않게 높이를 줄이고, 카드가 나타나고 사라지거나 크기가 바뀌면(kr-guide-card) 다시 놓는다.
  * 다른 장치와의 관계
  *   오른쪽 여백 — 영문 병기·호출 관계와 같은 여백을 쓴다(규약은 bilingual.js 영문 병기 머리 주석). 영문 병기와는 함께
  *     켜지지 않고 호출 관계와는 함께 켜진다. 켤 때 kr-margin-on(detail.by = 'cm')을 보내 영문 병기가 스스로 물러나게 하고,
@@ -210,7 +209,7 @@
 		var obs = [], cand = body.querySelectorAll(OBSTACLES), i, r;
 		for (i = 0; i < cand.length; i++) {
 			if (cand[i].closest('#kr-cm-layer, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-bar, #kr-find, #kr-cm-pop, ' +
-				'#kr-gd-bar, #kr-gd-list, #kr-gd-layer')) continue;
+				'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer')) continue;
 			r = cand[i].getBoundingClientRect();
 			if (r.width && r.height && r.right + sx > colRight + 1) obs.push({ top: r.top + sy, bottom: r.bottom + sy, right: r.right + sx });
 		}
@@ -413,14 +412,14 @@
 		if (KI && KI.unpaint) { KI.unpaint(painted); if (layer) paint(layer); }
 	}
 
-	// 화면 아래에서 길잡이 띠가 차지하는 높이(화면 px, 띠가 없으면 0) — 떠 있는 상자가 띠를 가리지 않게 그만큼 비운다.
+	// 화면 아래에서 길잡이 시트가 차지하는 높이(화면 px, 시트가 없으면 0) — 떠 있는 상자가 시트를 가리지 않게 그만큼 비운다.
 	function reserve() {
 		var G = window.KR_GUIDE;
 		return G && G.reserve ? G.reserve() : 0;
 	}
 
 	// 화면에 맞춰 둔다 — 화면을 줄여 보는 동안(배율 s ≠ 1)은 보이는 화면 위쪽 버튼 줄 아래에, CSS 값을 화면 px로 적고
-	// KR_VIEW.sync가 배율을 되돌린다. 데스크톱은 표지 높이 근처 오른쪽에 둔다. 아래 끝은 길잡이 띠 위에서 멈춘다.
+	// KR_VIEW.sync가 배율을 되돌린다. 데스크톱은 표지 높이 근처 오른쪽에 둔다. 아래 끝은 길잡이 시트 위에서 멈춘다.
 	function placePop() {
 		if (!pop) return;
 		var s = scale(), vv = window.visualViewport, st = pop.style;
@@ -589,18 +588,7 @@
 		doc.addEventListener('kr-def-open', function () { defOpen = true; });
 		doc.addEventListener('kr-def-close', function () { defOpen = false; });
 		doc.addEventListener('kr-view', function () { if (on && pop) placePop(); });
-		doc.addEventListener('kr-guide-bar', function () { if (on && pop) placePop(); });
-		// 길잡이가 쓰는 조작 — 켜짐 여부, 지금 화면이 여백 상자를 둘 폭인지(layout의 side 판정과 같음), 켜기.
-		CM.ctl = {
-			on: function () { return on; },
-			side: function () {
-				if (scale() !== 1) return false;
-				var bs = getComputedStyle(body), br = body.getBoundingClientRect();
-				var colRight = br.right - px(bs.paddingRight) - px(bs.borderRightWidth);
-				return (de.clientWidth - EDGE) - (colRight + GAP) >= SIDE_MIN;
-			},
-			show: function () { setOn(true); }
-		};
+		doc.addEventListener('kr-guide-card', function () { if (on && pop) placePop(); });
 		doc.addEventListener('click', function (e) {
 			if (on && e.target && e.target.closest && e.target.closest('.section-toggle')) schedule();
 		});
