@@ -1021,7 +1021,8 @@ if (document.body) window.KR_UI();
  *   고른다. 스크롤해 화면이 고른 범위의 가장자리(BAND 화면 높이 안쪽)에 다가가면 다시 고르고(스크롤 이벤트 안에서 고르므로
  *   새로 들어온 글자가 칠해지기 전에 그려지지 않음), 창 크기·본문 크기(이미지·글꼴·수식 로드, 장 접기, 한/영 전환)가 바뀌면
  *   블록 좌표를 다시 잰다. 인쇄할 때는 모두 넣었다가 끝나면 되돌린다. 정의 팝업·코멘트 상자의 복제본에 칠하는 구간(paint의
- *   out)은 고르지 않고 바로 넣는다.
+ *   out)은 고르지 않고 바로 넣는다. 식별자 찾기의 출현(kr-find)도 track으로 맡아 같은 블록 좌표 재기·같은 범위로 고른다(따로
+ *   재지 않으므로 배치를 강제하는 횟수가 늘지 않음).
  * 확인용으로 window.KR_IDENT.stat에 이름 수·칠한 자리 수(ranges — 문서 전체, active — 지금 등록된 문서 구간)·시간·본문의
  * 입력·출력 선언 이름 자리 수(decl)를 둔다.
  */
@@ -1050,29 +1051,33 @@ if (document.body) window.KR_UI();
 	var NEAR = 1.5;   // 화면 위아래로 이만큼(화면 높이 배수) 안의 블록의 구간을 등록한다
 	var BAND = 0.5;   // 화면이 등록 범위 가장자리에서 이만큼(화면 높이 배수) 안쪽으로 다가가면 다시 고른다
 	var ANCHOR = 'p, li, tr, pre, dd, dt, figcaption, caption, h1, h2, h3, h4, h5, h6, div';
-	var groupsB = new Map(), groupsC = new Map();  // 묶음 블록 → { a, list: [하이라이트, 구간, …], top, bottom, on }
+	// 모음 — m: 묶음 블록 → 묶음 { a: 블록, list: [하이라이트, 구간, …], top, bottom, on, s: 모음, pin }, active: 지금 등록된 구간 수,
+	// all: 인쇄 때 모두 넣음, make: 묶음이 처음 등록될 때 list를 만드는 함수(맡긴 모음). 식별자 색의 본문·코드 모음과 다른 장치가
+	// 맡긴 모음(track)을 같은 블록 좌표·같은 범위로 고른다.
+	var setB = { m: new Map(), active: 0, all: true }, setC = { m: new Map(), active: 0, all: true };
+	var sets = [setB, setC];
 	var lastP = null, lastA = null;
 	var winLo = 0, winHi = -1, printing = false, measureFrame = 0;
 
-	function stash(m, t, h, r) {
+	function stash(s, t, h, r) {
 		var p = t.parentNode;
 		if (p !== lastP) { lastP = p; lastA = (p.closest && p.closest(ANCHOR)) || p; }
-		var g = m.get(lastA);
-		if (!g) { g = { a: lastA, list: [], top: NaN, bottom: NaN, on: false }; m.set(lastA, g); }
+		var g = s.m.get(lastA);
+		if (!g) { g = { a: lastA, list: [], top: NaN, bottom: NaN, on: false, s: s, pin: false }; s.m.set(lastA, g); }
 		g.list.push(h, r);
 	}
 
 	function setOn(g, v) {
 		if (g.on === v) return;
 		g.on = v;
-		var l = g.list, i;
+		var l = g.list || (g.list = g.s.make(g.items)), i;
 		if (v) for (i = 0; i < l.length; i += 2) l[i].add(l[i + 1]);
 		else for (i = 0; i < l.length; i += 2) l[i]['delete'](l[i + 1]);
-		stat.active += v ? l.length / 2 : -l.length / 2;
+		g.s.active += v ? l.length / 2 : -l.length / 2;
 	}
 
-	function measureIn(m, sy) {
-		m.forEach(function (g) {
+	function measureIn(s, sy) {
+		s.m.forEach(function (g) {
 			var r = g.a.getBoundingClientRect();
 			if (!r.width && !r.height) { g.top = g.bottom = NaN; return; }
 			g.top = r.top + sy;
@@ -1084,8 +1089,7 @@ if (document.body) window.KR_UI();
 	function measure() {
 		measureFrame = 0;
 		var t = performance.now(), sy = window.pageYOffset;
-		measureIn(groupsB, sy);
-		measureIn(groupsC, sy);
+		for (var i = 0; i < sets.length; i++) measureIn(sets[i], sy);
 		stat.measureMs = Math.round((performance.now() - t) * 10) / 10;
 		pick(true);
 	}
@@ -1094,8 +1098,9 @@ if (document.body) window.KR_UI();
 		if (!measureFrame) measureFrame = requestAnimationFrame(measure);
 	}
 
-	function pickIn(m, lo, hi) {
-		m.forEach(function (g) { setOn(g, printing || (g.bottom >= lo && g.top <= hi)); });
+	function pickIn(s, lo, hi) {
+		var all = printing && s.all;
+		s.m.forEach(function (g) { setOn(g, all || g.pin || (g.bottom >= lo && g.top <= hi)); });
 	}
 
 	function pick(force) {
@@ -1103,15 +1108,43 @@ if (document.body) window.KR_UI();
 		if (!force && !printing && sy - BAND * vh >= winLo && sy + vh + BAND * vh <= winHi) return;
 		winLo = sy - NEAR * vh;
 		winHi = sy + vh + NEAR * vh;
-		pickIn(groupsB, winLo, winHi);
-		pickIn(groupsC, winLo, winHi);
+		for (var i = 0; i < sets.length; i++) pickIn(sets[i], winLo, winHi);
+		stat.active = setB.active + setC.active;
 		stat.picks++;
 	}
 
-	function dropAll(m) {
-		m.forEach(function (g) { setOn(g, false); });
-		m.clear();
+	function dropAll(s) {
+		s.m.forEach(function (g) { setOn(g, false); });
+		s.m.clear();
+		stat.active = setB.active + setC.active;
 		lastP = lastA = null;
+	}
+
+	// 다른 장치가 맡기는 모음 — nodes[i]는 i번째 자리의 글자 노드(문서 순서), make(자리 번호 목록)는 그 자리들의
+	// [하이라이트, 구간, …]을 낸다(묶음이 처음 등록될 때 부름). pin 선택자 안의 블록(안에서 스크롤하는 층)은 늘 넣는다.
+	// 인쇄 때도 모두 넣지 않고 화면 근처만 둔다. 맡긴 즉시 블록 좌표를 재고 지금 범위로 고른다.
+	function track(nodes, make, pin) {
+		var s = { m: new Map(), active: 0, all: false, make: make }, lp = null, la = null, g, p;
+		for (var i = 0; i < nodes.length; i++) {
+			p = nodes[i].parentNode;
+			if (p !== lp) { lp = p; la = (p.closest && p.closest(ANCHOR)) || p; }
+			g = s.m.get(la);
+			if (!g) {
+				g = { a: la, list: null, items: [], top: NaN, bottom: NaN, on: false, s: s, pin: !!(pin && la.closest && la.closest(pin)) };
+				s.m.set(la, g);
+			}
+			g.items.push(i);
+		}
+		sets.push(s);
+		measureIn(s, window.pageYOffset);
+		pickIn(s, winLo, winHi);
+		return s;
+	}
+
+	// 모음을 고르기에서 뗀다 — 등록한 구간은 빼지 않으므로 장치가 자기 하이라이트를 비운다.
+	function untrack(s) {
+		var k = sets.indexOf(s);
+		if (k >= 0) sets.splice(k, 1);
 	}
 
 	// 글자 구간 — StaticRange를 쓴다. 문서는 살아 있는 Range를 모두 들고 있다가 DOM이 바뀔 때마다 하나하나 고치므로, 수천 개를
@@ -1260,7 +1293,7 @@ if (document.body) window.KR_UI();
 		}
 		for (i = 0; i < words.length; i++) {
 			var s = words[i];
-			stash(groupsC, s.t, HC[siteKind(s.w, s.call)], mkRange(s.t, s.a, s.b));
+			stash(setC, s.t, HC[siteKind(s.w, s.call)], mkRange(s.t, s.a, s.b));
 		}
 		stat.ranges.code = words.length;
 		toks = words = null;
@@ -1406,7 +1439,7 @@ if (document.body) window.KR_UI();
 			var h = dv ? HB['var'] : HB[kind(m[0])], r = mkRange(t, m.index, m.index + m[0].length);
 			if (out) { h.add(r); out.push([h, r]); continue; }
 			if (dv) stat.decl++;
-			stash(groupsB, t, h, r);
+			stash(setB, t, h, r);
 			stat.ranges.body++;
 		}
 	}
@@ -1424,7 +1457,7 @@ if (document.body) window.KR_UI();
 	// 문서의 번역 단위를 모두 칠한다 — 한/영 전환으로 내용 노드가 바뀌면 옛 Range는 뜻을 잃으므로 비우고 다시 칠한다.
 	function paintAll() {
 		var b0 = performance.now();
-		dropAll(groupsB);
+		dropAll(setB);
 		HB['var'].clear();
 		HB.fn.clear();
 		HB['const'].clear();
@@ -1471,9 +1504,12 @@ if (document.body) window.KR_UI();
 
 	// 다른 장치가 쓰는 것 — 정의 팝업은 복제한 번역 단위를 paint로, 복제한 토큰 없는 코드를 paintCode로 칠하고 닫을 때
 	// unpaint로 뗀다(지금 상태의 언어 규칙을 따름). 식별자 찾기는 언어와 무관한 판별(꼴 shape, 코드 식별자 code)을 쓴다 —
-	// 입력·출력 선언 이름이라는 것만으로는 찾기 대상이 되지 않는다. decl(글자, 'ko'|'en')·declScope(글자 노드)는 확인용이다.
+	// 입력·출력 선언 이름이라는 것만으로는 찾기 대상이 되지 않는다. 식별자 찾기는 칠할 출현을 track으로 맡겨 화면 근처만
+	// 등록하고, 배치를 바꾼 직후(접힌 곳을 편 뒤)에는 measure로 블록 좌표를 다시 잰다. decl(글자, 'ko'|'en')·declScope(글자 노드)는
+	// 확인용이다.
 	window.KR_IDENT = {
 		isIdent: isIdent, kind: kind, skip: SKIP, range: mkRange, stat: stat, measure: measure,
+		track: track, untrack: untrack,
 		highlights: { body: HB, code: HC },
 		paint: paintText,
 		paintCode: paintCodeIn,
@@ -2397,8 +2433,12 @@ if (document.body) window.KR_UI();
  *   단추·떠 있는 안내 상자·스크립트·hidden 요소·수식의 보조 MathML은 뺀다. 좁은 화면에서 접힌 장(div.section-content)과 닫힌
  *   details는 세고, 그 안의 출현으로 이동할 때 편다.
  * 칠하기 — CSS Custom Highlight(kr-find 전체, kr-find-cur 현재 — 바탕색만 주어 식별자 글자색과 함께 보임). StaticRange라 본문
- *   DOM·배치가 그대로다. 출현은 MAX개까지 세고 넘으면 "N+"로 보인다. 칠하는 출현은 현재 위치 앞뒤 PAINT개까지이며 현재가 그
- *   범위의 가장자리에 가까워지면 다시 칠한다(수만 개를 한꺼번에 칠하면 Highlight 갱신이 느려짐).
+ *   DOM·배치가 그대로다. 출현은 MAX개까지 세고 넘으면 "N+"로 보인다. kr-find에는 화면 근처의 출현만 등록한다 — 출현을
+ *   식별자 색 장치(KR_IDENT.track)에 맡겨, 식별자 색과 같은 블록 좌표·같은 범위(화면 위아래 1.5 화면)로 고르고 스크롤 이벤트
+ *   안에서 다시 고른다. Chrome은 DOM·스타일이 바뀐 프레임마다 등록된 구간을 모두 다시 맞추므로 흔한 낱말의 출현 수천 개를
+ *   다 넣으면 스크롤이 버벅인다. 구간은 블록이 처음 등록될 때 만든다. 정의 팝업 층(#kr-def-layer — 안에서 스크롤함)의 출현은
+ *   고르지 않고 늘 넣는다. 건수·이동 순서·현재 출현(kr-find-cur 하나)은 출현 목록 전체로 정한다. 이동하며 접힌 곳을 펴면
+ *   스크롤하기 전에 블록 좌표를 다시 잰다.
  * 이동 — 다음·이전(끝에서 처음으로 돌아감). 출현이 화면 밖이거나 막대 아래 가장자리에 있으면 화면 가운데로 스크롤한다(가로로
  *   넘치는 코드 블록·팝업 내용 칸도 안에서 스크롤). 키: 막대가 열려 있을 때 Enter·F3 = 다음, Shift+Enter·Shift+F3 = 이전,
  *   Esc = 닫기(정의 팝업이 열려 있으면 Esc는 팝업만 닫음). 검색어 칸에서 Enter는 바뀐 검색어면 새로 찾고, 같으면 다음.
@@ -2414,8 +2454,8 @@ if (document.body) window.KR_UI();
 		!(doc.caretPositionFromPoint || doc.caretRangeFromPoint)) return;
 
 	var MAX = 20000;   // 세는 출현 상한
-	var PAINT = 4000;  // 한 번에 칠하는 출현 수 상한(현재 위치 앞뒤로)
-	var EDGE = 14;     // 화면 가장자리 여백
+	var PIN = '#kr-def-layer';  // 고르지 않고 늘 등록하는 층(안에서 스크롤해 창 스크롤로 다시 고를 수 없음)
+	var EDGE = 14;    // 화면 가장자리 여백
 	var GAP = 6;       // 버튼 줄과 막대 사이
 	var IDENT = /^[A-Za-z_][A-Za-z0-9_]*$/;
 	var WORD_CH = /[A-Za-z0-9_]/;
@@ -2433,7 +2473,8 @@ if (document.body) window.KR_UI();
 	CSS.highlights.set('kr-find-cur', hlCur);
 
 	var bar = null, input = null, countEl = null;
-	var term = '', exact = true, matches = [], capped = false, cur = -1, from = 0, to = 0;
+	var term = '', exact = true, matches = [], capped = false, cur = -1;
+	var near = null;  // 화면 근처만 등록하도록 맡긴 모음(KI.track)
 	var defOpen = false, refreshTimer = 0;
 	var stat = window.KR_FIND = { ms: 0, count: 0, capped: false, term: '' };
 
@@ -2523,14 +2564,26 @@ if (document.body) window.KR_UI();
 		bar.classList.toggle('kr-find-none', !!term && !matches.length);
 	}
 
-	// 칠할 범위 [from, to) — 현재 위치가 가장자리 1/4 안으로 들어오면 현재를 가운데로 다시 잡는다.
-	function paint(force) {
-		var n = matches.length;
-		if (force || n > PAINT && (cur < from + PAINT / 4 && from > 0 || cur >= to - PAINT / 4 && to < n)) {
-			hlAll.clear();
-			from = n > PAINT ? clamp(cur - (PAINT >> 1), 0, n - PAINT) : 0;
-			to = Math.min(n, from + PAINT);
-			for (var i = from; i < to; i++) hlAll.add(mk(matches[i]));
+	// 전체 출현을 비우고, 출현이 있으면 화면 근처만 등록하도록 맡긴다.
+	function drop() {
+		hlAll.clear();
+		if (near) KI.untrack(near);
+		near = null;
+	}
+
+	// 칠한다 — all이면 출현 목록이 새것이라 kr-find를 다시 맡기고, 늘 현재 출현을 다시 칠한다.
+	function paint(all) {
+		if (all) {
+			drop();
+			if (matches.length) {
+				var list = matches, nodes = new Array(list.length);
+				for (var i = 0; i < list.length; i++) nodes[i] = list[i].node;
+				near = KI.track(nodes, function (idx) {
+					var out = [];
+					for (var k = 0; k < idx.length; k++) out.push(hlAll, mk(list[idx[k]]));
+					return out;
+				}, PIN);
+			}
 		}
 		hlCur.clear();
 		if (cur >= 0) hlCur.add(mk(matches[cur]));
@@ -2562,7 +2615,7 @@ if (document.body) window.KR_UI();
 		search(term, exact, old && old.node.isConnected ? { node: old.node, off: old.start } : null);
 		if (!old || old.node.isConnected || useView || !matches.length) return;
 		cur = clamp(oldIdx, 0, matches.length - 1);
-		paint(true);
+		paint(false);
 	}
 
 	function later(useView) {
@@ -2580,12 +2633,16 @@ if (document.body) window.KR_UI();
 	function reveal(m) {
 		var el = m.node.parentElement;
 		if (!el) return;
-		for (var d = el.closest('details:not([open])'); d; d = d.parentElement && d.parentElement.closest('details:not([open])')) d.open = true;
+		var opened = false;
+		for (var d = el.closest('details:not([open])'); d; d = d.parentElement && d.parentElement.closest('details:not([open])')) { d.open = true; opened = true; }
 		var sc = el.closest('.section-content.collapsed');  // 좁은 화면에서 접힌 장
 		if (sc) {
 			var tb = doc.querySelector('button.section-toggle[data-section="' + sc.id + '"]');
 			if (tb) tb.click(); else sc.classList.remove('collapsed');
+			opened = true;
 		}
+		// 편 곳 뒤의 블록 좌표가 밀렸으므로 스크롤하기 전에 다시 잰다(스크롤 이벤트 안의 고르기가 새 좌표를 쓰게)
+		if (opened) KI.measure();
 		var r = doc.createRange();
 		r.setStart(m.node, m.start);
 		r.setEnd(m.node, m.end);
@@ -2688,7 +2745,7 @@ if (document.body) window.KR_UI();
 		clearTimeout(refreshTimer);
 		if (input === doc.activeElement) input.blur();
 		bar.remove();
-		hlAll.clear();
+		drop();
 		hlCur.clear();
 		matches = [];
 		term = '';
