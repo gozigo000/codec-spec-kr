@@ -4,8 +4,8 @@
  *   그대로 둔다. 한글 노드와 영어 노드는 처음 만든 것을 보관해 두고 오가므로, 되돌리면 한글 본문이 같은 노드 그대로
  *   돌아온다. 영어 노드는 처음 영어로 바꿀 때 KR_EN의 원문 HTML로 만든다(id 속성도 그대로 둠 — 한글 노드가 문서에서
  *   빠지므로 겹치지 않고, 앵커 링크가 두 상태 모두에서 동작함). 번역되지 않은 곳은 어느 상태든 그대로다.
- * 문서 언어 — 영어 상태에서는 <html lang="en">(원문의 값), 한글 상태에서는 "ko". 글꼴 대체와 줄바꿈 규칙이 lang을 따른다.
- *   버튼으로 바꿀 때는 바뀐 내용이 화면에 그려진 다음 차례에 lang을 바꾼다(아래 setLangAttrLater).
+ * 문서 언어 — <html lang>은 번역본의 값("ko") 그대로 두고, 영어 상태에서는 단위를 품은 요소에 lang="en"을 단다(아래
+ *   markHosts — 뿌리의 lang을 바꾸면 문서 전체를 다시 계산해 전환이 1초 넘게 멈춘다).
  * 위치 유지 — 바꾸기 직전에 화면 안에서 시작하는 첫 블록(번역 단위, 아니면 그 자리의 블록 요소)을 잡아 두고, 바꾼 뒤 그
  *   블록이 같은 자리에 오도록 스크롤을 고친다. 화면 위쪽 절반에 그런 블록이 없으면 화면 맨 위에 걸친 블록을 잡고, 블록
  *   안에서 화면 맨 위가 가리키던 비율을 지킨다. 브라우저의 자체 스크롤 고정(overflow-anchor)은 그동안 끈다(두 보정이
@@ -17,6 +17,25 @@
  *   (units)와 마지막 전환에 걸린 시간(lastMs, 위치 보정까지)도 둔다.
  * 버튼 — 화면 오른쪽 위 버튼 줄(#kr-bar)의 왼쪽 끝. "한 | 영" 가운데 지금 보이는 언어 쪽이 칠해진다.
  */
+
+/* 화면 장치 그릇 — 켜고 끄는 층·패널·막대(영문 병기 층, 정의 팝업 층, 찾기 막대, 호출 관계 패널, 코멘트 층·떠 있는 상자·그림
+ * 크게 보기)는 body에 바로 붙이지 않고 window.KR_UI()가 돌려주는 그릇(#kr-ui)에 넣고 뺀다. Chrome 기본 스타일시트에 형제 위치를
+ * 보는 규칙(MathML의 `mprescripts ~ :nth-child(…)`)이 있어, body의 맨 끝이 아닌 자식을 넣거나 빼면 body 아래 전체의 스타일을
+ * 다시 계산한다(AV2 약 0.6초 멈춤). 그릇 안에서 넣고 빼면 그릇 안만 다시 계산한다. 그릇은 스크립트가 처음 돌 때(문서를 읽는
+ * 중) body 끝에 붙이고 떼지 않는다. display: contents(bilingual.css)라 상자가 없어, 안에 든 것의 배치·겹침 순서는 body에 바로
+ * 붙였을 때와 같다.
+ */
+window.KR_UI = window.KR_UI || function () {
+	var h = document.getElementById('kr-ui');
+	if (!h) {
+		h = document.createElement('div');
+		h.id = 'kr-ui';
+		document.body.appendChild(h);
+	}
+	return h;
+};
+if (document.body) window.KR_UI();
+
 (function () {
 	'use strict';
 	var EN = window.KR_EN;
@@ -25,10 +44,9 @@
 	if (!EN || !body) return;
 
 	var STORE_KEY = 'kr-lang';
-	var LANG_ATTR = { ko: 'ko', en: 'en' };  // 상태별 <html lang>(en은 원문 HTML의 값)
 	// 위치 기준으로 삼지 않는 떠 있는 것 — 버튼 줄·목차·화면 장치의 층과 패널(코멘트 포함)·원본 페이지의 떠 있는 안내 상자
 	var SKIP_AT = '#kr-bar, #toc, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, .dfn-panel, .ref-hint';
-	var units = null, btn = null, anchorTimer = 0, anchorPrev = '';
+	var units = null, hosts = [], btn = null, anchorTimer = 0, anchorPrev = '';
 
 	function readStore() { try { return localStorage.getItem(STORE_KEY) === 'en' ? 'en' : 'ko'; } catch (e) { return 'ko'; } }
 	function writeStore(v) { try { localStorage.setItem(STORE_KEY, v); } catch (e) { /* 저장 불가 — 무시 */ } }
@@ -53,7 +71,26 @@
 			}
 		}
 		state.units = list.length;
+		var seen = new Set();
+		for (i = 0; i < list.length; i++) {
+			var h = list[i].el || list[i].open.parentNode;
+			if (seen.has(h) || /^(?:main|body|html|div)$/.test(h.localName)) continue;
+			seen.add(h);
+			hosts.push({ el: h, lang: h.getAttribute('lang') });
+		}
 		return list;
+	}
+
+	// 단위를 품은 요소(문단 단위는 그 <p>, 맨 텍스트 단위는 감싼 칸·항목)에 언어를 단다. 문서 뿌리의 lang은 건드리지 않는다 —
+	// 뿌리의 lang을 바꾸면 모든 요소의 글꼴 언어가 바뀌어 문서 전체의 스타일 재계산과 글자 재배치(AV2 약 1~1.5초, AV1 약
+	// 1.5~3초)가 일어나지만, 단위 요소에 달면 어차피 내용을 바꿔 다시 그리는 그 요소들만 다시 계산된다. 맨 텍스트 단위를 품은
+	// 요소가 본문 칼럼(main·div)이면 달지 않는다(그 아래 전체가 다시 계산됨).
+	function markHosts(lang) {
+		for (var i = 0; i < hosts.length; i++) {
+			var h = hosts[i], v = lang === 'en' ? 'en' : h.lang;
+			if (v == null) h.el.removeAttribute('lang');
+			else h.el.setAttribute('lang', v);
+		}
 	}
 
 	function current(u) {
@@ -71,7 +108,6 @@
 		parser.textContent = '';
 		return out;
 	}
-
 	// 단위 하나를 바꾼다. 지금 내용은 나가는 언어 쪽에 보관한다(페이지가 그동안 단 속성까지 그대로 돌아오게).
 	// 맨 텍스트는 새 내용을 여는 주석 바로 뒤에 넣은 다음 옛 내용을 떼어, 주석 사이를 잡은 다른 장치의 Range가 새 내용을 품게 한다.
 	function swap(u, to) {
@@ -146,18 +182,6 @@
 		if (hosts.length) mj.typesetPromise(hosts).then(null, function () { /* 수식 처리 실패 — 글자 그대로 둠 */ });
 	}
 
-	// 문서 뿌리의 lang을 바꾸면 문서 전체의 스타일을 다시 계산하고 글자를 다시 배치한다(이 문서에서 0.5초쯤). 글꼴을 이름으로
-	// 정해 두어 높이·글자 모양은 바뀌지 않으므로, 바꾼 내용이 화면에 그려진 다음 차례에 바꿔 전환이 바로 보이게 한다.
-	var langTimer = 0;
-	function setLangAttrLater() {
-		clearTimeout(langTimer);
-		requestAnimationFrame(function () {
-			langTimer = setTimeout(function () {
-				if (de.getAttribute('lang') !== LANG_ATTR[state.lang]) de.setAttribute('lang', LANG_ATTR[state.lang]);
-			}, 0);
-		});
-	}
-
 	function setLang(lang, keepView) {
 		if (lang === state.lang) return;
 		var t0 = performance.now();
@@ -166,8 +190,8 @@
 		if (!anchorTimer) anchorPrev = de.style.overflowAnchor;
 		de.style.overflowAnchor = 'none';
 		for (var i = 0; i < units.length; i++) swap(units[i], lang);
+		markHosts(lang);
 		state.lang = lang;
-		if (keepView) setLangAttrLater(); else de.setAttribute('lang', LANG_ATTR[lang]);
 		paintButton();
 		doc.dispatchEvent(new CustomEvent('kr-lang', { detail: { lang: lang } }));
 		if (a) keepAnchor(a);
@@ -823,7 +847,7 @@
 			layer = doc.createElement('div');
 			layer.id = 'kr-bi-layer';
 		}
-		body.appendChild(layer);
+		window.KR_UI().appendChild(layer);
 		layout();
 		io = new IntersectionObserver(function (entries) {
 			for (var i = 0; i < entries.length; i++) {
@@ -2177,7 +2201,7 @@
 		anchor = at;
 		shownAt = Date.now();
 		pop.style.visibility = 'hidden';
-		if (!was) body.appendChild(layer);
+		if (!was) window.KR_UI().appendChild(layer);
 		render(name);
 		place();
 		scroller.scrollTop = 0;
@@ -2654,7 +2678,7 @@
 				}
 			});
 		}
-		if (!bar.parentNode) body.appendChild(bar);
+		if (!bar.parentNode) window.KR_UI().appendChild(bar);
 		place();
 	}
 
@@ -3821,7 +3845,7 @@
 
 	function connect(lazy) {
 		ensurePanel();
-		body.appendChild(panel);
+		window.KR_UI().appendChild(panel);
 		place();
 		shownIdx = -2;
 		if (!G) {

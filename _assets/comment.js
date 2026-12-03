@@ -34,6 +34,9 @@
 	var CM = window.KR_CM;
 	var doc = document, body = doc.body, de = doc.documentElement;
 	if (!CM || !CM.items || !CM.items.length || !body) return;
+	// 층·떠 있는 상자·그림 크게 보기를 넣고 빼는 그릇 — body에 바로 넣고 빼면 문서 전체의 스타일을 다시 계산한다(bilingual.js의
+	// window.KR_UI 머리 주석). bilingual.js가 없는 화면에서는 body에 넣는다.
+	function ui() { return window.KR_UI ? window.KR_UI() : body; }
 
 	var STORE_KEY = 'kr-comment';
 	var MARGIN = 'cm';     // 오른쪽 여백 규약의 이 장치 이름(kr-margin-on detail.by)
@@ -422,7 +425,7 @@
 		pop.appendChild(head);
 		pop.appendChild(el('div', 'kr-cm-body', it.d.html));
 		hookImages(pop);
-		body.appendChild(pop);
+		ui().appendChild(pop);
 		paint(pop);
 		placePop();
 		showHot(it);
@@ -492,7 +495,7 @@
 		big.style.width = Math.min(w * 2.2, window.innerWidth * 0.9, (window.innerHeight * 0.88) * (w / (img.naturalHeight || img.height || w))) + 'px';
 		zoom.appendChild(big);
 		zoom.addEventListener('click', closeZoom);
-		body.appendChild(zoom);
+		ui().appendChild(zoom);
 	}
 
 	function closeZoom() {
@@ -505,7 +508,7 @@
 		if (!items) items = resolve();
 		layer = el('div', '');
 		layer.id = 'kr-cm-layer';
-		body.appendChild(layer);
+		ui().appendChild(layer);
 		layout();
 		if (window.ResizeObserver) {
 			ro = new ResizeObserver(function () { schedule(); });
