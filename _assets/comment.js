@@ -17,8 +17,10 @@
  *   동안은 떠 있는 상자를 보이는 화면(visual viewport) 위쪽에 일정한 글자 크기로 둔다(window.KR_VIEW.sync).
  *   상자 밖을 누르거나 Esc·닫기 단추로 닫는다. 데스크톱에서는 그림을 누르면 크게 보인다.
  * 다른 장치와의 관계
- *   오른쪽 여백 — 영문 병기·호출 관계와 같은 여백을 쓰므로 셋 가운데 하나만 켠다(규약은 bilingual.js 영문 병기 머리 주석).
- *     켤 때 kr-margin-on(detail.by = 'cm')을 보내 다른 장치가 스스로 물러나게 하고, 다른 장치의 kr-margin-on을 받으면 끈다.
+ *   오른쪽 여백 — 영문 병기·호출 관계와 같은 여백을 쓴다(규약은 bilingual.js 영문 병기 머리 주석). 영문 병기와는 함께
+ *     켜지지 않고 호출 관계와는 함께 켜진다. 켤 때 kr-margin-on(detail.by = 'cm')을 보내 영문 병기가 스스로 물러나게 하고,
+ *     영문 병기의 kr-margin-on('bi')을 받으면 끈다. 호출 관계 패널은 코멘트 층(여백 상자·표지)보다 위에 뜨고(겹치는
+ *     자리에서는 패널이 상자를 가림 — 상자 자리는 패널을 피하지 않음), 떠 있는 상자·그림 크게 보기는 패널보다 위에 뜬다.
  *     영문 병기가 한/영 전환의 영어 상태에서 쉬는 동안 코멘트를 켜면 영문 병기는 그 이벤트로 되살릴 상태를 지우므로, 한글로
  *     돌아와도 되살아나지 않는다.
  *   한/영 전환 — 코멘트는 어느 상태에서도 동작한다. 상자 글의 식별자는 window.KR_IDENT로 본문과 같은 색을 칠하고, 전환으로
@@ -540,7 +542,7 @@
 		btn.setAttribute('aria-pressed', v ? 'true' : 'false');
 		writeStore(v);
 		if (!v) { disconnect(); return; }
-		// 다른 여백 장치가 먼저 물러나야 상자를 놓을 여백이 빈다.
+		// 영문 병기가 먼저 물러나야 상자를 놓을 여백이 빈다(호출 관계는 이 이벤트로 꺼지지 않음 — 함께 켜짐).
 		doc.dispatchEvent(new CustomEvent('kr-margin-on', { detail: { by: MARGIN } }));
 		connect();
 	}
@@ -568,8 +570,9 @@
 		doc.addEventListener('kr-lang', function () {
 			if (on) { setTimeout(repaint, 0); schedule(); }
 		});
+		// 오른쪽 여백 규약 — 영문 병기가 켜질 때만 물러난다(호출 관계와는 함께 켜짐).
 		doc.addEventListener('kr-margin-on', function (e) {
-			if (on && e.detail && e.detail.by !== MARGIN) setOn(false);
+			if (on && e.detail && e.detail.by === 'bi') setOn(false);
 		});
 		doc.addEventListener('kr-def-open', function () { defOpen = true; });
 		doc.addEventListener('kr-def-close', function () { defOpen = false; });

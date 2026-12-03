@@ -31,7 +31,7 @@
 	width: 0;
 	height: 0;
 	overflow: visible;
-	z-index: 3;
+	z-index: 3;     /* 호출 관계 패널(bilingual.css #kr-callh)보다 낮다 — 함께 켜면 겹치는 자리에서 패널이 상자를 가린다 */
 }
 
 /* 여백 상자 */
@@ -168,7 +168,8 @@
 .kr-cm-mark.kr-cm-mark-on { opacity: 1; background: #b7791f; }
 
 /* 떠 있는 상자 — 위치·폭·최대 높이는 comment.js가 정한다(휴대폰은 보이는 화면에 맞춰 transform). z-index는 본문의 떠 있는
- * 것들보다 높고, 상자 안 식별자를 눌러 뜨는 정의 팝업 층(bilingual.css #kr-def-layer)보다 낮다. */
+ * 것들과 호출 관계 패널보다 높고(좁은 화면의 띠가 상자를 가려 닫을 수 없게 되지 않게), 상자 안 식별자를 눌러 뜨는 정의 팝업
+ * 층(bilingual.css #kr-def-layer)보다 낮다. */
 #kr-cm-pop {
 	position: fixed;
 	z-index: 2147482500;

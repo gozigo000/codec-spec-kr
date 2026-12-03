@@ -262,9 +262,11 @@ if (document.body) window.KR_UI();
  *   한글 단위에 마우스를 올리거나 누르면 그 단위의 영문을 떠 있는 상자로 보인다.
  * 성능 — 상자는 화면 근처 단위에만 만든다(IntersectionObserver). 창 크기·본문 크기(이미지·글꼴·수식 로드)·
  *   목차 사이드바 접힘(body class)이 바뀌면 다시 잰다. 스크롤 때는 다시 재지 않는다(상자가 문서 좌표라 함께 움직임).
- * 오른쪽 여백 규약 — 영문 병기·호출 관계·코멘트는 같은 여백을 쓰므로 하나만 켠다. 켜는 장치는 문서에
- *   kr-margin-on 이벤트(detail.by = 'bi'·'callh'·'cm')를 보내고, 다른 이름의 그 이벤트를 받은 장치는 스스로 끄고 기억한
- *   상태도 끈다. 장치끼리 서로의 버튼·이름을 알 필요가 없어 어느 장치가 없는 화면(코멘트 없는 코덱)에서도 그대로 동작한다.
+ * 오른쪽 여백 규약 — 영문 병기·호출 관계·코멘트는 본문 칼럼 오른쪽 여백을 쓴다. 영문 병기는 여백을 단위마다 빈틈없이
+ *   채우므로 혼자 쓰고, 호출 관계(화면 고정 패널)와 코멘트(문서 좌표 상자)는 함께 켤 수 있다 — 겹치는 자리에서는 패널이
+ *   z 순서로 코멘트 상자를 가린다(bilingual.css #kr-callh). 켜는 장치는 문서에 kr-margin-on 이벤트(detail.by = 'bi'·'callh'·
+ *   'cm')를 보낸다. 영문 병기는 다른 이름의 그 이벤트를 받으면, 호출 관계·코멘트는 'bi'를 받으면 스스로 끄고 기억한 상태도
+ *   끈다. 장치끼리 서로의 버튼을 누르지 않아 어느 장치가 없는 화면(코멘트 없는 코덱)에서도 그대로 동작한다.
  */
 (function () {
 	'use strict';
@@ -881,7 +883,7 @@ if (document.body) window.KR_UI();
 		if (layer && layer.parentNode) layer.remove();
 	}
 
-	// 오른쪽 여백 규약(머리 주석) — 켤 때 다른 장치가 먼저 물러나도록 kr-margin-on을 보낸 뒤 상자를 놓는다.
+	// 오른쪽 여백 규약(머리 주석) — 켤 때 호출 관계·코멘트가 먼저 물러나도록 kr-margin-on을 보낸 뒤 상자를 놓는다.
 	function setOn(v) {
 		on = v;
 		btn.setAttribute('aria-pressed', v ? 'true' : 'false');
@@ -894,7 +896,7 @@ if (document.body) window.KR_UI();
 		}
 	}
 
-	// 다른 장치가 여백을 차지함 — 끄고 기억한 상태도 끈다. 영어 상태에서 쉬는 동안이면 되살릴 상태(resumeOn)를 지워, 그 사이
+	// 호출 관계나 코멘트가 켜짐 — 끄고 기억한 상태도 끈다. 영어 상태에서 쉬는 동안이면 되살릴 상태(resumeOn)를 지워, 그 사이
 	// 다른 장치가 켜졌으면 한글로 돌아와도 영문 병기를 되살리지 않는다.
 	function onMargin(e) {
 		if (!e.detail || e.detail.by === MARGIN) return;
@@ -2885,8 +2887,10 @@ if (document.body) window.KR_UI();
  *   접을 때는 누른 줄이 제자리에 있게 한다. 절이 바뀌어 다시 그리면 지금 절 줄이 보이게 한다(넘치면 지금 절을 보이는 높이의
  *   ROOT_AT 자리에 둠).
  * 자리 — 넓은 화면은 본문 칼럼 오른쪽 여백에 화면 고정(position: fixed), 여백이 MIN_W보다 좁으면 화면 아래에 붙는 접이식
- *   띠다. body 끝에 붙고 흐름 밖이라 본문 배치가 바뀌지 않는다. 영문 병기·코멘트와 같은 여백을 쓰므로 셋 가운데 하나만 켠다
- *   (오른쪽 여백 규약 — 영문 병기 머리 주석: 켤 때 kr-margin-on(detail.by = 'callh')을 보내고, 다른 장치의 것을 받으면 끔).
+ *   띠다. body 끝에 붙고 흐름 밖이라 본문 배치가 바뀌지 않는다. 오른쪽 여백 규약(영문 병기 머리 주석) — 켤 때
+ *   kr-margin-on(detail.by = 'callh')을 보내고, 영문 병기의 것('bi')을 받으면 끈다. 코멘트와는 함께 켜지며, 패널이 코멘트
+ *   층(여백 상자·표지)보다 위에 뜨고 코멘트의 떠 있는 상자·그림 크게 보기보다는 아래다(z-index — bilingual.css #kr-callh).
+ *   그래서 좁은 화면의 띠가 떠 있는 상자를 가리지 않는다. Esc는 떠 있는 상자·그림 크게 보기가 열려 있으면 그쪽이 먼저 받는다.
  * 그래프·절 위치는 본문에서만 모은다 — 화면 장치의 층·패널(코멘트 상자의 § 링크 포함)은 SKIP으로 건너뛴다.
  * 성능 — 절 제목 위치를 재어 두고 스크롤 때는 이분 탐색만 한다(rAF로 묶음). 본문 크기·창 크기·body class·한/영 전환으로
  *   배치가 바뀌면 다시 잰다. 패널은 절이 바뀔 때만 다시 그린다.
@@ -3894,9 +3898,10 @@ if (document.body) window.KR_UI();
 
 	function onEsc(e) {
 		if (e.key !== 'Escape' || !on || !narrow || folded) return;
-		// 정의 팝업·찾기 막대가 열려 있으면 그쪽이 Esc를 맡는다(이 처리는 그보다 먼저 불리므로 열린 상태를 그대로 봄).
-		var dl = doc.getElementById('kr-def-layer'), fb = doc.getElementById('kr-find');
-		if ((dl && dl.isConnected) || (fb && fb.isConnected)) return;
+		// 정의 팝업·찾기 막대·코멘트의 떠 있는 상자·그림 크게 보기가 열려 있으면 그쪽이 Esc를 맡는다(이 처리는 그보다 먼저
+		// 불리므로 열린 상태를 그대로 봄 — 띠보다 위에 뜬, 사람이 방금 연 것부터 닫히게).
+		if (doc.getElementById('kr-def-layer') || doc.getElementById('kr-find') ||
+			doc.getElementById('kr-cm-pop') || doc.getElementById('kr-cm-zoom')) return;
 		folded = true;
 		writeFlag(STORE_FOLD, true);
 		place();
@@ -3991,7 +3996,8 @@ if (document.body) window.KR_UI();
 		toolbar().appendChild(btn);
 		showRef = readFlag(STORE_REF, true);
 		folded = readFlag(STORE_FOLD, false);
-		doc.addEventListener('kr-margin-on', function (e) { if (on && e.detail && e.detail.by !== 'callh') setOn(false); });
+		// 오른쪽 여백 규약 — 영문 병기가 켜질 때만 물러난다(코멘트와는 함께 켜짐).
+		doc.addEventListener('kr-margin-on', function (e) { if (on && e.detail && e.detail.by === 'bi') setOn(false); });
 		doc.addEventListener('kr-lang', onLang);
 		doc.addEventListener('kr-find-open', function () { if (on) setTimeout(place, 0); });
 		doc.addEventListener('kr-find-close', function () { if (on) place(); });
