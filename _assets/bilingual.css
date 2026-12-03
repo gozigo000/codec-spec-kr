@@ -656,3 +656,7 @@ a.kr-ch-lbl:hover { text-decoration: underline; }
 @media screen and (hover: none) and (pointer: coarse) {
 	#toc-nav { font-size: 3em; border-top-right-radius: 4rem; }
 }
+
+/* 원본 페이지의 "목차로 이동" 단추(#toc-jump — 목차 사이드바 단추 위)는 숨긴다. 목차는 사이드바 단추로 열어 보므로 쓰지 않고,
+ * 휴대폰에서는 사이드바 단추 위에 붙어 잘못 누르기 쉽다. */
+#toc-nav > #toc-jump { display: none !important; }
