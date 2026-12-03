@@ -14,11 +14,17 @@
  *   여백이 좁으면(좁은 창·휴대폰) 대상 옆에 작은 표지를 두고, 누르면 떠 있는 상자를 연다. 휴대폰처럼 화면을 줄여 보는
  *   동안은 떠 있는 상자를 보이는 화면(visual viewport) 위쪽에 일정한 글자 크기로 둔다(window.KR_VIEW.sync).
  *   상자 밖을 누르거나 Esc·닫기 단추로 닫는다. 데스크톱에서는 그림을 누르면 크게 보인다.
- * 다른 장치와의 관계 — 영문 병기·호출 관계와 오른쪽 여백을 나눠 쓰므로 하나만 켠다. 코멘트를 켤 때 눌려 있는 그 버튼을
- *   눌러 끄고(kr-cm-on을 보냄), kr-bi-on·kr-callh-on을 받으면 코멘트를 끈다. 다만 한/영 전환(kr-lang) 도중에 영문 병기가
- *   기억한 상태로 되살아나며 보내는 kr-bi-on은 사용자가 켠 것이 아니므로, 코멘트를 그대로 두고 영문 병기를 다시 끈다.
- *   한/영과는 무관하게 동작한다. 상자 글의 식별자는 window.KR_IDENT로 본문과 같은 색을 칠하고, 한/영 전환으로 본문 칠이
- *   다시 될 때 함께 다시 칠한다.
+ * 다른 장치와의 관계
+ *   오른쪽 여백 — 영문 병기·호출 관계와 같은 여백을 쓰므로 셋 가운데 하나만 켠다(규약은 bilingual.js 영문 병기 머리 주석).
+ *     켤 때 kr-margin-on(detail.by = 'cm')을 보내 다른 장치가 스스로 물러나게 하고, 다른 장치의 kr-margin-on을 받으면 끈다.
+ *     영문 병기가 한/영 전환의 영어 상태에서 쉬는 동안 코멘트를 켜면 영문 병기는 그 이벤트로 되살릴 상태를 지우므로, 한글로
+ *     돌아와도 되살아나지 않는다.
+ *   한/영 전환 — 코멘트는 어느 상태에서도 동작한다. 상자 글의 식별자는 window.KR_IDENT로 본문과 같은 색을 칠하고, 전환으로
+ *     본문 칠이 다시 될 때 함께 다시 칠한다. 한/영 전환은 위치 기준 블록을 고를 때 코멘트 층·상자를 건너뛴다.
+ *   식별자 찾기·호출 관계·넓은 요소 가두기 — 코멘트 층·상자를 건너뛴다(찾기는 상자 글을 세지 않고, 상자 안 더블클릭으로
+ *     열리지 않음). 상자 글은 해설이라 본문 출현·절 링크로 세면 코멘트를 켜고 끔에 따라 결과가 달라진다.
+ *   식별자 정의 팝업 — 상자 안 식별자를 누르면 뜬다(팝업이 떠 있는 상자 위에 놓임). 팝업이 열린 동안(kr-def-open ~
+ *     kr-def-close)은 팝업 안을 누르거나 Esc를 눌러도 떠 있는 상자를 닫지 않는다(Esc는 팝업이 먼저 받음).
  * 확인용으로 window.KR_CM.stat에 항목 수·찾은 수·방식(side·mark)·상자 수·표지 수·마지막 배치 시간을 둔다.
  */
 (function () {
@@ -28,6 +34,7 @@
 	if (!CM || !CM.items || !CM.items.length || !body) return;
 
 	var STORE_KEY = 'kr-comment';
+	var MARGIN = 'cm';     // 오른쪽 여백 규약의 이 장치 이름(kr-margin-on detail.by)
 	var GAP = 12;          // 본문 칼럼 오른쪽 끝과 상자 사이
 	var EDGE = 10;         // 화면 오른쪽 끝 여백
 	var SIDE_MIN = 200;    // 여백 상자를 두는 최소 폭 — 이보다 좁으면 표지
@@ -47,7 +54,7 @@
 	var on = false, btn = null, layer = null, items = null;
 	var ro = null, mo = null, frame = 0, painted = [];
 	var pop = null, popItem = null, hot = null, hotItem = null, zoom = null;
-	var langSwitching = false;
+	var defOpen = false;   // 식별자 정의 팝업이 열려 있음(kr-def-open ~ kr-def-close)
 
 	function px(v) { return parseFloat(v) || 0; }
 	function readStore() { try { return localStorage.getItem(STORE_KEY) === 'on'; } catch (e) { return false; } }
@@ -508,12 +515,9 @@
 		btn.setAttribute('aria-pressed', v ? 'true' : 'false');
 		writeStore(v);
 		if (!v) { disconnect(); return; }
-		['kr-bi-toggle', 'kr-callh-toggle'].forEach(function (id) {
-			var b = doc.getElementById(id);
-			if (b && b.getAttribute('aria-pressed') === 'true' && !b.disabled) b.click();
-		});
+		// 다른 여백 장치가 먼저 물러나야 상자를 놓을 여백이 빈다.
+		doc.dispatchEvent(new CustomEvent('kr-margin-on', { detail: { by: MARGIN } }));
 		connect();
-		doc.dispatchEvent(new CustomEvent('kr-cm-on'));
 	}
 
 	function toolbar() {
@@ -536,24 +540,14 @@
 		btn.addEventListener('click', function () { setOn(!on); });
 		toolbar().appendChild(btn);
 
-		// 한/영 전환 도중인지 — 창의 잡기 단계에서 켜고, 문서에 늦게 단 듣개에서 끈다.
-		window.addEventListener('kr-lang', function () { langSwitching = true; }, true);
 		doc.addEventListener('kr-lang', function () {
-			langSwitching = false;
 			if (on) { setTimeout(repaint, 0); schedule(); }
 		});
-		doc.addEventListener('kr-bi-on', function () {
-			if (!on) return;
-			if (langSwitching) {
-				setTimeout(function () {
-					var b = doc.getElementById('kr-bi-toggle');
-					if (on && b && b.getAttribute('aria-pressed') === 'true') b.click();
-				}, 0);
-				return;
-			}
-			setOn(false);
+		doc.addEventListener('kr-margin-on', function (e) {
+			if (on && e.detail && e.detail.by !== MARGIN) setOn(false);
 		});
-		doc.addEventListener('kr-callh-on', function () { if (on) setOn(false); });
+		doc.addEventListener('kr-def-open', function () { defOpen = true; });
+		doc.addEventListener('kr-def-close', function () { defOpen = false; });
 		doc.addEventListener('kr-view', function () { if (on && pop) placePop(); });
 		doc.addEventListener('click', function (e) {
 			if (on && e.target && e.target.closest && e.target.closest('.section-toggle')) schedule();
@@ -561,13 +555,15 @@
 		doc.addEventListener('pointerdown', function (e) {
 			if (!pop) return;
 			var t = e.target;
-			if (t && t.closest && (t.closest('#kr-cm-pop') || t.closest('.kr-cm-mark') || t.closest('#kr-cm-zoom'))) return;
+			// 상자 자신·표지·그림 크게 보기와, 상자 안 식별자로 연 정의 팝업(층은 열린 동안만 문서에 있음) 안을 누르면 닫지 않는다.
+			if (t && t.closest && t.closest('#kr-cm-pop, .kr-cm-mark, #kr-cm-zoom, #kr-def-layer')) return;
 			closePop();
 		}, true);
+		// 잡기 단계 — 정의 팝업의 Esc 듣개(문서 거품 단계)가 팝업을 닫기 전에 열려 있었는지를 본다.
 		doc.addEventListener('keydown', function (e) {
 			if (e.key !== 'Escape') return;
-			if (zoom) closeZoom(); else if (pop) closePop();
-		});
+			if (zoom) closeZoom(); else if (pop && !defOpen) closePop();
+		}, true);
 		if (readStore()) setOn(true);
 	}
 

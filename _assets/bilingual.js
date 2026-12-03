@@ -11,6 +11,7 @@
  *   안에서 화면 맨 위가 가리키던 비율을 지킨다. 브라우저의 자체 스크롤 고정(overflow-anchor)은 그동안 끈다(두 보정이
  *   겹치지 않게). 모든 단위를 한 번에 바꾼다(화면 근처만 먼저 바꾸면 나머지를 바꿀 때 문서 높이가 뒤늦게 변해 화면이 튐).
  * 상태는 localStorage에 기억하고, 영어 상태로 열면 스크립트가 실행되는 즉시(본문을 그리기 전에) 바꾼다.
+ * 위치 기준 블록은 본문에서만 고른다(화면 장치의 층·패널·떠 있는 상자는 SKIP_AT으로 건너뜀).
  * 다른 장치에는 바꾼 뒤 문서에 kr-lang 이벤트(detail.lang)로 알린다 — 영문 병기는 영어 상태 동안 쉬고, 식별자 색은 다시
  *   칠하고, 식별자 정의 팝업은 닫고 색인을 다시 만든다. 현재 상태는 window.KR_LANG.lang('ko'·'en'), 확인용으로 단위 수
  *   (units)와 마지막 전환에 걸린 시간(lastMs, 위치 보정까지)도 둔다.
@@ -25,7 +26,8 @@
 
 	var STORE_KEY = 'kr-lang';
 	var LANG_ATTR = { ko: 'ko', en: 'en' };  // 상태별 <html lang>(en은 원문 HTML의 값)
-	var SKIP_AT = '#kr-bar, #toc, #kr-bi-layer, #kr-def-layer, #kr-callh, .dfn-panel, .ref-hint';  // 위치 기준으로 삼지 않는 떠 있는 것
+	// 위치 기준으로 삼지 않는 떠 있는 것 — 버튼 줄·목차·화면 장치의 층과 패널(코멘트 포함)·원본 페이지의 떠 있는 안내 상자
+	var SKIP_AT = '#kr-bar, #toc, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, .dfn-panel, .ref-hint';
 	var units = null, btn = null, anchorTimer = 0, anchorPrev = '';
 
 	function readStore() { try { return localStorage.getItem(STORE_KEY) === 'en' ? 'en' : 'ko'; } catch (e) { return 'ko'; } }
@@ -236,6 +238,9 @@
  *   한글 단위에 마우스를 올리거나 누르면 그 단위의 영문을 떠 있는 상자로 보인다.
  * 성능 — 상자는 화면 근처 단위에만 만든다(IntersectionObserver). 창 크기·본문 크기(이미지·글꼴·수식 로드)·
  *   목차 사이드바 접힘(body class)이 바뀌면 다시 잰다. 스크롤 때는 다시 재지 않는다(상자가 문서 좌표라 함께 움직임).
+ * 오른쪽 여백 규약 — 영문 병기·호출 관계·코멘트는 같은 여백을 쓰므로 하나만 켠다. 켜는 장치는 문서에
+ *   kr-margin-on 이벤트(detail.by = 'bi'·'callh'·'cm')를 보내고, 다른 이름의 그 이벤트를 받은 장치는 스스로 끄고 기억한
+ *   상태도 끈다. 장치끼리 서로의 버튼·이름을 알 필요가 없어 어느 장치가 없는 화면(코멘트 없는 코덱)에서도 그대로 동작한다.
  */
 (function () {
 	'use strict';
@@ -244,6 +249,7 @@
 	if (!EN || !body || !doc.createRange) return;
 
 	var STORE_KEY = 'kr-bilingual';
+	var MARGIN = 'bi';     // 오른쪽 여백 규약의 이 장치 이름(kr-margin-on detail.by)
 	var GAP = 16;          // 본문 칼럼 오른쪽 끝과 상자 사이
 	var EDGE = 12;         // 화면 오른쪽 끝 여백
 	var VGAP = 6;          // 상자와 다음 단위 사이
@@ -346,7 +352,7 @@
 
 		var obs = [], cand = body.querySelectorAll(OBSTACLES);
 		for (i = 0; i < cand.length; i++) {
-			if (layer.contains(cand[i]) || cand[i].closest('#kr-def-layer')) continue;
+			if (layer.contains(cand[i]) || cand[i].closest('#kr-def-layer, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom')) continue;
 			r = cand[i].getBoundingClientRect();
 			if (r.width && r.height && r.right + sx > colRight + 1) {
 				obs.push({ top: r.top + sy, bottom: r.bottom + sy, right: r.right + sx });
@@ -851,18 +857,30 @@
 		if (layer && layer.parentNode) layer.remove();
 	}
 
-	// 호출 관계 패널과 오른쪽 여백을 나눠 쓰므로 둘 가운데 하나만 켠다 — 켤 때 kr-bi-on으로 알리고, 호출 관계가 켜졌다는
-	// kr-callh-on을 받으면 끄고 기억한 상태도 끈다(영어 상태에서 쉬는 동안이면 한글로 돌아와도 되살리지 않음).
+	// 오른쪽 여백 규약(머리 주석) — 켤 때 다른 장치가 먼저 물러나도록 kr-margin-on을 보낸 뒤 상자를 놓는다.
 	function setOn(v) {
 		on = v;
 		btn.setAttribute('aria-pressed', v ? 'true' : 'false');
 		writeStore(v);
-		if (v) connect(); else disconnect();
-		if (v) doc.dispatchEvent(new CustomEvent('kr-bi-on'));
+		if (v) {
+			doc.dispatchEvent(new CustomEvent('kr-margin-on', { detail: { by: MARGIN } }));
+			connect();
+		} else {
+			disconnect();
+		}
+	}
+
+	// 다른 장치가 여백을 차지함 — 끄고 기억한 상태도 끈다. 영어 상태에서 쉬는 동안이면 되살릴 상태(resumeOn)를 지워, 그 사이
+	// 다른 장치가 켜졌으면 한글로 돌아와도 영문 병기를 되살리지 않는다.
+	function onMargin(e) {
+		if (!e.detail || e.detail.by === MARGIN) return;
+		resumeOn = false;
+		if (on) setOn(false); else writeStore(false);
 	}
 
 	// 한/영 전환의 영어 상태 — 본문이 이미 원문이라 영문 상자가 뜻이 없다. 버튼을 막고 상자를 걷되 기억한 상태는 그대로
-	// 두었다가, 한글로 돌아오면 이전 상태(켜짐·꺼짐)를 되살린다.
+	// 두었다가, 한글로 돌아오면 이전 상태(켜짐·꺼짐)를 되살린다. 그 사이 다른 여백 장치가 켜졌으면 onMargin이 되살릴 상태를
+	// 지워 되살리지 않는다(되살아난 영문 병기가 사용자가 켠 장치를 끄지 않게).
 	var TITLE = '영문 병기 — 한글 문단 옆에 영문 원문을 보입니다';
 	var suspended = false, resumeOn = false;
 
@@ -919,10 +937,7 @@
 		doc.addEventListener('kr-def-open', function () { defOpen = true; hidePop(); });
 		doc.addEventListener('kr-def-close', function () { defOpen = false; });
 		doc.addEventListener('kr-lang', function (e) { suspend(e.detail.lang === 'en'); });
-		doc.addEventListener('kr-callh-on', function () {
-			resumeOn = false;
-			if (on) setOn(false); else writeStore(false);
-		});
+		doc.addEventListener('kr-margin-on', onMargin);
 		if (window.KR_LANG && window.KR_LANG.lang === 'en') {
 			suspend(true);
 			resumeOn = readStore();
@@ -1500,6 +1515,9 @@
  * 영문 병기와의 관계 — 식별자를 누른 클릭은 이벤트에 krDef 표지를 달아 영문 병기의 좁은 화면 상자가 같은 클릭으로 뜨지
  *   않게 하고(정의 팝업 우선), 팝업이 열리고 닫힐 때 kr-def-open·kr-def-close 이벤트로 알려 열린 동안은 가리키기로도
  *   영문 상자를 띄우지 않게 한다.
+ * 코멘트와의 관계 — 코멘트 상자(여백 상자·떠 있는 상자) 안의 식별자도 누르면 팝업이 뜬다. 팝업 층은 코멘트의 떠 있는 상자
+ *   위에 놓이고, 코멘트 장치는 kr-def-open·kr-def-close로 팝업이 열린 줄 알아 팝업 안을 누르거나 Esc를 눌러도 제 상자를
+ *   닫지 않는다(Esc는 팝업이 먼저 받음).
  * 한/영 전환 — 전환하면 팝업을 닫고 색인을 버린 뒤 한가할 때 지금 언어의 DOM으로 다시 만든다. 그래서 팝업은 늘 지금
  *   보이는 언어의 정의를 싣는다. 표 머리 칸이 번역된 칸이면 이름 칸·"Name of X" 판정은 원문 글자로 한다(언어와 무관).
  * 확인용으로 window.KR_DEF에 색인 크기(이름·블록·3장 상수 행 수·목록 항목 정의 수)·구축 시간과 이름 조회 has(name)를 둔다.
@@ -1522,9 +1540,11 @@
 	var WORD_CH = /[A-Za-z0-9_]/;
 	var CONST_HEAD = /^([A-Z][A-Z0-9_]*)(?![A-Za-z0-9_])/;  // 이름 칸 글자의 앞머리 대문자 상수(NONE (this block …) → NONE)
 	var CONST_ALL = /^[A-Z][A-Z0-9]*_[A-Z0-9_]*$/;          // 칸 전체가 밑줄 든 대문자 상수
-	// 누르거나 가리켜도 식별자로 보지 않는 곳 — 링크·조작부·목차·영문 병기 상자·다른 떠 있는 상자·팝업 머리줄
+	// 누르거나 가리켜도 식별자로 보지 않는 곳 — 링크·조작부·목차·영문 병기 상자·호출 관계 패널·다른 떠 있는 상자·팝업
+	// 머리줄·코멘트 그림 크게 보기. 코멘트 상자(#kr-cm-layer·#kr-cm-pop)의 글은 넣지 않는다 — 해설이 식별자를 들어 설명하므로
+	// 거기서 정의를 바로 보는 것이 쓸모 있다(팝업 층이 코멘트 떠 있는 상자보다 위에 뜸 — bilingual.css #kr-def-layer).
 	var IGNORE = 'a, button, input, select, textarea, summary, label, #toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, ' +
-		'.dfn-panel, .ref-hint, .table-modal-overlay, .kr-def-head';
+		'.dfn-panel, .ref-hint, .table-modal-overlay, .kr-def-head, #kr-cm-zoom';
 	var EN = window.KR_EN || {};
 	var KI = window.KR_IDENT || null;  // 식별자 색 장치(없는 브라우저에서는 복제본을 칠하지 않음)
 	var HL = !!(window.CSS && CSS.highlights && typeof Highlight === 'function');
@@ -2255,7 +2275,8 @@
  *   수 있게). 누른 그 출현이 "현재"가 된다. 정의 팝업은 한 번 클릭을 잠시 기다렸다 띄우므로 더블클릭 때는 뜨지 않는다.
  * 일치 — 식별자 꼴의 검색어는 낱말 단위·대소문자 구분(mode는 mode_info·YMode 안에서 잡지 않음). 막대에 직접 넣은 검색어가
  *   식별자 꼴이 아니면(한글·공백·기호가 섞임) 부분 문자열·대소문자 무시로 찾는다. 텍스트 노드 하나 안에서만 맞춘다.
- * 범위 — body의 텍스트 전부(번역문·원문·코드·표·열린 정의 팝업). 목차, 장치 자신(버튼 줄·찾기 막대·영문 병기 상자), 문서의
+ * 범위 — body의 텍스트 전부(번역문·원문·코드·표·열린 정의 팝업). 목차, 장치 자신(버튼 줄·찾기 막대·영문 병기 상자·호출 관계
+ *   패널·코멘트 상자 — 이 장치들 안에서는 더블클릭으로 찾기를 열지도 않음), 문서의
  *   단추·떠 있는 안내 상자·스크립트·hidden 요소·수식의 보조 MathML은 뺀다. 좁은 화면에서 접힌 장(div.section-content)과 닫힌
  *   details는 세고, 그 안의 출현으로 이동할 때 편다.
  * 칠하기 — CSS Custom Highlight(kr-find 전체, kr-find-cur 현재 — 바탕색만 주어 식별자 글자색과 함께 보임). StaticRange라 본문
@@ -2281,10 +2302,13 @@
 	var GAP = 6;       // 버튼 줄과 막대 사이
 	var IDENT = /^[A-Za-z_][A-Za-z0-9_]*$/;
 	var WORD_CH = /[A-Za-z0-9_]/;
-	var EXCLUDE = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, script, style, noscript, template, button, ' +
-		'.dfn-panel, .ref-hint, [hidden], mjx-assistive-mml';
-	// 더블클릭해도 찾지 않는 곳 — 링크(첫 클릭이 이동함)·조작부·목차·장치
-	var NO_DBL = 'a, button, input, select, textarea, label, #toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, .kr-def-head';
+	// 세지 않는 곳 — 목차·장치 자신(버튼 줄·찾기 막대·영문 병기 상자·호출 관계 패널·코멘트 상자)·문서의 단추·떠 있는 안내
+	// 상자 등. 코멘트 상자 글은 해설이라 본문의 출현이 아니고, 켜고 끔에 따라 건수가 달라지지 않게 뺀다.
+	var EXCLUDE = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
+		'script, style, noscript, template, button, .dfn-panel, .ref-hint, [hidden], mjx-assistive-mml';
+	// 더블클릭해도 찾지 않는 곳 — 링크(첫 클릭이 이동함)·조작부·목차·장치(세지 않는 장치 글에서 찾기를 열면 누른 출현이 목록에 없음)
+	var NO_DBL = 'a, button, input, select, textarea, label, #toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, ' +
+		'#kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, .kr-def-head';
 
 	var hlAll = new Highlight(), hlCur = new Highlight();
 	hlCur.priority = 1;
@@ -2669,8 +2693,9 @@
  *   접을 때는 누른 줄이 제자리에 있게 한다. 절이 바뀌어 다시 그리면 지금 절 줄이 보이게 한다(넘치면 지금 절을 보이는 높이의
  *   ROOT_AT 자리에 둠).
  * 자리 — 넓은 화면은 본문 칼럼 오른쪽 여백에 화면 고정(position: fixed), 여백이 MIN_W보다 좁으면 화면 아래에 붙는 접이식
- *   띠다. body 끝에 붙고 흐름 밖이라 본문 배치가 바뀌지 않는다. 영문 병기와 같은 여백을 쓰므로 둘 가운데 하나만 켠다(켤 때
- *   kr-callh-on으로 알리고, 영문 병기가 켜지면 kr-bi-on을 받아 끔).
+ *   띠다. body 끝에 붙고 흐름 밖이라 본문 배치가 바뀌지 않는다. 영문 병기·코멘트와 같은 여백을 쓰므로 셋 가운데 하나만 켠다
+ *   (오른쪽 여백 규약 — 영문 병기 머리 주석: 켤 때 kr-margin-on(detail.by = 'callh')을 보내고, 다른 장치의 것을 받으면 끔).
+ * 그래프·절 위치는 본문에서만 모은다 — 화면 장치의 층·패널(코멘트 상자의 § 링크 포함)은 SKIP으로 건너뛴다.
  * 성능 — 절 제목 위치를 재어 두고 스크롤 때는 이분 탐색만 한다(rAF로 묶음). 본문 크기·창 크기·body class·한/영 전환으로
  *   배치가 바뀌면 다시 잰다. 패널은 절이 바뀔 때만 다시 그린다.
  * 확인용으로 window.KR_CALLH에 그래프 크기·구축 시간, 마지막 스크롤 처리(tickMs)·다시 그리기(renderMs) 시간, 간선 목록
@@ -2695,7 +2720,7 @@
 	var ROOT_AT = 0.4;     // 목록이 넘칠 때 지금 절 줄을 놓는 높이 = 목록의 보이는 높이 × 이 값(위쪽 가까운 호출자와 아래쪽이 함께 보이게)
 	var EN = window.KR_EN || {};
 	var HL = !!(window.CSS && CSS.highlights && typeof Highlight === 'function');
-	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh';
+	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom';
 	var BLOCK = 'p, li, td, th, dd, dt, figcaption, caption, blockquote';
 	var BLOCK_TAG = /^(?:P|LI|TD|TH|DD|DT|DIV|FIGCAPTION|CAPTION|BLOCKQUOTE|SECTION|BODY|UL|OL|TABLE|TR|PRE)$/;
 	var NO_FN = /^4(?:\.|$)/;  // 함수 대응에서 빼는 장(표기 규약)
@@ -3746,7 +3771,7 @@
 		btn.setAttribute('aria-pressed', v ? 'true' : 'false');
 		writeFlag(STORE_KEY, v);
 		if (v) {
-			doc.dispatchEvent(new CustomEvent('kr-callh-on'));
+			doc.dispatchEvent(new CustomEvent('kr-margin-on', { detail: { by: 'callh' } }));
 			connect(lazy);
 		} else {
 			disconnect();
@@ -3774,7 +3799,7 @@
 		toolbar().appendChild(btn);
 		showRef = readFlag(STORE_REF, true);
 		folded = readFlag(STORE_FOLD, false);
-		doc.addEventListener('kr-bi-on', function () { if (on) setOn(false); });
+		doc.addEventListener('kr-margin-on', function (e) { if (on && e.detail && e.detail.by !== 'callh') setOn(false); });
 		doc.addEventListener('kr-lang', onLang);
 		doc.addEventListener('kr-find-open', function () { if (on) setTimeout(place, 0); });
 		doc.addEventListener('kr-find-close', function () { if (on) place(); });
@@ -3828,7 +3853,7 @@
 
 	var EDGE = 4;  // 뷰포트 오른쪽 끝 여백
 	var SEL = 'table, pre, mjx-container[display="true"]';
-	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh';
+	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom';
 	var marked = [], timer = 0;
 	var stat = window.KR_WIDE = { count: 0, ms: 0 };
 
