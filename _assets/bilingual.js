@@ -1009,8 +1009,10 @@ if (document.body) window.KR_UI();
  *        a·an 뒤의 size·strength·direction) 바로 뒤의 이름과 그에 및·와·과·쉼표(and·쉼표)로 이어진 이름들, 그리고
  *        "pred라는 이름의"·"named pred"다(declIn). 항목 설명 속의 다른 낱말(CurrFrame[ plane ]의 plane, warp, TIP …)은
  *        그대로 둔다.
- *   한/영 전환의 영어 상태에서는 꼴로 알 수 있는 낱말만 칠한다(코드 집합에만 기대는 낱말은 영어 문장의 일반 낱말과 겹침).
- *   입력·출력 선언 이름은 영어 상태에서도 변수로 칠한다.
+ *   한/영 전환의 영어 상태에서는 꼴로 알 수 있는 낱말과, 코드 그 밖의 낱말 가운데 종류가 상수인 것(LOCALWARP, NONE …)만
+ *   칠한다 — 코드 집합에만 기대는 낱말은 영어 문장의 일반 낱말(count, mode, left …)과 겹치지만, 상수는 대문자·숫자로만 된 두
+ *   글자 이상이라 겹치지 않는다(대문자 약어는 KR_KEEP으로 빠지고, 한 글자 대문자 A·T는 상수 꼴이 아님).
+ *   그래서 상수는 두 상태에서 같은 자리가 칠해진다. 입력·출력 선언 이름은 영어 상태에서도 변수로 칠한다.
  *   전환할 때마다 문서의 번역 단위를 다시 칠한다(코드는 전환과 무관해 그대로 둔다). 링크 글자와 Note 머리(.marker)는 제 색을
  *   두려고 뺀다.
  * CSS Custom Highlight API(`CSS.highlights`)로 칠한다 — 글자 구간(Range)에 색만 입히고 토큰에는 class만 달므로 DOM 구조와
@@ -1318,14 +1320,17 @@ if (document.body) window.KR_UI();
 	// ------------------------------------------------------------ 번역 단위의 낱말
 
 	var keep = new Set(window.KR_KEEP || []);
-	// 한/영 전환의 영어 상태 — 원문 문장의 흔한 영어 낱말(count, mode, plane …)이 코드 식별자 집합과 겹치므로 꼴로 알 수 있는
-	// 낱말만 칠하고, 대문자 약어의 복수형(OBUs, MVs)은 꼴에 걸려도 코드 식별자가 아니면 칠하지 않는다.
+	// 한/영 전환의 영어 상태 — 원문 문장의 흔한 영어 낱말(count, mode, plane …)이 코드 식별자 집합과 겹치므로, 꼴로 알 수 있는
+	// 낱말 말고는 코드 집합의 낱말 가운데 종류가 상수인 것(LOCALWARP, NONE …)만 칠한다. 상수는 대문자·숫자로만 된 두 글자
+	// 이상이라 소문자가 든 영어 낱말과 겹치지 않고, 대문자 약어(OBU, DC …)는 KR_KEEP으로 빠지며, 한 글자 대문자(A, T …)는 상수
+	// 꼴이 아니다. 대문자 약어의 복수형(OBUs, MVs)은 꼴에 걸려도 코드 식별자가 아니면 칠하지 않는다.
 	var PLURAL = /^[A-Z][A-Z0-9]*s$/;
 	var en = !!(window.KR_LANG && window.KR_LANG.lang === 'en');
 
 	function isIdent(w) {
 		if (SHAPE.test(w)) return !(en && PLURAL.test(w) && !codeNames.has(w));
-		return !en && codeNames.has(w) && !keep.has(w);
+		if (!codeNames.has(w) || keep.has(w)) return false;
+		return !en || kind(w) === 'const';
 	}
 
 	// ------------------------------------------------------------ 입력·출력 선언 이름
@@ -1505,8 +1510,8 @@ if (document.body) window.KR_UI();
 	window.addEventListener('afterprint', function () { printing = false; pick(true); });
 
 	// 다른 장치가 쓰는 것 — 정의 팝업은 복제한 번역 단위를 paint로, 복제한 토큰 없는 코드를 paintCode로 칠하고 닫을 때
-	// unpaint로 뗀다(지금 상태의 언어 규칙을 따름). 식별자 찾기는 언어와 무관한 판별(꼴 shape, 코드 식별자 code)을 쓴다 —
-	// 입력·출력 선언 이름이라는 것만으로는 찾기 대상이 되지 않는다. 식별자 찾기는 칠할 출현을 track으로 맡겨 화면 근처만
+	// unpaint로 뗀다(지금 상태의 언어 규칙을 따름). 식별자 찾기는 언어와 무관한 판별(꼴 shape, 코드 식별자 code)을 쓰고, 번역
+	// 단위 안의 코드 식별자는 지금 상태의 판별(isIdent)로 가린다 — 입력·출력 선언 이름이라는 것만으로는 찾기 대상이 되지 않는다. 식별자 찾기는 칠할 출현을 track으로 맡겨 화면 근처만
 	// 등록하고, 배치를 바꾼 직후(접힌 곳을 편 뒤)에는 measure로 블록 좌표를 다시 잰다. decl(글자, 'ko'|'en')·declScope(글자 노드)는
 	// 확인용이다.
 	window.KR_IDENT = {
@@ -2435,8 +2440,8 @@ if (document.body) window.KR_UI();
  *
  * 브라우저의 찾기 막대(Ctrl+F)는 스크립트로 열거나 검색어를 넣을 수 없어 같은 일을 하는 막대를 따로 둔다. Ctrl+F는 가로채지 않는다.
  * 더블클릭 — 누른 자리의 낱말([A-Za-z0-9_] 연속)이 식별자일 때만 찾는다. 식별자는 꼴(밑줄·대소문자 섞임·글자+숫자),
- *   식별자 정의 색인에 있는 이름, 코드 식별자 집합의 낱말(코드 블록·인라인 code 안이거나, 한글 상태의 번역 단위 안일 때 —
- *   영어 문장의 일반 낱말과 겹치므로)이다. 그 밖의 낱말은 브라우저의 낱말 선택만 일어난다. 낱말 선택은 그대로 둔다(바로 복사할
+ *   식별자 정의 색인에 있는 이름, 코드 식별자 집합의 낱말(코드 블록·인라인 code 안이거나, 번역 단위 안에서 식별자 색이
+ *   칠하는 낱말일 때 — 영어 상태는 상수만, 영어 문장의 일반 낱말과 겹치므로)이다. 그 밖의 낱말은 브라우저의 낱말 선택만 일어난다. 낱말 선택은 그대로 둔다(바로 복사할
  *   수 있게). 누른 그 출현이 "현재"가 된다. 정의 팝업은 한 번 클릭을 잠시 기다렸다 띄우므로 더블클릭 때는 뜨지 않는다.
  * 일치 — 식별자 꼴의 검색어는 낱말 단위·대소문자 구분(mode는 mode_info·YMode 안에서 잡지 않음). 막대에 직접 넣은 검색어가
  *   식별자 꼴이 아니면(한글·공백·기호가 섞임) 부분 문자열·대소문자 무시로 찾고, 검색어의 공백은 스페이스와 줄어들지 않는
@@ -2794,7 +2799,7 @@ if (document.body) window.KR_UI();
 		if (window.KR_DEF && window.KR_DEF.has && window.KR_DEF.has(w)) return true;
 		if (!KI.code(w)) return false;
 		if (t.parentNode.closest('pre, code')) return true;
-		return !(window.KR_LANG && window.KR_LANG.lang === 'en') && inUnit(t);
+		return inUnit(t) && KI.isIdent(w);
 	}
 
 	function onDblClick(e) {
