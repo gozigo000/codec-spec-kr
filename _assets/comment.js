@@ -187,7 +187,9 @@
 	function hookImages(root) {
 		var imgs = root.querySelectorAll('img');
 		for (var i = 0; i < imgs.length; i++) {
-			imgs[i].addEventListener('load', function () { schedule(); });
+			// 폭·높이 속성이 있는 그림은 읽히기 전에 자리를 잡아(height: auto + 속성의 비율) 읽혀도 상자 크기가 그대로이므로
+			// 다시 놓지 않는다 — 그림은 화면에 다가갈 때 읽히므로(loading="lazy") 다시 놓으면 스크롤 도중에 배치가 돈다.
+			if (!(imgs[i].getAttribute('width') && imgs[i].getAttribute('height'))) imgs[i].addEventListener('load', function () { schedule(); });
 			imgs[i].addEventListener('click', onImgClick);
 		}
 	}

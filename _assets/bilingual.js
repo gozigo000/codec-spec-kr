@@ -990,7 +990,16 @@
  * CSS Custom Highlight API(`CSS.highlights`)로 칠한다 — 글자 구간(Range)에 색만 입히고 토큰에는 class만 달므로 DOM 구조와
  * 배치가 그대로다. 하이라이트는 글자색만 주고 찾기·정의 표시·호출 자리 하이라이트는 바탕색만 주므로 겹쳐도 둘 다 보인다.
  * 이 API가 없는 브라우저에서는 아무것도 칠하지 않는다(코드 블록은 원래 색).
- * 확인용으로 window.KR_IDENT.stat에 이름 수·칠한 자리 수·시간·본문의 입력·출력 선언 이름 자리 수(decl)를 둔다.
+ * 화면 근처만 등록 — 문서의 구간은 모두 만들어 두되 하이라이트에는 화면 위아래 NEAR 화면 높이 안의 것만 넣는다. Chrome은 문서의
+ *   DOM이나 스타일이 조금이라도 바뀐 프레임마다(가리킨 식별자 표시, 커서 모양, 코멘트 상자 짚기, 링크 :hover 등) 등록된 구간을
+ *   모두 다시 맞추는데, 그 시간이 구간 수에 비례해 AV2 전부(약 2만 개)를 넣으면 그런 프레임 하나가 수십 ms 걸리고 마우스를 본문
+ *   위에 둔 채 스크롤하면 버벅인다. 구간은 그것을 품은 블록(문단·목록 항목·표 행·코드 블록 등)별로 묶어 블록의 문서 좌표로
+ *   고른다. 스크롤해 화면이 고른 범위의 가장자리(BAND 화면 높이 안쪽)에 다가가면 다시 고르고(스크롤 이벤트 안에서 고르므로
+ *   새로 들어온 글자가 칠해지기 전에 그려지지 않음), 창 크기·본문 크기(이미지·글꼴·수식 로드, 장 접기, 한/영 전환)가 바뀌면
+ *   블록 좌표를 다시 잰다. 인쇄할 때는 모두 넣었다가 끝나면 되돌린다. 정의 팝업·코멘트 상자의 복제본에 칠하는 구간(paint의
+ *   out)은 고르지 않고 바로 넣는다.
+ * 확인용으로 window.KR_IDENT.stat에 이름 수·칠한 자리 수(ranges — 문서 전체, active — 지금 등록된 문서 구간)·시간·본문의
+ * 입력·출력 선언 이름 자리 수(decl)를 둔다.
  */
 (function () {
 	'use strict';
@@ -1010,7 +1019,76 @@
 
 	var HB = { 'var': new Highlight(), fn: new Highlight(), 'const': new Highlight() };  // 번역 단위
 	var HC = { 'var': new Highlight(), fn: new Highlight(), 'const': new Highlight() };  // 토큰 없는 코드
-	var stat = { ms: 0, codeMs: 0, bodyMs: 0, decl: 0, names: { fn: 0, 'const': 0, 'var': 0 }, tokens: { fn: 0, 'const': 0, 'var': 0 } };
+	var stat = { ms: 0, codeMs: 0, bodyMs: 0, decl: 0, names: { fn: 0, 'const': 0, 'var': 0 }, tokens: { fn: 0, 'const': 0, 'var': 0 },
+		ranges: { body: 0, code: 0 }, active: 0, picks: 0, measureMs: 0 };
+
+	// ------------------------------------------------------------ 화면 근처만 등록
+	var NEAR = 1.5;   // 화면 위아래로 이만큼(화면 높이 배수) 안의 블록의 구간을 등록한다
+	var BAND = 0.5;   // 화면이 등록 범위 가장자리에서 이만큼(화면 높이 배수) 안쪽으로 다가가면 다시 고른다
+	var ANCHOR = 'p, li, tr, pre, dd, dt, figcaption, caption, h1, h2, h3, h4, h5, h6, div';
+	var groupsB = new Map(), groupsC = new Map();  // 묶음 블록 → { a, list: [하이라이트, 구간, …], top, bottom, on }
+	var lastP = null, lastA = null;
+	var winLo = 0, winHi = -1, printing = false, measureFrame = 0;
+
+	function stash(m, t, h, r) {
+		var p = t.parentNode;
+		if (p !== lastP) { lastP = p; lastA = (p.closest && p.closest(ANCHOR)) || p; }
+		var g = m.get(lastA);
+		if (!g) { g = { a: lastA, list: [], top: NaN, bottom: NaN, on: false }; m.set(lastA, g); }
+		g.list.push(h, r);
+	}
+
+	function setOn(g, v) {
+		if (g.on === v) return;
+		g.on = v;
+		var l = g.list, i;
+		if (v) for (i = 0; i < l.length; i += 2) l[i].add(l[i + 1]);
+		else for (i = 0; i < l.length; i += 2) l[i]['delete'](l[i + 1]);
+		stat.active += v ? l.length / 2 : -l.length / 2;
+	}
+
+	function measureIn(m, sy) {
+		m.forEach(function (g) {
+			var r = g.a.getBoundingClientRect();
+			if (!r.width && !r.height) { g.top = g.bottom = NaN; return; }
+			g.top = r.top + sy;
+			g.bottom = r.bottom + sy;
+		});
+	}
+
+	// 블록 좌표를 다시 재고 고른다
+	function measure() {
+		measureFrame = 0;
+		var t = performance.now(), sy = window.pageYOffset;
+		measureIn(groupsB, sy);
+		measureIn(groupsC, sy);
+		stat.measureMs = Math.round((performance.now() - t) * 10) / 10;
+		pick(true);
+	}
+
+	function remeasure() {
+		if (!measureFrame) measureFrame = requestAnimationFrame(measure);
+	}
+
+	function pickIn(m, lo, hi) {
+		m.forEach(function (g) { setOn(g, printing || (g.bottom >= lo && g.top <= hi)); });
+	}
+
+	function pick(force) {
+		var sy = window.pageYOffset, vh = window.innerHeight || doc.documentElement.clientHeight;
+		if (!force && !printing && sy - BAND * vh >= winLo && sy + vh + BAND * vh <= winHi) return;
+		winLo = sy - NEAR * vh;
+		winHi = sy + vh + NEAR * vh;
+		pickIn(groupsB, winLo, winHi);
+		pickIn(groupsC, winLo, winHi);
+		stat.picks++;
+	}
+
+	function dropAll(m) {
+		m.forEach(function (g) { setOn(g, false); });
+		m.clear();
+		lastP = lastA = null;
+	}
 
 	// 글자 구간 — StaticRange를 쓴다. 문서는 살아 있는 Range를 모두 들고 있다가 DOM이 바뀔 때마다 하나하나 고치므로, 수천 개를
 	// 등록해 두면 한/영 전환처럼 노드를 많이 바꾸는 일이 몇 배 느려진다. 칠한 글자 노드는 바뀌지 않고, 내용이 바뀌면 다시 칠한다.
@@ -1158,8 +1236,9 @@
 		}
 		for (i = 0; i < words.length; i++) {
 			var s = words[i];
-			HC[siteKind(s.w, s.call)].add(mkRange(s.t, s.a, s.b));
+			stash(groupsC, s.t, HC[siteKind(s.w, s.call)], mkRange(s.t, s.a, s.b));
 		}
+		stat.ranges.code = words.length;
 		toks = words = null;
 	}
 
@@ -1301,9 +1380,10 @@
 			var dv = decl && decl.has(m.index);
 			if (!dv && (!/^[A-Za-z_]/.test(m[0]) || !isIdent(m[0]))) continue;
 			var h = dv ? HB['var'] : HB[kind(m[0])], r = mkRange(t, m.index, m.index + m[0].length);
-			if (dv && !out) stat.decl++;
-			h.add(r);
-			if (out) out.push([h, r]);
+			if (out) { h.add(r); out.push([h, r]); continue; }
+			if (dv) stat.decl++;
+			stash(groupsB, t, h, r);
+			stat.ranges.body++;
 		}
 	}
 
@@ -1320,10 +1400,12 @@
 	// 문서의 번역 단위를 모두 칠한다 — 한/영 전환으로 내용 노드가 바뀌면 옛 Range는 뜻을 잃으므로 비우고 다시 칠한다.
 	function paintAll() {
 		var b0 = performance.now();
+		dropAll(groupsB);
 		HB['var'].clear();
 		HB.fn.clear();
 		HB['const'].clear();
 		stat.decl = 0;
+		stat.ranges.body = 0;
 		var els = doc.querySelectorAll('[data-kr-u]'), j;
 		for (j = 0; j < els.length; j++) eachText(els[j], paintText);
 		var cw = doc.createTreeWalker(body, NodeFilter.SHOW_COMMENT, null), c, open = null;
@@ -1349,14 +1431,25 @@
 	CSS.highlights.set('kr-code-var', HC['var']);
 	CSS.highlights.set('kr-code-fn', HC.fn);
 	CSS.highlights.set('kr-code-const', HC['const']);
+	measure();
 	stat.ms = Math.round((performance.now() - t0) * 10) / 10;
-	doc.addEventListener('kr-lang', function (e) { en = e.detail.lang === 'en'; paintAll(); });
+	doc.addEventListener('kr-lang', function (e) { en = e.detail.lang === 'en'; paintAll(); measure(); });
+	window.addEventListener('scroll', function () { pick(false); }, { passive: true });
+	if (window.visualViewport) {
+		visualViewport.addEventListener('scroll', function () { pick(false); });
+		visualViewport.addEventListener('resize', function () { pick(true); });
+	}
+	window.addEventListener('resize', remeasure);
+	window.addEventListener('load', remeasure);
+	if (window.ResizeObserver) new ResizeObserver(remeasure).observe(body);
+	window.addEventListener('beforeprint', function () { printing = true; pick(true); });
+	window.addEventListener('afterprint', function () { printing = false; pick(true); });
 
 	// 다른 장치가 쓰는 것 — 정의 팝업은 복제한 번역 단위를 paint로, 복제한 토큰 없는 코드를 paintCode로 칠하고 닫을 때
 	// unpaint로 뗀다(지금 상태의 언어 규칙을 따름). 식별자 찾기는 언어와 무관한 판별(꼴 shape, 코드 식별자 code)을 쓴다 —
 	// 입력·출력 선언 이름이라는 것만으로는 찾기 대상이 되지 않는다. decl(글자, 'ko'|'en')·declScope(글자 노드)는 확인용이다.
 	window.KR_IDENT = {
-		isIdent: isIdent, kind: kind, skip: SKIP, range: mkRange, stat: stat,
+		isIdent: isIdent, kind: kind, skip: SKIP, range: mkRange, stat: stat, measure: measure,
 		highlights: { body: HB, code: HC },
 		paint: paintText,
 		paintCode: paintCodeIn,
