@@ -649,3 +649,10 @@ a.kr-ch-lbl:hover { text-decoration: underline; }
 	#toc li.kr-toc-closed > ol,
 	#toc li.kr-toc-closed > ul { display: block; }
 }
+
+/* 휴대폰의 목차 사이드바 단추(원본 페이지의 #toc-nav — 화면 왼쪽 아래) — 번역본은 레이아웃 폭을 880px로 고정해 화면에 맞춰
+ * 줄여 보이므로 단추가 손가락으로 누르기에 작다. 단추의 치수가 모두 em이라 글자 크기를 원본(1.5em)의 두 배로 주어 가로세로를
+ * 두 배로 한다. 손가락 화면(가리키기 없음·굵은 포인터)에서만 적용하고 데스크톱은 원본 그대로다. */
+@media screen and (hover: none) and (pointer: coarse) {
+	#toc-nav { font-size: 3em; border-top-right-radius: 4rem; }
+}
