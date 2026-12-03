@@ -9,8 +9,10 @@
  * 보이기 — 화면 오른쪽 위 버튼 줄(#kr-bar)의 "코멘트" 버튼으로 켜고 끈다(상태는 localStorage에 기억).
  *   본문 칼럼 오른쪽 여백이 SIDE_MIN 이상이면 대상 옆 여백에 상자를 문서 좌표로 둔다(층 #kr-cm-layer, 흐름 밖이라 본문의
  *   자리와 크기는 그대로). 상자는 대상 위 끝에 맞추되 앞 상자·칼럼 밖으로 나온 요소(넓은 표·코드 등)를 피해 아래로 밀리고,
- *   밀리면 대상에서 상자까지 점선을 긋는다. 너무 멀리 밀릴 자리면 그 항목만 표지로 둔다. 긴 상자는 FOLD_H에서 접고
- *   "펼치기"로 편다. 대상에는 칼럼 오른쪽 끝에 가는 띠를 긋고, 상자를 가리키면 대상을 테두리로 보인다.
+ *   밀리면 대상에서 상자까지 점선을 긋는다. 너무 멀리 밀릴 자리면 그 항목만 표지로 둔다. 다 펼친 상자가 다음 코멘트의
+ *   자리(다음 대상의 위 끝)를 넘을 때만 그 자리 앞까지 접고(FOLD_LINES줄보다 작게는 접지 않음) "펼치기"로 편다 — 편 상자는
+ *   뒤 상자를 아래로 민다. 넘지 않으면 접기 단추 없이 다 보인다. 대상에는 칼럼 오른쪽 끝에 가는 띠를 긋고, 상자를
+ *   가리키면 대상을 테두리로 보인다.
  *   여백이 좁으면(좁은 창·휴대폰) 대상 옆에 작은 표지를 두고, 누르면 떠 있는 상자를 연다. 휴대폰처럼 화면을 줄여 보는
  *   동안은 떠 있는 상자를 보이는 화면(visual viewport) 위쪽에 일정한 글자 크기로 둔다(window.KR_VIEW.sync).
  *   상자 밖을 누르거나 Esc·닫기 단추로 닫는다. 데스크톱에서는 그림을 누르면 크게 보인다.
@@ -25,7 +27,7 @@
  *     열리지 않음). 상자 글은 해설이라 본문 출현·절 링크로 세면 코멘트를 켜고 끔에 따라 결과가 달라진다.
  *   식별자 정의 팝업 — 상자 안 식별자를 누르면 뜬다(팝업이 떠 있는 상자 위에 놓임). 팝업이 열린 동안(kr-def-open ~
  *     kr-def-close)은 팝업 안을 누르거나 Esc를 눌러도 떠 있는 상자를 닫지 않는다(Esc는 팝업이 먼저 받음).
- * 확인용으로 window.KR_CM.stat에 항목 수·찾은 수·방식(side·mark)·상자 수·표지 수·마지막 배치 시간을 둔다.
+ * 확인용으로 window.KR_CM.stat에 항목 수·찾은 수·방식(side·mark)·상자 수·접힌 상자 수·표지 수·마지막 배치 시간을 둔다.
  */
 (function () {
 	'use strict';
@@ -40,8 +42,8 @@
 	var SIDE_MIN = 200;    // 여백 상자를 두는 최소 폭 — 이보다 좁으면 표지
 	var SIDE_MAX = 460;    // 여백 상자 최대 폭
 	var VGAP = 8;          // 상자 사이
-	var FOLD_H = 300;      // 이보다 긴 상자는 접는다
-	var FIT_MIN = 140;     // 아래 장애물 앞에서 접어 넣을 최소 높이
+	var FOLD_LINES = 3;    // 다음 코멘트 자리 앞에서 접을 때 남기는 최소 글 줄 수(이보다 작게 접으면 머리만 남아 쓸모가 없음)
+	var FIT_MIN = 140;     // 아래 장애물 앞에서 (접지 않던 상자를) 접어 넣을 최소 높이
 	var DRIFT_MAX = 480;   // 대상에서 이만큼 넘게 밀려야 하면 상자 대신 표지
 	var MARK = 22;         // 표지 크기(화면 px)
 	var POP_W = 460;       // 떠 있는 상자 최대 폭(화면 px)
@@ -50,7 +52,7 @@
 	var LABEL = { sec: '절', p: '문단', pre: '코드 블록', li: '목록 항목', ul: '목록', ol: '목록', table: '표', syntax: '신택스 표', u: '문단' };
 	var BUBBLE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H7l-3 2.6V11H2.5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z" fill="currentColor"/></svg>';
 
-	var stat = CM.stat = { items: CM.items.length, found: 0, mode: '', boxes: 0, marks: 0, ms: 0 };
+	var stat = CM.stat = { items: CM.items.length, found: 0, mode: '', boxes: 0, folds: 0, marks: 0, ms: 0 };
 	var on = false, btn = null, layer = null, items = null;
 	var ro = null, mo = null, frame = 0, painted = [];
 	var pop = null, popItem = null, hot = null, hotItem = null, zoom = null;
@@ -168,8 +170,8 @@
 		more.type = 'button';
 		more.addEventListener('click', function (e) {
 			e.stopPropagation();
-			// 편 상태인데도 접혀 있으면(아래 장애물 앞이라 자리가 모자람) 떠 있는 상자로 전부 보인다.
-			if (it.open && b.classList.contains('kr-cm-folded')) { openPop(it); return; }
+			// 아래 장애물 앞이라 펴도 다 보일 자리가 없으면 떠 있는 상자로 전부 보인다.
+			if (it.cut && b.classList.contains('kr-cm-folded')) { openPop(it); return; }
 			it.open = !it.open;
 			schedule();
 		});
@@ -253,28 +255,39 @@
 		}
 		vis.sort(function (a, b) { return (a.top - b.top) || (a.idx - b.idx); });
 
-		// 1단계 — 여백 상자를 만들고 폭을 정해 높이를 잰다.
+		// 1단계 — 여백 상자를 만들고 폭을 정해 다 펼친 높이(full)와 글 밖의 높이(머리·안쪽 여백·테두리 — chrome)를 잰다.
+		// 접기 단추 한 줄의 높이(moreH)와 글 한 줄의 높이(lineH)는 첫 상자에서 잰다.
+		var moreH = 0, lineH = 0;
 		if (side) {
 			for (i = 0; i < vis.length; i++) {
 				it = vis[i];
 				if (it.mark) { it.mark.remove(); it.mark = null; }
 				if (!it.box) it.box = makeBox(it);
-				it.box.style.width = width + 'px';
-				it.box.classList.remove('kr-cm-folded');
-				it.box.style.removeProperty('--kr-cm-fold');
-				it.full = it.box.offsetHeight;
-				it.foldable = it.full > FOLD_H + 40;
+				var bx = it.box;
+				bx.style.width = width + 'px';
+				bx.classList.remove('kr-cm-folded', 'kr-cm-foldable');
+				bx.style.removeProperty('--kr-cm-fold');
+				it.full = bx.offsetHeight;
+				var bd = bx.querySelector('.kr-cm-body');
+				it.chrome = it.full - bd.offsetHeight;
+				if (!i) {
+					bx.classList.add('kr-cm-foldable');
+					moreH = bx.offsetHeight - it.full;
+					bx.classList.remove('kr-cm-foldable');
+					lineH = px(getComputedStyle(bd).lineHeight) || 20;
+				}
 			}
 		}
 
-		// 2단계 — 위에서부터 자리를 정한다.
-		var left = colRight + GAP, last = -Infinity, lastMark = -Infinity, boxes = 0, marks = 0;
+		// 2단계 — 위에서부터 자리를 정한다. 다음 코멘트의 자리 nx는 다음 대상의 위 끝이다(그 상자·표지가 놓이고 싶은 곳).
+		var left = colRight + GAP, last = -Infinity, lastMark = -Infinity, boxes = 0, marks = 0, folds = 0;
 		for (i = 0; i < vis.length; i++) {
 			it = vis[i];
 			var placed = false;
 			if (side) {
-				var want = it.foldable && !it.open ? FOLD_H + 30 : it.full;
-				var top = Math.max(it.top, last + VGAP), h = want, guard = 0;
+				var nx = i + 1 < vis.length ? vis[i + 1].top : Infinity;
+				var fmin = it.chrome + moreH + Math.ceil(FOLD_LINES * lineH);   // 접어도 이 높이는 남긴다
+				var top = Math.max(it.top, last + VGAP), h = it.full, need = false, cut = false, guard = 0;
 				while (guard++ < 50) {
 					var hit = null, lim = Infinity;
 					for (var j = 0; j < obs.length; j++) {
@@ -284,9 +297,14 @@
 						lim = Math.min(lim, ob.top);
 					}
 					if (hit) { top = hit.bottom + VGAP; continue; }
+					// 다 펴면 다음 코멘트 자리를 넘는가 — 넘으면 (편 상태가 아닐 때) 그 자리 앞까지 접는다.
+					var nroom = Math.floor(nx - VGAP - top);
+					need = it.full > nroom;
+					h = need && !it.open ? Math.max(nroom, Math.min(it.full, fmin)) : it.full;
+					cut = false;
 					var room = lim - VGAP - top;
 					if (h <= room) break;
-					if (room >= FIT_MIN) { h = Math.floor(room); break; }
+					if (room >= (h < it.full ? fmin : FIT_MIN)) { h = Math.floor(room); cut = true; break; }
 					for (j = 0; j < obs.length; j++) {
 						if (obs[j].top >= lim - 0.5 && obs[j].right + GAP > left) { top = obs[j].bottom + VGAP; break; }
 					}
@@ -294,10 +312,11 @@
 				if (top - it.top <= DRIFT_MAX) {
 					placed = true;
 					var b = it.box, folded = h < it.full;
+					it.cut = cut;
 					b.classList.toggle('kr-cm-folded', folded);
-					b.classList.toggle('kr-cm-foldable', it.foldable || folded);
+					b.classList.toggle('kr-cm-foldable', folded || (need && it.open));
 					b.querySelector('.kr-cm-more').textContent = folded ? '펼치기' : '접기';
-					if (folded) b.style.setProperty('--kr-cm-fold', Math.max(60, h - 30) + 'px');
+					if (folded) { b.style.setProperty('--kr-cm-fold', Math.max(lineH, h - it.chrome - moreH) + 'px'); folds++; }
 					b.style.left = (left - ox) + 'px';
 					b.style.top = (top - oy) + 'px';
 					last = top + b.offsetHeight;
@@ -329,6 +348,7 @@
 		}
 		stat.mode = side ? 'side' : 'mark';
 		stat.boxes = boxes;
+		stat.folds = folds;
 		stat.marks = marks;
 		stat.ms = Math.round((performance.now() - t0) * 10) / 10;
 		btn.title = side
