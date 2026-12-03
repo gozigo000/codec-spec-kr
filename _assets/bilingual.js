@@ -36,6 +36,79 @@ window.KR_UI = window.KR_UI || function () {
 };
 if (document.body) window.KR_UI();
 
+/* 대목 주소 — 코멘트·길잡이 데이터의 항목({ hid, k, n, u })이 가리키는 본문 대목을 찾는다(두 장치가 같은 규칙을 쓰게 여기 둠).
+ *
+ * k가 'sec'이면 절 제목(id = hid), 'u'면 그 절 안의 번역 단위(data-kr-u 요소 또는 kr-u 주석 짝 사이), 그 밖(p·pre·li·ul·ol·
+ *   table·syntax)은 절 제목 다음부터 다음 제목(h2~h6) 앞까지 그 종류의 요소를 문서 순서로 센 n번째다. 세는 규칙은 build의 주소
+ *   풀이(comments_kr.py)와 같다 — 번역 단위 요소 안과 화면 장치의 층(id가 kr-로 시작하는 요소)은 세지 않는다(한/영 전환이 단위
+ *   안 내용을 바꿔도 순번이 흔들리지 않게).
+ * window.KR_ADDR — find(item, cache): 대상 { el } 또는 { open, close }(맨 텍스트 단위), 없으면 null. cache는 절마다 센 결과를 담아
+ *   둘 객체다(여러 항목을 찾을 때 같은 절을 다시 세지 않게). rect(t): 대상의 화면 사각형(맨 텍스트 단위는 두 주석 사이).
+ */
+window.KR_ADDR = window.KR_ADDR || (function () {
+	'use strict';
+	var HEAD = /^H[2-6]$/;
+
+	function kindOf(e) {
+		var t = e.tagName;
+		if (t === 'P' || t === 'PRE' || t === 'LI' || t === 'UL' || t === 'OL') return t.toLowerCase();
+		if (t === 'TABLE' && !e.classList.contains('sdl-syntax-table')) return 'table';
+		if (t === 'DIV' && e.classList.contains('sdl-syntax-wrapper')) return 'syntax';
+		return null;
+	}
+
+	function isUi(x) { return !!(x.id && x.id.lastIndexOf('kr-', 0) === 0); }
+
+	// 절 제목 h 다음부터 다음 제목 앞까지 — { 종류: [요소…], u: { 단위 id: 대상 } }
+	function sectionTargets(h) {
+		var out = { u: {} }, n, open = null;
+		function next(x) {
+			if (x.firstChild && !(x.nodeType === 1 && (isUi(x) || x.hasAttribute('data-kr-u') || x === h))) return x.firstChild;
+			while (x && !x.nextSibling) x = x.parentNode;
+			return x ? x.nextSibling : null;
+		}
+		n = next(h);
+		while (n) {
+			if (n.nodeType === 1) {
+				if (HEAD.test(n.tagName)) break;
+				var k = kindOf(n);
+				if (k && !isUi(n)) (out[k] || (out[k] = [])).push(n);
+				var uid = n.getAttribute('data-kr-u');
+				if (uid && !out.u[uid]) out.u[uid] = { el: n };
+			} else if (n.nodeType === 8) {
+				if (n.data.lastIndexOf('kr-u:', 0) === 0) open = n;
+				else if (n.data === '/kr-u' && open) {
+					var id = open.data.slice(5);
+					if (!out.u[id]) out.u[id] = { open: open, close: n };
+					open = null;
+				}
+			}
+			n = next(n);
+		}
+		return out;
+	}
+
+	function find(it, cache) {
+		var h = document.getElementById(it.hid);
+		if (!h) return null;
+		if (it.k === 'sec') return { el: h };
+		cache = cache || {};
+		var st = cache[it.hid] || (cache[it.hid] = sectionTargets(h));
+		if (it.k === 'u') return st.u[it.u] || null;
+		return st[it.k] && st[it.k][it.n - 1] ? { el: st[it.k][it.n - 1] } : null;
+	}
+
+	function rect(t) {
+		if (t.el) return t.el.getBoundingClientRect();
+		var r = document.createRange();
+		r.setStartAfter(t.open);
+		r.setEndBefore(t.close);
+		return r.getBoundingClientRect();
+	}
+
+	return { find: find, rect: rect };
+})();
+
 (function () {
 	'use strict';
 	var EN = window.KR_EN;
@@ -45,7 +118,8 @@ if (document.body) window.KR_UI();
 
 	var STORE_KEY = 'kr-lang';
 	// 위치 기준으로 삼지 않는 떠 있는 것 — 버튼 줄·목차·화면 장치의 층과 패널(코멘트 포함)·원본 페이지의 떠 있는 안내 상자
-	var SKIP_AT = '#kr-bar, #toc, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, .dfn-panel, .ref-hint';
+	var SKIP_AT = '#kr-bar, #toc, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
+		'#kr-gd-bar, #kr-gd-list, #kr-gd-layer, .dfn-panel, .ref-hint';
 	var units = null, hosts = [], btn = null, anchorTimer = 0, anchorPrev = '';
 
 	function readStore() { try { return localStorage.getItem(STORE_KEY) === 'en' ? 'en' : 'ko'; } catch (e) { return 'ko'; } }
@@ -378,7 +452,7 @@ if (document.body) window.KR_UI();
 
 		var obs = [], cand = body.querySelectorAll(OBSTACLES);
 		for (i = 0; i < cand.length; i++) {
-			if (layer.contains(cand[i]) || cand[i].closest('#kr-def-layer, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom')) continue;
+			if (layer.contains(cand[i]) || cand[i].closest('#kr-def-layer, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, #kr-gd-bar, #kr-gd-list, #kr-gd-layer')) continue;
 			r = cand[i].getBoundingClientRect();
 			if (r.width && r.height && r.right + sx > colRight + 1) {
 				obs.push({ top: r.top + sy, bottom: r.bottom + sy, right: r.right + sx });
@@ -1719,10 +1793,11 @@ if (document.body) window.KR_UI();
 	var CONST_HEAD = /^([A-Z][A-Z0-9_]*)(?![A-Za-z0-9_])/;  // 이름 칸 글자의 앞머리 대문자 상수(NONE (this block …) → NONE)
 	var CONST_ALL = /^[A-Z][A-Z0-9]*_[A-Z0-9_]*$/;          // 칸 전체가 밑줄 든 대문자 상수
 	// 누르거나 가리켜도 식별자로 보지 않는 곳 — 링크·조작부·목차·영문 병기 상자·호출 관계 패널·다른 떠 있는 상자·팝업
-	// 머리줄·코멘트 그림 크게 보기. 코멘트 상자(#kr-cm-layer·#kr-cm-pop)의 글은 넣지 않는다 — 해설이 식별자를 들어 설명하므로
-	// 거기서 정의를 바로 보는 것이 쓸모 있다(팝업 층이 코멘트 떠 있는 상자보다 위에 뜸 — bilingual.css #kr-def-layer).
+	// 머리줄·코멘트 그림 크게 보기·길잡이 목록과 절 표지. 코멘트 상자(#kr-cm-layer·#kr-cm-pop)와 길잡이 띠(#kr-gd-bar)의 글은
+	// 넣지 않는다 — 해설·이어 주는 글이 식별자를 들어 설명하므로 거기서 정의를 바로 보는 것이 쓸모 있다(팝업 층이 코멘트 떠 있는
+	// 상자·길잡이 띠보다 위에 뜸 — bilingual.css #kr-def-layer).
 	var IGNORE = 'a, button, input, select, textarea, summary, label, #toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, ' +
-		'.dfn-panel, .ref-hint, .table-modal-overlay, .kr-def-head, #kr-cm-zoom';
+		'.dfn-panel, .ref-hint, .table-modal-overlay, .kr-def-head, #kr-cm-zoom, #kr-gd-list, #kr-gd-layer';
 	var EN = window.KR_EN || {};
 	var KI = window.KR_IDENT || null;  // 식별자 색 장치(없는 브라우저에서는 복제본을 칠하지 않음)
 	var HL = !!(window.CSS && CSS.highlights && typeof Highlight === 'function');
@@ -2455,7 +2530,7 @@ if (document.body) window.KR_UI();
  *   식별자 꼴이 아니면(한글·공백·기호가 섞임) 부분 문자열·대소문자 무시로 찾고, 검색어의 공백은 스페이스와 줄어들지 않는
  *   공백(U+00A0·U+202F 등) 어느 것과도 맞는다(SPACE_CH). 텍스트 노드 하나 안에서만 맞춘다.
  * 범위 — body의 텍스트 전부(번역문·원문·코드·표·열린 정의 팝업). 목차, 장치 자신(버튼 줄·찾기 막대·영문 병기 상자·호출 관계
- *   패널·코멘트 상자 — 이 장치들 안에서는 더블클릭으로 찾기를 열지도 않음), 문서의
+ *   패널·코멘트 상자·길잡이 띠·목록·절 표지 — 이 장치들 안에서는 더블클릭으로 찾기를 열지도 않음), 문서의
  *   단추·떠 있는 안내 상자·스크립트·hidden 요소·수식의 보조 MathML은 뺀다. 좁은 화면에서 접힌 장(div.section-content)과 닫힌
  *   details는 세고, 그 안의 출현으로 이동할 때 편다.
  * 칠하기 — CSS Custom Highlight(kr-find 전체, kr-find-cur 현재 — 바탕색만 주어 식별자 글자색과 함께 보임). StaticRange라 본문
@@ -2485,13 +2560,14 @@ if (document.body) window.KR_UI();
 	var GAP = 6;       // 버튼 줄과 막대 사이
 	var IDENT = /^[A-Za-z_][A-Za-z0-9_]*$/;
 	var WORD_CH = /[A-Za-z0-9_]/;
-	// 세지 않는 곳 — 목차·장치 자신(버튼 줄·찾기 막대·영문 병기 상자·호출 관계 패널·코멘트 상자)·문서의 단추·떠 있는 안내
-	// 상자 등. 코멘트 상자 글은 해설이라 본문의 출현이 아니고, 켜고 끔에 따라 건수가 달라지지 않게 뺀다.
+	// 세지 않는 곳 — 목차·장치 자신(버튼 줄·찾기 막대·영문 병기 상자·호출 관계 패널·코멘트 상자·길잡이 띠·목록·절 표지)·문서의
+	// 단추·떠 있는 안내 상자 등. 코멘트 상자·길잡이 띠의 글은 해설이라 본문의 출현이 아니고, 켜고 끔에 따라 건수가 달라지지 않게 뺀다.
 	var EXCLUDE = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
+		'#kr-gd-bar, #kr-gd-list, #kr-gd-layer, ' +
 		'script, style, noscript, template, button, .dfn-panel, .ref-hint, [hidden], mjx-assistive-mml';
 	// 더블클릭해도 찾지 않는 곳 — 링크(첫 클릭이 이동함)·조작부·목차·장치(세지 않는 장치 글에서 찾기를 열면 누른 출현이 목록에 없음)
 	var NO_DBL = 'a, button, input, select, textarea, label, #toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, ' +
-		'#kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, .kr-def-head';
+		'#kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, #kr-gd-bar, #kr-gd-list, #kr-gd-layer, .kr-def-head';
 
 	var hlAll = new Highlight(), hlCur = new Highlight();
 	hlCur.priority = 1;
@@ -2929,7 +3005,8 @@ if (document.body) window.KR_UI();
 	var ROOT_AT = 0.4;     // 목록이 넘칠 때 지금 절 줄을 놓는 높이 = 목록의 보이는 높이 × 이 값(위쪽 가까운 호출자와 아래쪽이 함께 보이게)
 	var EN = window.KR_EN || {};
 	var HL = !!(window.CSS && CSS.highlights && typeof Highlight === 'function');
-	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom';
+	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
+		'#kr-gd-bar, #kr-gd-list, #kr-gd-layer';
 	var BLOCK = 'p, li, td, th, dd, dt, figcaption, caption, blockquote';
 	var BLOCK_TAG = /^(?:P|LI|TD|TH|DD|DT|DIV|FIGCAPTION|CAPTION|BLOCKQUOTE|SECTION|BODY|UL|OL|TABLE|TR|PRE)$/;
 	var NO_FN = /^4(?:\.|$)/;  // 함수 대응에서 빼는 장(표기 규약)
@@ -3911,10 +3988,10 @@ if (document.body) window.KR_UI();
 
 	function onEsc(e) {
 		if (e.key !== 'Escape' || !on || !narrow || folded) return;
-		// 정의 팝업·찾기 막대·코멘트의 떠 있는 상자·그림 크게 보기가 열려 있으면 그쪽이 Esc를 맡는다(이 처리는 그보다 먼저
+		// 정의 팝업·찾기 막대·코멘트의 떠 있는 상자·그림 크게 보기·길잡이 목록이 열려 있으면 그쪽이 Esc를 맡는다(이 처리는 그보다 먼저
 		// 불리므로 열린 상태를 그대로 봄 — 띠보다 위에 뜬, 사람이 방금 연 것부터 닫히게).
 		if (doc.getElementById('kr-def-layer') || doc.getElementById('kr-find') ||
-			doc.getElementById('kr-cm-pop') || doc.getElementById('kr-cm-zoom')) return;
+			doc.getElementById('kr-cm-pop') || doc.getElementById('kr-cm-zoom') || doc.getElementById('kr-gd-list')) return;
 		folded = true;
 		writeFlag(STORE_FOLD, true);
 		place();
@@ -4064,7 +4141,8 @@ if (document.body) window.KR_UI();
 
 	var EDGE = 4;  // 뷰포트 오른쪽 끝 여백
 	var SEL = 'table, pre, mjx-container[display="true"]';
-	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom';
+	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
+		'#kr-gd-bar, #kr-gd-list, #kr-gd-layer';
 	var marked = [], timer = 0;
 	var stat = window.KR_WIDE = { count: 0, ms: 0 };
 

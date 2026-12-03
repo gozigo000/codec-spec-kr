@@ -2,10 +2,8 @@
  *
  * 입력은 window.KR_CM = { items: [{ sec, hid, title, k, n, u, html }] }이다. spec_kr.py build가 코덱 폴더의 코멘트 원천
  *   (comments/*.md)으로 산출 파일 옆 `{산출 이름}.cm.js`를 쓴다. 데이터가 없으면 아무것도 하지 않는다(버튼도 없음).
- * 대상 찾기 — 항목은 절 제목 id(hid)와 대상(k·n·u)으로 본문의 한 대목을 가리킨다. k가 'sec'이면 절 제목, 'u'면 그 절 안의
- *   번역 단위(data-kr-u 요소 또는 kr-u 주석 짝 사이), 그 밖(p·pre·li·ul·ol·table·syntax)은 절 제목 다음부터 다음 제목(h2~h6)
- *   앞까지 그 종류의 요소를 문서 순서로 센 n번째다. 세는 규칙은 comments_kr.py와 같다(번역 단위 요소 안과 화면 장치의 층
- *   `#kr-…`은 세지 않음 — 한/영 전환이 단위 안 내용을 바꿔도 순번이 흔들리지 않게). 대상은 처음 켤 때 한 번 찾는다.
+ * 대상 찾기 — 항목은 절 제목 id(hid)와 대상(k·n·u)으로 본문의 한 대목을 가리킨다. 주소 규칙은 길잡이와 함께 쓰는
+ *   window.KR_ADDR(bilingual.js 대목 주소 머리 주석)이 정하고 comments_kr.py와 같다. 대상은 처음 켤 때 한 번 찾는다.
  * 보이기 — 화면 오른쪽 위 버튼 줄(#kr-bar)의 "코멘트" 버튼으로 켜고 끈다(상태는 localStorage에 기억).
  *   본문 칼럼 오른쪽 여백이 SIDE_MIN 이상이면 대상 옆 여백에 상자를 문서 좌표로 둔다(층 #kr-cm-layer, 흐름 밖이라 본문의
  *   자리와 크기는 그대로). 상자는 대상 위 끝에 맞추되 앞 상자·칼럼 밖으로 나온 요소(넓은 표·코드 등)를 피해 아래로 밀리고,
@@ -16,6 +14,14 @@
  *   여백이 좁으면(좁은 창·휴대폰) 대상의 오른쪽에 작은 반투명 표지를 두고, 누르면 떠 있는 상자를 연다. 휴대폰처럼 화면을 줄여 보는
  *   동안은 떠 있는 상자를 보이는 화면(visual viewport) 위쪽에 일정한 글자 크기로 둔다(window.KR_VIEW.sync).
  *   상자 밖을 누르거나 Esc·닫기 단추로 닫는다. 데스크톱에서는 그림을 누르면 크게 보인다.
+ * 표 — 글 속 표(.kr-cm-table 그릇 안의 table)는 상자 폭에 맞춰 그리고, 상자보다 넓으면 그릇 안에서 가로로 스크롤한다. 넓은
+ *   표에만 kr-cm-table-wide를 달고(배치할 때·떠 있는 상자를 놓을 때 잼), 데스크톱에서 그 표를 누르면 그림 크게 보기와 같은 층에
+ *   표를 복제해 크게 보인다(층의 빈 곳을 누르거나 Esc로 닫음). 표 안 식별자를 누른 클릭(정의 팝업이 맡음 — krDef 표지)·링크·
+ *   글자 고르기·더블클릭은 크게 보기를 열지 않는다. 표 안 글자도 상자 글과 같이 식별자 색을 칠하고 정의 팝업이 뜬다.
+ * 길잡이와의 관계 — 길잡이(guide.js)가 단계로 옮겨 갈 때 데스크톱(여백 상자를 둘 폭)이면 이 장치를 켜도록 window.KR_CM.ctl
+ *   (on()·side()·show())을 둔다. show()는 버튼을 누른 것과 같이 켜고 기억한다(오른쪽 여백 규약의 kr-margin-on을 보냄). 떠 있는
+ *   상자는 길잡이 띠(window.KR_GUIDE.reserve()가 돌려주는 화면 아래 높이)를 가리지 않게 높이를 줄이고, 띠가 나타나고 사라지면
+ *   (kr-guide-bar) 다시 놓는다.
  * 다른 장치와의 관계
  *   오른쪽 여백 — 영문 병기·호출 관계와 같은 여백을 쓴다(규약은 bilingual.js 영문 병기 머리 주석). 영문 병기와는 함께
  *     켜지지 않고 호출 관계와는 함께 켜진다. 켤 때 kr-margin-on(detail.by = 'cm')을 보내 영문 병기가 스스로 물러나게 하고,
@@ -53,14 +59,13 @@
 	var MARK = 22;         // 표지 크기(화면 px)
 	var POP_W = 460;       // 떠 있는 상자 최대 폭(화면 px)
 	var OBSTACLES = '.overlarge, table, pre, figure, img, svg, video, iframe, .sdl-syntax-wrapper, mjx-container';
-	var HEAD = /^H[2-6]$/;
 	var LABEL = { sec: '절', p: '문단', pre: '코드 블록', li: '목록 항목', ul: '목록', ol: '목록', table: '표', syntax: '신택스 표', u: '문단' };
 	var BUBBLE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H7l-3 2.6V11H2.5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z" fill="currentColor"/></svg>';
 
 	var stat = CM.stat = { items: CM.items.length, found: 0, mode: '', boxes: 0, folds: 0, marks: 0, ms: 0 };
 	var on = false, btn = null, layer = null, items = null;
 	var ro = null, mo = null, frame = 0, painted = [];
-	var pop = null, popItem = null, hot = null, hotItem = null, zoom = null;
+	var pop = null, popItem = null, hot = null, hotItem = null, zoom = null, zoomPainted = [];
 	var defOpen = false;   // 식별자 정의 팝업이 열려 있음(kr-def-open ~ kr-def-close)
 
 	function px(v) { return parseFloat(v) || 0; }
@@ -76,70 +81,19 @@
 
 	// ------------------------------------------------------------ 대상 찾기
 
-	function kindOf(e) {
-		var t = e.tagName;
-		if (t === 'P' || t === 'PRE' || t === 'LI' || t === 'UL' || t === 'OL') return t.toLowerCase();
-		if (t === 'TABLE' && !e.classList.contains('sdl-syntax-table')) return 'table';
-		if (t === 'DIV' && e.classList.contains('sdl-syntax-wrapper')) return 'syntax';
-		return null;
-	}
-
-	// 절 제목 h 다음부터 다음 제목 앞까지 — { 종류: [요소…], u: { 단위 id: 대상 } }
-	function sectionTargets(h) {
-		var out = { u: {} }, n = h, open = null;
-		function next(x) {
-			if (x.firstChild && !(x.nodeType === 1 && (skipEl(x) || x === h))) return x.firstChild;
-			while (x && !x.nextSibling) x = x.parentNode;
-			return x ? x.nextSibling : null;
-		}
-		function skipEl(x) { return (x.id && x.id.lastIndexOf('kr-', 0) === 0) || x.hasAttribute('data-kr-u'); }
-		n = next(h);
-		while (n) {
-			if (n.nodeType === 1) {
-				if (HEAD.test(n.tagName)) break;
-				var k = kindOf(n);
-				if (k && !(n.id && n.id.lastIndexOf('kr-', 0) === 0)) (out[k] || (out[k] = [])).push(n);
-				var uid = n.getAttribute('data-kr-u');
-				if (uid && !out.u[uid]) out.u[uid] = { el: n };
-			} else if (n.nodeType === 8) {
-				if (n.data.lastIndexOf('kr-u:', 0) === 0) open = n;
-				else if (n.data === '/kr-u' && open) {
-					var id = open.data.slice(5);
-					if (!out.u[id]) out.u[id] = { open: open, close: n };
-					open = null;
-				}
-			}
-			n = next(n);
-		}
-		return out;
-	}
-
+	// 항목마다 본문 대목을 찾는다 — 주소 규칙은 bilingual.js의 window.KR_ADDR(길잡이와 같은 규칙).
 	function resolve() {
-		var cache = {}, list = [];
-		for (var i = 0; i < CM.items.length; i++) {
-			var it = CM.items[i], h = doc.getElementById(it.hid), t = null;
-			if (!h) continue;
-			if (it.k === 'sec') {
-				t = { el: h };
-			} else {
-				var st = cache[it.hid] || (cache[it.hid] = sectionTargets(h));
-				if (it.k === 'u') t = st.u[it.u] || null;
-				else if (st[it.k] && st[it.k][it.n - 1]) t = { el: st[it.k][it.n - 1] };
-			}
+		var cache = {}, list = [], A = window.KR_ADDR;
+		for (var i = 0; i < CM.items.length && A; i++) {
+			var t = A.find(CM.items[i], cache);
 			if (!t) continue;
-			list.push({ d: it, t: t, idx: i, box: null, mark: null, bar: null, lead: null, open: false });
+			list.push({ d: CM.items[i], t: t, idx: i, box: null, mark: null, bar: null, lead: null, open: false });
 		}
 		stat.found = list.length;
 		return list;
 	}
 
-	function targetRect(t) {
-		if (t.el) return t.el.getBoundingClientRect();
-		var r = doc.createRange();
-		r.setStartAfter(t.open);
-		r.setEndBefore(t.close);
-		return r.getBoundingClientRect();
-	}
+	function targetRect(t) { return window.KR_ADDR.rect(t); }
 
 	// ------------------------------------------------------------ 글 상자
 
@@ -184,6 +138,7 @@
 		b.addEventListener('mouseenter', function () { showHot(it); });
 		b.addEventListener('mouseleave', function () { showHot(null); });
 		hookImages(b);
+		hookTables(b);
 		layer.appendChild(b);
 		paint(b);
 		return b;
@@ -197,6 +152,17 @@
 			if (!(imgs[i].getAttribute('width') && imgs[i].getAttribute('height'))) imgs[i].addEventListener('load', function () { schedule(); });
 			imgs[i].addEventListener('click', onImgClick);
 		}
+	}
+
+	function hookTables(root) {
+		var ts = root.querySelectorAll('.kr-cm-table');
+		for (var i = 0; i < ts.length; i++) ts[i].addEventListener('click', onTableClick);
+	}
+
+	// 상자 폭보다 넓은 표에 표지를 단다(누르면 크게 보기, 커서 모양) — 폭을 정한 뒤에 부른다.
+	function markWide(root) {
+		var ts = root.querySelectorAll('.kr-cm-table');
+		for (var i = 0; i < ts.length; i++) ts[i].classList.toggle('kr-cm-table-wide', ts[i].scrollWidth > ts[i].clientWidth + 1);
 	}
 
 	function makeMark(it) {
@@ -243,7 +209,8 @@
 
 		var obs = [], cand = body.querySelectorAll(OBSTACLES), i, r;
 		for (i = 0; i < cand.length; i++) {
-			if (cand[i].closest('#kr-cm-layer, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-bar, #kr-find, #kr-cm-pop')) continue;
+			if (cand[i].closest('#kr-cm-layer, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-bar, #kr-find, #kr-cm-pop, ' +
+				'#kr-gd-bar, #kr-gd-list, #kr-gd-layer')) continue;
 			r = cand[i].getBoundingClientRect();
 			if (r.width && r.height && r.right + sx > colRight + 1) obs.push({ top: r.top + sy, bottom: r.bottom + sy, right: r.right + sx });
 		}
@@ -273,6 +240,7 @@
 				bx.style.width = width + 'px';
 				bx.classList.remove('kr-cm-folded', 'kr-cm-foldable');
 				bx.style.removeProperty('--kr-cm-fold');
+				markWide(bx);
 				it.full = bx.offsetHeight;
 				var bd = bx.querySelector('.kr-cm-body');
 				it.chrome = it.full - bd.offsetHeight;
@@ -426,6 +394,7 @@
 		pop.appendChild(head);
 		pop.appendChild(el('div', 'kr-cm-body', it.d.html));
 		hookImages(pop);
+		hookTables(pop);
 		ui().appendChild(pop);
 		paint(pop);
 		placePop();
@@ -444,13 +413,19 @@
 		if (KI && KI.unpaint) { KI.unpaint(painted); if (layer) paint(layer); }
 	}
 
+	// 화면 아래에서 길잡이 띠가 차지하는 높이(화면 px, 띠가 없으면 0) — 떠 있는 상자가 띠를 가리지 않게 그만큼 비운다.
+	function reserve() {
+		var G = window.KR_GUIDE;
+		return G && G.reserve ? G.reserve() : 0;
+	}
+
 	// 화면에 맞춰 둔다 — 화면을 줄여 보는 동안(배율 s ≠ 1)은 보이는 화면 위쪽 버튼 줄 아래에, CSS 값을 화면 px로 적고
-	// KR_VIEW.sync가 배율을 되돌린다. 데스크톱은 표지 높이 근처 오른쪽에 둔다.
+	// KR_VIEW.sync가 배율을 되돌린다. 데스크톱은 표지 높이 근처 오른쪽에 둔다. 아래 끝은 길잡이 띠 위에서 멈춘다.
 	function placePop() {
 		if (!pop) return;
 		var s = scale(), vv = window.visualViewport, st = pop.style;
 		var vw = vv && s !== 1 ? vv.width * s : de.clientWidth;
-		var vh = vv && s !== 1 ? vv.height * s : window.innerHeight;
+		var vh = (vv && s !== 1 ? vv.height * s : window.innerHeight) - reserve();
 		var bar = doc.getElementById('kr-bar');
 		var barBottom = bar && window.KR_VIEW ? window.KR_VIEW.bottom(bar) : 44;
 		st.width = Math.max(200, Math.min(POP_W, vw - 28)) + 'px';
@@ -460,6 +435,7 @@
 			st.top = (barBottom + 8) + 'px';
 			st.maxHeight = Math.max(120, vh - barBottom - 20) + 'px';
 			window.KR_VIEW.sync(pop);
+			markWide(pop);
 			return;
 		}
 		st.maxHeight = Math.max(120, vh - barBottom - 20) + 'px';
@@ -475,6 +451,7 @@
 				st.width = Math.max(200, Math.min(POP_W, vw - anchor.right - 20)) + 'px';
 			}
 		}
+		markWide(pop);
 		var h = pop.offsetHeight;
 		var top = anchor ? anchor.top - 8 : barBottom + 8;
 		top = Math.max(barBottom + 8, Math.min(top, vh - h - 10));
@@ -499,7 +476,43 @@
 		ui().appendChild(zoom);
 	}
 
+	// 넓은 표를 누르면 같은 층에 표를 복제해 크게 보인다(데스크톱). 표 안 식별자를 누른 클릭은 정의 팝업이 맡고(krDef 표지 —
+	// 문서 캡처 단계에서 달림), 링크·글자 고르기·더블클릭도 크게 보기를 열지 않는다 — 더블클릭의 첫 클릭과 가리려고 잠시 기다린다.
+	var tableWait = 0;
+	function onTableClick(e) {
+		var w = e.currentTarget;
+		clearTimeout(tableWait);
+		tableWait = 0;
+		if (scale() !== 1 || !w.classList.contains('kr-cm-table-wide') || e.krDef || e.detail > 1) return;
+		if (e.target.closest && e.target.closest('a, button')) return;
+		var sel = window.getSelection && window.getSelection();
+		if (sel && !sel.isCollapsed && w.contains(sel.anchorNode)) return;
+		e.stopPropagation();
+		tableWait = setTimeout(function () { tableWait = 0; openTableZoom(w); }, 260);
+	}
+
+	function openTableZoom(w) {
+		var t = w.querySelector('table');
+		if (!t || !w.isConnected) return;
+		closeZoom();
+		zoom = el('div', 'kr-cm-zoom-tables');
+		zoom.id = 'kr-cm-zoom';
+		var box = el('div', 'kr-cm-zoom-box kr-cm-body');
+		box.appendChild(t.cloneNode(true));
+		zoom.appendChild(box);
+		// 층의 빈 곳을 누르면 닫는다 — 표 안은 스크롤·글자 고르기를 하도록 닫지 않는다.
+		zoom.addEventListener('click', function (e) { if (!box.contains(e.target)) closeZoom(); });
+		ui().appendChild(zoom);
+		var KI = window.KR_IDENT;
+		if (KI && KI.paint) {
+			var tw = doc.createTreeWalker(box, NodeFilter.SHOW_TEXT, null), n;
+			while ((n = tw.nextNode())) KI.paint(n, zoomPainted);
+		}
+	}
+
 	function closeZoom() {
+		var KI = window.KR_IDENT;
+		if (KI && KI.unpaint) KI.unpaint(zoomPainted);
 		if (zoom) { zoom.remove(); zoom = null; }
 	}
 
@@ -576,6 +589,18 @@
 		doc.addEventListener('kr-def-open', function () { defOpen = true; });
 		doc.addEventListener('kr-def-close', function () { defOpen = false; });
 		doc.addEventListener('kr-view', function () { if (on && pop) placePop(); });
+		doc.addEventListener('kr-guide-bar', function () { if (on && pop) placePop(); });
+		// 길잡이가 쓰는 조작 — 켜짐 여부, 지금 화면이 여백 상자를 둘 폭인지(layout의 side 판정과 같음), 켜기.
+		CM.ctl = {
+			on: function () { return on; },
+			side: function () {
+				if (scale() !== 1) return false;
+				var bs = getComputedStyle(body), br = body.getBoundingClientRect();
+				var colRight = br.right - px(bs.paddingRight) - px(bs.borderRightWidth);
+				return (de.clientWidth - EDGE) - (colRight + GAP) >= SIDE_MIN;
+			},
+			show: function () { setOn(true); }
+		};
 		doc.addEventListener('click', function (e) {
 			if (on && e.target && e.target.closest && e.target.closest('.section-toggle')) schedule();
 		});

@@ -1,0 +1,245 @@
+/* 길잡이 — 버튼·목록·띠·절 표지·대상 짚기의 모양(코덱 공용). 위치·폭·높이 상한은 guide.js가 정한다.
+ * 띠와 목록은 화면 고정(position: fixed), 표지와 짚기 상자는 층(#kr-gd-layer, position: absolute, 크기 0) 안에 문서 좌표로
+ * 놓여 본문의 자리와 크기를 바꾸지 않는다. 버튼은 버튼 줄(#kr-bar)의 다른 버튼과 같은 모양이다.
+ * z-index — 표지 층은 코멘트 층(3)보다 위·호출 관계 패널(30)보다 아래, 띠(40)는 패널 위(겹치지 않게 놓지만 좁은 화면의 패널
+ * 띠가 커지는 동안을 위해), 목록은 패널·띠 위이고 코멘트의 떠 있는 상자·정의 팝업·찾기 막대·버튼 줄보다 아래다. */
+
+#kr-gd-toggle {
+	flex: none;
+	margin: 0;
+	padding: 6px 12px;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.2;
+	color: #2d3748;
+	background: #f7fafc;
+	border: 1px solid #cbd5e0;
+	border-radius: 6px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+	cursor: pointer;
+}
+#kr-gd-toggle:hover { background: #edf2f7; }
+/* 길잡이가 진행 중(띠가 떠 있음) */
+#kr-gd-toggle[aria-pressed="true"] {
+	color: #fff;
+	background: #2c7a7b;
+	border-color: #285e61;
+}
+
+#kr-gd-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 0;
+	height: 0;
+	overflow: visible;
+	z-index: 4;
+}
+
+/* 절 표지 — 제목 글 끝 옆의 작고 옅은 이정표(코멘트 표지의 둥근 말풍선과 모양·색으로 구별). 크기는 guide.js가 화면 배율에 맞춤. */
+.kr-gd-mark {
+	position: absolute;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	padding: 0;
+	color: #2c7a7b;
+	background: rgba(230, 255, 250, .9);
+	border: 1px solid rgba(44, 122, 123, .45);
+	border-radius: 4px;
+	cursor: pointer;
+	opacity: .5;
+}
+/* 원본 스타일시트가 svg에 흰 바탕을 주므로(img, svg { background: white }) 걷는다. */
+.kr-gd-mark svg { display: block; flex: none; width: 74%; height: 74%; background: none; }
+.kr-gd-mark:hover,
+.kr-gd-mark:focus-visible { opacity: 1; }
+
+/* 단계 이동 때 대상을 잠깐 짚는 테두리 */
+.kr-gd-flash {
+	position: absolute;
+	box-sizing: border-box;
+	border: 2px solid rgba(44, 122, 123, .85);
+	border-radius: 4px;
+	background: rgba(178, 245, 234, .18);
+	pointer-events: none;
+	animation: kr-gd-fade 1.8s ease-in forwards;
+}
+@keyframes kr-gd-fade {
+	0%, 70% { opacity: 1; }
+	100% { opacity: 0; }
+}
+
+/* 띠 — 화면 아래 가운데. 글이 길면 띠 안에서 스크롤한다. */
+#kr-gd-bar {
+	position: fixed;
+	z-index: 40;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	padding: 6px 10px 8px;
+	overflow: auto;
+	font-family: inherit;
+	font-size: 14px;
+	line-height: 1.5;
+	text-align: left;
+	color: #1a202c;
+	background: #f7fffd;
+	border: 1px solid #9fd8d0;
+	border-left: 4px solid #2c7a7b;
+	border-radius: 6px;
+	box-shadow: 0 4px 18px rgba(0, 0, 0, .18);
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+.kr-gd-head {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 4px 10px;
+}
+.kr-gd-where {
+	flex: 1 1 14em;
+	min-width: 0;
+	font-size: 12.5px;
+	line-height: 1.35;
+	color: #285e61;
+}
+.kr-gd-gt { font-weight: 700; }
+.kr-gd-k { font-weight: 700; font-variant-numeric: tabular-nums; }
+.kr-gd-btns { display: flex; flex: none; align-items: center; gap: 2px; }
+.kr-gd-btn {
+	flex: none;
+	margin: 0;
+	padding: 2px 7px;
+	font: inherit;
+	font-size: 13px;
+	line-height: 20px;
+	color: #2d3748;
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	cursor: pointer;
+}
+.kr-gd-btn:hover:not(:disabled) { background: rgba(44, 122, 123, .12); }
+.kr-gd-btn:disabled { color: #a0aec0; cursor: default; }
+.kr-gd-prev,
+.kr-gd-next { border-color: #b2dfd8; background: #fff; font-weight: 600; }
+.kr-gd-btn.kr-gd-close { font-size: 18px; padding: 0 6px; }
+.kr-gd-btn svg { display: block; width: 16px; height: 16px; background: none; }
+.kr-gd-link.kr-gd-done { color: #2f855a; background: rgba(72, 187, 120, .18); }
+.kr-gd-link.kr-gd-fail { color: #c53030; }
+.kr-gd-target {
+	display: block;
+	align-self: flex-start;
+	max-width: 100%;
+	margin: 3px 0 0;
+	padding: 0;
+	font: inherit;
+	font-size: 12.5px;
+	line-height: 1.4;
+	text-align: left;
+	color: #2b6cb0;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+.kr-gd-target:hover { text-decoration: underline; }
+.kr-gd-target.kr-gd-lost { color: #c53030; }
+.kr-gd-arrow { color: #2c7a7b; }
+.kr-gd-text { margin-top: 3px; overflow-wrap: anywhere; }
+.kr-gd-text p { margin: .15em 0; }
+.kr-gd-text ol,
+.kr-gd-text ul { margin: .15em 0; padding-left: 1.35em; }
+.kr-gd-text code {
+	font-size: .92em;
+	padding: 0 .15em;
+	background: rgba(0, 0, 0, .05);
+	border-radius: 3px;
+}
+.kr-gd-text a { color: #2b6cb0; }
+.kr-gd-text .kr-cm-table { margin: .3em 0; overflow-x: auto; }
+.kr-gd-text table { border-collapse: collapse; font-size: .94em; overflow-wrap: normal; word-break: keep-all; }
+.kr-gd-text th,
+.kr-gd-text td { padding: 2px 7px; text-align: left; vertical-align: top; border: 1px solid #b2dfd8; }
+.kr-gd-text th { background: rgba(44, 122, 123, .1); white-space: nowrap; }
+.kr-gd-text .kr-al-c { text-align: center; }
+.kr-gd-text .kr-al-r { text-align: right; }
+
+/* 목록 — 버튼 줄 아래 오른쪽 */
+#kr-gd-list {
+	position: fixed;
+	z-index: 2147482450;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	overflow: hidden;
+	font-family: inherit;
+	font-size: 13.5px;
+	line-height: 1.4;
+	text-align: left;
+	color: #1a202c;
+	background: #fff;
+	border: 1px solid #cbd5e0;
+	border-radius: 6px;
+	box-shadow: 0 6px 24px rgba(0, 0, 0, .2);
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+.kr-gd-lhead {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: space-between;
+	padding: 4px 6px 4px 12px;
+	font-weight: 700;
+	color: #285e61;
+	background: #f0fbf9;
+	border-bottom: 1px solid #d9ece9;
+}
+.kr-gd-lbody { flex: 1 1 auto; overflow: auto; padding: 4px 0 8px; }
+.kr-gd-resume,
+.kr-gd-rbtn,
+.kr-gd-sbtn {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+	font: inherit;
+	text-align: left;
+	color: inherit;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+.kr-gd-resume {
+	margin: 2px 0 6px;
+	padding: 6px 12px;
+	background: #e6fffa;
+	border-top: 1px solid #b2f5ea;
+	border-bottom: 1px solid #b2f5ea;
+}
+.kr-gd-rlabel { font-weight: 700; color: #285e61; }
+.kr-gd-rwhere { color: #2d3748; }
+.kr-gd-rtarget { display: block; font-size: 12px; color: #4a5568; }
+.kr-gd-guide + .kr-gd-guide { margin-top: 6px; border-top: 1px solid #edf2f7; }
+.kr-gd-gtitle { padding: 6px 12px 2px; font-weight: 700; color: #2c7a7b; }
+.kr-gd-rbtn { padding: 4px 12px; font-weight: 600; }
+.kr-gd-sbtn { padding: 2px 12px 2px 28px; font-size: 12.5px; color: #2d3748; }
+.kr-gd-resume:hover,
+.kr-gd-rbtn:hover,
+.kr-gd-sbtn:hover { background: #edf7f6; }
+.kr-gd-sbtn[aria-current] { font-weight: 700; color: #234e52; background: #e6fffa; }
+.kr-gd-no { color: #2c7a7b; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kr-gd-count { font-weight: 400; font-size: 12px; color: #718096; }
+
+/* 링크 복사의 예비 수단(클립보드 API가 없을 때) — 화면 밖에 잠깐 둔다. */
+.kr-gd-copy { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; }
+
+@media print {
+	#kr-gd-toggle, #kr-gd-layer, #kr-gd-bar, #kr-gd-list { display: none !important; }
+}

@@ -104,6 +104,45 @@
 	border-radius: 3px;
 }
 .kr-cm-body a { color: #2b6cb0; }
+/* 표 — 그릇(.kr-cm-table)이 상자보다 넓은 표의 가로 스크롤을 맡는다. 칸 안은 낱말 중간에서 줄을 바꾸지 않아(상자의
+ * overflow-wrap: anywhere를 되돌림) 좁은 상자에서 표가 글자 단위로 부서지지 않고 그릇 안에서 스크롤된다. 넓은 표
+ * (kr-cm-table-wide — comment.js가 잼)는 누르면 크게 보인다(데스크톱). 원본 스타일시트의 표 규칙에 기대지 않고 여기서 정한다. */
+.kr-cm-table {
+	margin: .35em 0;
+	overflow-x: auto;
+	overflow-y: hidden;
+}
+.kr-cm-table table {
+	margin: 0;
+	border-collapse: collapse;
+	font-size: .94em;
+	line-height: 1.4;
+	overflow-wrap: normal;
+	word-break: keep-all;
+}
+.kr-cm-table th,
+.kr-cm-table td,
+#kr-cm-zoom .kr-cm-zoom-box th,
+#kr-cm-zoom .kr-cm-zoom-box td {
+	padding: 2px 7px;
+	text-align: left;
+	vertical-align: top;
+	border: 1px solid #e2d3a6;
+}
+.kr-cm-table th,
+#kr-cm-zoom .kr-cm-zoom-box th {
+	font-weight: 700;
+	background: rgba(214, 158, 46, .13);
+	white-space: nowrap;
+}
+.kr-cm-table td,
+#kr-cm-zoom .kr-cm-zoom-box td { background: rgba(255, 255, 255, .55); }
+.kr-cm-table .kr-al-c,
+#kr-cm-zoom .kr-al-c { text-align: center; }
+.kr-cm-table .kr-al-r,
+#kr-cm-zoom .kr-al-r { text-align: right; }
+.kr-cm-box .kr-cm-table-wide,
+#kr-cm-pop .kr-cm-table-wide { cursor: zoom-in; }
 .kr-cm-fig { margin: 4px 0 2px; }
 .kr-cm-fig img {
 	display: block;
@@ -234,6 +273,28 @@
 	background: #fff;
 	border-radius: 6px;
 	box-shadow: 0 8px 30px rgba(0, 0, 0, .35);
+}
+/* 표 크게 보기 — 상자보다 넓은 표를 화면 폭에 맞춰 크게 보인다. 화면보다 크면 상자 안에서 스크롤한다. */
+#kr-cm-zoom .kr-cm-zoom-box {
+	box-sizing: border-box;
+	max-width: 94vw;
+	max-height: 90vh;
+	overflow: auto;
+	padding: 14px 16px;
+	font-size: 15px;
+	line-height: 1.5;
+	text-align: left;
+	color: #1a202c;
+	background: #fffdf7;
+	border-radius: 6px;
+	box-shadow: 0 8px 30px rgba(0, 0, 0, .35);
+	cursor: auto;
+}
+#kr-cm-zoom .kr-cm-zoom-box table {
+	margin: 0;
+	border-collapse: collapse;
+	overflow-wrap: normal;
+	word-break: keep-all;
 }
 
 @media print {
