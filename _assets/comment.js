@@ -13,7 +13,7 @@
  *   자리(다음 대상의 위 끝)를 넘을 때만 그 자리 앞까지 접고(FOLD_LINES줄보다 작게는 접지 않음) "펼치기"로 편다 — 편 상자는
  *   뒤 상자를 아래로 민다. 넘지 않으면 접기 단추 없이 다 보인다. 대상에는 칼럼 오른쪽 끝에 가는 띠를 긋고, 상자를
  *   가리키면 대상을 테두리로 보인다.
- *   여백이 좁으면(좁은 창·휴대폰) 대상 옆에 작은 표지를 두고, 누르면 떠 있는 상자를 연다. 휴대폰처럼 화면을 줄여 보는
+ *   여백이 좁으면(좁은 창·휴대폰) 대상의 오른쪽에 작은 반투명 표지를 두고, 누르면 떠 있는 상자를 연다. 휴대폰처럼 화면을 줄여 보는
  *   동안은 떠 있는 상자를 보이는 화면(visual viewport) 위쪽에 일정한 글자 크기로 둔다(window.KR_VIEW.sync).
  *   상자 밖을 누르거나 Esc·닫기 단추로 닫는다. 데스크톱에서는 그림을 누르면 크게 보인다.
  * 다른 장치와의 관계
@@ -232,7 +232,6 @@
 		showHot(null);
 		var sx = window.pageXOffset, sy = window.pageYOffset;
 		var bs = getComputedStyle(body), br = body.getBoundingClientRect();
-		var colLeft = br.left + px(bs.paddingLeft) + px(bs.borderLeftWidth) + sx;
 		var colRight = br.right - px(bs.paddingRight) - px(bs.borderRightWidth) + sx;
 		var viewRight = de.clientWidth - EDGE + sx;
 		var lr = layer.getBoundingClientRect();
@@ -340,16 +339,16 @@
 				var m = it.mark;
 				m.style.width = m.style.height = mk + 'px';
 				var y = Math.max(it.top + Math.min(4, Math.max(0, (it.bottom - it.top - mk) / 2)), lastMark + 2);
-				var x = colRight + Math.max(6, GAP / 2);
-				var blocked = x + mk > viewRight + EDGE - 2 || (side && y < last + VGAP);
-				for (j = 0; j < obs.length && !blocked; j++) {
-					if (obs[j].top < y + mk && obs[j].bottom > y && obs[j].right > x - 2) blocked = true;
-				}
-				if (blocked) x = Math.max(sx + 2, colLeft - mk - 6);
+				// 표지는 늘 오른쪽에 둔다(코멘트가 오른쪽 여백의 장치라 눈과 손이 한쪽으로 감). 여백에 다 들어가지 않으면 화면
+				// 오른쪽 끝에 붙이고, 여백의 상자와 겹칠 자리면 칼럼 안쪽 끝에 둔다 — 그때는 본문 글자 위에 얹히므로 표지는
+				// 반투명이다(comment.css).
+				var x = colRight + Math.max(6, GAP / 2), inMargin = true;
+				if (x + mk > viewRight + EDGE - 2) { x = Math.max(sx + 2, viewRight + EDGE - 2 - mk); inMargin = false; }
+				else if (side && y < last + VGAP) { x = colRight - mk - 2; inMargin = false; }
 				m.style.left = (x - ox) + 'px';
 				m.style.top = (y - oy) + 'px';
 				lastMark = y + mk;
-				if (side && !blocked) last = Math.max(last, y + mk);  // 뒤 상자가 여백의 표지를 덮지 않게
+				if (side && inMargin) last = Math.max(last, y + mk);  // 뒤 상자가 여백의 표지를 덮지 않게
 				marks++;
 			}
 		}

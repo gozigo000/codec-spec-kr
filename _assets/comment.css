@@ -146,7 +146,8 @@
 	pointer-events: none;
 }
 
-/* 표지 — 여백이 좁을 때 대상 옆에 두고, 누르면 떠 있는 상자를 연다(크기는 comment.js가 화면 배율에 맞춤) */
+/* 표지 — 여백이 좁을 때 대상의 오른쪽에 두고, 누르면 떠 있는 상자를 연다(크기는 comment.js가 화면 배율에 맞춤).
+ * 여백에 다 들어가지 않으면 본문 글자 위에 얹히므로 반투명으로 두어 밑의 글자가 비쳐 보이게 한다. */
 .kr-cm-mark {
 	position: absolute;
 	box-sizing: border-box;
@@ -154,17 +155,17 @@
 	align-items: center;
 	justify-content: center;
 	margin: 0;
-	padding: 18%;
+	padding: 0;
 	color: #fff;
 	background: #d69e2e;
 	border: none;
 	border-radius: 50%;
 	box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
 	cursor: pointer;
-	opacity: .9;
+	opacity: .5;
 }
 /* 원본 스타일시트가 svg에 흰 바탕을 주므로(img, svg { background: white }) 걷는다 — 두면 흰 네모가 표지를 덮는다. */
-.kr-cm-mark svg { display: block; width: 100%; height: 100%; background: none; }
+.kr-cm-mark svg { display: block; flex: none; width: 64%; height: 64%; background: none; }
 .kr-cm-mark:hover,
 .kr-cm-mark.kr-cm-mark-on { opacity: 1; background: #b7791f; }
 
