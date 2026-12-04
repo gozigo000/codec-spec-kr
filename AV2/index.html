@@ -3365,7 +3365,7 @@ single OBU with obu_type equal to OBU_REGULAR_TILE_GROUP or OBU_LEADING_TILE_GRO
      <tr>
 <td><code>BANK_REFS_PER_FRAME</code>
 <td style="text-align: center"><code>9</code>
-<td><!--kr-u:3-t22-->모션 벡터용 매개변수 뱅크의 수<!--/kr-u-->
+<td><!--kr-u:3-t22-->모션 벡터용 파라미터 뱅크의 수<!--/kr-u-->
      <tr>
 <td><code>BAWP_SCALES_CTX_COUNT</code>
 <td style="text-align: center"><code>3</code>
@@ -4113,7 +4113,7 @@ single OBU with obu_type equal to OBU_REGULAR_TILE_GROUP or OBU_LEADING_TILE_GRO
      <tr>
 <td><code>MAX_WARP_SB_HITS</code>
 <td style="text-align: center"><code>64</code>
-<td><!--kr-u:3-t583-->superblock당 warp 매개변수 뱅크 접근의 최대 수<!--/kr-u-->
+<td><!--kr-u:3-t583-->superblock당 warp 파라미터 뱅크 접근의 최대 수<!--/kr-u-->
      <tr>
 <td><code>MFMV_STACK_SIZE</code>
 <td style="text-align: center"><code>4</code>
@@ -4361,7 +4361,7 @@ single OBU with obu_type equal to OBU_REGULAR_TILE_GROUP or OBU_LEADING_TILE_GRO
 <tr>
 <td><code>REF_MV_BANK_SIZE</code>
 <td style="text-align: center"><code>4</code>
-<td><!--kr-u:3-t769-->모션 벡터용 매개변수 뱅크의 크기<!--/kr-u-->
+<td><!--kr-u:3-t769-->모션 벡터용 파라미터 뱅크의 크기<!--/kr-u-->
      <tr>
 <td><code>REF_SCALE_SHIFT</code>
 <td style="text-align: center"><code>14</code>
@@ -4621,11 +4621,11 @@ single OBU with obu_type equal to OBU_REGULAR_TILE_GROUP or OBU_LEADING_TILE_GRO
 <tr>
 <td><code>WARP_PARAM_BANK_SIZE</code>
 <td style="text-align: center"><code>4</code>
-<td><!--kr-u:3-t964-->warp용 매개변수 뱅크의 크기<!--/kr-u-->
+<td><!--kr-u:3-t964-->warp용 파라미터 뱅크의 크기<!--/kr-u-->
      <tr>
 <td><code>WARP_PARAM_REDUCE_BITS</code>
 <td style="text-align: center"><code>6</code>
-<td><!--kr-u:3-t967-->shear 프로세스에 넘기는 매개변수의 반올림 비트 폭<!--/kr-u-->
+<td><!--kr-u:3-t967-->shear 프로세스에 넘기는 파라미터의 반올림 비트 폭<!--/kr-u-->
      <tr>
 <td><code>WEDGE_ANGLES</code>
 <td style="text-align: center"><code>20</code>
@@ -34312,7 +34312,7 @@ colors from above and left together.</p>
 <p data-kr-u="6.2.1-p7"><strong>obu_extension_data_bit</strong>는 확장 데이터의 한 비트이다. 이 데이터의 내용은 이 스펙의 이 버전에서 규정되지 않으며, 적합한 복호화기는 이를 무시해야 한다.</p>
 <p data-kr-u="6.2.1-p8" class="note" role="note"><span class="marker">참고:</span> 확장 데이터는 통상의 방식대로 trailing bits로 끝난다.</p>
 <h4 class="heading settled" data-level="6.2.2" id="obu_header_semantics"><span class="secno">6.2.2. </span><span class="content">OBU header semantics</span><a class="self-link" href="#obu_header_semantics"></a></h4>
-<p data-kr-u="6.2.2-p1">OBU는 헤더와 페이로드로 구성된다. 헤더는 obu_type 헤더 매개변수를 사용해 페이로드의 타입을 식별한다.</p>
+<p data-kr-u="6.2.2-p1">OBU는 헤더와 페이로드로 구성된다. 헤더는 obu_type 헤더 파라미터를 사용해 페이로드의 타입을 식별한다.</p>
 <p data-kr-u="6.2.2-p2"><strong>obu_header_extension_flag</strong> == 1은 이 OBU의 embedded layer 및 extended layer를 식별하기 위한 obu_mlayer_id 및 obu_xlayer_id 신택스 요소를 obu_header가 포함함을 나타낸다. obu_header_extension_flag == 0은 obu_mlayer_id 및 obu_xlayer_id가 존재하지 않고 추론됨을 나타낸다.</p>
 <p data-kr-u="6.2.2-p3" class="note" role="note"><span class="marker">참고:</span> 추론은 <a href="#obu_header_syntax">§ 5.2.2 OBU header syntax</a>에 정의되어 있다</p>
 <p data-kr-u="6.2.2-p4"><strong>obu_type</strong>은 OBU 페이로드에 담긴 데이터 구조의 타입을 지정한다:</p>
@@ -34602,13 +34602,13 @@ colors from above and left together.</p>
 <p data-kr-u="6.4.1-p48" class="note" role="note"><span class="marker">참고:</span> 이 양은 최대 크기의 프레임에 대해 잘라 낼 픽셀 수로 표현된다. 더 작은 프레임은 비례하여 더 적은 픽셀이 잘린다.</p>
 <p data-kr-u="6.4.1-p49"><strong>seq_initial_display_delay_present_flag</strong> == 1은 이 시퀀스 헤더를 쓰는 xlayer 또는 시퀀스의 초기 표시 지연을 나타내기 위해 신택스 요소 seq_initial_display_delay_minus_1이 존재함을 지정한다. seq_initial_display_delay_present_flag == 0은 seq_initial_display_delay_minus_1이 존재하지 않으며 <code>NumRefFrames + 1</code>로 추론됨을 지정한다.</p>
 <p data-kr-u="6.4.1-p50"><strong>seq_initial_display_delay_minus_1</strong> 더하기 1은 비디오 시퀀스 또는 xlayer를 복호화할 때 복호화기 모델에서 쓸 초기 표시 지연을 지정한다. seq_initial_display_delay_minus_1이 비트스트림에 존재하지 않으면, 그 값은 <code>NumRefFrames + 1</code>로 추론된다.</p>
-<p data-kr-u="6.4.1-p51"><strong>decoder_model_info_present_flag</strong> == 1은 coded video sequence에 복호화기 모델 정보가 존재하며 복호화기 버퍼링 모델 매개변수를 정하기 위해 decoder_model_info() 신택스 구조를 파싱해야 함을 지정한다. decoder_model_info_present_flag == 0은 복호화기 모델 정보가 존재하지 않으며 복호화기 버퍼링 모델 매개변수가 비트스트림에 정해지지 않음을 지정한다.</p>
+<p data-kr-u="6.4.1-p51"><strong>decoder_model_info_present_flag</strong> == 1은 coded video sequence에 복호화기 모델 정보가 존재하며 복호화기 버퍼링 모델 파라미터를 정하기 위해 decoder_model_info() 신택스 구조를 파싱해야 함을 지정한다. decoder_model_info_present_flag == 0은 복호화기 모델 정보가 존재하지 않으며 복호화기 버퍼링 모델 파라미터가 비트스트림에 정해지지 않음을 지정한다.</p>
 <p data-kr-u="6.4.1-p52"><strong>num_units_in_decoding_tick</strong>은 클럭 틱 카운터의 1 증가에 해당하는, 주파수 time_scale Hz로 동작하는 복호화 클럭의 시간 단위 수이다:</p>
 <pre class="language-c highlight"><c- n="">DecCT</c-> <c- o="">=</c-> <c- n="">num_units_in_decoding_tick</c-> ÷ <c- n="">time_scale</c->
 </pre>
 <p data-kr-u="6.4.1-p53" class="note" role="note"><span class="marker">참고:</span> ÷ 연산자는 표준 수학적 나눗셈을 나타낸다(정수 나눗셈을 나타내는 / 연산자와 대비된다).</p>
 <p data-kr-u="6.4.1-p54">num_units_in_decoding_tick &gt; 0이어야 한다. DecCT는 단일 프레임을 복호화하는 데 예상되는 시간, 또는 coded video sequence에 존재하는 서로 다른 크기와 치수의 프레임들을 복호화하는 데 예상되는 시간들의 공약수를 나타낸다.</p>
-<p data-kr-u="6.4.1-p55"><strong>seq_decoder_model_info_present_flag</strong> == 1은 seq_decoder_model_info() 신택스 구조가 존재하며 이 시퀀스 헤더를 쓰는 xlayer 또는 시퀀스에 대한 복호화기 모델 매개변수를 포함함을 지정한다. seq_decoder_model_info_present_flag == 0은 seq_decoder_model_info() 신택스 구조가 존재하지 않음을 지정한다.</p>
+<p data-kr-u="6.4.1-p55"><strong>seq_decoder_model_info_present_flag</strong> == 1은 seq_decoder_model_info() 신택스 구조가 존재하며 이 시퀀스 헤더를 쓰는 xlayer 또는 시퀀스에 대한 복호화기 모델 파라미터를 포함함을 지정한다. seq_decoder_model_info_present_flag == 0은 seq_decoder_model_info() 신택스 구조가 존재하지 않음을 지정한다.</p>
 <p data-kr-u="6.4.1-p56">동작점은 어느 extended layer, embedded layer, temporal layer를 복호화할지를 지정한다. 동작점은 동작점 집합(OPS) OBU 안에서 정의된다(<a href="#operating_point_set_obu_syntax">§ 5.10 Operating point set OBU syntax</a> 참조).</p>
 <p data-kr-u="6.4.1-p57">AV2에서 동작점은 다음을 사용해 규정된다:</p>
 <ul>
@@ -34653,11 +34653,11 @@ colors from above and left together.</p>
 <p data-kr-u="6.4.1-p82"><strong>tlayer_dependency_present_flag</strong>는 tlayer_dependency_map 신택스 요소가 비트스트림에 존재하는지를 지정한다.</p>
 <p data-kr-u="6.4.1-p83"><strong>multi_tlayer_dependency_map_present_flag</strong> == 1은 tlayer_dependency_map 값이 모든 embedded layer에 대해 시그널링됨을 지정한다. multi_tlayer_dependency_map_present_flag == 0은 tlayer_dependency_map이 embedded layer 0에 대해서만 시그널링되며 같은 값이 모든 embedded layer에 쓰임을 지정한다.</p>
 <p data-kr-u="6.4.1-p84"><strong>tlayer_dependency_map</strong>은 temporal layer 의존성을 지정한다.</p>
-<p data-kr-u="6.4.1-p85"><strong>film_grain_params_present</strong> == 1은 coded video sequence에 film grain 매개변수가 존재하며 film grain 합성을 적용하기 위해 <a data-link-type="dfn" href="#frame-header-info" id="ref-for-frame-header-info">프레임 헤더 정보</a>에서 시그널링될 수 있음을 지정한다. film_grain_params_present == 0은 film grain 매개변수가 존재하지 않으며 coded video sequence 전체에서 film grain 합성이 비활성화됨을 지정한다.</p>
-<p data-kr-u="6.4.1-p86" class="note" role="note"><span class="marker">참고:</span> film_grain_params_present == 1일 때 일부 film grain 매개변수(apply_grain 등)가 존재하지만, 이것이 obu_type == OBU_FILM_GRAIN인 OBU가 반드시 존재함을 뜻하지는 않는다.</p>
+<p data-kr-u="6.4.1-p85"><strong>film_grain_params_present</strong> == 1은 coded video sequence에 film grain 파라미터가 존재하며 film grain 합성을 적용하기 위해 <a data-link-type="dfn" href="#frame-header-info" id="ref-for-frame-header-info">프레임 헤더 정보</a>에서 시그널링될 수 있음을 지정한다. film_grain_params_present == 0은 film grain 파라미터가 존재하지 않으며 coded video sequence 전체에서 film grain 합성이 비활성화됨을 지정한다.</p>
+<p data-kr-u="6.4.1-p86" class="note" role="note"><span class="marker">참고:</span> film_grain_params_present == 1일 때 일부 film grain 파라미터(apply_grain 등)가 존재하지만, 이것이 obu_type == OBU_FILM_GRAIN인 OBU가 반드시 존재함을 뜻하지는 않는다.</p>
 <p data-kr-u="6.4.1-p87"><strong>save_sequence_header</strong>는 sequence_header_obu에서 읽은 모든 신택스 요소와 변수를 seq_header_id로 색인되는 메모리 영역에 저장함을 나타내는 함수 호출이다.</p>
 <h4 class="heading settled" data-level="6.4.2" id="sequence_tile_config_semantics"><span class="secno">6.4.2. </span><span class="content">Sequence tile config semantics</span><a class="self-link" href="#sequence_tile_config_semantics"></a></h4>
-<p data-kr-u="6.4.2-p1"><strong>seq_tile_info_present_flag</strong> == 1은 coded video sequence에 타일 매개변수가 존재하며 시퀀스 수준에서 타일 구성을 정하기 위해 tile_params() 신택스 구조를 파싱해야 함을 지정한다. seq_tile_info_present_flag == 0은 타일 매개변수가 시퀀스 수준에 존재하지 않으며, allow_tile_info_change가 활성화되어 있을 때 프레임 수준에서 시그널링될 수 있거나, 프레임 전체를 덮는 단일 타일을 기본값으로 함을 지정한다.</p>
+<p data-kr-u="6.4.2-p1"><strong>seq_tile_info_present_flag</strong> == 1은 coded video sequence에 타일 파라미터가 존재하며 시퀀스 수준에서 타일 구성을 정하기 위해 tile_params() 신택스 구조를 파싱해야 함을 지정한다. seq_tile_info_present_flag == 0은 타일 파라미터가 시퀀스 수준에 존재하지 않으며, allow_tile_info_change가 활성화되어 있을 때 프레임 수준에서 시그널링될 수 있거나, 프레임 전체를 덮는 단일 타일을 기본값으로 함을 지정한다.</p>
 <p data-kr-u="6.4.2-p2"><strong>allow_tile_info_change</strong> == 1은 타일 구성을 <a data-link-type="dfn" href="#frame-header-info" id="ref-for-frame-header-info①">프레임 헤더 정보</a>에서 프레임마다 오버라이드할 수 있음을 지정한다. allow_tile_info_change == 0은 타일 구성을 <a data-link-type="dfn" href="#frame-header-info" id="ref-for-frame-header-info②">프레임 헤더 정보</a>에서 바꿀 수 없으며 시퀀스 수준 타일 구성이 모든 프레임에 적용됨을 지정한다.</p>
 <h4 class="heading settled" data-level="6.4.3" id="sequence_partition_config_semantics"><span class="secno">6.4.3. </span><span class="content">Sequence partition config semantics</span><a class="self-link" href="#sequence_partition_config_semantics"></a></h4>
 <p data-kr-u="6.4.3-p1"><strong>use_256x256_superblock</strong>은 1일 때 인터 프레임의 superblock이 256x256 루마 샘플을 포함함을 나타낸다. 0일 때는 superblock 크기를 정하기 위해 use_128x128_superblock을 읽음을 나타낸다.</p>
@@ -34674,8 +34674,8 @@ colors from above and left together.</p>
 <p data-kr-u="6.4.3-p12"><strong>max_pb_aspect_ratio_log2_minus_1</strong> 더하기 1은 coded video sequence에서 블록의 최대 종횡비의 밑이 2인 로그를 지정한다.</p>
 <h4 class="heading settled" data-level="6.4.4" id="sequence_segment_config_semantics"><span class="secno">6.4.4. </span><span class="content">Sequence segment config semantics</span><a class="self-link" href="#sequence_segment_config_semantics"></a></h4>
 <p data-kr-u="6.4.4-p1"><strong>enable_ext_seg</strong>는 추가 세그먼트 id를 활성화한다. enable_ext_seg == 0은 이용 가능한 세그먼트가 8개임을 지정한다. enable_ext_seg == 1은 이용 가능한 세그먼트가 16개임을 지정한다.</p>
-<p data-kr-u="6.4.4-p2"><strong>seq_seg_info_present_flag</strong> == 1은 이 시퀀스 헤더에 세그먼트 정보가 존재하며 시퀀스 수준 세그먼테이션 매개변수를 정의하기 위해 seg_info() 신택스 구조를 파싱해야 함을 지정한다. seq_seg_info_present_flag == 0은 세그먼트 정보가 시퀀스 수준에 존재하지 않으며 seq_allow_seg_info_change가 활성화되어 있을 때 프레임 수준에서 시그널링될 수 있음을 지정한다.</p>
-<p data-kr-u="6.4.4-p3"><strong>seq_allow_seg_info_change</strong> == 1은 세그먼트 정보를 <a data-link-type="dfn" href="#frame-header-info" id="ref-for-frame-header-info③">프레임 헤더 정보</a>에서 프레임마다 오버라이드할 수 있음을 지정한다. seq_allow_seg_info_change == 0은 세그먼트 정보를 <a data-link-type="dfn" href="#frame-header-info" id="ref-for-frame-header-info④">프레임 헤더 정보</a>에서 바꿀 수 없으며 시퀀스 수준 세그먼테이션 매개변수가 모든 프레임에 적용됨을 지정한다.</p>
+<p data-kr-u="6.4.4-p2"><strong>seq_seg_info_present_flag</strong> == 1은 이 시퀀스 헤더에 세그먼트 정보가 존재하며 시퀀스 수준 세그먼테이션 파라미터를 정의하기 위해 seg_info() 신택스 구조를 파싱해야 함을 지정한다. seq_seg_info_present_flag == 0은 세그먼트 정보가 시퀀스 수준에 존재하지 않으며 seq_allow_seg_info_change가 활성화되어 있을 때 프레임 수준에서 시그널링될 수 있음을 지정한다.</p>
+<p data-kr-u="6.4.4-p3"><strong>seq_allow_seg_info_change</strong> == 1은 세그먼트 정보를 <a data-link-type="dfn" href="#frame-header-info" id="ref-for-frame-header-info③">프레임 헤더 정보</a>에서 프레임마다 오버라이드할 수 있음을 지정한다. seq_allow_seg_info_change == 0은 세그먼트 정보를 <a data-link-type="dfn" href="#frame-header-info" id="ref-for-frame-header-info④">프레임 헤더 정보</a>에서 바꿀 수 없으며 시퀀스 수준 세그먼테이션 파라미터가 모든 프레임에 적용됨을 지정한다.</p>
 <h4 class="heading settled" data-level="6.4.5" id="sequence_intra_config_semantics"><span class="secno">6.4.5. </span><span class="content">Sequence intra config semantics</span><a class="self-link" href="#sequence_intra_config_semantics"></a></h4>
 <p data-kr-u="6.4.5-p1"><strong>enable_dip</strong> == 1은 use_dip 신택스 요소가 존재할 수 있음을 지정한다. enable_dip == 0은 use_dip 신택스 요소가 존재하지 않음을 지정한다.</p>
 <p data-kr-u="6.4.5-p2"><strong>enable_intra_edge_filter</strong> == 1은 coded video sequence에서 인트라 예측 참조 샘플에 대해 intra edge filter 프로세스가 활성화됨을 지정한다. enable_intra_edge_filter == 0은 intra edge filter가 비활성화되며 적용되어서는 안 됨을 지정한다.</p>
@@ -34691,7 +34691,7 @@ colors from above and left together.</p>
 <h4 class="heading settled" data-level="6.4.6" id="sequence_inter_config_semantics"><span class="secno">6.4.6. </span><span class="content">Sequence inter config semantics</span><a class="self-link" href="#sequence_inter_config_semantics"></a></h4>
 <p data-kr-u="6.4.6-p1"><strong>seq_enabled_motion_modes</strong>는 어느 모션 모드가 활성화되는지를 지정한다.</p>
 <p data-kr-u="6.4.6-p2"><strong>seq_frame_motion_modes_present_flag</strong> == 1은 모션 모드 설정을 프레임마다 오버라이드하기 위해 frame_enabled_motion_modes 신택스 요소가 <a data-link-type="dfn" href="#frame-header-info" id="ref-for-frame-header-info⑤">프레임 헤더 정보</a>에 존재할 수 있음을 지정한다. seq_frame_motion_modes_present_flag == 0은 frame_enabled_motion_modes가 프레임 헤더에 존재하지 않으며 시퀀스 수준의 seq_enabled_motion_modes 값이 모든 프레임에 적용됨을 지정한다.</p>
-<p data-kr-u="6.4.6-p3"><strong>enable_six_param_warp_delta</strong> == 1은 warp delta에 매개변수 6개 또는 4개가 쓰임을 지정한다. enable_six_param_warp_delta == 0은 warp delta에 매개변수 4개가 쓰임을 지정한다.</p>
+<p data-kr-u="6.4.6-p3"><strong>enable_six_param_warp_delta</strong> == 1은 warp delta에 파라미터 6개 또는 4개가 쓰임을 지정한다. enable_six_param_warp_delta == 0은 warp delta에 파라미터 4개가 쓰임을 지정한다.</p>
 <p data-kr-u="6.4.6-p4"><strong>enable_masked_compound</strong> == 1은 인터 블록의 <a data-link-type="dfn" href="#mode-info" id="ref-for-mode-info">mode info</a>가 신택스 요소 compound_type을 포함할 수 있음을 지정한다. enable_masked_compound == 0은 신택스 요소 compound_type이 존재하지 않음을 지정한다.</p>
 <p data-kr-u="6.4.6-p5"><strong>enable_ref_frame_mvs</strong> == 1은 use_ref_frame_mvs 신택스 요소가 존재할 수 있음을 나타낸다. enable_ref_frame_mvs == 0은 use_ref_frame_mvs 신택스 요소가 존재하지 않음을 나타낸다.</p>
 <p data-kr-u="6.4.6-p6"><strong>reduced_ref_frame_mvs_mode</strong> == 1은 최대 하나의 참조 프레임에서 온 모션 필드만 처리됨을 나타낸다.</p>
@@ -34736,7 +34736,7 @@ colors from above and left together.</p>
 <p data-kr-u="6.4.6-p28"><strong>enable_cwp</strong> == 1은 coded video sequence에서 복합 가중 예측이 활성화됨을 지정한다. enable_cwp == 0은 복합 가중 예측이 비활성화됨을 지정한다.</p>
 <p data-kr-u="6.4.6-p29"><strong>enable_imp_msk_bld</strong> == 1은 coded video sequence에서 암시적 마스크 혼합이 활성화됨을 지정한다. enable_imp_msk_bld == 0은 암시적 마스크 혼합이 비활성화됨을 지정한다.</p>
 <p data-kr-u="6.4.6-p30"><strong>enable_df_sub_pu</strong> == 1은 allow_df_sub_pu 신택스 요소가 프레임 헤더에 존재함을 지정한다. enable_df_sub_pu == 0은 allow_df_sub_pu 신택스 요소가 프레임 헤더에 존재하지 않음(그리고 allow_df_sub_pu는 0으로 추론됨)을 지정한다.</p>
-<p data-kr-u="6.4.6-p31"><strong>enable_tip_explicit_qp</strong> == 1은 <a data-link-type="dfn" href="#tip" id="ref-for-tip③">TIP</a>에 대한 양자화 매개변수가 명시적으로 전송됨을 지정한다. enable_tip_explicit_qp == 0은 양자화 매개변수가 추론됨을 지정한다.</p>
+<p data-kr-u="6.4.6-p31"><strong>enable_tip_explicit_qp</strong> == 1은 <a data-link-type="dfn" href="#tip" id="ref-for-tip③">TIP</a>에 대한 양자화 파라미터가 명시적으로 전송됨을 지정한다. enable_tip_explicit_qp == 0은 양자화 파라미터가 추론됨을 지정한다.</p>
 <p data-kr-u="6.4.6-p32"><strong>enable_opfl_refine</strong>은 optical flow가 시그널링되는 방식을 지정한다:</p>
 <table class="table table-sm table-bordered table-striped">
 <caption class="has-table-number" id="table-optical-flow-modes"><!--kr-u:6.4.6-t10--><strong>Table 6.5: </strong>optical flow 시그널링 모드<!--/kr-u--></caption>
@@ -34844,7 +34844,7 @@ colors from above and left together.</p>
 <p data-kr-u="6.4.13-p2"><strong>encoder_buffer_delay</strong>는 decoder_buffer_delay 신택스 요소와 함께, 복호화할 프레임들의 스무딩 버퍼로의 첫 비트 도착 시각을 지정한다. encoder_buffer_delay는 1/90000초 단위로 측정된다.</p>
 <p data-kr-u="6.4.13-p3">임의 접근점을 하나 이상 포함하는 비디오 시퀀스에 대해 decoder_buffer_delay 및 encoder_buffer_delay의 합은 일정하게 유지되어야 한다.</p>
 <p data-kr-u="6.4.13-p4"><strong>low_delay_mode_flag</strong> == 1은 스무딩 버퍼가 저지연 모드로 동작함을 나타낸다. 저지연 모드에서는 늦은 복호화 시각과 버퍼 언더플로가 모두 허용된다. low_delay_mode_flag == 0은 스무딩 버퍼가 엄격 모드로 동작하며 버퍼 언더플로가 허용되지 않음을 나타낸다.</p>
-<p data-kr-u="6.4.13-p5">매개변수 decoder_buffer_delay, encoder_buffer_delay, low_delay_mode_flag는 이 매개변수들을 포함하는 시퀀스 헤더를 쓰는 xlayer 또는 서브 비트스트림에 적용된다.</p>
+<p data-kr-u="6.4.13-p5">파라미터 decoder_buffer_delay, encoder_buffer_delay, low_delay_mode_flag는 이 파라미터들을 포함하는 시퀀스 헤더를 쓰는 xlayer 또는 서브 비트스트림에 적용된다.</p>
 <h3 class="heading settled" data-level="6.5" id="temporal_delimiter_obu_semantics"><span class="secno">6.5. </span><span class="content">Temporal delimiter OBU semantics</span><a class="self-link" href="#temporal_delimiter_obu_semantics"></a></h3>
 <p data-kr-u="6.5-p1"><strong>SeenFrameHeader</strong>는 현재 프레임에 대한 <a data-link-type="dfn" href="#frame-header-info" id="ref-for-frame-header-info①⑤">프레임 헤더 정보</a>를 받았는지를 표시하는 데 쓰이는 변수이다. 이 변수는 0으로 초기화된다.</p>
 <h3 class="heading settled" data-level="6.6" id="multistream_decoder_operation_obu_semantics"><span class="secno">6.6. </span><span class="content">Multi Stream Decoder Operation OBU semantics</span><a class="self-link" href="#multistream_decoder_operation_obu_semantics"></a></h3>
@@ -35782,9 +35782,9 @@ colors from above and left together.</p>
 <p data-kr-u="6.13-p8"><strong>FilmGrainPresent</strong>는 어느 film grain OBU를 받았는지를 기록하는 배열이다. 비트스트림 시작 시 FilmGrainPresent의 모든 항목을 0으로 초기화한다.</p>
 <p data-kr-u="6.13-p9" class="note" role="note"><span class="marker">참고:</span> FilmGrainPresent는 적합성 제약을 지정하는 데에만 쓰이며 복호화 프로세스에 영향을 주지 않는다.</p>
 <h3 class="heading settled" data-level="6.14" id="content_interpretation_obu_semantics"><span class="secno">6.14. </span><span class="content">Content interpretation OBU semantics</span><a class="self-link" href="#content_interpretation_obu_semantics"></a></h3>
-<p data-kr-u="6.14-p1">내용 해석 OBU는 어느 embedded layer에든 존재할 수 있다. 그러나 존재할 때, coded video sequence 안의 한 embedded layer에 있는 내용 해석 OBU의 모든 인스턴스는 같은 정보를 담아야 한다. 서로 다른 embedded layer에 있는 내용 해석 OBU에는 그러한 제약이 없다. 단, time_info() 구조의 매개변수는 예외로, coded video sequence 안의 모든 embedded layer에 걸쳐 같아야 한다.</p>
-<p data-kr-u="6.14-p2">embedded layer m에 대해 내용 해석 OBU가 존재하지 않으면, 내용 해석 매개변수는 embedded layer k로부터 물려받는다. 여기서 k는 MLayerPresenceMap[m][k] == 1이고 내용 해석 매개변수가 확립된, m보다 작은 embedded layer 중 가장 높은 것이다.</p>
-<p data-kr-u="6.14-p3">각 embedded layer에 대한 내용 해석 매개변수는 <a href="#ci_params_initialization">§ 7.3.8.11 Content interpretation parameters initialization</a>에 규정된 대로 초기화되고 갱신된다. 내용 해석 OBU가, 같은 embedded layer에 대한 <a data-link-type="dfn" href="#clk" id="ref-for-clk">CLK</a>나 <a data-link-type="dfn" href="#olk" id="ref-for-olk">OLK</a>를 포함하지 않고 MLayerPresenceMap[m][k] == 1인 어느 embedded layer k에 대한 <a data-link-type="dfn" href="#clk" id="ref-for-clk①">CLK</a>나 <a data-link-type="dfn" href="#olk" id="ref-for-olk①">OLK</a>도 포함하지 않는 temporal unit에 존재할 때, 그 내용은 가장 최근의 임의 접근점에서 확립된 내용 해석 매개변수와 동일해야 한다.</p>
+<p data-kr-u="6.14-p1">내용 해석 OBU는 어느 embedded layer에든 존재할 수 있다. 그러나 존재할 때, coded video sequence 안의 한 embedded layer에 있는 내용 해석 OBU의 모든 인스턴스는 같은 정보를 담아야 한다. 서로 다른 embedded layer에 있는 내용 해석 OBU에는 그러한 제약이 없다. 단, time_info() 구조의 파라미터는 예외로, coded video sequence 안의 모든 embedded layer에 걸쳐 같아야 한다.</p>
+<p data-kr-u="6.14-p2">embedded layer m에 대해 내용 해석 OBU가 존재하지 않으면, 내용 해석 파라미터는 embedded layer k로부터 물려받는다. 여기서 k는 MLayerPresenceMap[m][k] == 1이고 내용 해석 파라미터가 확립된, m보다 작은 embedded layer 중 가장 높은 것이다.</p>
+<p data-kr-u="6.14-p3">각 embedded layer에 대한 내용 해석 파라미터는 <a href="#ci_params_initialization">§ 7.3.8.11 Content interpretation parameters initialization</a>에 규정된 대로 초기화되고 갱신된다. 내용 해석 OBU가, 같은 embedded layer에 대한 <a data-link-type="dfn" href="#clk" id="ref-for-clk">CLK</a>나 <a data-link-type="dfn" href="#olk" id="ref-for-olk">OLK</a>를 포함하지 않고 MLayerPresenceMap[m][k] == 1인 어느 embedded layer k에 대한 <a data-link-type="dfn" href="#clk" id="ref-for-clk①">CLK</a>나 <a data-link-type="dfn" href="#olk" id="ref-for-olk①">OLK</a>도 포함하지 않는 temporal unit에 존재할 때, 그 내용은 가장 최근의 임의 접근점에서 확립된 내용 해석 파라미터와 동일해야 한다.</p>
 <p data-kr-u="6.14-p4"><strong>ci_scan_type_idc</strong>는 CVS 안의 픽처를 프로그레시브 샘플 또는 인터레이스 샘플 측면에서 어떻게 해석할지를 다음과 같이 나타낸다:</p>
 <table class="table table-sm table-bordered table-striped">
 <thead>
@@ -35808,7 +35808,7 @@ colors from above and left together.</p>
 <p data-kr-u="6.14-p5"><strong>ci_color_description_present_flag</strong> == 1은 색 공간 정보를 나타내기 위해 신택스 요소 ci_color_description_idc와, 그에 연관된 색 설명 신택스 요소들이 존재함을 지정한다. ci_color_description_present_flag == 0은 ci_color_description_idc와, 그에 연관된 신택스 요소들이 존재하지 않음을 지정한다.</p>
 <p data-kr-u="6.14-p6"><strong>ci_chroma_sample_position_present_flag</strong> == 1은 크로마 샘플 위치를 기술하는 신택스 요소들이 존재함을 지정한다. ci_chroma_sample_position_present_flag == 0은 크로마 샘플 위치 신택스 요소들이 존재하지 않음을 지정한다.</p>
 <p data-kr-u="6.14-p7"><strong>ci_aspect_ratio_info_present_flag</strong> == 1은 복호화된 프레임의 종횡비를 나타내기 위해 종횡비 신택스 요소들이 존재함을 지정한다. ci_aspect_ratio_info_present_flag == 0은 종횡비 신택스 요소들이 존재하지 않음을 지정한다.</p>
-<p data-kr-u="6.14-p8"><strong>ci_timing_info_present_flag</strong> == 1은 프레임 타이밍 매개변수를 나타내기 위해 타이밍 정보가 존재함을 지정한다. ci_timing_info_present_flag == 0은 타이밍 정보가 존재하지 않음을 지정한다.</p>
+<p data-kr-u="6.14-p8"><strong>ci_timing_info_present_flag</strong> == 1은 프레임 타이밍 파라미터를 나타내기 위해 타이밍 정보가 존재함을 지정한다. ci_timing_info_present_flag == 0은 타이밍 정보가 존재하지 않음을 지정한다.</p>
 <p data-kr-u="6.14-p9"><strong>ci_reserved_2bit</strong>는 0으로 설정되어야 한다. 복호화기는 그 값을 무시해야 한다.</p>
 <p data-kr-u="6.14-p10"><strong>ci_color_description_idc</strong>, <strong>ci_color_primaries</strong>, <strong>ci_matrix_coefficients</strong>, <strong>ci_transfer_characteristics</strong>, <strong>ci_full_range_flag</strong>는 ops_color_description_idc, ops_color_primaries, ops_matrix_coefficients, ops_transfer_characteristics, ops_full_range_flag와 같은 해석으로 이 레이어의 색 정보를 지정한다.</p>
 <p data-kr-u="6.14-p11"><strong>ci_chroma_sample_position_top</strong>은 4:2:0(두 크로마 배열의 폭과 높이가 연관된 루마 배열의 절반임) 또는 4:2:2(두 크로마 배열의 폭이 연관된 루마 배열의 절반임) 색 형식을 쓰는, 상위 비디오 필드 또는 프레임에 대해 크로마 샘플링 그리드 정렬을 나타낸다. 4:2:0 형식에서 이 해석들은 ISO/IEC 23091-4/ITU-T H.273에 규정된 Chroma420SampleLocType 변수의 해석과 일치한다.</p>
@@ -36193,7 +36193,7 @@ colors from above and left together.</p>
 <p data-kr-u="6.16.8-p1">존재할 때, 밴딩 메타데이터는 한 프레임 또는 여러 프레임에 적용된다. 이 메타데이터는 밴딩의 존재와 그 특성에 대한 힌트를 나타낸다. 복호화기는 이 정보를 선택적으로 활용하기로 할 수 있으며, 이 메타데이터에 연관된 규범적 디밴딩 처리는 복호화기 적합성에 요구되지 않는다.</p>
 <p data-kr-u="6.16.8-p2"><strong>coding_banding_present_flag</strong> == 1은 현재 프레임에 압축으로 인한 밴딩이 존재함을 나타낸다. coding_banding_present_flag == 0은 현재 프레임에 압축으로 인한 밴딩이 존재하지 않음을 나타낸다.</p>
 <p data-kr-u="6.16.8-p3"><strong>source_banding_present_flag</strong> == 1은 디밴딩 알고리즘이 밴딩으로 식별할 수 있는 소스 콘텐츠가 현재 프레임에 존재함을 나타낸다. source_banding_present_flag == 0은 현재 프레임에서 밴딩으로 식별될 수 있는 특정 소스 콘텐츠가 검출되지 않았음을 나타낸다.</p>
-<p data-kr-u="6.16.8-p4" class="note" role="note"><span class="marker">참고:</span> 이 매개변수는 복호화된 출력에서 밴딩으로 검출될 수 있는 밴딩 같은 패턴이 소스에 존재함을 나타낸다. 이 힌트는 오탐을 줄이고 소스 정보를 더 잘 보존하는 데 도움을 주려는 것이다. 그러나 source_banding_present_flag == 0이 알고리즘이 밴딩으로 잘못 식별할 수 있는 콘텐츠가 없음을 보장하지는 않는다.</p>
+<p data-kr-u="6.16.8-p4" class="note" role="note"><span class="marker">참고:</span> 이 파라미터는 복호화된 출력에서 밴딩으로 검출될 수 있는 밴딩 같은 패턴이 소스에 존재함을 나타낸다. 이 힌트는 오탐을 줄이고 소스 정보를 더 잘 보존하는 데 도움을 주려는 것이다. 그러나 source_banding_present_flag == 0이 알고리즘이 밴딩으로 잘못 식별할 수 있는 콘텐츠가 없음을 보장하지는 않는다.</p>
 <p data-kr-u="6.16.8-p5"><strong>banding_hints_flag</strong> == 1은 밴딩 특성에 대한 추가 정보 힌트가 이 메타데이터 메시지에 존재함을 나타낸다. banding_hints_flag == 0은 밴딩 특성에 대한 추가 정보 힌트가 이 메타데이터 메시지에 존재하지 않음을 나타낸다.</p>
 <p data-kr-u="6.16.8-p6"><strong>three_color_components_flag</strong> == 1은 밴딩 관련 추가 정보가 세 색 성분에 대해 시그널링됨을 나타낸다. three_color_components_flag == 0은 밴딩 관련 추가 정보가 색 성분 0에 대해서만 시그널링됨을 나타낸다.</p>
 <p data-kr-u="6.16.8-p7"><strong>banding_in_component_present_flag</strong> == 1은 색 성분 평면에 밴딩이 존재함을 나타낸다. banding_in_component_present_flag == 0은 색 성분 평면에 밴딩이 존재하지 않음을 나타낸다.</p>
@@ -37146,7 +37146,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="6.17.5.2-p5" class="note" role="note"><span class="marker">참고:</span> allow_df_sub_pu의 의미는 <a href="#frame_header_info_semantics">§ 6.17.2 Frame header info semantics</a>에 있다.</p>
 <h4 class="heading settled" data-level="6.17.6" id="quantization_structures_semantics"><span class="secno">6.17.6. </span><span class="content">Quantization structures</span><a class="self-link" href="#quantization_structures_semantics"></a></h4>
 <h5 class="heading settled" data-level="6.17.6.1" id="quantization_params_semantics"><span class="secno">6.17.6.1. </span><span class="content">Quantization params semantics</span><a class="self-link" href="#quantization_params_semantics"></a></h5>
-<p data-kr-u="6.17.6.1-p1">잔차는 복호화된 계수를 통해 지정되며, 이 계수는 역변환이 적용되기 전에 양자화 매개변수 네 개 중 하나로 조정된다. 어느 것을 고를지는 평면(Y 또는 UV)과 계수 위치(DC/AC 계수)에 따라 달라진다. <a data-link-type="dfn" href="#dequantization" id="ref-for-dequantization">역양자화</a> 프로세스는 <a href="#reconstruction_and_dequantization">§ 7.14 Reconstruction and dequantization</a>에 규정되어 있다.</p>
+<p data-kr-u="6.17.6.1-p1">잔차는 복호화된 계수를 통해 지정되며, 이 계수는 역변환이 적용되기 전에 양자화 파라미터 네 개 중 하나로 조정된다. 어느 것을 고를지는 평면(Y 또는 UV)과 계수 위치(DC/AC 계수)에 따라 달라진다. <a data-link-type="dfn" href="#dequantization" id="ref-for-dequantization">역양자화</a> 프로세스는 <a href="#reconstruction_and_dequantization">§ 7.14 Reconstruction and dequantization</a>에 규정되어 있다.</p>
 <p data-kr-u="6.17.6.1-p2"><strong>base_q_idx</strong>는 기본 프레임 qindex를 나타낸다. 이는 Y AC 계수에 쓰이며, 다른 양자화기의 기본값으로 쓰인다.</p>
 <p data-kr-u="6.17.6.1-p3"><strong>DeltaQYDc</strong>는 base_q_idx를 기준으로 한 Y DC 양자화기를 나타낸다.</p>
 <p data-kr-u="6.17.6.1-p4"><strong>diff_uv_delta</strong> == 1은 U 및 V의 델타 양자화기 값이 따로 부호화됨을 나타낸다. diff_uv_delta == 0은 U 및 V의 델타 양자화기 값이 공통된 값을 공유함을 나타낸다.</p>
@@ -37172,7 +37172,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="6.17.6.2-p15">qm_v[ i ] &lt; NUM_CUSTOM_QMS 및 QmMLayerId[ qm_v[ i ] ] &gt;= 0이면, TLayerDependencyMap[obu_mlayer_id][ obu_tlayer_id ][ QmTLayerId[ qm_v[ i ] ] ] == 1인 것은 비트스트림 적합성 요건이다.</p>
 <h5 class="heading settled" data-level="6.17.6.3" id="delta_quantizer_semantics"><span class="secno">6.17.6.3. </span><span class="content">Delta quantizer semantics</span><a class="self-link" href="#delta_quantizer_semantics"></a></h5>
 <p data-kr-u="6.17.6.3-p1"><strong>delta_coded</strong>는 delta_q 신택스 요소가 존재함을 지정한다.</p>
-<p data-kr-u="6.17.6.3-p2"><strong>delta_q</strong>는 특정 <a data-link-type="dfn" href="#quantization-parameter" id="ref-for-quantization-parameter">양자화 매개변수</a>에 대한 오프셋(base_q_idx 기준)을 지정한다.</p>
+<p data-kr-u="6.17.6.3-p2"><strong>delta_q</strong>는 특정 <a data-link-type="dfn" href="#quantization-parameter" id="ref-for-quantization-parameter">양자화 파라미터</a>에 대한 오프셋(base_q_idx 기준)을 지정한다.</p>
 <h4 class="heading settled" data-level="6.17.7" id="segmentation_and_tiling_structures_semantics"><span class="secno">6.17.7. </span><span class="content">Segmentation and tiling structures</span><a class="self-link" href="#segmentation_and_tiling_structures_semantics"></a></h4>
 <h5 class="heading settled" data-level="6.17.7.1" id="segmentation_params_semantics"><span class="secno">6.17.7.1. </span><span class="content">Segmentation params semantics</span><a class="self-link" href="#segmentation_params_semantics"></a></h5>
 <p data-kr-u="6.17.7.1-p1">AV2는 이미지를 세그먼트로 나눈 뒤 세그먼트 수준에서 여러 가지 조정을 적용하는 수단을 제공한다.</p>
@@ -37193,7 +37193,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="6.17.7.1-p11"><strong>segmentation_update_map</strong> == 1은 이 프레임을 복호화하는 동안 세그먼테이션 맵이 갱신됨을 나타낸다. segmentation_update_map == 0은 DerivedPrimaryRefFrame이 가리키는 이전 프레임의 세그먼테이션 맵이 쓰임을 뜻한다.</p>
 <p data-kr-u="6.17.7.1-p12"><strong>segmentation_temporal_update</strong> == 1은 세그먼테이션 맵에 대한 갱신이 기존 세그먼테이션 맵을 기준으로 부호화됨을 나타낸다. segmentation_temporal_update == 0은 새 세그먼테이션 맵이 기존 세그먼테이션 맵을 참조하지 않고 부호화됨을 나타낸다.</p>
 <h5 class="heading settled" data-level="6.17.7.2" id="tile_info_semantics"><span class="secno">6.17.7.2. </span><span class="content">Tile info semantics</span><a class="self-link" href="#tile_info_semantics"></a></h5>
-<p data-kr-u="6.17.7.2-p1"><strong>reuse_tile_info</strong> == 1은 타일 매개변수가 재사용됨을 지정한다. reuse_tile_info == 0은 타일 매개변수가 존재함을 지정한다.</p>
+<p data-kr-u="6.17.7.2-p1"><strong>reuse_tile_info</strong> == 1은 타일 파라미터가 재사용됨을 지정한다. reuse_tile_info == 0은 타일 파라미터가 존재함을 지정한다.</p>
 <p data-kr-u="6.17.7.2-p2"><strong>TileColsLog2</strong>는 프레임 가로 방향으로 원하는 타일 수의 밑이 2인 로그를 지정한다.</p>
 <p data-kr-u="6.17.7.2-p3"><strong>TileCols</strong>는 프레임 가로 방향의 타일 수를 지정한다. TileCols &lt;= MAX_TILE_COLS인 것은 비트스트림 적합성 요건이다.</p>
 <p data-kr-u="6.17.7.2-p4"><strong>TileRowsLog2</strong>는 프레임 세로 방향으로 원하는 타일 수의 밑이 2인 로그를 지정한다.</p>
@@ -37288,9 +37288,9 @@ MD5Final(frame_hash, context)
 <h5 class="heading settled" data-level="6.17.7.8" id="ccso_params_semantics"><span class="secno">6.17.7.8. </span><span class="content">CCSO params semantics</span><a class="self-link" href="#ccso_params_semantics"></a></h5>
 <p data-kr-u="6.17.7.8-p1"><strong>ccso_frame_flag</strong> == 1은 이 프레임에서 <a data-link-type="dfn" href="#ccso" id="ref-for-ccso⑤">CCSO</a>를 쓸 수 있음을 지정한다. ccso_frame_flag == 0은 이 프레임에 대해 <a data-link-type="dfn" href="#ccso" id="ref-for-ccso⑥">CCSO</a>가 활성화되지 않음을 지정한다.</p>
 <p data-kr-u="6.17.7.8-p2"><strong>ccso_planes[plane]</strong> == 1은 특정 평면에 대해 Cross Component Sample Offset(<a data-link-type="dfn" href="#ccso" id="ref-for-ccso⑦">CCSO</a>) 필터링이 활성화됨을 지정한다. ccso_planes[plane] == 0은 그 평면에 대해 CCSO 필터링이 비활성화됨을 지정한다.</p>
-<p data-kr-u="6.17.7.8-p3"><strong>reuse_ccso</strong> == 1은 Cross Component Sample Offset(<a data-link-type="dfn" href="#ccso" id="ref-for-ccso⑧">CCSO</a>) 매개변수를 앞서 복호화된 프레임에서 재사용함을 지정한다. reuse_ccso == 0은 CCSO 매개변수가 현재 프레임에서 시그널링되며 이전 프레임에서 재사용되지 않음을 지정한다.</p>
+<p data-kr-u="6.17.7.8-p3"><strong>reuse_ccso</strong> == 1은 Cross Component Sample Offset(<a data-link-type="dfn" href="#ccso" id="ref-for-ccso⑧">CCSO</a>) 파라미터를 앞서 복호화된 프레임에서 재사용함을 지정한다. reuse_ccso == 0은 CCSO 파라미터가 현재 프레임에서 시그널링되며 이전 프레임에서 재사용되지 않음을 지정한다.</p>
 <p data-kr-u="6.17.7.8-p4"><strong>sb_reuse_ccso</strong> == 1은 Cross Component Sample Offset(<a data-link-type="dfn" href="#ccso" id="ref-for-ccso⑨">CCSO</a>) 블록 수준 활성화 플래그를 앞서 복호화된 프레임에서 재사용함을 지정한다. sb_reuse_ccso == 0은 CCSO 블록 수준 활성화 플래그가 현재 프레임에서 시그널링되며 재사용되지 않음을 지정한다.</p>
-<p data-kr-u="6.17.7.8-p5"><strong>ccso_ref_idx</strong>는 재사용할 매개변수를 담은 참조가 어느 것인지를 지정한다.</p>
+<p data-kr-u="6.17.7.8-p5"><strong>ccso_ref_idx</strong>는 재사용할 파라미터를 담은 참조가 어느 것인지를 지정한다.</p>
 <p data-kr-u="6.17.7.8-p6">SavedCcsoPlanes[i][plane]는 save_ccso_params(i,plane)가 마지막으로 호출되었을 때의 ccso_planes[plane] 값으로 정의된다.</p>
 <p data-kr-u="6.17.7.8-p7">SavedCcsoLumaSizeLog2[i][plane]는 save_ccso_params(i,plane)가 마지막으로 호출되었을 때의 CcsoLumaSizeLog2 값으로 정의된다.</p>
 <p data-kr-u="6.17.7.8-p8">ccso_ref_idx가 비트스트림에 존재할 때 다음 요건이 적용된다:</p>
@@ -37314,7 +37314,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="6.17.7.8-p16">CcsoLumaSizeLog2 == CCSO_LUMA_SIZE_LOG2인 것은 비트스트림 적합성 요건이다.</p>
 </li></li></li></li></ul>
 <p data-kr-u="6.17.7.8-p17"><strong>load_ccso_params</strong>는 <a href="#reference_frame_update_process">§ 7.23 Reference frame update process</a>에 정의된 함수 호출이다.</p>
-<p data-kr-u="6.17.7.8-p18"><strong>ccso_bo_only</strong>는 더 작은 <a data-link-type="dfn" href="#ccso" id="ref-for-ccso①⓪">CCSO</a> 매개변수 집합이 존재함을 지정한다.</p>
+<p data-kr-u="6.17.7.8-p18"><strong>ccso_bo_only</strong>는 더 작은 <a data-link-type="dfn" href="#ccso" id="ref-for-ccso①⓪">CCSO</a> 파라미터 집합이 존재함을 지정한다.</p>
 <p data-kr-u="6.17.7.8-p19"><strong>ccso_quant_idx</strong> 및 <strong>ccso_scale_idx</strong>는 CCSO 필터링을 위한 양자화 인덱스와 스케일링을 지정한다.</p>
 <p data-kr-u="6.17.7.8-p20"><strong>ccso_ext_filter</strong>는 CCSO 필터 타입을 지정한다.</p>
 <p data-kr-u="6.17.7.8-p21">ccso_ext_filter != 7인 것은 비트스트림 적합성 요건이다.</p>
@@ -37352,23 +37352,23 @@ MD5Final(frame_hash, context)
 <p data-kr-u="6.17.8.3-p1"><strong>reference_select</strong> == 1은 인터 블록의 <a data-link-type="dfn" href="#mode-info" id="ref-for-mode-info①">mode info</a>가 단일 참조 예측과 복합 참조 예측 중 어느 것을 쓸지를 나타내는 신택스 요소 comp_mode를 포함함을 지정한다. reference_select == 0은 모든 인터 블록이 단일 예측을 씀을 지정한다.</p>
 <h4 class="heading settled" data-level="6.17.9" id="global_motion_structures_semantics"><span class="secno">6.17.9. </span><span class="content">Global motion structures</span><a class="self-link" href="#global_motion_structures_semantics"></a></h4>
 <h5 class="heading settled" data-level="6.17.9.1" id="global_motion_params_semantics"><span class="secno">6.17.9.1. </span><span class="content">Global motion params semantics</span><a class="self-link" href="#global_motion_params_semantics"></a></h5>
-<p data-kr-u="6.17.9.1-p1"><strong>use_global_motion</strong> == 1은 이 프레임에 대해 전역 모션 매개변수가 존재함을 지정한다. use_global_motion == 0은 전역 모션 매개변수가 존재하지 않음을 지정한다.</p>
-<p data-kr-u="6.17.9.1-p2"><strong>our_ref</strong>는 현재 프레임의 참조 하나를 지정한다. 기준 warp는 이 참조에 대해 저장된 매개변수 집합 중 하나에서 가져온다.</p>
+<p data-kr-u="6.17.9.1-p1"><strong>use_global_motion</strong> == 1은 이 프레임에 대해 전역 모션 파라미터가 존재함을 지정한다. use_global_motion == 0은 전역 모션 파라미터가 존재하지 않음을 지정한다.</p>
+<p data-kr-u="6.17.9.1-p2"><strong>our_ref</strong>는 현재 프레임의 참조 하나를 지정한다. 기준 warp는 이 참조에 대해 저장된 파라미터 집합 중 하나에서 가져온다.</p>
 <p data-kr-u="6.17.9.1-p3">our_ref != NumTotalRefs이면, OrderHints[ our_ref ] != RESTRICTED_OH인 것은 비트스트림 적합성 요건이다.</p>
 <p data-kr-u="6.17.9.1-p4"><strong>their_ref</strong>는 our_ref 참조가 사용한 참조를 지정한다. 기준 warp는 our_ref가 their_ref로부터 예측할 때 쓴 warp에서 가져온다.</p>
 <p data-kr-u="6.17.9.1-p5">SavedOrderHints[ refIdx ][ their_ref ] != RESTRICTED_OH인 것은 비트스트림 적합성 요건이다.</p>
-<p data-kr-u="6.17.9.1-p6"><strong>is_global</strong> == 1은 특정 참조 프레임에 대해 전역 모션 매개변수가 존재함을 지정한다. is_global == 0은 이 참조 프레임에 대해 전역 모션 매개변수가 존재하지 않음을 지정한다.</p>
+<p data-kr-u="6.17.9.1-p6"><strong>is_global</strong> == 1은 특정 참조 프레임에 대해 전역 모션 파라미터가 존재함을 지정한다. is_global == 0은 이 참조 프레임에 대해 전역 모션 파라미터가 존재하지 않음을 지정한다.</p>
 <p data-kr-u="6.17.9.1-p7"><strong>is_rot_zoom</strong> == 1은 특정 참조 프레임이 회전과 줌의 전역 모션을 씀을 지정한다. is_rot_zoom == 0은 더 일반적인 affine 전역 모션 모델이 쓰임을 지정한다.</p>
 <h5 class="heading settled" data-level="6.17.9.2" id="global_param_semantics"><span class="secno">6.17.9.2. </span><span class="content">Global param semantics</span><a class="self-link" href="#global_param_semantics"></a></h5>
-<p data-kr-u="6.17.9.2-p1"><strong>precBits</strong>는 gm_params[ref][idx]를 나타내는 데 쓰이는 분수부 비트 수를 지정한다. 모든 전역 모션 매개변수는 모델 안에 분수부 WARPEDMODEL_PREC_BITS비트로 저장되지만, 매개변수는 그보다 낮은 정밀도로 부호화된다.</p>
+<p data-kr-u="6.17.9.2-p1"><strong>precBits</strong>는 gm_params[ref][idx]를 나타내는 데 쓰이는 분수부 비트 수를 지정한다. 모든 전역 모션 파라미터는 모델 안에 분수부 WARPEDMODEL_PREC_BITS비트로 저장되지만, 파라미터는 그보다 낮은 정밀도로 부호화된다.</p>
 <h5 class="heading settled" data-level="6.17.9.3" id="decode_signed_subexp_with_ref_semantics"><span class="secno">6.17.9.3. </span><span class="content">Decode signed subexp with ref semantics</span><a class="self-link" href="#decode_signed_subexp_with_ref_semantics"></a></h5>
 <p data-kr-u="6.17.9.3-p1" class="note" role="note"><span class="marker">참고:</span> decode_signed_subexp_with_ref는 low부터 high - 1까지(양 끝 포함) 범위의 값을 반환한다.</p>
 <h5 class="heading settled" data-level="6.17.9.4" id="decode_unsigned_subexp_with_ref_semantics"><span class="secno">6.17.9.4. </span><span class="content">Decode unsigned subexp with ref semantics</span><a class="self-link" href="#decode_unsigned_subexp_with_ref_semantics"></a></h5>
 <p data-kr-u="6.17.9.4-p1" class="note" role="note"><span class="marker">참고:</span> decode_unsigned_subexp_with_ref는 0부터 mx - 1까지(양 끝 포함) 범위의 값을 반환한다.</p>
 <h5 class="heading settled" data-level="6.17.9.5" id="decode_subexp_semantics"><span class="secno">6.17.9.5. </span><span class="content">Decode subexp semantics</span><a class="self-link" href="#decode_subexp_semantics"></a></h5>
 <p data-kr-u="6.17.9.5-p1"><strong>subexp_final_bits</strong>는 알맞은 범위가 정해진 뒤에 읽는 마지막 비트들을 제공한다.</p>
-<p data-kr-u="6.17.9.5-p2"><strong>subexp_more_bits</strong> == 0은 매개변수가 mk부터 mk+a-1까지의 범위에 있음을 지정한다. subexp_more_bits == 1은 매개변수가 mk+a-1보다 큼을 지정한다.</p>
-<p data-kr-u="6.17.9.5-p3"><strong>subexp_bits</strong>는 매개변수 빼기 mk의 값을 지정한다.</p>
+<p data-kr-u="6.17.9.5-p2"><strong>subexp_more_bits</strong> == 0은 파라미터가 mk부터 mk+a-1까지의 범위에 있음을 지정한다. subexp_more_bits == 1은 파라미터가 mk+a-1보다 큼을 지정한다.</p>
+<p data-kr-u="6.17.9.5-p3"><strong>subexp_bits</strong>는 파라미터 빼기 mk의 값을 지정한다.</p>
 <h4 class="heading settled" data-level="6.17.10" id="film_grain_structures_semantics"><span class="secno">6.17.10. </span><span class="content">Film grain structures</span><a class="self-link" href="#film_grain_structures_semantics"></a></h4>
 <h5 class="heading settled" data-level="6.17.10.1" id="film_grain_config_semantics"><span class="secno">6.17.10.1. </span><span class="content">Film grain config semantics</span><a class="self-link" href="#film_grain_config_semantics"></a></h5>
 <p data-kr-u="6.17.10.1-p1"><strong>apply_grain</strong> == 1은 이 프레임에 film grain을 더함을 지정한다. apply_grain == 0은 film grain을 더하지 않음을 지정한다.</p>
@@ -37537,8 +37537,8 @@ MD5Final(frame_hash, context)
 <p data-kr-u="6.19.2.3-p1"><strong>BlockDecoded</strong>는 현재 superblock 안의 평면별 4x4 샘플 블록마다 불리언 값 하나를 저장하는 배열이며, 여기에 superblock의 모든 변을 둘러싸는 4x4 샘플 블록 하나 폭의 테두리가 더해진다. 테두리를 제외하면, BlockDecoded의 값 1은 대응하는 4x4 샘플 블록이 복호화되었음을 나타낸다. 테두리는 superblock의 상단 경계와 좌측 경계를 따라 우상단과 좌하단의 이용 가능성을 계산할 때 쓰인다.</p>
 <h4 class="heading settled" data-level="6.19.3" id="partition_structures_semantics"><span class="secno">6.19.3. </span><span class="content">Partition structures</span><a class="self-link" href="#partition_structures_semantics"></a></h4>
 <h5 class="heading settled" data-level="6.19.3.1" id="decode_partition_semantics"><span class="secno">6.19.3.1. </span><span class="content">Decode partition semantics</span><a class="self-link" href="#decode_partition_semantics"></a></h5>
-<p data-kr-u="6.19.3.1-p1"><strong>hasChroma</strong> 매개변수는 이 분할이 크로마 모드 정보를 가진 블록을 1개 이상 포함함을 지정한다.</p>
-<p data-kr-u="6.19.3.1-p2"><strong>chromaOffset</strong> 매개변수는 크로마 블록의 최소 크기에 도달했는지를 지정한다. chromaOffset == 0은 최소 크기에 도달하지 않았음을 지정한다(이 경우 크로마 블록은 루마 블록과 같은 크기가 된다). chromaOffset == 1은 최소 크기에 도달했음을 지정한다(이 경우 크로마 블록은 분할을 멈췄으므로 루마 블록과 다른 크기일 수 있다).</p>
+<p data-kr-u="6.19.3.1-p1"><strong>hasChroma</strong> 파라미터는 이 분할이 크로마 모드 정보를 가진 블록을 1개 이상 포함함을 지정한다.</p>
+<p data-kr-u="6.19.3.1-p2"><strong>chromaOffset</strong> 파라미터는 크로마 블록의 최소 크기에 도달했는지를 지정한다. chromaOffset == 0은 최소 크기에 도달하지 않았음을 지정한다(이 경우 크로마 블록은 루마 블록과 같은 크기가 된다). chromaOffset == 1은 최소 크기에 도달했음을 지정한다(이 경우 크로마 블록은 분할을 멈췄으므로 루마 블록과 다른 크기일 수 있다).</p>
 <p data-kr-u="6.19.3.1-p3">chromaOffset == 1 및 hasChroma == 1 및 TreeType != LUMA_PART 및 NumPlanes &gt; 1이면, r &lt; MiRows 또는 c &lt; MiCols인 것은 비트스트림 적합성 요건이다.</p>
 <p data-kr-u="6.19.3.1-p4" class="note" role="note"><span class="marker">참고:</span> 이 요건은 크로마 정보가 항상 존재하도록 보장한다. 이 요건을 만족하려면, 경계 근처에서는 특정한 분할 선택만 할 수 있다.</p>
 <p data-kr-u="6.19.3.1-p5">r &lt; MiRows 또는 c &lt; MiCols이면, hasChroma == 1일 때 get_plane_residual_size( chromaOffset ? ChromaMiSize : subSize, 1 ) != BLOCK_INVALID인 것은 비트스트림 적합성 요건이다.</p>
@@ -38054,9 +38054,9 @@ MD5Final(frame_hash, context)
 <p data-kr-u="6.19.7.5-p10"><strong>explicit_bawp</strong> == 1은 <a data-link-type="dfn" href="#bawp" id="ref-for-bawp②">BAWP</a> 스케일링 인자가 OrderHints에 기반함을 지정한다.</p>
 <p data-kr-u="6.19.7.5-p11"><strong>explicit_bawp_scale</strong>은 OrderHints에 기반한 <a data-link-type="dfn" href="#bawp" id="ref-for-bawp③">BAWP</a> 스케일링 인자 델타의 부호를 지정한다.</p>
 <p data-kr-u="6.19.7.5-p12"><strong>use_bawp_chroma</strong> == 1은 이 블록의 크로마 샘플에 <a data-link-type="dfn" href="#bawp" id="ref-for-bawp④">BAWP</a>가 쓰임을 지정한다.</p>
-<p data-kr-u="6.19.7.5-p13"><strong>warp_idx</strong> == 0은 warp 매개변수를 계산하는 데 특정 warp 참조 후보가 쓰임을 지정한다.</p>
-<p data-kr-u="6.19.7.5-p14"><strong>warpmv_with_mvd</strong>는 warp 매개변수를 계산하는 데 쓰일 모션 벡터 차분이 존재함을 지정한다.</p>
-<p data-kr-u="6.19.7.5-p15"><strong>jmvd_scale_mode</strong>는 joint 모드에서 모션 벡터를 스케일링하는 동안 쓰이는 매개변수를 지정한다.</p>
+<p data-kr-u="6.19.7.5-p13"><strong>warp_idx</strong> == 0은 warp 파라미터를 계산하는 데 특정 warp 참조 후보가 쓰임을 지정한다.</p>
+<p data-kr-u="6.19.7.5-p14"><strong>warpmv_with_mvd</strong>는 warp 파라미터를 계산하는 데 쓰일 모션 벡터 차분이 존재함을 지정한다.</p>
+<p data-kr-u="6.19.7.5-p15"><strong>jmvd_scale_mode</strong>는 joint 모드에서 모션 벡터를 스케일링하는 동안 쓰이는 파라미터를 지정한다.</p>
 <p data-kr-u="6.19.7.5-p16"><strong>use_most_probable_precision</strong> == 1은 모션 벡터에 프레임 수준 정밀도가 쓰임을 지정한다. use_most_probable_precision == 0은 정밀도를 결정하기 위해 신택스 요소 pb_mv_precision을 읽음을 지정한다.</p>
 <p data-kr-u="6.19.7.5-p17"><strong>pb_mv_precision</strong>은 모션 벡터의 정밀도를 계산하는 데 쓰인다.</p>
 <p data-kr-u="6.19.7.5-p18"><strong>cwp_idx</strong>는 복합 가중 인자를 계산하는 데 쓰인다.</p>
@@ -38077,8 +38077,8 @@ MD5Final(frame_hash, context)
 <p data-kr-u="6.19.7.5-p26">ClosestFuture != bru_ref이다.</p>
 </li></li></ul>
 <h5 class="heading settled" data-level="6.19.7.6" id="read_warp_delta_semantics"><span class="secno">6.19.7.6. </span><span class="content">Read warp delta semantics</span><a class="self-link" href="#read_warp_delta_semantics"></a></h5>
-<p data-kr-u="6.19.7.6-p1"><strong>warp_delta_precision</strong> == 1은 블록에 높은 정밀도의 warp 매개변수가 쓰임을 지정한다. warp_delta_precision == 0은 기본 정밀도의 warp 매개변수가 쓰임을 지정한다.</p>
-<p data-kr-u="6.19.7.6-p2"><strong>warp_delta_param_low</strong>, <strong>warp_delta_param_high</strong> 및 <strong>warp_delta_param_sign</strong>은 warp 매개변수를 예측값으로부터의 오프셋으로 계산하는 데 쓰인다.</p>
+<p data-kr-u="6.19.7.6-p1"><strong>warp_delta_precision</strong> == 1은 블록에 높은 정밀도의 warp 파라미터가 쓰임을 지정한다. warp_delta_precision == 0은 기본 정밀도의 warp 파라미터가 쓰임을 지정한다.</p>
+<p data-kr-u="6.19.7.6-p2"><strong>warp_delta_param_low</strong>, <strong>warp_delta_param_high</strong> 및 <strong>warp_delta_param_sign</strong>은 warp 파라미터를 예측값으로부터의 오프셋으로 계산하는 데 쓰인다.</p>
 <h5 class="heading settled" data-level="6.19.7.7" id="read_drl_idx_semantics"><span class="secno">6.19.7.7. </span><span class="content">Read drl idx semantics</span><a class="self-link" href="#read_drl_idx_semantics"></a></h5>
 <p data-kr-u="6.19.7.7-p1"><strong>RefMvIdx</strong>는 RefStackMv의 어느 후보가 쓰이는지를 지정한다.</p>
 <p data-kr-u="6.19.7.7-p2"><strong>RefMvIdx0</strong>는 RefStack0Mvs의 어느 후보가 쓰이는지를 지정한다.</p>
@@ -38086,7 +38086,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="6.19.7.7-p4"><strong>drl_mode</strong>는 모션 벡터 스택의 후보에 대해 그 후보가 쓰이는지를 나타내기 위해 보내는 비트이다. drl_mode == 0은 idx의 현재 값을 사용함을 뜻한다. drl_mode == 1은 검색을 계속함을 뜻한다. DRL은 "Dynamic Reference List"의 약어이다.</p>
 <h5 class="heading settled" data-level="6.19.7.8" id="dip_mode_info_semantics"><span class="secno">6.19.7.8. </span><span class="content">DIP mode info semantics</span><a class="self-link" href="#dip_mode_info_semantics"></a></h5>
 <p data-kr-u="6.19.7.8-p1"><strong>use_dip</strong>은 데이터 기반 인트라 예측을 쓸 수 있는지를 지정하는 비트이다.</p>
-<p data-kr-u="6.19.7.8-p2"><strong>dip_mode</strong> 및 <strong>dip_transpose</strong>는 데이터 기반 인트라 예측 프로세스에서 쓰이는 매개변수이다.</p>
+<p data-kr-u="6.19.7.8-p2"><strong>dip_mode</strong> 및 <strong>dip_transpose</strong>는 데이터 기반 인트라 예측 프로세스에서 쓰이는 파라미터이다.</p>
 <h5 class="heading settled" data-level="6.19.7.9" id="ref_frames_semantics"><span class="secno">6.19.7.9. </span><span class="content">Ref frames semantics</span><a class="self-link" href="#ref_frames_semantics"></a></h5>
 <p data-kr-u="6.19.7.9-p1"><strong>tip_mode</strong> == 1은 블록에 시간 보간 예측(<a data-link-type="dfn" href="#tip" id="ref-for-tip②⓪">TIP</a>)이 쓰임을 지정한다. tip_mode == 0은 TIP이 쓰이지 않고 일반 인터 예측이 적용됨을 지정한다.</p>
 <p data-kr-u="6.19.7.9-p2"><strong>comp_mode</strong> == 1은 블록에 복합 예측이 쓰여 두 참조 프레임의 예측을 혼합함을 지정한다. comp_mode == 0은 단일 참조 예측이 쓰임을 지정한다.</p>
@@ -38524,7 +38524,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="6.19.7.24-p3">length == 20이면, golomb_length_bit == 1인 것은 비트스트림 적합성 요건이다.</p>
 <p data-kr-u="6.19.7.24-p4"><strong>coeff_rem</strong>은 추가 비트의 값을 지정한다.</p>
 <h5 class="heading settled" data-level="6.19.7.25" id="read_cfl_alphas_semantics"><span class="secno">6.19.7.25. </span><span class="content">Read CFL alphas semantics</span><a class="self-link" href="#read_cfl_alphas_semantics"></a></h5>
-<p data-kr-u="6.19.7.25-p1"><strong>cfl_mhccp</strong> 및 <strong>cfl_index</strong>는 chroma from luma 매개변수를 준비하는 방법을 지정한다:</p>
+<p data-kr-u="6.19.7.25-p1"><strong>cfl_mhccp</strong> 및 <strong>cfl_index</strong>는 chroma from luma 파라미터를 준비하는 방법을 지정한다:</p>
 <table class="table table-sm table-bordered table-striped">
 <caption class="has-table-number" id="table-cfl-index"><!--kr-u:6.19.7.25-t1--><strong>Table 6.26: </strong>cfl_index의 값과 이름<!--/kr-u--></caption>
 <thead>
@@ -38688,7 +38688,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="6.19.8.4-p2"><strong>ColorContextHash</strong>는 현재 블록 이웃의 색 분포에서 유도되는 변수이며, palette_color_idx_y 및 palette_color_idx_uv를 복호화하는 데 쓰이는 확률 콘텍스트를 결정하는 데 쓰인다.</p>
 <h4 class="heading settled" data-level="6.19.9" id="filtering_structures_semantics"><span class="secno">6.19.9. </span><span class="content">Filtering structures</span><a class="self-link" href="#filtering_structures_semantics"></a></h4>
 <h5 class="heading settled" data-level="6.19.9.1" id="read_cdef_semantics"><span class="secno">6.19.9.1. </span><span class="content">Read CDEF semantics</span><a class="self-link" href="#read_cdef_semantics"></a></h5>
-<p data-kr-u="6.19.9.1-p1"><strong>cdef_idx</strong>는 특정 64×64 블록에 어느 CDEF 필터링 매개변수가 쓰이는지를 지정한다. 값 -1은 그 블록에서 CDEF가 비활성화됨을 뜻한다.</p>
+<p data-kr-u="6.19.9.1-p1"><strong>cdef_idx</strong>는 특정 64×64 블록에 어느 CDEF 필터링 파라미터가 쓰이는지를 지정한다. 값 -1은 그 블록에서 CDEF가 비활성화됨을 뜻한다.</p>
 <p data-kr-u="6.19.9.1-p2"><strong>cdef_index0</strong>는 cdef_idx == 0임을 지정한다.</p>
 <p data-kr-u="6.19.9.1-p3"><strong>cdef_index_minus_1</strong> 더하기 1은 cdef_idx의 값을 지정한다.</p>
 <h5 class="heading settled" data-level="6.19.9.2" id="read_ccso_semantics"><span class="secno">6.19.9.2. </span><span class="content">Read CCSO semantics</span><a class="self-link" href="#read_ccso_semantics"></a></h5>
@@ -38705,8 +38705,8 @@ MD5Final(frame_hash, context)
 <p data-kr-u="6.19.9.6-p1"><strong>matchIndices</strong>는 Wiener 계수의 참조 값을 결정하는 데 쓰인다.</p>
 <p data-kr-u="6.19.9.6-p2"><strong>use_alt_group</strong> == 0은 예측된 그룹이 쓰임을 지정한다. use_alt_group == 1은 예측된 그룹과 다른 그룹이 쓰임을 지정한다.</p>
 <p data-kr-u="6.19.9.6-p3"><strong>group_bit</strong>는 대체 그룹이 둘 이상일 때 쓰인다.</p>
-<p data-kr-u="6.19.9.6-p4"><strong>merged_param</strong> == 1은 루프 복원에 이전의 매개변수 집합이 쓰임을 지정한다. merged_param == 0은 이 복원 단위에 대해 새 매개변수가 시그널링됨을 지정한다.</p>
-<p data-kr-u="6.19.9.6-p5"><strong>use_bank</strong>는 루프 복원에 특정 매개변수 뱅크가 쓰임을 나타낸다.</p>
+<p data-kr-u="6.19.9.6-p4"><strong>merged_param</strong> == 1은 루프 복원에 이전의 파라미터 집합이 쓰임을 지정한다. merged_param == 0은 이 복원 단위에 대해 새 파라미터가 시그널링됨을 지정한다.</p>
+<p data-kr-u="6.19.9.6-p5"><strong>use_bank</strong>는 루프 복원에 특정 파라미터 뱅크가 쓰임을 나타낸다.</p>
 <p data-kr-u="6.19.9.6-p6"><strong>wiener_ns_length</strong>는 읽을 계수의 수를 계산하는 데 쓰인다.</p>
 <p data-kr-u="6.19.9.6-p7"><strong>wiener_ns_uv_sym</strong> == 1은 크로마 필터가 대칭이어서 더 적은 계수만 시그널링하면 됨을 지정한다. wiener_ns_uv_sym == 0은 크로마 필터가 비대칭이어서 모든 계수가 시그널링됨을 지정한다.</p>
 <p data-kr-u="6.19.9.6-p8"><strong>wiener_ns_base</strong>는 계수의 기본 수준을 계산하는 데 쓰인다.</p>
@@ -38720,7 +38720,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.1-p4">적합한 복호화기는, <a href="#film_grain_synthesis_process">§ 7.21.7 Film grain synthesis process</a>에 규정된 film grain 합성 프로세스를 정확히 적용하는 것을 포함하여, 여기에 규정된 복호화 프로세스가 만들어 내는 출력 프레임과 모든 면에서 동일하고 출력 순서도 같은 출력 프레임을 만들어 내야 한다.</p>
 <li data-md="">
-<p data-kr-u="7.1-p5">적합한 복호화기는 <a href="#intermediate_output_preparation_process">§ 7.21.2 Intermediate output preparation process</a>에 규정된 프로세스가 만들어 내는 프레임과 모든 면에서 동일하고 순서도 같은 중간 프레임을 만들어 내야 한다. 이에 더하여, 적합한 복호화기는, <a href="#film_grain_synthesis_process">§ 7.21.7 Film grain synthesis process</a>에 규정된 기준 film grain 합성 프로세스를 film grain 합성 프로세스의 입력 프레임에 그 프레임들에 대해 시그널링된 film grain 매개변수로 적용했을 때 그 프로세스가 만들어 내는 프레임과 순서가 같고 지각적으로 유의미한 차이가 없는 출력 프레임을 만들어 내야 한다. 복호화기는 또한, <a href="#intermediate_output_preparation_process">§ 7.21.2 Intermediate output preparation process</a>에 규정된 프로세스가 만들어 낸 중간 프레임에 film grain 합성 프로세스보다 먼저 적용되어 film grain 합성 프로세스의 입력 프레임을 만들어 내는 선택적 처리 단계를 포함할 수 있다. 그러한 선택적 처리 단계는 이 스펙의 범위를 벗어난다. 그렇지 않으면, 중간 프레임이 film grain 합성 프로세스의 입력 프레임이다. "지각적으로 유의미한 차이"의 정의는 이 스펙의 범위를 벗어나며, 예를 들어 서비스 제공자가 자신의 인증 프로그램의 일부로 규정할 수 있다. 적합한 복호화기가 적용하는 film grain 합성 프로세스는, 시그널링된 매개변수에 따라 film grain 강도를 세기(intensity)의 함수로 스케일링하는 것, 같은 최대 AR lag, 그리고 해당하는 경우 루마와 크로마 사이 상관의 유사한 모델링과 grain 블록 사이 전이의 평활화를 포함하여, <a href="#film_grain_synthesis_process">§ 7.21.7 Film grain synthesis process</a>의 기준 film grain 합성 프로세스에 대해 기능이 완전한 것이 좋다.</p>
+<p data-kr-u="7.1-p5">적합한 복호화기는 <a href="#intermediate_output_preparation_process">§ 7.21.2 Intermediate output preparation process</a>에 규정된 프로세스가 만들어 내는 프레임과 모든 면에서 동일하고 순서도 같은 중간 프레임을 만들어 내야 한다. 이에 더하여, 적합한 복호화기는, <a href="#film_grain_synthesis_process">§ 7.21.7 Film grain synthesis process</a>에 규정된 기준 film grain 합성 프로세스를 film grain 합성 프로세스의 입력 프레임에 그 프레임들에 대해 시그널링된 film grain 파라미터로 적용했을 때 그 프로세스가 만들어 내는 프레임과 순서가 같고 지각적으로 유의미한 차이가 없는 출력 프레임을 만들어 내야 한다. 복호화기는 또한, <a href="#intermediate_output_preparation_process">§ 7.21.2 Intermediate output preparation process</a>에 규정된 프로세스가 만들어 낸 중간 프레임에 film grain 합성 프로세스보다 먼저 적용되어 film grain 합성 프로세스의 입력 프레임을 만들어 내는 선택적 처리 단계를 포함할 수 있다. 그러한 선택적 처리 단계는 이 스펙의 범위를 벗어난다. 그렇지 않으면, 중간 프레임이 film grain 합성 프로세스의 입력 프레임이다. "지각적으로 유의미한 차이"의 정의는 이 스펙의 범위를 벗어나며, 예를 들어 서비스 제공자가 자신의 인증 프로그램의 일부로 규정할 수 있다. 적합한 복호화기가 적용하는 film grain 합성 프로세스는, 시그널링된 파라미터에 따라 film grain 강도를 세기(intensity)의 함수로 스케일링하는 것, 같은 최대 AR lag, 그리고 해당하는 경우 루마와 크로마 사이 상관의 유사한 모델링과 grain 블록 사이 전이의 평활화를 포함하여, <a href="#film_grain_synthesis_process">§ 7.21.7 Film grain synthesis process</a>의 기준 film grain 합성 프로세스에 대해 기능이 완전한 것이 좋다.</p>
 </li></li></ol>
 <p data-kr-u="7.1-p6" class="note" role="note"><span class="marker">참고:</span> 적합성을 보장하기 위해, 복호화기 제조사는 <a href="#film_grain_synthesis_process">§ 7.21.7 Film grain synthesis process</a>에 규정된 대로 film grain 합성 프로세스를 구현할 것을 권고받는다. 두 번째 적합성 선택지를 고르는 한 가지 이유는 <a href="#intermediate_output_preparation_process">§ 7.21.2 Intermediate output preparation process</a>의 출력과 film grain 합성 프로세스 사이에 선택적 처리 단계를 구현하는 것이며, 이 경우 출력이 <a href="#film_grain_synthesis_process">§ 7.21.7 Film grain synthesis process</a>의 기준 film grain 합성 프로세스와 사소한 차이를 보일 수 있다. 이러한 선택적 처리 단계의 예로는 디밴딩 필터링과 부호화 아티팩트 제거처럼 출력 프레임 품질을 개선하는 알고리즘이 있다.</p>
 <p data-kr-u="7.1-p7" class="note" role="note"><span class="marker">참고:</span> AV2에서 AV2로의 트랜스코딩 같은 일부 응용은 트랜스코딩에 <a href="#intermediate_output_preparation_process">§ 7.21.2 Intermediate output preparation process</a>의 중간 출력 프레임을 사용할 수 있다. 그러한 경우, 원래의 film grain 합성 정보를 조정하여 트랜스코딩된 비트스트림에 삽입할 수 있다.</p>
@@ -39113,7 +39113,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.3.6-p28">첫 번째 부호화된 frame unit은 obu_type == OBU_CLOSED_LOOP_KEY 또는 OBU_OPEN_LOOP_KEY이다.</p>
 </li></li></ul>
 <p data-kr-u="7.3.6-p29">extended layer의 새 coded video sequence는, 그 extended layer에 대응하는 부호화된 extended layer unit 안에 obu_type == OBU_CLOSED_LOOP_KEY인 OBU를 포함하는 각 temporal unit에서 시작하는 것으로 정의된다.</p>
-<p data-kr-u="7.3.6-p30">extended layer의 특정 coded video sequence 안에서는 활성화된 sequence_header_obu의 중복 사본을 보내는 것이 허용되지만, 활성화된 시퀀스 헤더가 나타날 때마다 그 내용은 비트 단위로 동일해야 한다. 활성화된 시퀀스 헤더 매개변수가 바뀌면 새 coded video sequence가 필요하다.</p>
+<p data-kr-u="7.3.6-p30">extended layer의 특정 coded video sequence 안에서는 활성화된 sequence_header_obu의 중복 사본을 보내는 것이 허용되지만, 활성화된 시퀀스 헤더가 나타날 때마다 그 내용은 비트 단위로 동일해야 한다. 활성화된 시퀀스 헤더 파라미터가 바뀌면 새 coded video sequence가 필요하다.</p>
 <p data-kr-u="7.3.6-p31">각 extended layer 안에서는 coded video sequence가 지속되는 동안, 즉 그 extended layer에 대해 <a data-link-type="dfn" href="#clk" id="ref-for-clk②">CLK</a>를 만날 때까지, 오직 하나의 시퀀스 헤더만 활성으로 남아 있어야 한다. seq_header_id가 다른 추가 시퀀스 헤더 OBU가 비트스트림에 존재할 수 있으나, 이후의 <a data-link-type="dfn" href="#clk" id="ref-for-clk③">CLK</a> 프레임 헤더가 참조할 때까지는 활성화되지 않으며 복호화 프로세스에 아무 영향도 주지 않는다.</p>
 <p data-kr-u="7.3.6-p32">이 스펙에 정의되지 않은 OBU 타입은 복호화기가 무시할 수 있다.</p>
 <h4 class="heading settled" data-level="7.3.7" id="ordering_of_obus_temporal_unit"><span class="secno">7.3.7. </span><span class="content">Temporal unit</span><a class="self-link" href="#ordering_of_obus_temporal_unit"></a></h4>
@@ -39144,7 +39144,7 @@ MD5Final(frame_hash, context)
 </li></li></ul>
 <h4 class="heading settled" data-level="7.3.8" id="availability_of_hls_obus"><span class="secno">7.3.8. </span><span class="content">Availability of high level syntax OBUs</span><a class="self-link" href="#availability_of_hls_obus"></a></h4>
 <h5 class="heading settled" data-level="7.3.8.1" id="availability_of_hls_obus_general"><span class="secno">7.3.8.1. </span><span class="content">General</span><a class="self-link" href="#availability_of_hls_obus_general"></a></h5>
-<p data-kr-u="7.3.8.1-p1">상위 수준 신택스(HLS) OBU는 복호화 프로세스 동안 다른 OBU가 참조하는 구성 및 매개변수 정보를 담는다. 각 HLS OBU는, 비트스트림에 포함되거나 외부 수단을 통해 제공되어, 참조되기 전에 복호화 프로세스에서 이용 가능해야 한다.</p>
+<p data-kr-u="7.3.8.1-p1">상위 수준 신택스(HLS) OBU는 복호화 프로세스 동안 다른 OBU가 참조하는 구성 및 파라미터 정보를 담는다. 각 HLS OBU는, 비트스트림에 포함되거나 외부 수단을 통해 제공되어, 참조되기 전에 복호화 프로세스에서 이용 가능해야 한다.</p>
 <p data-kr-u="7.3.8.1-p2">이는 복호화 프로세스가 어느 임의 접근점에서 시작하여 leading frame을 포함하는 temporal unit을 버리는 경우에도 성립해야 한다.</p>
 <p data-kr-u="7.3.8.1-p3" class="note" role="note"><span class="marker">참고:</span> 이는 임의 접근점에서 쓰이는 HLS OBU를 같은 temporal unit에 다시 보내야(또는 외부 수단을 통해 제공해야) 한다는 뜻이다. 그 결과, 비트스트림의 앞선 위치에서만 이용 가능했던 시퀀스 헤더, multi-frame header, film grain 모델 같은 HLS OBU는 임의 접근점에서 이용 가능하다고 가정할 수 없다. HLS OBU가 외부 수단을 통해 제공되면, 그 OBU는 대체될 때까지 복호화 프로세스에서 이용 가능한 상태로 남는다.</p>
 <p data-kr-u="7.3.8.1-p4">HLS OBU 안의 신택스 요소의 의미는 그 OBU가 현재 복호화 콘텍스트에 대해 활성화된 경우에만 적용된다. 비트스트림에 존재하지만 활성화되지 않은 HLS OBU는 복호화 프로세스에 아무 영향도 주지 않는다.</p>
@@ -39183,8 +39183,8 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.3.8.10-p3">CI OBU는 temporal unit 안에서 각 embedded layer의 첫 번째 부호화된 frame unit에만 나타나야 한다.</p>
 <p data-kr-u="7.3.8.10-p4">주어진 embedded layer에 대해 어느 temporal unit에든 CI OBU가 존재하면, 그 embedded layer에 대한 coded video sequence의 첫 번째 temporal unit에도 CI OBU가 존재해야 하며 같은 내용을 담아야 한다.</p>
 <h5 class="heading settled" data-level="7.3.8.11" id="ci_params_initialization"><span class="secno">7.3.8.11. </span><span class="content">Content interpretation parameters initialization</span><a class="self-link" href="#ci_params_initialization"></a></h5>
-<p data-kr-u="7.3.8.11-p1">extended layer 안의 각 embedded layer에 대한 내용 해석 매개변수는 복호화기 시작 시점과 그 extended layer의 각 임의 접근점에서(즉, 그 extended layer에서 obu_type == OBU_CLOSED_LOOP_KEY 또는 OBU_OPEN_LOOP_KEY인 OBU를 포함하는 각 temporal unit에서) 기본값으로 초기화된다.</p>
-<p data-kr-u="7.3.8.11-p2">내용 해석 매개변수의 기본값은 다음과 같다:</p>
+<p data-kr-u="7.3.8.11-p1">extended layer 안의 각 embedded layer에 대한 내용 해석 파라미터는 복호화기 시작 시점과 그 extended layer의 각 임의 접근점에서(즉, 그 extended layer에서 obu_type == OBU_CLOSED_LOOP_KEY 또는 OBU_OPEN_LOOP_KEY인 OBU를 포함하는 각 temporal unit에서) 기본값으로 초기화된다.</p>
+<p data-kr-u="7.3.8.11-p2">내용 해석 파라미터의 기본값은 다음과 같다:</p>
 <ul>
 <li data-md="">
 <p data-kr-u="7.3.8.11-p3">ci_scan_type_idc = 0 (지정되지 않음)</p>
@@ -39209,16 +39209,16 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p>ci_extension_present_flag = 0</p>
 </li></li></li></li></li></li></li></li></li></li></li></ul>
-<p data-kr-u="7.3.8.11-p14">복호화 프로세스가 임의 접근점에서 시작하면, 각 embedded layer m에 대한 내용 해석 매개변수는 다음과 같이 정한다:</p>
+<p data-kr-u="7.3.8.11-p14">복호화 프로세스가 임의 접근점에서 시작하면, 각 embedded layer m에 대한 내용 해석 파라미터는 다음과 같이 정한다:</p>
 <ol>
 <li data-md="">
-<p data-kr-u="7.3.8.11-p15">embedded layer m에 대한 내용 해석 매개변수를 먼저 위에 나열한 기본값으로 리셋한다.</p>
+<p data-kr-u="7.3.8.11-p15">embedded layer m에 대한 내용 해석 파라미터를 먼저 위에 나열한 기본값으로 리셋한다.</p>
 <li data-md="">
-<p data-kr-u="7.3.8.11-p16">embedded layer m에 대해 같은 temporal unit에 내용 해석 OBU가 존재하면, 내용 해석 매개변수를 그 OBU에 지정된 값으로 설정한다.</p>
+<p data-kr-u="7.3.8.11-p16">embedded layer m에 대해 같은 temporal unit에 내용 해석 OBU가 존재하면, 내용 해석 파라미터를 그 OBU에 지정된 값으로 설정한다.</p>
 <li data-md="">
-<p data-kr-u="7.3.8.11-p17">그렇지 않고, embedded layer m에 대해 내용 해석 OBU가 존재하지 않으며 MLayerPresenceMap[m][k] == 1이고 내용 해석 매개변수가 이미 확립된 embedded layer k가 존재하면, embedded layer m에 대한 내용 해석 매개변수는 embedded layer k로부터 물려받는다. 여기서 k는 m보다 작은 그러한 embedded layer 중 가장 높은 것이다.</p>
+<p data-kr-u="7.3.8.11-p17">그렇지 않고, embedded layer m에 대해 내용 해석 OBU가 존재하지 않으며 MLayerPresenceMap[m][k] == 1이고 내용 해석 파라미터가 이미 확립된 embedded layer k가 존재하면, embedded layer m에 대한 내용 해석 파라미터는 embedded layer k로부터 물려받는다. 여기서 k는 m보다 작은 그러한 embedded layer 중 가장 높은 것이다.</p>
 </li></li></li></ol>
-<p data-kr-u="7.3.8.11-p18">내용 해석 OBU가, 같은 embedded layer에 대한 <a data-link-type="dfn" href="#clk" id="ref-for-clk④">CLK</a> 또는 <a data-link-type="dfn" href="#olk" id="ref-for-olk②">OLK</a>를 포함하지 않고 MLayerPresenceMap[m][k] == 1인 어떤 embedded layer k에 대한 <a data-link-type="dfn" href="#clk" id="ref-for-clk⑤">CLK</a> 또는 <a data-link-type="dfn" href="#olk" id="ref-for-olk③">OLK</a>도 포함하지 않는 temporal unit에 존재할 때, 그 내용 해석 OBU의 내용이 그 embedded layer에 대해 가장 최근 임의 접근점에서 확립된 내용 해석 매개변수와 동일해야 한다는 것은 비트스트림 적합성 요건이다.</p>
+<p data-kr-u="7.3.8.11-p18">내용 해석 OBU가, 같은 embedded layer에 대한 <a data-link-type="dfn" href="#clk" id="ref-for-clk④">CLK</a> 또는 <a data-link-type="dfn" href="#olk" id="ref-for-olk②">OLK</a>를 포함하지 않고 MLayerPresenceMap[m][k] == 1인 어떤 embedded layer k에 대한 <a data-link-type="dfn" href="#clk" id="ref-for-clk⑤">CLK</a> 또는 <a data-link-type="dfn" href="#olk" id="ref-for-olk③">OLK</a>도 포함하지 않는 temporal unit에 존재할 때, 그 내용 해석 OBU의 내용이 그 embedded layer에 대해 가장 최근 임의 접근점에서 확립된 내용 해석 파라미터와 동일해야 한다는 것은 비트스트림 적합성 요건이다.</p>
 <h4 class="heading settled" data-level="7.3.9" id="availability_of_ltr_frames"><span class="secno">7.3.9. </span><span class="content">Availability of long-term reference frames</span><a class="self-link" href="#availability_of_ltr_frames"></a></h4>
 <h5 class="heading settled" data-level="7.3.9.1" id="availability_of_ltr_frames_general"><span class="secno">7.3.9.1. </span><span class="content">General</span><a class="self-link" href="#availability_of_ltr_frames_general"></a></h5>
 <p data-kr-u="7.3.9.1-p1">long-term 참조 프레임은 복호화 프로세스 동안 다른 OBU가 참조하는 프레임 데이터를 담는다. 각 long-term 참조 프레임은, 비트스트림에 포함되거나 외부 수단을 통해 제공되어, 참조되기 전에 복호화 프로세스에서 이용 가능해야 하며, 순차 복호화에서 차지했을 것과 같은 참조 프레임 버퍼 슬롯에 보관되어야 한다.</p>
@@ -39268,7 +39268,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.4.3-p4"><a href="#ordering_of_obus_extended_layer">§ 7.3.6 Coded extended layer unit</a>에 규정된 대로, <a data-link-type="dfn" href="#clk" id="ref-for-clk⑥">CLK</a> 프레임 헤더가 참조하는 시퀀스 헤더가 활성 시퀀스 헤더가 되고 새 coded video sequence의 나머지 동안 활성으로 남는다.</p>
 <li data-md="">
-<p data-kr-u="7.4.3-p5"><a href="#ci_params_initialization">§ 7.3.8.11 Content interpretation parameters initialization</a>에 규정된 대로, 그 extended layer 안의 각 embedded layer에 대한 내용 해석 매개변수를 다시 확립한다.</p>
+<p data-kr-u="7.4.3-p5"><a href="#ci_params_initialization">§ 7.3.8.11 Content interpretation parameters initialization</a>에 규정된 대로, 그 extended layer 안의 각 embedded layer에 대한 내용 해석 파라미터를 다시 확립한다.</p>
 <li data-md="">
 <p data-kr-u="7.4.3-p6"><a href="#qm_obu_availability">§ 7.3.8.9 Quantization matrix OBU availability</a>에 규정된 대로, 이전 temporal unit들에서 온 양자화 행렬 수준을 리셋한다.</p>
 </li></li></li></li></ul>
@@ -40749,7 +40749,7 @@ MD5Final(frame_hash, context)
     <c- n="">deltaCol</c-> <c- o="">-=</c-> <c- n="">MiCol</c-> <c- o="">&amp;</c-> <c- mi="">1</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.11.4-p7" class="note" role="note"><span class="marker">참고:</span> 짝수 mode info 위치만 사용함으로써 warp 매개변수에 필요한 메모리를 줄이려는 의도이다.</p>
+<p data-kr-u="7.11.4-p7" class="note" role="note"><span class="marker">참고:</span> 짝수 mode info 위치만 사용함으로써 warp 파라미터에 필요한 메모리를 줄이려는 의도이다.</p>
 <p data-kr-u="7.11.3-p6">설정: 변수 mvRow = MiRow + deltaRow</p>
 <p data-kr-u="7.11.3-p7">설정: 변수 mvCol = MiCol + deltaCol</p>
 <p data-kr-u="7.11.4-p10">is_inside( mvRow, mvCol ) == 1이고, 이 프레임에 대해 RefFrames[ mvRow ][ mvCol ][ 0 ]가 기록되었으며(이는 후보 위치가 복호화되었는지 확인한다), IsInters[ mvRow ][ mvCol ] == 1이면, 변수들을 다음과 같이 갱신한다:</p>
@@ -40786,7 +40786,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.12.2-p10">설정: 변수 SinglePruneCount = 0</p>
 <p data-kr-u="7.12.2-p11">설정: 변수 DerivedPruneCount = 0</p>
 <p data-kr-u="7.12.2-p12">설정: 변수 NumWarpFound = 0</p>
-<p data-kr-u="7.12.2-p13">모션 벡터 스택과 warp 매개변수 스택을 다음과 같이 초기화한다:</p>
+<p data-kr-u="7.12.2-p13">모션 벡터 스택과 warp 파라미터 스택을 다음과 같이 초기화한다:</p>
 <pre class="language-c highlight"><c- k="">for</c-><c- p="">(</c-> <c- n="">i</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">&lt;</c-> <c- n="">MAX_REF_MV_STACK_SIZE</c-><c- p="">;</c-> <c- n="">i</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- n="">RefStackRowOffset</c-><c- p="">[</c-> <c- n="">i</c-> <c- p="">]</c-> <c- o="">=</c-> <c- mi="">0</c->
     <c- n="">RefStackColOffset</c-><c- p="">[</c-> <c- n="">i</c-> <c- p="">]</c-> <c- o="">=</c-> <c- mi="">0</c->
@@ -40879,11 +40879,11 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.12.2.2-p2">warp 매개변수를 담는 배열 params,</p>
+<p data-kr-u="7.12.2.2-p2">warp 파라미터를 담는 배열 params,</p>
 <li data-md="">
 <p data-kr-u="7.12.2.2-p3">모션 벡터에 요구되는 정밀도를 지정하는 변수 precision.</p>
 </li></li></ul>
-<p data-kr-u="7.12.2.2-p4">이 프로세스의 출력은 warp 매개변수로부터 유도한, 요청된 정밀도의 모션 벡터 mv이다.</p>
+<p data-kr-u="7.12.2.2-p4">이 프로세스의 출력은 warp 파라미터로부터 유도한, 요청된 정밀도의 모션 벡터 mv이다.</p>
 <p data-kr-u="7.12.2.2-p5">설정: 변수 bw(블록의 폭을 루마 샘플 단위로 나타냄) = Block_Width[ MiSize ]</p>
 <p data-kr-u="7.12.2.2-p6">설정: 변수 bh(블록의 높이를 루마 샘플 단위로 나타냄) = Block_Height[ MiSize ]</p>
 <p data-kr-u="7.12.2.2-p7">출력 모션 벡터 mv는 블록의 가운데 루마 샘플을 다음과 같이 투영하여 규정된다:</p>
@@ -41000,7 +41000,7 @@ MD5Final(frame_hash, context)
 <c- k="">return</c->
 </pre>
 </li></ul>
-<p data-kr-u="7.12.2.4-p9">여기서 get_warp_motion_vector_xy_pos(블록의 warp 매개변수를 고려하여 주어진 위치의 모션 벡터를 반환함)는 다음과 같다:</p>
+<p data-kr-u="7.12.2.4-p9">여기서 get_warp_motion_vector_xy_pos(블록의 warp 파라미터를 고려하여 주어진 위치의 모션 벡터를 반환함)는 다음과 같다:</p>
 <pre class="language-c highlight"><c- n="">get_warp_motion_vector_xy_pos</c-><c- p="">(</c-><c- n="">mat</c-><c- p="">,</c-><c- n="">posRow</c-><c- p="">,</c-><c- n="">posCol</c-><c- p="">)</c-> <c- p="">{</c->
     <c- n="">y</c-> <c- o="">=</c-> <c- n="">posRow</c-> <c- o="">*</c-> <c- n="">MI_SIZE</c->
     <c- n="">x</c-> <c- o="">=</c-> <c- n="">posCol</c-> <c- o="">*</c-> <c- n="">MI_SIZE</c->
@@ -41230,9 +41230,9 @@ MD5Final(frame_hash, context)
 <c- p="">}</c->
 </pre>
 <h5 class="heading settled" data-level="7.12.2.11" id="insert_warp_candidate_process"><span class="secno">7.12.2.11. </span><span class="content">Insert warp candidate process</span><a class="self-link" href="#insert_warp_candidate_process"></a></h5>
-<p data-kr-u="7.12.2.11-p1">이 프로세스의 입력은 후보 매개변수를 지정하는 배열 params이다.</p>
+<p data-kr-u="7.12.2.11-p1">이 프로세스의 입력은 후보 파라미터를 지정하는 배열 params이다.</p>
 <p data-kr-u="7.12.2.11-p2">NumWarpFound &gt;= MAX_WARP_REF_CANDIDATES이면, 이 프로세스는 즉시 종료한다.</p>
-<p data-kr-u="7.12.2.11-p3">그렇지 않으면, 매개변수를 다음과 같이 warp 매개변수 스택에 저장한다:</p>
+<p data-kr-u="7.12.2.11-p3">그렇지 않으면, 파라미터를 다음과 같이 warp 파라미터 스택에 저장한다:</p>
 <pre class="language-c highlight"><c- k="">for</c-><c- p="">(</c-> <c- n="">i</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">&lt;</c-> <c- mi="">6</c-><c- p="">;</c-> <c- n="">i</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- n="">WarpParamStack</c-><c- p="">[</c-> <c- n="">NumWarpFound</c-> <c- p="">][</c-> <c- n="">i</c-> <c- p="">]</c-> <c- o="">=</c-> <c- n="">params</c-><c- p="">[</c-> <c- n="">i</c-> <c- p="">]</c->
 <c- p="">}</c->
@@ -41931,7 +41931,7 @@ MD5Final(frame_hash, context)
 <c- p="">}</c->
 </pre>
 <p data-kr-u="7.12.3.1-p8">여기서 add_sample 호출은 <a href="#add_sample_process">§ 7.12.3.2 Add sample process</a>의 샘플 추가 프로세스를 호출함을 나타낸다.</p>
-<p data-kr-u="7.12.3.1-p9">함수 above_sample_stored(상단의 특정 위치에 대한 warp 매개변수가 이용 가능한지 확인함)는 다음과 같이 규정된다:</p>
+<p data-kr-u="7.12.3.1-p9">함수 above_sample_stored(상단의 특정 위치에 대한 warp 파라미터가 이용 가능한지 확인함)는 다음과 같이 규정된다:</p>
 <pre class="language-c highlight"><c- n="">above_sample_stored</c-><c- p="">(</c-> <c- n="">deltaCol</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- k="">if</c-> <c- p="">(</c-> <c- o="">!</c-><c- n="">is_inside</c-><c- p="">(</c-> <c- n="">MiRow</c-> <c- o="">-</c-> <c- mi="">1</c-><c- p="">,</c-> <c- n="">MiCol</c-> <c- o="">+</c-> <c- n="">deltaCol</c-> <c- p="">)</c-> <c- p="">)</c-> <c- p="">{</c->
         <c- k="">return</c-> <c- mi="">0</c->
@@ -43098,7 +43098,7 @@ MD5Final(frame_hash, context)
 <c- p="">}</c->
 </pre>
 <p data-kr-u="7.13.3.1-p32" class="note" role="note"><span class="marker">참고:</span> 변수 useRefinemv는 refine MV 예측 프로세스가 호출된다는 뜻이다. 그러나 이것이 반드시 모션 벡터 탐색이 사용된다는 뜻은 아니다. 탐색은 refine MV 예측 프로세스의 입력 useSearch가 참일 때에만 사용된다.</p>
-<p data-kr-u="7.13.3.1-p33">plane == 0이면, warp 매개변수를 다음과 같이 준비한다:</p>
+<p data-kr-u="7.13.3.1-p33">plane == 0이면, warp 파라미터를 다음과 같이 준비한다:</p>
 <ul>
 <li data-md="">
 <p data-kr-u="7.13.3.1-p34">motion_mode == LOCALWARP이면, 호출: <a href="#warp_estimation_process">§ 7.13.3.23 Warp estimation process</a> (0)</p>
@@ -44271,7 +44271,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.13.3.19-p2">변수 useWarp(지역 warp이면 1, 전역 warp이면 2),</p>
 <li data-md="">
-<p data-kr-u="7.13.3.19-p3">warp 매개변수를 지정하는 배열 warpParams,</p>
+<p data-kr-u="7.13.3.19-p3">warp 파라미터를 지정하는 배열 warpParams,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.18-p2">변수 plane,</p>
 <li data-md="">
@@ -44303,7 +44303,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.13.3.19-p22">(lastX 및 lastY는 바운딩 박스의 우하단 샘플의 좌표를 지정한다.)</p>
 <p data-kr-u="7.13.3.19-p23">설정: 변수 srcX = <code>(x + j8 * 8 + 4) &lt;&lt; subX</code></p>
 <p data-kr-u="7.13.3.19-p24">설정: 변수 srcY = <code>(y + i8 * 8 + 4) &lt;&lt; subY</code></p>
-<p data-kr-u="7.13.3.19-p25">(srcX 및 srcY는 warp 매개변수를 사용해 투영할, 루마 평면 안의 위치를 지정한다.)</p>
+<p data-kr-u="7.13.3.19-p25">(srcX 및 srcY는 warp 파라미터를 사용해 투영할, 루마 평면 안의 위치를 지정한다.)</p>
 <p data-kr-u="7.13.3.19-p26">설정: 변수 dstX = warpParams[2] * srcX + warpParams[3] * srcY + warpParams[0]</p>
 <p data-kr-u="7.13.3.19-p27">설정: 변수 dstY = warpParams[4] * srcX + warpParams[5] * srcY + warpParams[1]</p>
 <p data-kr-u="7.13.3.19-p28">(dstX 및 dstY는 루마 평면 안의 대상 위치를 WARPEDMODEL_PREC_BITS 비트의 정밀도로 지정한다).</p>
@@ -44370,7 +44370,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.13.3.19-p3">warp 매개변수를 지정하는 배열 warpParams,</p>
+<p data-kr-u="7.13.3.19-p3">warp 파라미터를 지정하는 배열 warpParams,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.18-p2">변수 plane,</p>
 <li data-md="">
@@ -44419,7 +44419,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.13.3.19-p22">(lastX 및 lastY는 바운딩 박스의 우하단 샘플의 좌표를 지정한다.)</p>
 <p data-kr-u="7.13.3.20-p22">설정: 변수 srcX = <code>(x + j4 * 4 + 2) &lt;&lt; subX</code></p>
 <p data-kr-u="7.13.3.20-p23">설정: 변수 srcY = <code>(y + i4 * 4 + 2) &lt;&lt; subY</code></p>
-<p data-kr-u="7.13.3.19-p25">(srcX 및 srcY는 warp 매개변수를 사용해 투영할, 루마 평면 안의 위치를 지정한다.)</p>
+<p data-kr-u="7.13.3.19-p25">(srcX 및 srcY는 warp 파라미터를 사용해 투영할, 루마 평면 안의 위치를 지정한다.)</p>
 <p data-kr-u="7.13.3.19-p26">설정: 변수 dstX = warpParams[2] * srcX + warpParams[3] * srcY + warpParams[0]</p>
 <p data-kr-u="7.13.3.19-p27">설정: 변수 dstY = warpParams[4] * srcX + warpParams[5] * srcY + warpParams[1]</p>
 <p data-kr-u="7.13.3.19-p28">(dstX 및 dstY는 루마 평면 안의 대상 위치를 WARPEDMODEL_PREC_BITS 비트의 정밀도로 지정한다).</p>
@@ -44617,7 +44617,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 </pre>
 <p data-kr-u="7.13.3.23-p6" class="note" role="note"><span class="marker">참고:</span> 행렬 A는 대칭이므로 항목 A[1][0]는 생략한다.</p>
 <p data-kr-u="7.13.3.23-p7">설정: 변수 det(행렬 A의 행렬식을 담음) = A[0][0] * A[1][1] - A[0][1] * A[0][1]</p>
-<p data-kr-u="7.13.3.23-p8">det == 0이면, LocalWarpParams의 지역 warp 매개변수를 다음과 같이 유도한다:</p>
+<p data-kr-u="7.13.3.23-p8">det == 0이면, LocalWarpParams의 지역 warp 파라미터를 다음과 같이 유도한다:</p>
 <pre class="language-c highlight"><c- k="">if</c-> <c- p="">(</c-> <c- n="">det</c-> <c- o="">==</c-> <c- mi="">0</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- k="">for</c-> <c- p="">(</c-> <c- n="">i</c-> <c- o="">=</c-> <c- mi="">2</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">&lt;</c-> <c- mi="">6</c-><c- p="">;</c-> <c- n="">i</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
         <c- n="">LocalWarpParams</c-><c- p="">[</c-> <c- n="">ref</c-> <c- p="">][</c-> <c- n="">i</c-> <c- p="">]</c-> <c- o="">=</c-> <c- p="">(</c-> <c- n="">i</c-> <c- o="">==</c-> <c- mi="">2</c-> <c- o="">||</c-> <c- n="">i</c-> <c- o="">==</c-> <c- mi="">5</c-> <c- p="">)</c-> <c- o="">?</c-> 
@@ -44629,7 +44629,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 </pre>
 <p data-kr-u="7.13.3.23-p9">det == 0이면, 이 프로세스는 즉시 종료한다.</p>
 <p data-kr-u="7.13.3.23-p10">호출: (divShift, divFactor) = <a href="#resolve_divisor_process">§ 7.13.3.22 Resolve divisor process</a> (det)</p>
-<p data-kr-u="7.13.3.23-p11">LocalWarpParams의 지역 warp 매개변수를 다음과 같이 유도한다:</p>
+<p data-kr-u="7.13.3.23-p11">LocalWarpParams의 지역 warp 파라미터를 다음과 같이 유도한다:</p>
 <pre class="language-c highlight"><c- n="">divShift</c-> <c- o="">-=</c-> <c- n="">WARPEDMODEL_PREC_BITS</c->
 <c- k="">if</c-> <c- p="">(</c-> <c- n="">divShift</c-> <c- o="">&lt;</c-> <c- mi="">0</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- n="">divFactor</c-> <c- o="">=</c-> <c- n="">divFactor</c-> <c- o="">&lt;&lt;</c-> <c- p="">(</c-><c- o="">-</c-><c- n="">divShift</c-><c- p="">)</c->
@@ -44686,9 +44686,9 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <c- p="">}</c->
 </pre>
 <h5 class="heading settled" data-level="7.13.3.24" id="extend_warp_estimation_process"><span class="secno">7.13.3.24. </span><span class="content">Extend warp estimation process</span><a class="self-link" href="#extend_warp_estimation_process"></a></h5>
-<p data-kr-u="7.13.3.24-p1">이 프로세스는 이웃 블록의 warp 매개변수를 현재 블록의 모션 벡터로 확장하여 배열 LocalWarpParams를 만든다.</p>
+<p data-kr-u="7.13.3.24-p1">이 프로세스는 이웃 블록의 warp 파라미터를 현재 블록의 모션 벡터로 확장하여 배열 LocalWarpParams를 만든다.</p>
 <p data-kr-u="7.13.3.24-p2">이 프로세스의 입력은 현재 블록의 모션 벡터 mv이다.</p>
-<p data-kr-u="7.13.3.24-p3">확장된 warp 매개변수를 다음과 같이 계산하여 LocalWarpParams에 담는다:</p>
+<p data-kr-u="7.13.3.24-p3">확장된 warp 파라미터를 다음과 같이 계산하여 LocalWarpParams에 담는다:</p>
 <pre class="language-c highlight"><c- n="">deltaRow</c-> <c- o="">=</c-> <c- n="">RefStackRowOffset</c-><c- p="">[</c-><c- n="">RefMvIdx</c-><c- p="">]</c->
 <c- n="">deltaCol</c-> <c- o="">=</c-> <c- n="">RefStackColOffset</c-><c- p="">[</c-><c- n="">RefMvIdx</c-><c- p="">]</c->
 <c- k="">if</c-> <c- p="">(</c-> <c- n="">deltaRow</c-> <c- o="">!=</c-> <c- mi="">-1</c-> <c- o="">&amp;&amp;</c-> <c- n="">deltaCol</c-> <c- o="">!=</c-> <c- mi="">-1</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -44823,7 +44823,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.13.3.25-p15"><code>refY + bh</code> &lt;= planeHeight이다.</p>
 </li></li></li></li></ul>
 <p data-kr-u="7.13.3.25-p16" class="note" role="note"><span class="marker">참고:</span> 이는 참조 블록에서 필요한 샘플이 프레임 안에 있음을 보장한다.</p>
-<p data-kr-u="7.13.3.25-p17">적응 매개변수를 다음과 같이 설정한다:</p>
+<p data-kr-u="7.13.3.25-p17">적응 파라미터를 다음과 같이 설정한다:</p>
 <pre class="language-c highlight"><c- n="">shift</c-> <c- o="">=</c-> <c- mi="">8</c->
 <c- n="">alpha</c-> <c- o="">=</c-> <c- mi="">1</c-> <c- o="">&lt;&lt;</c-> <c- mi="">8</c->
 <c- n="">beta</c-> <c- o="">=</c-> <c- o="">-</c-><c- p="">(</c-><c- mi="">1</c-> <c- o="">&lt;&lt;</c-> <c- mi="">7</c-><c- p="">)</c->
@@ -44965,7 +44965,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <c- p="">}</c->
 </pre>
 <p data-kr-u="7.13.3.25-p20" class="note" role="note"><span class="marker">참고:</span> 이는 planeWidth 및 planeHeight 안의 샘플만이 아니라 블록 안의 모든 샘플을 조정한다.</p>
-<p data-kr-u="7.13.3.25-p21" class="note" role="note"><span class="marker">참고:</span> alpha == 256, beta == -128인 기본 매개변수(현재 블록이 타일의 좌상단에 있을 때 사용됨)는 모든 샘플 값에서 1을 뺀다.</p>
+<p data-kr-u="7.13.3.25-p21" class="note" role="note"><span class="marker">참고:</span> alpha == 256, beta == -128인 기본 파라미터(현재 블록이 타일의 좌상단에 있을 때 사용됨)는 모든 샘플 값에서 1을 뺀다.</p>
 <h5 class="heading settled" data-level="7.13.3.26" id="build_morph_pred_process"><span class="secno">7.13.3.26. </span><span class="content">Build morphological prediction process</span><a class="self-link" href="#build_morph_pred_process"></a></h5>
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
@@ -45494,7 +45494,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <c- p="">}</c->
 </pre>
 <h4 class="heading settled" data-level="7.13.7" id="derive_multi_param_process"><span class="secno">7.13.7. </span><span class="content">Derive multi param process</span><a class="self-link" href="#derive_multi_param_process"></a></h4>
-<p data-kr-u="7.13.7-p1">이 프로세스는 루마 샘플로 크로마 샘플을 예측하는 데 사용할, (최소제곱 의미에서) 가장 좋은 매개변수를 구한다.</p>
+<p data-kr-u="7.13.7-p1">이 프로세스는 루마 샘플로 크로마 샘플을 예측하는 데 사용할, (최소제곱 의미에서) 가장 좋은 파라미터를 구한다.</p>
 <p data-kr-u="7.13.7-p2">길이가 3인 1차원 배열 b의 모든 원소를 0으로 설정한다.</p>
 <p data-kr-u="7.13.7-p3">크기가 3×3인 2차원 배열 ata의 모든 원소를 0으로 설정한다.</p>
 <p data-kr-u="7.13.7-p4">참조 샘플에 관한 통계를 다음과 같이 모은다:</p>
@@ -45627,7 +45627,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.14.1-p1">이 절은 <a data-link-type="dfn" href="#dequantization" id="ref-for-dequantization①">역양자화</a>와 역변환을 사용해 계수 블록을 복원하는 프로세스를 자세히 기술한다.</p>
 <h4 class="heading settled" data-level="7.14.2" id="dequantization_functions"><span class="secno">7.14.2. </span><span class="content">Dequantization functions</span><a class="self-link" href="#dequantization_functions"></a></h4>
 <p data-kr-u="7.14.2-p1">이 절은 <a data-link-type="dfn" href="#dequantization" id="ref-for-dequantization②">역양자화</a> 프로세스에 필요한 함수 get_dc_quant 및 get_ac_quant를 정의한다.</p>
-<p data-kr-u="7.14.2-p2">양자화 매개변수는 룩업 테이블로부터 유도된다.</p>
+<p data-kr-u="7.14.2-p2">양자화 파라미터는 룩업 테이블로부터 유도된다.</p>
 <p data-kr-u="7.14.2-p3">함수 qlookup( q )는 다음과 같이 규정된다:</p>
 <pre class="language-c highlight"><c- n="">qlookup</c-><c- p="">(</c-> <c- n="">q</c-> <c- p="">)</c-> <c- p="">{</c->
     <c- k="">if</c-> <c- p="">(</c-><c- n="">q</c-> <c- o="">&lt;</c-> <c- mi="">25</c-><c- p="">)</c-> <c- p="">{</c->
@@ -46907,7 +46907,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.16-p1">이 프로세스의 입력은 복원 샘플의 배열 CurrFrame이다.</p>
 <p data-kr-u="7.18-p2">이 프로세스의 출력은 디링잉된 샘플을 담은 배열 CdefFrame이다.</p>
 <p data-kr-u="7.18-p3"><a data-link-type="dfn" href="#cdef" id="ref-for-cdef②">CDEF</a>의 목적은 블록의 검출된 방향을 바탕으로 디링잉을 수행하는 것이다.</p>
-<p data-kr-u="7.18-p4">CDEF 매개변수는 루마 샘플의 64×64 블록마다 저장된다.</p>
+<p data-kr-u="7.18-p4">CDEF 파라미터는 루마 샘플의 64×64 블록마다 저장된다.</p>
 <p data-kr-u="7.18-p5">CDEF 필터를 다음과 같이 각 8×8 블록에 적용한다:</p>
 <pre class="language-c highlight"><c- n="">step4</c-> <c- o="">=</c-> <c- n="">Num_4x4_Blocks_Wide</c-><c- p="">[</c-> <c- n="">BLOCK_8X8</c-> <c- p="">]</c->
 <c- n="">cdefSize4</c-> <c- o="">=</c-> <c- n="">Num_4x4_Blocks_Wide</c-><c- p="">[</c-> <c- n="">BLOCK_64X64</c-> <c- p="">]</c->
@@ -46928,7 +46928,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.18.1-p2">루마 평면에서 8x8 블록의 위치를 4x4 블록 단위로 지정하는 변수 r 및 c,</p>
 <li data-md="">
-<p data-kr-u="7.18.1-p3">어느 CDEF 매개변수 집합을 사용할지를 지정하거나, -1로 필터링을 적용하지 않음을 알리는 변수 idx.</p>
+<p data-kr-u="7.18.1-p3">어느 CDEF 파라미터 집합을 사용할지를 지정하거나, -1로 필터링을 적용하지 않음을 알리는 변수 idx.</p>
 </li></li></ul>
 <p data-kr-u="7.18.1-p4">먼저 블록을 다음과 같이 CdefFrame에 복사한다:</p>
 <pre class="language-c highlight"><c- n="">startY</c-> <c- o="">=</c-> <c- n="">r</c-> <c- o="">*</c-> <c- n="">MI_SIZE</c->
@@ -47948,7 +47948,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.21.2-p2">film grain 매개변수의 출처를 지정하는 변수 mixedOutput,</p>
+<p data-kr-u="7.21.2-p2">film grain 파라미터의 출처를 지정하는 변수 mixedOutput,</p>
 <li data-md="">
 <p data-kr-u="7.21.2-p3">어느 프레임을 출력할지를 지정하는 변수 frameToShowMapIdx.</p>
 </li></li></ul>
@@ -48107,7 +48107,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.21.7.1-p2">프레임의 폭과 높이를 지정하는 변수 w 및 h,</p>
 <li data-md="">
-<p data-kr-u="7.21.7.1-p3">프레임의 서브샘플링 매개변수를 지정하는 변수 subX 및 subY,</p>
+<p data-kr-u="7.21.7.1-p3">프레임의 서브샘플링 파라미터를 지정하는 변수 subX 및 subY,</p>
 <li data-md="">
 <p data-kr-u="7.21.7.1-p4">샘플당 비트 수를 지정하는 변수 bitDepth,</p>
 <li data-md="">
@@ -48146,7 +48146,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.21.7.1-p3">프레임의 서브샘플링 매개변수를 지정하는 변수 subX 및 subY,</p>
+<p data-kr-u="7.21.7.1-p3">프레임의 서브샘플링 파라미터를 지정하는 변수 subX 및 subY,</p>
 <li data-md="">
 <p data-kr-u="7.21.7.3-p3">샘플당 비트 수를 지정하는 변수 bitDepth.</p>
 </li></li></ul>
@@ -48309,7 +48309,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.21.7.1-p2">프레임의 폭과 높이를 지정하는 변수 w 및 h,</p>
 <li data-md="">
-<p data-kr-u="7.21.7.1-p3">프레임의 서브샘플링 매개변수를 지정하는 변수 subX 및 subY,</p>
+<p data-kr-u="7.21.7.1-p3">프레임의 서브샘플링 파라미터를 지정하는 변수 subX 및 subY,</p>
 <li data-md="">
 <p data-kr-u="7.21.7.1-p4">샘플당 비트 수를 지정하는 변수 bitDepth,</p>
 <li data-md="">
@@ -55797,9 +55797,9 @@ window.addEventListener("resize", () => {
 })();
 </script><script data-kr-bi src="av2_kr.en.js?v=3a7c4ce81e"></script>
 <script data-kr-bi src="../_assets/bilingual.js?v=59ae98fc84"></script>
-<script data-kr-cm src="av2_kr.cm.js?v=06df664078"></script>
+<script data-kr-cm src="av2_kr.cm.js?v=a74a2fb73b"></script>
 <script data-kr-cm src="../_assets/comment.js?v=119514126b"></script>
-<script data-kr-gd src="av2_kr.gd.js?v=95d787215c"></script>
+<script data-kr-gd src="av2_kr.gd.js?v=3b777193d8"></script>
 <script data-kr-gd src="../_assets/guide.js?v=639bbea224"></script>
 </body><style id="annex-figure-suppression">
 figcaption.has-figure-number::before { content: none !important; }

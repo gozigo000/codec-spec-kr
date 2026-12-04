@@ -4751,7 +4751,7 @@ use of arithmetic encoding.</p>
     <tr>
       <td><code>WARP_PARAM_REDUCE_BITS</code></td>
       <td style="text-align: center">6</td>
-      <td><!--kr-u:3-t491-->shear 프로세스에 넘기는 매개변수의 반올림 비트 폭<!--/kr-u--></td>
+      <td><!--kr-u:3-t491-->shear 프로세스에 넘기는 파라미터의 반올림 비트 폭<!--/kr-u--></td>
     </tr>
     <tr>
       <td><code>NUM_BASE_LEVELS</code></td>
@@ -10555,7 +10555,7 @@ bitstream.</p>
 
 <h4 class="heading settled" data-level="6.2.2" id="obu-header-semantics"><span class="secno">6.2.2. </span><span class="content">OBU header semantics</span><a class="self-link" href="#obu-header-semantics"></a></h4>
 
-<p data-kr-u="6.2.2-p1">OBU는 헤더와 페이로드로 구성된다. 헤더는 obu_type 헤더 매개변수를 사용해 페이로드의 타입을 식별한다.</p>
+<p data-kr-u="6.2.2-p1">OBU는 헤더와 페이로드로 구성된다. 헤더는 obu_type 헤더 파라미터를 사용해 페이로드의 타입을 식별한다.</p>
 
 <p data-kr-u="6.2.2-p2"><strong>obu_forbidden_bit</strong>는 0으로 설정되어야 한다.</p>
 
@@ -10821,7 +10821,7 @@ bitstream.</p>
 
 <p data-kr-u="6.4.1-p61" class="note" role="note"><span class="marker">참고:</span> coded video sequence의 어느 프레임에서도 루프 복원을 쓰지 않을 때에도 enable_restoration = 1로 설정하는 것이 허용된다.</p>
 
-<p data-kr-u="6.4.1-p62"><strong>film_grain_params_present</strong>는 coded video sequence에 film grain 매개변수가 존재하는지를 지정한다.</p>
+<p data-kr-u="6.4.1-p62"><strong>film_grain_params_present</strong>는 coded video sequence에 film grain 파라미터가 존재하는지를 지정한다.</p>
 
 <h4 class="heading settled" data-level="6.4.2" id="color-config-semantics"><span class="secno">6.4.2. </span><span class="content">Color config semantics</span><a class="self-link" href="#color-config-semantics"></a></h4>
 
@@ -11777,7 +11777,7 @@ bitstream.</p>
 
 <p data-kr-u="6.7.6.1-p3"><strong>spatial_layer_description_present_flag</strong>는 1로 설정되면 (spatial_layers_cnt_minus_1 + 1)개 레이어 각각에 대해 spatial_layer_ref_id가 존재함을, 0으로 설정되면 존재하지 않음을 나타낸다.</p>
 
-<p data-kr-u="6.7.6.1-p4"><strong>spatial_layer_dimensions_present_flag</strong>는 1로 설정되면 (spatial_layers_cnt_minus_1 + 1)개 레이어 각각에 대해 spatial_layer_max_width 및 spatial_layer_max_height 매개변수가 존재함을, 0으로 설정되면 존재하지 않음을 나타낸다.</p>
+<p data-kr-u="6.7.6.1-p4"><strong>spatial_layer_dimensions_present_flag</strong>는 1로 설정되면 (spatial_layers_cnt_minus_1 + 1)개 레이어 각각에 대해 spatial_layer_max_width 및 spatial_layer_max_height 파라미터가 존재함을, 0으로 설정되면 존재하지 않음을 나타낸다.</p>
 
 <p data-kr-u="6.7.6.1-p5"><strong>temporal_group_description_present_flag</strong>는 1로 설정되면 시간 의존 정보가 존재함을, 0으로 설정되면 존재하지 않음을 나타낸다. coded video sequence의 temporal unit 가운데 하나라도 서로 같지 않은 temporal_id 값을 가진 OBU 확장 헤더를 포함하면, temporal_group_description_present_flag == 0이어야 한다.</p>
 
@@ -11793,7 +11793,7 @@ bitstream.</p>
 
 <p data-kr-u="6.7.6.1-p11">시간 그룹에서 지정되는 첫 번째 픽처는 temporal_id == 0이어야 한다.</p>
 
-<p data-kr-u="6.7.6.1-p12">매개변수 temporal_group_size가 존재하지 않거나 0으로 설정되면, temporal layer가 하나뿐이거나 coded video sequence에 고정된 픽처 간 시간 의존이 존재하지 않는다.</p>
+<p data-kr-u="6.7.6.1-p12">파라미터 temporal_group_size가 존재하지 않거나 0으로 설정되면, temporal layer가 하나뿐이거나 coded video sequence에 고정된 픽처 간 시간 의존이 존재하지 않는다.</p>
 
 <p data-kr-u="6.7.6.1-p13">주어진 픽처에 대해 모든 프레임은 같은 픽처 간 시간 의존 구조를 따른다는 점에 유의한다. 그러나 각 레이어의 프레임률은 서로 다를 수 있다. 확장성 구조 데이터에 지정된 의존 구조는 프레임률이 가장 높은 레이어에 대한 것이어야 한다.</p>
 
@@ -14045,7 +14045,7 @@ bitstream.</p>
 
 <h4 class="heading settled" data-level="6.8.11" id="quantization-params-semantics"><span class="secno">6.8.11. </span><span class="content">Quantization params semantics</span><a class="self-link" href="#quantization-params-semantics"></a></h4>
 
-<p data-kr-u="6.8.11-p1">잔차는 복호화된 계수를 통해 지정되며, 이 계수는 역변환이 적용되기 전에 양자화 매개변수 네 개 중 하나로 조정된다. 어느 것을 고를지는 평면(Y 또는 UV)과 계수 위치(DC/AC 계수)에 따라 달라진다. 역양자화 프로세스는 <a href="#reconstruction-and-dequantization">section 7.12</a>에 규정되어 있다.</p>
+<p data-kr-u="6.8.11-p1">잔차는 복호화된 계수를 통해 지정되며, 이 계수는 역변환이 적용되기 전에 양자화 파라미터 네 개 중 하나로 조정된다. 어느 것을 고를지는 평면(Y 또는 UV)과 계수 위치(DC/AC 계수)에 따라 달라진다. 역양자화 프로세스는 <a href="#reconstruction-and-dequantization">section 7.12</a>에 규정되어 있다.</p>
 
 <p data-kr-u="6.8.11-p2"><strong>base_q_idx</strong>는 기본 프레임 qindex를 나타낸다. 이는 Y AC 계수에 쓰이며, 다른 양자화기의 기본값으로 쓰인다.</p>
 
@@ -14073,7 +14073,7 @@ bitstream.</p>
 
 <p data-kr-u="6.8.12-p1"><strong>delta_coded</strong>는 delta_q 신택스 요소가 존재함을 지정한다.</p>
 
-<p data-kr-u="6.8.12-p2"><strong>delta_q</strong>는 특정 양자화 매개변수에 대한 오프셋(base_q_idx 기준)을 지정한다.</p>
+<p data-kr-u="6.8.12-p2"><strong>delta_q</strong>는 특정 양자화 파라미터에 대한 오프셋(base_q_idx 기준)을 지정한다.</p>
 
 <h4 class="heading settled" data-level="6.8.13" id="segmentation-params-semantics"><span class="secno">6.8.13. </span><span class="content">Segmentation params semantics</span><a class="self-link" href="#segmentation-params-semantics"></a></h4>
 
@@ -14102,7 +14102,7 @@ bitstream.</p>
 
 <p data-kr-u="6.8.13-p9"><strong>segmentation_temporal_update</strong> == 1은 세그먼테이션 맵에 대한 갱신이 기존 세그먼테이션 맵을 기준으로 부호화됨을 나타낸다. segmentation_temporal_update == 0은 새 세그먼테이션 맵이 기존 세그먼테이션 맵을 참조하지 않고 부호화됨을 나타낸다.</p>
 
-<p data-kr-u="6.8.13-p10"><strong>segmentation_update_data</strong> == 1은 각 세그먼트에 대해 새 매개변수가 곧 지정됨을 나타낸다. segmentation_update_data == 0은 세그먼테이션 매개변수가 기존 값을 유지함을 나타낸다.</p>
+<p data-kr-u="6.8.13-p10"><strong>segmentation_update_data</strong> == 1은 각 세그먼트에 대해 새 파라미터가 곧 지정됨을 나타낸다. segmentation_update_data == 0은 세그먼테이션 파라미터가 기존 값을 유지함을 나타낸다.</p>
 
 <p data-kr-u="6.8.13-p11"><strong>feature_enabled</strong> == 0은 해당 특징이 쓰이지 않으며 그 값이 0임을 나타낸다. feature_enabled == 1은 특징 값이 부호화됨을 나타낸다.</p>
 
@@ -14168,7 +14168,7 @@ bitstream.</p>
 
 <h4 class="heading settled" data-level="6.8.17" id="global-motion-params-semantics"><span class="secno">6.8.17. </span><span class="content">Global motion params semantics</span><a class="self-link" href="#global-motion-params-semantics"></a></h4>
 
-<p data-kr-u="6.8.17-p1"><strong>is_global</strong>은 특정 참조 프레임에 대해 전역 모션 매개변수가 존재하는지를 지정한다.</p>
+<p data-kr-u="6.8.17-p1"><strong>is_global</strong>은 특정 참조 프레임에 대해 전역 모션 파라미터가 존재하는지를 지정한다.</p>
 
 <p data-kr-u="6.8.17-p2"><strong>is_rot_zoom</strong>은 특정 참조 프레임이 회전과 줌의 전역 모션을 쓰는지를 지정한다.</p>
 
@@ -14178,15 +14178,15 @@ bitstream.</p>
 
 <p data-kr-u="6.8.18-p1"><strong>absBits</strong>는 gm_params[ref][idx]에 쓸 수 있는 값의 범위를 계산하는 데 쓰인다. 허용되는 값은 -(1 &lt;&lt; absBits)부터 (1 &lt;&lt; absBits)까지의 범위에 있다.</p>
 
-<p data-kr-u="6.8.18-p2"><strong>precBits</strong>는 gm_params[ref][idx]를 나타내는 데 쓰이는 분수부 비트 수를 지정한다. 모든 전역 모션 매개변수는 모델 안에 분수부 WARPEDMODEL_PREC_BITS비트로 저장되지만, 매개변수는 그보다 낮은 정밀도로 부호화된다.</p>
+<p data-kr-u="6.8.18-p2"><strong>precBits</strong>는 gm_params[ref][idx]를 나타내는 데 쓰이는 분수부 비트 수를 지정한다. 모든 전역 모션 파라미터는 모델 안에 분수부 WARPEDMODEL_PREC_BITS비트로 저장되지만, 파라미터는 그보다 낮은 정밀도로 부호화된다.</p>
 
 <h4 class="heading settled" data-level="6.8.19" id="decode-subexp-semantics"><span class="secno">6.8.19. </span><span class="content">Decode subexp semantics</span><a class="self-link" href="#decode-subexp-semantics"></a></h4>
 
 <p data-kr-u="6.8.19-p1"><strong>subexp_final_bits</strong>는 알맞은 범위가 정해진 뒤에 읽는 마지막 비트들을 제공한다.</p>
 
-<p data-kr-u="6.8.19-p2"><strong>subexp_more_bits</strong> == 0은 매개변수가 mk부터 mk+a-1까지의 범위에 있음을 지정한다. subexp_more_bits == 1은 매개변수가 mk+a-1보다 큼을 지정한다.</p>
+<p data-kr-u="6.8.19-p2"><strong>subexp_more_bits</strong> == 0은 파라미터가 mk부터 mk+a-1까지의 범위에 있음을 지정한다. subexp_more_bits == 1은 파라미터가 mk+a-1보다 큼을 지정한다.</p>
 
-<p data-kr-u="6.8.19-p3"><strong>subexp_bits</strong>는 매개변수 빼기 mk의 값을 지정한다.</p>
+<p data-kr-u="6.8.19-p3"><strong>subexp_bits</strong>는 파라미터 빼기 mk의 값을 지정한다.</p>
 
 <h4 class="heading settled" data-level="6.8.20" id="film-grain-params-semantics"><span class="secno">6.8.20. </span><span class="content">Film grain params semantics</span><a class="self-link" href="#film-grain-params-semantics"></a></h4>
 
@@ -14196,9 +14196,9 @@ bitstream.</p>
 
 <p data-kr-u="6.8.20-p3"><strong>grain_seed</strong>는 film grain 합성 중에 쓰이는 의사난수의 시작 값을 지정한다.</p>
 
-<p data-kr-u="6.8.20-p4"><strong>update_grain</strong> == 1은 새 매개변수 집합을 전송함을 뜻한다. update_grain == 0은 이전 매개변수 집합을 씀을 뜻한다.</p>
+<p data-kr-u="6.8.20-p4"><strong>update_grain</strong> == 1은 새 파라미터 집합을 전송함을 뜻한다. update_grain == 0은 이전 파라미터 집합을 씀을 뜻한다.</p>
 
-<p data-kr-u="6.8.20-p5"><strong>film_grain_params_ref_idx</strong>는 이 프레임에 쓸 film grain 매개변수를 담은 참조 프레임이 어느 것인지를 나타낸다.</p>
+<p data-kr-u="6.8.20-p5"><strong>film_grain_params_ref_idx</strong>는 이 프레임에 쓸 film grain 파라미터를 담은 참조 프레임이 어느 것인지를 나타낸다.</p>
 
 <p data-kr-u="6.8.20-p6">film_grain_params_ref_idx가 0 &lt;= j &lt;= REFS_PER_FRAME - 1인 ref_frame_idx[ j ] 값 중 하나와 같은 것은 비트스트림 적합성 요건이다.</p>
 
@@ -14206,7 +14206,7 @@ bitstream.</p>
 
 <p data-kr-u="6.8.20-p8"><strong>load_grain_params(idx)</strong>는 film_grain_params에서 읽은 모든 신택스 요소를 idx로 색인되는 메모리 영역에 저장된 값으로 설정함을 나타내는 함수 호출이다.</p>
 
-<p data-kr-u="6.8.20-p9"><strong>tempGrainSeed</strong>는 load_grain_params가 호출될 때 grain_seed의 값을 잃지 않도록 쓰이는 임시 변수이다. update_grain == 0일 때에는 grain_seed를 제외한 모든 것에 이전 매개변수 집합을 쓴다.</p>
+<p data-kr-u="6.8.20-p9"><strong>tempGrainSeed</strong>는 load_grain_params가 호출될 때 grain_seed의 값을 잃지 않도록 쓰이는 임시 변수이다. update_grain == 0일 때에는 grain_seed를 제외한 모든 것에 이전 파라미터 집합을 쓴다.</p>
 
 <p data-kr-u="6.8.20-p10"><strong>num_y_points</strong>는 루마 성분의 구간별 선형 스케일링 함수에 대한 점의 수를 지정한다.</p>
 
@@ -15989,7 +15989,7 @@ bitstream.</p>
 
 <h4 class="heading settled" data-level="6.10.40" id="read-cdef-semantics"><span class="secno">6.10.40. </span><span class="content">Read CDEF semantics</span><a class="self-link" href="#read-cdef-semantics"></a></h4>
 
-<p data-kr-u="6.10.40-p1"><strong>cdef_idx</strong>는 특정 64×64 블록에 어느 CDEF 필터링 매개변수가 쓰이는지를 지정한다. 값 -1은 그 블록에서 CDEF가 비활성화됨을 뜻한다.</p>
+<p data-kr-u="6.10.40-p1"><strong>cdef_idx</strong>는 특정 64×64 블록에 어느 CDEF 필터링 파라미터가 쓰이는지를 지정한다. 값 -1은 그 블록에서 CDEF가 비활성화됨을 뜻한다.</p>
 
 <h4 class="heading settled" data-level="6.10.41" id="read-loop-restoration-unit-semantics"><span class="secno">6.10.41. </span><span class="content">Read loop restoration unit semantics</span><a class="self-link" href="#read-loop-restoration-unit-semantics"></a></h4>
 
@@ -15999,13 +15999,13 @@ bitstream.</p>
 
 <p data-kr-u="6.10.41-p3"><strong>restoration_type</strong>은 쓸 복원 필터를 지정하며, 그 해석은 FrameRestorationType과 같다.</p>
 
-<p data-kr-u="6.10.41-p4"><strong>lr_sgr_set</strong>은 self guided filter에 어느 매개변수 집합을 쓸지를 지정한다.</p>
+<p data-kr-u="6.10.41-p4"><strong>lr_sgr_set</strong>은 self guided filter에 어느 파라미터 집합을 쓸지를 지정한다.</p>
 
-<p data-kr-u="6.10.41-p5"><strong>subexp_more_bools</strong> == 0은 매개변수가 mk부터 mk+a-1까지의 범위에 있음을 지정한다. subexp_more_bools == 1은 매개변수가 mk+a-1보다 큼을 지정한다.</p>
+<p data-kr-u="6.10.41-p5"><strong>subexp_more_bools</strong> == 0은 파라미터가 mk부터 mk+a-1까지의 범위에 있음을 지정한다. subexp_more_bools == 1은 파라미터가 mk+a-1보다 큼을 지정한다.</p>
 
-<p data-kr-u="6.10.41-p6"><strong>subexp_unif_bools</strong>는 매개변수 빼기 mk의 값을 지정한다.</p>
+<p data-kr-u="6.10.41-p6"><strong>subexp_unif_bools</strong>는 파라미터 빼기 mk의 값을 지정한다.</p>
 
-<p data-kr-u="6.10.41-p7"><strong>subexp_bools</strong>는 매개변수 빼기 mk의 값을 지정한다.</p>
+<p data-kr-u="6.10.41-p7"><strong>subexp_bools</strong>는 파라미터 빼기 mk의 값을 지정한다.</p>
 
 <h3 class="heading settled" data-level="6.11" id="tile-list-obu-semantics"><span class="secno">6.11. </span><span class="content">Tile list OBU semantics</span><a class="self-link" href="#tile-list-obu-semantics"></a></h3>
 
@@ -16069,7 +16069,7 @@ bitstream.</p>
     <p data-kr-u="7.2-p4">적합한 복호화기는, <a href="#film-grain-synthesis-process">section 7.18.3</a>에 규정된 film grain 합성 프로세스를 정확히 적용하는 것을 포함하여, 여기에 규정된 복호화 프로세스가 만들어 내는 출력 프레임과 모든 면에서 동일하고 출력 순서도 같은 출력 프레임을 만들어 내야 한다.</p>
   </li>
   <li>
-    <p data-kr-u="7.2-p5">적합한 복호화기는 <a href="#intermediate-output-preparation-process">section 7.18.2</a>에 규정된 프로세스가 만들어 내는 프레임과 모든 면에서 동일하고 순서도 같은 중간 프레임을 만들어 내야 한다. 이에 더하여, 적합한 복호화기는, <a href="#film-grain-synthesis-process">section 7.18.3</a>에 규정된 기준 film grain 합성 프로세스를 film grain 합성 프로세스의 입력 프레임에 그 프레임들에 대해 시그널링된 film grain 매개변수로 적용했을 때 그 프로세스가 만들어 내는 프레임과 순서가 같고 지각적으로 유의미한 차이가 없는 출력 프레임을 만들어 내야 한다. 복호화기는 또한, <a href="#intermediate-output-preparation-process">section 7.18.2</a>에 규정된 프로세스가 만들어 낸 중간 프레임에 film grain 합성 프로세스보다 먼저 적용되어 film grain 합성 프로세스의 입력 프레임을 만들어 내는 선택적 처리 단계를 포함할 수 있다. 그러한 선택적 처리 단계는 이 스펙의 범위를 벗어난다. 그렇지 않으면, 중간 프레임이 film grain 합성 프로세스의 입력 프레임이다. “지각적으로 유의미한 차이”의 정의는 이 스펙의 범위를 벗어나며, 예를 들어 서비스 제공자가 자신의 인증 프로그램의 일부로 규정할 수 있다. 적합한 복호화기가 적용하는 film grain 합성 프로세스는, 시그널링된 매개변수에 따라 film grain 강도를 세기(intensity)의 함수로 스케일링하는 것, 같은 최대 AR lag, 그리고 해당하는 경우 루마와 크로마 사이 상관의 유사한 모델링과 grain 블록 사이 전이의 평활화를 포함하여, <a href="#film-grain-synthesis-process">section 7.18.3</a>의 기준 film grain 합성 프로세스에 대해 기능이 완전한 것이 좋다.</p>
+    <p data-kr-u="7.2-p5">적합한 복호화기는 <a href="#intermediate-output-preparation-process">section 7.18.2</a>에 규정된 프로세스가 만들어 내는 프레임과 모든 면에서 동일하고 순서도 같은 중간 프레임을 만들어 내야 한다. 이에 더하여, 적합한 복호화기는, <a href="#film-grain-synthesis-process">section 7.18.3</a>에 규정된 기준 film grain 합성 프로세스를 film grain 합성 프로세스의 입력 프레임에 그 프레임들에 대해 시그널링된 film grain 파라미터로 적용했을 때 그 프로세스가 만들어 내는 프레임과 순서가 같고 지각적으로 유의미한 차이가 없는 출력 프레임을 만들어 내야 한다. 복호화기는 또한, <a href="#intermediate-output-preparation-process">section 7.18.2</a>에 규정된 프로세스가 만들어 낸 중간 프레임에 film grain 합성 프로세스보다 먼저 적용되어 film grain 합성 프로세스의 입력 프레임을 만들어 내는 선택적 처리 단계를 포함할 수 있다. 그러한 선택적 처리 단계는 이 스펙의 범위를 벗어난다. 그렇지 않으면, 중간 프레임이 film grain 합성 프로세스의 입력 프레임이다. “지각적으로 유의미한 차이”의 정의는 이 스펙의 범위를 벗어나며, 예를 들어 서비스 제공자가 자신의 인증 프로그램의 일부로 규정할 수 있다. 적합한 복호화기가 적용하는 film grain 합성 프로세스는, 시그널링된 파라미터에 따라 film grain 강도를 세기(intensity)의 함수로 스케일링하는 것, 같은 최대 AR lag, 그리고 해당하는 경우 루마와 크로마 사이 상관의 유사한 모델링과 grain 블록 사이 전이의 평활화를 포함하여, <a href="#film-grain-synthesis-process">section 7.18.3</a>의 기준 film grain 합성 프로세스에 대해 기능이 완전한 것이 좋다.</p>
   </li>
 </ol>
 
@@ -16476,7 +16476,7 @@ bitstream.</p>
 
 <p data-kr-u="7.5-p18" class="note" role="note"><span class="marker">참고:</span> 키 프레임이 있는 모든 temporal unit이 시퀀스 헤더도 포함해야 한다는 요건은 없으며, 첫 번째 키 프레임보다 먼저 시퀀스 헤더가 전송되었기만 하면 된다. 그러나 시퀀스 헤더 OBU가 없는 temporal unit은 임의 접근점으로 간주되지 않는다는 점에 유의한다.</p>
 
-<p data-kr-u="7.5-p19">시퀀스 헤더 OBU는 coded video sequence 안에서 어떤 순서로든 나타날 수 있다. 특정 coded video sequence 안에서 sequence_header_obu의 내용은, operating_parameters_info의 내용을 제외하고, 시퀀스 헤더가 나타날 때마다 비트 단위로 동일하여야 한다. 시퀀스 헤더 매개변수가 바뀌면 새 coded video sequence가 필요하다. 비트스트림에서 매개변수를 바꾸는 시퀀스 헤더는 모두 temporal_id == 0인 temporal unit에 포함되어야 한다.</p>
+<p data-kr-u="7.5-p19">시퀀스 헤더 OBU는 coded video sequence 안에서 어떤 순서로든 나타날 수 있다. 특정 coded video sequence 안에서 sequence_header_obu의 내용은, operating_parameters_info의 내용을 제외하고, 시퀀스 헤더가 나타날 때마다 비트 단위로 동일하여야 한다. 시퀀스 헤더 파라미터가 바뀌면 새 coded video sequence가 필요하다. 비트스트림에서 파라미터를 바꾸는 시퀀스 헤더는 모두 temporal_id == 0인 temporal unit에 포함되어야 한다.</p>
 
 <p data-kr-u="7.5-p20">temporal unit이 하나 이상의 시퀀스 헤더 OBU를 포함하면, 시퀀스 헤더 OBU가 처음 나타나는 자리는 첫 번째 프레임 헤더 OBU보다 앞이어야 한다.</p>
 
@@ -19819,7 +19819,7 @@ bitstream.</p>
 
 <p data-kr-u="7.11.3.5-p19">설정: 변수 srcY = (y + i8 * 8 + 4) &lt;&lt; subY</p>
 
-<p data-kr-u="7.11.3.5-p20">(srcX 및 srcY는 warp 매개변수를 사용해 투영할, 루마 평면 안의 위치를 지정한다.)</p>
+<p data-kr-u="7.11.3.5-p20">(srcX 및 srcY는 warp 파라미터를 사용해 투영할, 루마 평면 안의 위치를 지정한다.)</p>
 
 <p data-kr-u="7.11.3.5-p21">배열 warpParams는 다음과 같이 규정된다:</p>
 
@@ -20174,7 +20174,7 @@ bitstream.</p>
 
 <p data-kr-u="7.11.3.8-p11">호출: (divShift, divFactor) = <a href="#resolve-divisor-process">section 7.11.3.7</a> 제수 분해 프로세스 (det)</p>
 
-<p data-kr-u="7.11.3.8-p12">LocalWarpParams의 지역 warp 매개변수를 다음과 같이 유도한다:</p>
+<p data-kr-u="7.11.3.8-p12">LocalWarpParams의 지역 warp 파라미터를 다음과 같이 유도한다:</p>
 
 <pre class="language-c highlight">    <c- n="">divShift</c-> <c- o="">-=</c-> <c- n="">WARPEDMODEL_PREC_BITS</c->
     <c- k="">if</c-> <c- p="">(</c-> <c- n="">divShift</c-> <c- o="">&lt;</c-> <c- mi="">0</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -20910,7 +20910,7 @@ bitstream.</p>
 
 <p data-kr-u="7.12.2-p1">이 절은 역양자화 프로세스에 필요한 함수 get_dc_quant 및 get_ac_quant를 정의한다.</p>
 
-<p data-kr-u="7.12.2-p2">양자화 매개변수는 룩업 테이블로부터 유도된다.</p>
+<p data-kr-u="7.12.2-p2">양자화 파라미터는 룩업 테이블로부터 유도된다.</p>
 
 <p data-kr-u="7.12.2-p3">함수 dc_q( b )는 Dc_Qlookup[ (BitDepth-8) &gt;&gt; 1 ][ Clip3( 0, 255, b ) ]으로 규정되며, 여기서 Dc_Qlookup은 다음과 같이 정의된다:</p>
 
@@ -22660,7 +22660,7 @@ bitstream.</p>
 
 <p data-kr-u="7.15-p3">CDEF의 목적은 블록의 검출된 방향을 바탕으로 디링잉을 수행하는 것이다.</p>
 
-<p data-kr-u="7.15-p4">CDEF 매개변수는 루마 샘플의 64×64 블록마다 저장된다.</p>
+<p data-kr-u="7.15-p4">CDEF 파라미터는 루마 샘플의 64×64 블록마다 저장된다.</p>
 
 <p data-kr-u="7.15-p5">CDEF 필터를 다음과 같이 각 8×8 블록에 적용한다:</p>
 
@@ -22689,7 +22689,7 @@ bitstream.</p>
     <p data-kr-u="7.15.1-p2">루마 평면에서 8x8 블록의 위치를 4x4 블록 단위로 지정하는 변수 r 및 c,</p>
   </li>
   <li>
-    <p data-kr-u="7.15.1-p3">어느 CDEF 매개변수 집합을 사용할지를 지정하거나, -1로 필터링을 적용하지 않음을 알리는 변수 idx.</p>
+    <p data-kr-u="7.15.1-p3">어느 CDEF 파라미터 집합을 사용할지를 지정하거나, -1로 필터링을 적용하지 않음을 알리는 변수 idx.</p>
   </li>
 </ul>
 
@@ -23618,7 +23618,7 @@ bitstream.</p>
     <p data-kr-u="7.18.3.1-p2">프레임의 폭과 높이를 지정하는 변수 w 및 h,</p>
   </li>
   <li>
-    <p data-kr-u="7.18.3.1-p3">프레임의 서브샘플링 매개변수를 지정하는 변수 subX 및 subY.</p>
+    <p data-kr-u="7.18.3.1-p3">프레임의 서브샘플링 파라미터를 지정하는 변수 subX 및 subY.</p>
   </li>
 </ul>
 
@@ -23856,7 +23856,7 @@ bitstream.</p>
     <p data-kr-u="7.18.3.1-p2">프레임의 폭과 높이를 지정하는 변수 w 및 h,</p>
   </li>
   <li>
-    <p data-kr-u="7.18.3.1-p3">프레임의 서브샘플링 매개변수를 지정하는 변수 subX 및 subY.</p>
+    <p data-kr-u="7.18.3.1-p3">프레임의 서브샘플링 파라미터를 지정하는 변수 subX 및 subY.</p>
   </li>
 </ul>
 
