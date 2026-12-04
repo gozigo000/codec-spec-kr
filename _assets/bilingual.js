@@ -3089,7 +3089,11 @@ window.KR_ADDR = window.KR_ADDR || (function () {
  *   높이 × BASE 지점을 지난 마지막 절 제목 — 스크롤을 따라감)이고 굵은 글자·바탕으로 구별한다. 그 위에 이 절을 호출하는 절,
  *   아래에 이 절이 호출하는 절을 둔다. 묶음 머리말은 두지 않고 방향은 자리로 읽는다(펼침 단추의 title만 방향을 말함).
  *   항목은 번호·제목과 자리 수(×N)다. 호출이 있는 항목이 지금 절 쪽, 참조만 있는 항목(흐린 글자에 "참조" 표지)이 그 바깥이다
- *   — 아래쪽은 호출 다음 참조, 위쪽은 거울상이라 참조 다음 호출이고, 같은 무리 안은 위에서 아래로 문서 순서다. 항목 글자를
+ *   — 아래쪽은 호출 다음 참조, 위쪽은 거울상이라 참조 다음 호출이다. 같은 무리 안은 위에서 아래로 본문에 나오는 순서다 — 짝의
+ *   자리(×N이 도는 자리) 가운데 호출하는 절 안에서 가장 앞선 자리의 문서 순서라, 아래쪽은 이 절 본문이 부르는 차례대로, 위쪽은
+ *   부르는 자리가 문서에 나오는 차례대로 놓인다(절 번호 순이 아니라 읽는 차례를 따르게). 호출하는 절 안에 자리가 없는 짝(방향
+ *   뒤집기만 있음)은 무리의 끝이다. 자리마다 매기는 문서 순번은 그래프를 만들 때 한 번 정한다(같은 번역 단위 안은 원문 글자 위치
+ *   순이라 한/영 전환과 무관). 항목 글자를
  *   누르면 그 절로 가고, ×N을 누르면 그 호출 자리(링크, 또는 코드의 함수 이름)로 차례로 가서 잠시 짚는다. 호출 자리를 보는
  *   동안은 절을 따라가지 않고 사람이 스크롤하면 다시 따라간다. ▸로 한 단계씩 더 펼친다 — 아래쪽 항목은 그 항목이 호출하는
  *   절을 항목 아래에, 위쪽 항목은 그 항목을 호출하는 절을 항목 위에 낸다. 이미 사슬에 나온 절은 "순환"을 달고 펼치지 않는다.
@@ -3106,23 +3110,29 @@ window.KR_ADDR = window.KR_ADDR || (function () {
  *   (이 절이 호출하는 쪽)으로 몇 단계까지 한 번에 그릴지 정한다. "참조" 단추를 끄면 참조만 있는 간선은 따라가지도 그리지도 않는다.
  *   한 절 한 점 — 범위 안의 절은 한 줄에 한 번만 나온다. 자리는 지금 절에서 가장 짧은 거리의 쪽이고(두 쪽을 한 단계씩 함께
  *     넓혀 먼저 닿은 쪽, 같은 단계면 아래쪽), 한 쪽에 놓인 절은 그 쪽 방향으로만 더 따라간다. 줄은 나무를 깊이만큼 다 펼친 순서
- *     (visible의 차례, 깊이 우선)에서 처음 만나는, 거리가 하나 짧은 부모 아래(위쪽은 위)에 놓는다. 나무처럼 같은 절을 경로마다
- *     되풀이하지 않으므로 같은 절을 여러 절이 부르는 구조가 한 점으로 모여 보인다.
- *   줄 순서 — 부모 바로 다음에 줄기 자식과 그 하위 나무, 그다음에 나머지 자식의 하위 나무다(위쪽은 이를 뒤집은 거울상). 줄기
- *     자식은 자식을 가진 자식 가운데 호출이 있는 첫째(없으면 자식을 가진 첫째, 그것도 없으면 첫째)라 곧은 줄기가 깊이 이어진다.
+ *     (visible의 차례 — 본문에 나오는 순서, 깊이 우선)에서 처음 만나는, 거리가 하나 짧은 부모 아래(위쪽은 위)에 놓는다. 나무처럼
+ *     같은 절을 경로마다 되풀이하지 않으므로 같은 절을 여러 절이 부르는 구조가 한 점으로 모여 보인다.
+ *   줄 순서 — 부모 다음에 자식의 하위 나무를 나무와 같은 차례(본문에 나오는 순서)로 둔다(위쪽은 이를 뒤집은 거울상). 읽는 차례가
+ *     나무 보기와 같아야 두 보기를 오가도 줄을 다시 찾지 않기 때문이다.
  *   간선 — 나무를 깊이 N까지 펼쳤을 때 나올 간선 전부다(아래쪽은 거리 < N인 절의 나가는 짝, 위쪽은 들어오는 짝). 호출받는 절이
  *     아래 줄에 있는 간선만 선으로 그리므로 선은 늘 위(호출하는 절)에서 아래(호출받는 절)로 흐른다. 위 줄(또는 같은 줄)로 가는
  *     간선은 선 대신 출발 줄에 ↩ 표지(여럿이면 ↩N, title에 도착 절)를 달고, 누르면 패널 안에서 그 도착 줄을 차례로 짚는다(본문
  *     이동 아님). 나무의 "순환" 표지는 이 표지가 대신한다.
- *   선 모양(git 커밋 그래프) — 줄기 자식은 부모와 같은 레인에 두고 곧은 세로선으로 잇는다. 그래서 지금 절 → 첫 호출 → 그 첫 호출
- *     …이 한 레인에서 곧게 내려가고, 위쪽은 거울상으로 곧게 올라간다. 나머지 자식은 부모의 레일 하나를 함께 쓴다 — 레일은 부모
- *     점에서 오른쪽 레인으로 둥글게 갈라져 곧게 가다가 자식 줄 높이에서 둥글게 꺾여 자식 점으로 든다. 자식의 점은 레일에서 오른쪽
- *     한 칸 비켜 두어 형제 점이 한 세로선에 꿰이지 않는다(곧은 세로선으로 이어진 두 점은 언제나 호출 관계). 자식마다 레인을 주면
- *     (옥토퍼스) 15곳을 부르는 절 하나가 레인 15개를 먹어 여백 패널에 담기지 않기 때문에 이렇게 한다 — 폭은 펼친 깊이를 따라
- *     늘고 자식 수를 따라 늘지 않는다. 합치기(이미 놓인 절로 가는 다른 부모의 간선)는 아래쪽에서는 호출하는 절의 레일이, 위쪽에서는
- *     호출하는 절이 따로 내는 합치기 레일 하나가 맡아 그 점으로 둥글게 꺾여 든다(위쪽에서 호출받는 절의 레일로 받으면 여러 절을
- *     부르는 절 하나가 레일 여러 개를 낳음). 아래쪽 레일·줄기의 주인은 호출하는 절, 위쪽은 호출받는 절이라 위쪽에서는 호출하는
- *     절들이 호출받는 절의 레일로 꺾여 들어와 합쳐진다.
+ *   선 모양(git 커밋 그래프) — 한 절이 그리는 선의 수로 꼴을 정한다. 셈은 아래쪽은 그 절에서 아래 줄로 나가는 선, 위쪽은 거울상
+ *     으로 그 절로 드는 호출하는 절의 선이고, 그 절 아래(위쪽은 위)에 놓인 자식으로 가는 선과 합치기(다른 부모 아래에 이미 놓인
+ *     절로 가는 선)를 함께 센다. ↩ 표지가 되는 간선은 선이 아니므로 세지 않고, "참조"를 끄면 참조만 있는 간선이 빠진 수로 센다.
+ *     줄기 — 선이 하나뿐이고 그 선이 놓인 자식으로 가면 자식을 부모와 같은 레인에 두고 곧은 세로선으로 잇는다. 그래서 자식이
+ *       하나씩인 사슬은 한 레인에서 곧게 내려가고, 위쪽은 거울상으로 곧게 올라간다. 놓인 자식이 하나면 그 자식은 틀에서 바로 다음
+ *       줄이고 부모 레인은 사슬 끝까지 잡혀 있어(레인) 사이에 다른 점·선이 끼지 않으므로 곧은 선은 늘 그릴 수 있다. 하나뿐인 선이
+ *       합치기면 그 절의 레인이 다른 부모 아래에서 이미 정해졌으므로 아래 레일 꼴로 꺾어 든다.
+ *     레일 — 선이 둘 이상이면 줄기를 따로 두지 않고 모든 자식이 부모의 레일 하나를 함께 쓴다. 자식 하나만 부모 레인에 곧게 이으면
+ *       그 하나가 다른 자식과 달리 특별한 것처럼 읽히는데, 본문의 호출에는 그런 구별이 없기 때문이다. 레일은 부모 점에서 오른쪽
+ *       레인으로 둥글게 갈라져 곧게 가다가 자식 줄 높이에서 둥글게 꺾여 자식 점으로 든다. 자식의 점은 레일에서 오른쪽 한 칸 비켜
+ *       두어 형제 점이 한 세로선에 꿰이지 않는다(곧은 세로선으로 이어진 두 점은 언제나 호출 관계). 자식마다 레인을 주면(옥토퍼스)
+ *       15곳을 부르는 절 하나가 레인 15개를 먹어 여백 패널에 담기지 않기 때문에 이렇게 한다 — 폭은 펼친 깊이를 따라 늘고 자식 수를
+ *       따라 늘지 않는다. 합치기는 아래쪽에서는 호출하는 절의 레일이, 위쪽에서는 호출하는 절이 따로 내는 합치기 레일 하나가 맡아 그
+ *       점으로 둥글게 꺾여 든다(위쪽에서 호출받는 절의 레일로 받으면 여러 절을 부르는 절 하나가 레일 여러 개를 낳음). 아래쪽
+ *       레일·줄기의 주인은 호출하는 절, 위쪽은 호출받는 절이라 위쪽에서는 호출하는 절들이 호출받는 절의 레일로 꺾여 들어와 합쳐진다.
  *   레인 — 지금 절이 레인 0이고, 틀(아래쪽은 아래로, 위쪽은 위로 읽는 줄 순서)의 차례대로 구간을 배정한다. 줄기는 사슬 끝까지,
  *     레일은 마지막 대상 줄까지 한 레인을 쥐고, 한 레인의 한 구간은 한 사슬이나 한 레일만 쓴다. 그래서 다른 출발 절의 선이 같은
  *     세로 구간을 함께 지나지 않고, 점을 다른 선이 관통하지 않는다(가로로 엇갈리는 것은 있음). 끝난 레인은 아래에서 다시 쓴다.
@@ -3407,7 +3417,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		}
 		for (i = 0; i < subjects.length; i++) G.weakSrc.push([subjects[i], src]);
 		for (i = 0; i < spans.length; i++) {
-			var sp = spans[i], site = { kind: sp.kind, rev: sp.rev, a: sp.a, u: uid, h: sp.h, k: sp.k };
+			var sp = spans[i], site = { kind: sp.kind, rev: sp.rev, a: sp.a, u: uid, h: sp.h, k: sp.k, sec: src, at: sp.start };
 			if (sp.rev) addSite(sp.tgt, src, site); else addSite(src, sp.tgt, site);
 		}
 	}
@@ -3536,15 +3546,33 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 				if (!targets || cd.defs.indexOf(m.index) >= 0) continue;
 				for (k = 0; k < targets.length; k++) {
 					if (targets[k] === cd.src) continue;
-					addSite(cd.src, targets[k], { kind: 'fn', el: cd.el, off: m.index, len: m[1].length, f: m[1], amb: targets.length > 1 });
+					addSite(cd.src, targets[k], { kind: 'fn', el: cd.el, off: m.index, len: m[1].length, f: m[1], amb: targets.length > 1,
+						sec: cd.src, at: m.index });
 					G.fnUse.set(m[1], (G.fnUse.get(m[1]) || 0) + 1);
 				}
 			}
 		}
 
+		// 자리 순번 — 자리마다 문서 순번(ord)을 한 번 매겨 둔다. 차례는 자리가 든 절(sec)의 문서 순서, 절 안에서는 자리를 품은
+		// 요소(host)의 문서 순서, 같은 요소 안에서는 글자 위치(at — 번역 단위는 원문 기준이라 한/영 전환과 무관)다. 짝의 차례와
+		// ×N이 도는 차례가 이 순번을 쓰므로 다시 그릴 때마다 문서 위치를 재지 않는다.
+		var bySec = [], ord = 0;
+		G.pairs.forEach(function (p) {
+			for (var q = 0; q < p.sites.length; q++) (bySec[p.sites[q].sec.i] || (bySec[p.sites[q].sec.i] = [])).push(p.sites[q]);
+		});
+		bySec.forEach(function (list) {
+			var hosts = [], rank = new Map(), q, hx;
+			for (q = 0; q < list.length; q++) if (!rank.has(hx = host(list[q]))) { rank.set(hx, 0); hosts.push(hx); }
+			hosts.sort(function (x, y) { return x === y ? 0 : x.compareDocumentPosition(y) & 4 ? -1 : 1; });
+			for (q = 0; q < hosts.length; q++) rank.set(hosts[q], q);
+			list.sort(function (a, b) { return rank.get(host(a)) - rank.get(host(b)) || a.at - b.at; });
+			for (q = 0; q < list.length; q++) list[q].ord = ord++;
+		});
+		G.pairs.forEach(function (p) { p.first = firstSite(p, ord); });
+		// 형제의 차례 — 짝이 본문에 처음 나오는 자리 순(firstSite). 아래쪽은 이 절 본문에서 부르는 차례, 위쪽은 부르는 절들의 자리 차례다.
 		for (i = 0; i < G.nodes.length; i++) {
-			G.out[i].sort(function (x, y) { return x.dst.i - y.dst.i; });
-			G.inn[i].sort(function (x, y) { return x.src.i - y.src.i; });
+			G.out[i].sort(function (x, y) { return x.first - y.first || x.dst.i - y.dst.i; });
+			G.inn[i].sort(function (x, y) { return x.first - y.first || x.src.i - y.src.i; });
 		}
 		stat.nodes = G.nodes.length;
 		stat.pairs = G.pairs.size;
@@ -3602,16 +3630,20 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		return s.u ? s.u.el || s.u.open : body;
 	}
 
-	// 짝의 자리 목록 — 호출이 있으면 호출 자리만, 없으면 참조 자리. 문서 순서.
+	// 짝의 자리 목록 — 호출이 있으면 호출 자리만, 없으면 참조 자리. 문서 순서(자리 순번).
 	function siteOrder(p) {
 		if (p.order) return p.order;
 		var list = p.sites.filter(function (s) { return !p.calls || s.kind === 'call' || s.kind === 'fn'; });
-		list.sort(function (a, b) {
-			var x = host(a), y = host(b);
-			if (x === y) return (a.off || a.k || 0) - (b.off || b.k || 0);
-			return x.compareDocumentPosition(y) & 4 ? -1 : 1;
-		});
+		list.sort(function (a, b) { return a.ord - b.ord; });
 		return (p.order = list);
+	}
+
+	// 짝이 본문에 처음 나오는 자리 — ×N이 도는 자리 가운데 호출하는 절(src) 안의 가장 앞선 자리의 순번. 그런 자리가 없는 짝
+	// (호출받는 절의 문장이 부르는 쪽을 가리키는 방향 뒤집기만 있음)은 부르는 절 본문에 나오지 않으므로 total을 더해 뒤에 둔다.
+	function firstSite(p, total) {
+		var list = siteOrder(p);
+		for (var i = 0; i < list.length; i++) if (list[i].sec === p.src) return list[i].ord;
+		return total + list[0].ord;
 	}
 
 	// 접힌 곳(좁은 화면에서 접힌 장, 닫힌 details)을 편다.
@@ -4072,20 +4104,12 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		}
 		place(n, 0, 'out');
 		place(n, 0, 'in');
-		// 줄 순서 — 부모 바로 다음에 줄기 자식과 그 하위 나무, 그다음에 나머지 자식의 하위 나무를 차례로 둔다. 줄기 자식은 자기
-		// 자식을 가진 자식 가운데 호출이 있는 첫째(없으면 자식을 가진 첫째, 그것도 없으면 첫째)다 — 줄기가 깊이 이어지게.
-		var trunk = { out: new Map(), 'in': new Map() }, frames = { out: [], 'in': [] };
+		// 줄 순서 — 부모 다음에 자식의 하위 나무를 나무와 같은 차례(본문에 나오는 순서)로 둔다(깊이 우선).
+		var frames = { out: [], 'in': [] };
 		function emit(u, dir) {
 			frames[dir].push(u);
 			var a = kids[dir].get(u.i);
-			if (!a) return;
-			var t = -1, k;
-			for (k = 0; k < a.length && t < 0; k++) if (kids[dir].has(a[k].i) && pair.get(a[k].i).calls) t = k;
-			for (k = 0; k < a.length && t < 0; k++) if (kids[dir].has(a[k].i)) t = k;
-			if (t < 0) t = 0;
-			trunk[dir].set(u.i, a[t]);
-			emit(a[t], dir);
-			for (k = 0; k < a.length; k++) if (k !== t) emit(a[k], dir);
+			if (a) for (var k = 0; k < a.length; k++) emit(a[k], dir);
 		}
 		emit(n, 'out');
 		emit(n, 'in');
@@ -4102,7 +4126,9 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			if (s.dir !== 'out') for (a = visible(G.inn[idx], 'in'), k = 0; k < a.length; k++) take(a[k], a[k].src);
 		});
 		// 선으로 그릴 간선은 호출받는 절이 아래 줄에 있는 것이다. 위 줄(또는 같은 줄)로 가는 간선은 출발 줄의 ↩ 표지가 된다.
-		var back = new Map(), edges = [], railEnd = { out: new Map(), 'in': new Map() }, mrail = new Map();
+		// 틀에서 지금 절에 가까운 쪽(아래쪽은 호출하는 절, 위쪽은 호출받는 절)마다 그리는 선의 수(fan)를 센다 — 놓인 자식으로 가는
+		// 선과 합치기를 함께 센다.
+		var back = new Map(), drawn = [], fan = { out: new Map(), 'in': new Map() };
 		E.forEach(function (p) {
 			var s = p.src, t = p.dst;
 			if (vrow.get(t.i) <= vrow.get(s.i)) {
@@ -4111,9 +4137,21 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 				b.push(p);
 				return;
 			}
-			var f = side.get(t.i).dir === 'out' ? 'out' : 'in', owner = f === 'out' ? s : t, other = f === 'out' ? t : s;
-			var kind = parent.get(other.i) !== owner ? 'rail' : trunk[f].get(owner.i) === other ? 'trunk' : 'rail';
-			if (f === 'in' && kind === 'rail' && parent.get(other.i) !== owner) {
+			var f = side.get(t.i).dir === 'out' ? 'out' : 'in', near = f === 'out' ? s : t;
+			fan[f].set(near.i, (fan[f].get(near.i) || 0) + 1);
+			drawn.push({ p: p, f: f });
+		});
+		// 선 모양 — 가까운 쪽 절의 선이 하나뿐이고 그 선이 그 절 아래(위쪽은 위)에 놓인 자식으로 가면 줄기(같은 레인의 곧은 선)다.
+		// 놓인 자식이 하나면 그 자식은 틀에서 바로 다음 줄이고 부모 레인이 사슬 끝까지 잡혀 있으므로 곧은 선은 늘 그릴 수 있다. 하나뿐인
+		// 선이 합치기(다른 부모 아래에 이미 놓인 절로 가는 선)면 그 절의 레인이 이미 정해져 있으므로 레일로 꺾어 든다. 선이 둘 이상이면
+		// 줄기를 따로 두지 않고 모두 레일 하나를 함께 쓴다.
+		var trunk = { out: new Map(), 'in': new Map() }, edges = [], railEnd = { out: new Map(), 'in': new Map() }, mrail = new Map();
+		drawn.forEach(function (dw) {
+			var p = dw.p, f = dw.f, s = p.src, t = p.dst, owner = f === 'out' ? s : t, other = f === 'out' ? t : s;
+			var placed = parent.get(other.i) === owner;
+			var kind = placed && fan[f].get(owner.i) === 1 ? 'trunk' : 'rail';
+			if (kind === 'trunk') trunk[f].set(owner.i, other);
+			if (f === 'in' && !placed) {
 				// 위쪽의 합치기(놓인 자리 밖의 호출) — 호출하는 절이 자기 합치기 레일 하나로 내려 보낸다. 호출받는 절의 레일로 받으면
 				// 여러 절을 부르는 절 하나에서 레일이 그 수만큼 갈라져 폭이 커지기 때문이다.
 				var m = mrail.get(s.i);
@@ -4705,6 +4743,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 						rail: e.kind === 'rail' ? gm.rail[e.frame].get(e.owner.i) : e.kind === 'mrail' ? gm.mrail.get(e.owner.i).lane : null };
 				}),
 				lane: gm.rows.map(function (x) { return gm.lane.get(x.i); }),
+				parent: gm.rows.map(function (x) { var p = gm.parent.get(x.i); return p ? p.level : null; }),
 				back: Array.from(gm.back, function (b) { return [G.nodes[b[0]].level, b[1].map(function (p) { return p.dst.level; })]; }) };
 		};
 		stat.rebuild = function () { G = null; pos = null; posDirty = true; build(); shownIdx = -2; schedule(); return stat.buildMs; };
