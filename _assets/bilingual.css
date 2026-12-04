@@ -718,3 +718,6 @@ a.kr-ch-lbl:hover { text-decoration: underline; }
 /* 스크롤되는 떠 있는 상자(펼친 영문 상자·가리키면 뜨는 영문 상자·정의 팝업) — 상자 끝까지 굴린 휠이 본문으로 넘어가 본문이
  * 스크롤되지 않게 한다. */
 .kr-en.kr-open, .kr-pop, .kr-def-scroll { overscroll-behavior: contain; }
+/* 목차 사이드바도 같다 — 목차 끝까지 굴린 휠이 본문을 굴리지 않게 한다. 목차가 본문 안에 놓인 꼴에서는 목차가 스크롤 상자가
+ * 아니라서 아무 영향이 없다. */
+#toc { overscroll-behavior: contain; }
