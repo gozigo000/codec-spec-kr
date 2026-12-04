@@ -399,9 +399,41 @@
 		return { top: top, bottom: Math.max(top + 40, bottom) };
 	}
 
+	// 미끄러지는 스크롤 — 프레임마다 스크롤 자리를 직접 옮긴다. 브라우저의 부드러운 스크롤(behavior: 'smooth')은 운영체제의
+	// 애니메이션 설정이나 브라우저 설정에 따라 데스크톱에서 곧바로 옮겨지므로 쓰지 않는다. 미끄러지는 중에 같은 목적지로 다시
+	// 불리면 그대로 두고, 목적지가 바뀌면 지금 자리에서 다시 출발한다. 사람이 휠·터치·키로 스크롤하면 멈춘다.
+	var glideAnim = null, GLIDE_DUR = 380;
+	function stopGlide() { if (glideAnim) { cancelAnimationFrame(glideAnim.raf); glideAnim = null; } }
+	function glideTo(top) {
+		var max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+		top = Math.max(0, Math.min(max, top));
+		if (glideAnim && Math.abs(glideAnim.to - top) < 1) return;
+		stopGlide();
+		var from = window.pageYOffset;
+		if (Math.abs(top - from) < 1) return;
+		var a = glideAnim = { to: top, raf: 0 }, t0 = 0;
+		function step(now) {
+			if (glideAnim !== a) return;
+			if (!t0) t0 = now;
+			var k = Math.min(1, (now - t0) / GLIDE_DUR), e = 1 - Math.pow(1 - k, 3);
+			window.scrollTo({ left: window.pageXOffset, top: from + (top - from) * e, behavior: 'instant' });
+			if (k < 1) a.raf = requestAnimationFrame(step);
+			else glideAnim = null;
+		}
+		a.raf = requestAnimationFrame(step);
+	}
+	['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+		window.addEventListener(ev, function (e) {
+			if (!glideAnim) return;
+			if (ev === 'keydown' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
+			if ((ev === 'mousedown' || ev === 'touchstart') && e.target && e.target.closest && e.target.closest('#kr-gd-card')) return;
+			stopGlide();
+		}, { passive: true, capture: true });
+	});
+
 	// 대상으로 스크롤한다(필요할 때만) — 대상을 찾지 못하면 false. force면 대상 위 끝을 보이는 자리 위쪽에 맞춘다.
 	// glide면 미끄러지듯 옮긴다(같은 절 안의 카드로 넘길 때 — 어디로 얼마나 옮겨 갔는지 눈으로 따라갈 수 있게. 절이 바뀌면
-	// 거리가 멀어 곧바로 옮긴다). 움직임을 줄이라는 설정(prefers-reduced-motion)이면 곧바로 옮긴다.
+	// 거리가 멀어 곧바로 옮긴다).
 	function show(st, force, glide) {
 		// 미끄러지는 동안 카드 크기가 바뀌어 다시 불려도(곧바로 옮기는 호출) 미끄러짐을 끊지 않는다.
 		if (glide) glideUntil = Date.now() + GLIDE_MS;
@@ -431,8 +463,8 @@
 		}
 		lastKey = key;
 		if (Math.abs(dy) >= 1) {
-			var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-			window.scrollTo({ left: window.pageXOffset, top: window.pageYOffset + dy, behavior: glide && !calm ? 'smooth' : 'instant' });
+			if (glide) glideTo(window.pageYOffset + dy);
+			else { stopGlide(); window.scrollTo({ left: window.pageXOffset, top: window.pageYOffset + dy, behavior: 'instant' }); }
 			placeMarks();
 		}
 		return true;
