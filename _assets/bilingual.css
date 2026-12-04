@@ -648,12 +648,13 @@ a.kr-ch-lbl:hover { text-decoration: underline; }
 	opacity: .7;
 }
 .kr-ch-graphsvg circle { stroke-width: 1.4; }
-/* 점 둘레의 고리 — 눌러서 더 놓을 절이 있는 점(빈 고리)과 눌러 펼친 점(옅게 칠한 고리, 다시 누르면 거둠)을 끝 점과 가른다(점선은
- * 참조 표시라 쓰지 않음). 누름 영역(.kr-ch-ghit)은 보이지 않는 사각형으로 점보다 넉넉하고, SVG 전체가 누름을 통과시키는 가운데
- * 이것만 누름을 받는다. 되돌아가는 선의 화살촉(.kr-ch-garrow)은 참조만 있으면 선과 같이 흐리게 하고, 자기 자신을 호출하는 절은
- * 점 옆에 작은 고리(.kr-ch-gself)를 둔다. */
+/* 점 모양은 누르면 무엇이 되는지를 말한다 — 눌러서 더 놓을 수 있는 점은 작은 점에 빈 고리(.kr-ch-gring)를 두르고, 눌러 펼쳐 다시
+ * 누르면 거둘 수 있는 점은 고리 크기로 꽉 채운 점(.kr-ch-gopen), 눌러도 바뀌지 않는 점은 작은 점 하나다(점선은 참조 표시라 쓰지
+ * 않음). 누름 영역(.kr-ch-ghit)은 보이지 않는 사각형으로 점보다 넉넉하고, SVG 전체가 누름을 통과시키는 가운데 이것만 누름을
+ * 받는다. 되돌아가는 선의 화살촉(.kr-ch-garrow)은 참조만 있으면 선과 같이 흐리게 하고, 자기 자신을 호출하는 절은 점 옆에 작은
+ * 고리(.kr-ch-gself)를 둔다. */
 .kr-ch-graphsvg circle.kr-ch-gring { stroke-width: 1.2; }
-.kr-ch-graphsvg circle.kr-ch-gopen { fill-opacity: .25; }
+.kr-ch-graphsvg circle.kr-ch-gopen { stroke-width: 1.2; }
 .kr-ch-graphsvg circle.kr-ch-gself { stroke-width: 1.2; }
 .kr-ch-graphsvg .kr-ch-garrow.kr-ch-gref { opacity: .7; }
 .kr-ch-graphsvg .kr-ch-ghit {
@@ -665,6 +666,28 @@ a.kr-ch-lbl:hover { text-decoration: underline; }
 .kr-ch-graphsvg circle.kr-ch-groot {
 	stroke: #1a202c;
 	stroke-width: 1.6;
+}
+/* 점 위 강조 — 마우스를 올리면 선 층(.kr-ch-glines) 전체와 이어지지 않은 점을 흐리게 하고, 무관한 항목 줄은 살짝 흐리게 한다(목록
+ * 그릇의 .kr-ch-hov — bilingual.js setHover). 흐림을 선 층에 한 번 거는 것은 세로선을 겹쳐 그린 형제 선이 선마다 흐리면 겹친 만큼
+ * 다시 진해지기 때문이다. 그 점에서 나가고 드는 선·화살촉은 강조 층(.kr-ch-ghl)에 사본으로 덧그려 또렷하고 조금 굵으며 참조 선도
+ * 흐림이 없다. 이어진 점·항목 줄(.kr-ch-hl)은 흐리지 않는다. 전환은 짧은 opacity 변화뿐이고 움직임 줄이기 설정에서는 전환 없이
+ * 바뀐다. */
+#kr-callh .kr-ch-graphsvg .kr-ch-glines,
+#kr-callh .kr-ch-graphsvg circle,
+#kr-callh.kr-ch-graph .kr-ch-row { transition: opacity .12s ease-out; }
+#kr-callh .kr-ch-scroll.kr-ch-hov .kr-ch-graphsvg .kr-ch-glines,
+#kr-callh .kr-ch-scroll.kr-ch-hov .kr-ch-graphsvg circle:not(.kr-ch-hl) { opacity: .15; }
+#kr-callh.kr-ch-graph .kr-ch-scroll.kr-ch-hov .kr-ch-row:not(.kr-ch-hl) { opacity: .5; }
+#kr-callh .kr-ch-graphsvg .kr-ch-ghl > * { animation: kr-ch-hlin .12s ease-out; }
+#kr-callh .kr-ch-graphsvg .kr-ch-ghl path { stroke-width: 2.3; }
+#kr-callh .kr-ch-graphsvg .kr-ch-ghl path.kr-ch-gref { stroke-width: 1.8; opacity: 1; }
+#kr-callh .kr-ch-graphsvg .kr-ch-ghl .kr-ch-garrow.kr-ch-gref { opacity: 1; }
+@keyframes kr-ch-hlin { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+	#kr-callh .kr-ch-graphsvg .kr-ch-glines,
+	#kr-callh .kr-ch-graphsvg circle,
+	#kr-callh.kr-ch-graph .kr-ch-row { transition: none; }
+	#kr-callh .kr-ch-graphsvg .kr-ch-ghl > * { animation: none; }
 }
 /* 호출 자리로 이동한 코드 속 함수 이름 — 바탕색만 칠한다(bilingual.js가 kr-callh-site 하이라이트로 등록). */
 ::highlight(kr-callh-site) { background-color: rgba(255, 150, 30, .55); }

@@ -3110,9 +3110,14 @@ window.KR_ADDR = window.KR_ADDR || (function () {
  *   (이 절이 호출하는 쪽)으로 처음에 몇 단계까지 한 번에 그릴지 정한다. "참조" 단추를 끄면 참조만 있는 간선은 따라가지도
  *   그리지도 않는다.
  *   점 누름 — 지금 절이 아닌 점을 누르면 그 절에서 그 쪽 방향으로 한 단계 더 나아간 절을 모두 놓는다(깊이 밖이어도). 이미 놓인
- *     절은 새 점 없이 선으로 잇는다. 다시 누르면 그 누름으로 놓인 절과 그 아래로 더 펼친 것을 거둔다. 더 놓을 것이 있는 점은 빈
- *     고리, 펼친 점은 옅게 칠한 고리를 두르고, 누름 영역은 그래프 칸 폭 × 이웃 줄과의 가운데까지라 점보다 넓다(SVG에 직접 단
- *     처리기 — 폰의 터치 보정이 누름을 항목 줄로 옮기지 않게). 펼친 상태(gexp)는 절·깊이·참조·보기가 바뀌면 비운다(render).
+ *     절은 새 점 없이 선으로 잇는다. 다시 누르면 그 누름으로 놓인 절과 그 아래로 더 펼친 것을 거둔다. 점 모양은 누르면 무엇이
+ *     되는지를 말한다 — 눌러서 거둘 수 있는 점(펼친 점)은 고리 크기로 꽉 채운 점, 눌러서 더 놓을 수 있는 점은 빈 고리를 두른
+ *     점, 눌러도 바뀌지 않는 점(끝 점, 깊이 단추로 이미 짝을 다 그린 점)은 작은 점이다. 누름 영역은 그래프 칸 폭 × 이웃 줄과의
+ *     가운데까지라 점보다 넓다(SVG에 직접 단 처리기 — 폰의 터치 보정이 누름을 항목 줄로 옮기지 않게). 펼친 상태(gexp)는
+ *     절·깊이·참조·보기가 바뀌면 비운다(render).
+ *   점 위 강조 — 마우스(또는 펜)를 점의 누름 영역(지금 절 포함)에 올리면 그 점에서 나가고 드는 선 전부와 이어진 점·항목 줄을
+ *     강조하고 나머지는 흐리게 한다(setHover). 선은 간선마다 따로 그리므로 세로선을 함께 쓰는 형제 선도 하나씩 강조된다. 손가락
+ *     누름은 hover가 없으므로 강조하지 않고(pointerType), 벗어나거나 다시 그리면(펼침·깊이·참조·절 바뀜·크기 변화) 지운다.
  *   한 절 한 점 — 범위 안의 절은 한 줄에 한 번만 나온다. 자리는 지금 절에서 가장 짧은 거리의 쪽이고(두 쪽을 한 단계씩 함께
  *     넓혀 먼저 닿은 쪽, 같은 단계면 아래쪽), 한 쪽에 놓인 절은 그 쪽 방향으로만 더 따라간다. 줄은 나무를 깊이만큼 다 펼친 순서
  *     (visible의 차례 — 본문에 나오는 순서, 깊이 우선)에서 처음 만나는, 거리가 하나 짧은 부모 아래(위쪽은 위)에 놓는다. 나무처럼
@@ -3136,7 +3141,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
  *     모두 그래프 칸 오른쪽의 한 세로 줄에서 시작한다. 절 수가 MAX_ROWS를 넘으면(점 누름으로 놓인 절 포함) 가까운 절부터 그만큼만
  *     그리고 알림 줄을 둔다.
  *   색·점 — 선을 내는 출발 점마다 LANE_COLORS를 돌려 쓰고(지금 절의 선은 첫 색), 점은 그 점으로 드는 부모 선의 색이다. 참조만
- *     있는 간선은 점선, 그 점은 속이 빈 점이며, 지금 절의 점은 크고 테두리가 있다.
+ *     있는 간선은 점선, 그 점은 속이 빈 점이며(펼친 점은 참조여도 꽉 채움), 지금 절의 점은 크고 테두리가 있다.
  *   줄 — 항목 글자는 그 절로 가고, ×N은 그 줄을 놓은 부모와의 짝의 자리를 돈다(한 줄로 여러 간선이 들어와도 대상이 하나로
  *     정해지게 — title이 그 부모를 말함). 고정·참조·hold 알림·띠·길잡이 카드 위 높이 처리는 나무와 같다. 절이 바뀌면 다시 계산해
  *     그리고 지금 절 줄이 보이게 한다(centerRoot). 나무의 펼친 상태는 그래프로 갈 때 떼어 두었다가 같은 절·같은 참조 상태로
@@ -3226,6 +3231,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	var graphBtn = null, collapseBtn = null, depthEl = null, svg = null, gro = null, topD = 0;
 	var depth = 1, gm = null, lanePx = LANE, treeSave = null, graphFrame = 0;
 	var gexp = [];  // 깃 그래프에서 눌러 펼친 점(절 번호, 누른 차례) — render가 비우고 점 누름만 바꾼다
+	var hovIdx = -1;  // 깃 그래프에서 마우스를 올린 점(절 번호) — 다시 그리면 비운다(clearHover)
 	var rootRow = null, inList = null, outList = null, needCenter = false;
 	var rootIdx = -1, shownIdx = -2;
 	var curHead = null, outEl = null, shownOut = null;  // 화면 기준 높이의 제목 요소, 번호 없는 절에 있을 때 그 제목(보일 것·보인 것)
@@ -4345,6 +4351,43 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 
 	function fmt(v) { return Math.round(v * 10) / 10; }
 
+	// 점 위 강조 — 마우스를 올린 점에서 나가고 드는 간선 전부(자식·합치기·되돌아가는 선, 참조 선 포함)의 선·화살촉을 강조 층
+	// (.kr-ch-ghl — 선 층 위, 점 아래)에 덧그리고, 그 점과 이어진 점·항목 줄에 kr-ch-hl을, 목록 그릇에 kr-ch-hov를 단다(흐림·굵기는
+	// bilingual.css). 흐림은 선 층 전체에 한 번 건다 — 같은 주인의 자식 선은 세로선 구간을 겹쳐 그리므로 선마다 흐리게 하면 겹친
+	// 만큼 다시 진해진다. 덧그림은 간선마다 따로 그린 path의 사본이라, 한 간선만 강조해도 다른 형제로 가는 꺾임은 흐린 채 남는다.
+	function setHover(idx) {
+		if (idx === hovIdx) return;
+		clearHover();
+		var layer = svg && svg.querySelector('.kr-ch-ghl');
+		if (idx < 0 || !gm || !layer || !gm.rowEl.has(idx)) return;
+		hovIdx = idx;
+		var near = new Set([idx]), es = new Set(), i, a, c;
+		for (i = 0; i < gm.edges.length; i++) {
+			var p = gm.edges[i].p;
+			if (p.src.i !== idx && p.dst.i !== idx) continue;
+			es.add(String(i));
+			near.add(p.src.i === idx ? p.dst.i : p.src.i);
+		}
+		for (a = svg.querySelectorAll('.kr-ch-glines [data-e]'), i = 0; i < a.length; i++) {
+			if (!es.has(a[i].getAttribute('data-e'))) continue;
+			c = a[i].cloneNode(false);
+			c.removeAttribute('data-o');  // 사본은 선 검사(주인별 세로 구간)에 들지 않게
+			layer.appendChild(c);
+		}
+		for (a = svg.querySelectorAll('circle[data-i]'), i = 0; i < a.length; i++) if (near.has(+a[i].getAttribute('data-i'))) a[i].classList.add('kr-ch-hl');
+		near.forEach(function (j) { var row = gm.rowEl.get(j); if (row) row.classList.add('kr-ch-hl'); });
+		scroller.classList.add('kr-ch-hov');
+	}
+
+	function clearHover() {
+		hovIdx = -1;
+		if (!scroller || !scroller.classList.contains('kr-ch-hov')) return;
+		scroller.classList.remove('kr-ch-hov');
+		for (var a = scroller.querySelectorAll('.kr-ch-hl'), i = 0; i < a.length; i++) a[i].classList.remove('kr-ch-hl');
+		var layer = svg && svg.querySelector('.kr-ch-ghl');
+		if (layer) layer.textContent = '';
+	}
+
 	// 선과 점을 목록 내용 위에 겹친 SVG 하나에 그린다(점의 누름 영역 밖에서는 누름을 가로채지 않음). 선은 모두 주인 점에서
 	// 세로선 레인(vl)으로 곧게 가다가 대상 줄 높이에서 둥글게 꺾여 대상 점으로 든다 — 아래쪽은 아래로, 위쪽은 위로, 되돌아가는
 	// 선은 거슬러 올라가는 같은 꼴이다. 세로선 레인이 주인 레인이 아니면(비켜 가는 선) 주인 점과 이웃 줄 사이에서 세로로 나가 둥글게
@@ -4354,6 +4397,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	// 위에 온다. 배치를 바꾸지 않으므로 크기 감시에서 불러도 된다.
 	function drawGraph() {
 		if (!graph || !panel || !scroller) return;
+		clearHover();
 		if (!gm || !rootRow || !rootRow.isConnected || !scroller.clientHeight) { if (svg) svg.remove(); return; }
 		if (!svg) {
 			svg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -4364,6 +4408,13 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 				var gh = e.target.closest && e.target.closest('.kr-ch-ghit');
 				if (gh) toggleOpen(+gh.getAttribute('data-i'));
 			});
+			// 강조는 마우스·펜이 점 위에 머물 때만 — 손가락 누름은 hover가 없으므로 펼침·거둠만 하고 강조를 남기지 않는다.
+			svg.addEventListener('pointerover', function (e) {
+				if (e.pointerType === 'touch') return;
+				var gh = e.target.closest && e.target.closest('.kr-ch-ghit');
+				if (gh) setHover(+gh.getAttribute('data-i'));
+			});
+			svg.addEventListener('pointerout', function () { setHover(-1); });
 		}
 		if (svg.parentNode !== scroller) scroller.insertBefore(svg, scroller.firstChild);
 		var sr = scroller.getBoundingClientRect(), lp = lanePx, k = LANE_COLORS.length;
@@ -4388,19 +4439,21 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			}
 			var R = Math.min(lp, Math.abs(xt - xv), span / 2, span - h);
 			d += 'V' + fmt(yt - sg * R) + 'Q' + fmt(xv) + ' ' + fmt(yt) + ' ' + fmt(xv + b * R) + ' ' + fmt(yt) + 'H' + fmt(xt);
-			var s = '<path d="' + d + '" stroke="' + LANE_COLORS[gm.gcolor.get(o.i) % k] + '" data-o="' + o.i + '"' + (e.p.calls ? '' : ' class="kr-ch-gref"') + '/>';
+			var s = '<path d="' + d + '" stroke="' + LANE_COLORS[gm.gcolor.get(o.i) % k] + '" data-o="' + o.i + '" data-e="' + i + '"' +
+				(e.p.calls ? '' : ' class="kr-ch-gref"') + '/>';
 			if (e.p.calls) callPaths += s; else refPaths += s;
-			if (e.kind === 'back') {  // 화살촉 — 끝은 도착 점의 테두리, 마지막 가로 결(b) 쪽을 가리킴
-				var tx = xt - b * ((t === gm.root ? 5 : 3.2) + 0.6), bx = tx - b * 4.6;
+			if (e.kind === 'back') {  // 화살촉 — 끝은 도착 점(고리가 있으면 그 고리)의 테두리, 마지막 가로 결(b) 쪽을 가리킴
+				var rt = t === gm.root ? 5 : gm.open.has(t.i) || gm.more.has(t.i) ? 5.6 : 3.2;
+				var tx = xt - b * (rt + 0.6), bx = tx - b * 4.6;
 				arrows += '<polygon points="' + fmt(tx) + ',' + fmt(yt) + ' ' + fmt(bx) + ',' + fmt(yt - 2.7) + ' ' + fmt(bx) + ',' + fmt(yt + 2.7) +
-					'" fill="' + LANE_COLORS[gm.gcolor.get(o.i) % k] + '" class="kr-ch-garrow' + (e.p.calls ? '' : ' kr-ch-gref') + '"/>';
+					'" fill="' + LANE_COLORS[gm.gcolor.get(o.i) % k] + '" data-e="' + i + '" class="kr-ch-garrow' + (e.p.calls ? '' : ' kr-ch-gref') + '"/>';
 			}
 		}
 		// 자기 자신을 호출하는 절의 고리 — 점(고리가 둘러 있으면 그 고리) 오른쪽 위
 		function selfMark(idx, cx, cy, r, col) {
 			if (!gm.self.has(idx)) return '';
 			var off = r * 0.75 + 1.6;
-			return '<circle cx="' + fmt(cx + off) + '" cy="' + fmt(cy - off) + '" r="2.3" fill="none" stroke="' + col + '" class="kr-ch-gself"/>';
+			return '<circle cx="' + fmt(cx + off) + '" cy="' + fmt(cy - off) + '" r="2.3" fill="none" stroke="' + col + '" data-i="' + idx + '" class="kr-ch-gself"/>';
 		}
 		function selfTip(idx) {
 			var k = gm.self.get(idx);
@@ -4416,28 +4469,33 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		}
 		var hits = '', what = showRef ? '호출·참조하는' : '호출하는', gx1 = x0 + gm.lanes * lp + LANE_GAP;  // gx1 — 항목 줄이 시작하는 곳
 		gm.rowEl.forEach(function (_, idx) {
-			var x = G.nodes[idx], cx = fmt(X(gm.lane.get(idx))), cy = fmt(ys.get(idx));
+			var x = G.nodes[idx], cx = fmt(X(gm.lane.get(idx))), cy = fmt(ys.get(idx)), at = '<circle cx="' + cx + '" cy="' + cy + '" data-i="' + idx + '" ';
 			if (x === gm.root) {
-				dots += '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="' + C(x) + '" class="kr-ch-groot"/>' + selfMark(idx, +cx, +cy, 5, C(x));
-				if (gm.self.has(idx)) hits += hitRect(idx, '', '지금 절' + selfTip(idx));
+				dots += at + 'r="5" fill="' + C(x) + '" class="kr-ch-groot"/>' + selfMark(idx, +cx, +cy, 5, C(x));
+				hits += hitRect(idx, '', '지금 절' + selfTip(idx));  // 누름은 아무것도 하지 않고, 마우스를 올리면 이어진 선을 강조
 				return;
 			}
+			// 점 세 종류 — 눌러서 거둘 수 있는 점(펼친 점)은 고리 크기로 꽉 채운 점, 눌러서 더 놓을 수 있는 점은 빈 고리를 두른 점,
+			// 눌러도 바뀌지 않는 점(끝 점, 깊이 단추로 이미 다 놓인 점)은 작은 점이다.
 			var ref = !gm.pair.get(idx).calls, more = gm.more.has(idx), open = gm.open.has(idx), out = gm.side.get(idx).dir === 'out';
-			if (more || open) dots += '<circle cx="' + cx + '" cy="' + cy + '" r="5.6" fill="' + (open ? C(x) : 'none') + '" stroke="' + C(x) + '" class="kr-ch-gring' +
-				(open ? ' kr-ch-gopen' : '') + '"/>';
-			dots += '<circle cx="' + cx + '" cy="' + cy + '" r="3.2" ' + (ref ? 'fill="#fff" stroke="' + C(x) + '" class="kr-ch-gref"' :
-				'fill="' + C(x) + '" stroke="#fff"') + '/>' + selfMark(idx, +cx, +cy, more || open ? 5.6 : 3.2, C(x));
+			if (open) dots += at + 'r="5.6" fill="' + C(x) + '" stroke="' + C(x) + '" class="kr-ch-gopen"/>';
+			else {
+				if (more) dots += at + 'r="5.6" fill="none" stroke="' + C(x) + '" class="kr-ch-gring"/>';
+				dots += at + 'r="3.2" ' + (ref ? 'fill="#fff" stroke="' + C(x) + '" class="kr-ch-gref"' : 'fill="' + C(x) + '" stroke="#fff"') + '/>';
+			}
+			dots += selfMark(idx, +cx, +cy, more || open ? 5.6 : 3.2, C(x));
 			var tip = open ? '다시 누르면 이 점을 눌러 놓은 절을 거둡니다' : more ? '누르면 ' + (out ? '이 절이 ' + what + ' 절' : '이 절을 ' + what + ' 절') +
 				'을 더 놓습니다' : '더 놓을 절이 없습니다';
 			hits += hitRect(idx, more || open ? ' kr-ch-gtap' : '', tip + selfTip(idx));
 		});
 		svg.setAttribute('width', String(Math.ceil(gx1)));  // 누름 영역이 항목 줄 앞까지
 		svg.setAttribute('height', String(Math.ceil(maxY + 8)));
-		svg.innerHTML = '<g class="kr-ch-glines">' + refPaths + callPaths + arrows + '</g>' + dots + hits;
+		svg.innerHTML = '<g class="kr-ch-glines">' + refPaths + callPaths + arrows + '</g><g class="kr-ch-ghl"></g>' + dots + hits;
 	}
 
 	// 나무 ↔ 깃 그래프. 나무의 펼친 상태는 그래프로 갈 때 떼어 두었다가, 같은 절·같은 참조 상태로 돌아오면 그대로 되붙인다.
 	function setGraph(v) {
+		clearHover();
 		if (v) {
 			treeSave = { idx: shownIdx, ref: showRef, kids: Array.prototype.slice.call(scroller.childNodes), rootRow: rootRow,
 				inList: inList, outList: outList, topD: topD, st: scroller.scrollTop };
@@ -4531,6 +4589,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	// 깊이 단추가 정한 모양부터 다시 그린다.
 	function render(keep) {
 		if (!keep) gexp = [];
+		clearHover();
 		shownIdx = rootIdx;
 		var n = G && rootIdx >= 0 ? G.nodes[rootIdx] : null;
 		headTitle.textContent = '';
