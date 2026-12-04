@@ -655,10 +655,12 @@ a.kr-ch-lbl:hover { text-decoration: underline; }
 #toc .toc > li li li > a:not(:hover):not(:focus) { color: #5a6578; }
 /* 2단계 이하 절을 펼치면 나오는 하위 줄(3단계부터)의 왼쪽에 세로선을 둔다 — 긴 목차를 굴릴 때 어디까지가 그 절의 하위인지 보인다.
  * 목차는 목록·항목·링크가 모두 상자 없이(display: contents) 번호 칸과 제목 칸만 격자에 놓이므로, 선은 제목 칸(.content)에 붙여
- * 그 칸의 들여쓰기(레벨마다 16px) 안에 세운다. 줄 사이 틈을 메우도록 위아래로 조금 넘겨 그려 한 줄로 이어지고, 4단계 줄은
- * 3단계 선도 지나가므로 그림자로 한 줄을 더 긋는다. 선은 떠 있어 목차 글자의 자리를 바꾸지 않는다. */
+ * 그 칸의 들여쓰기(레벨마다 16px) 안에 세운다. 줄 사이 틈을 메우도록 위아래로 조금 넘겨 그려 한 줄로 이어지고, 목록의 마지막
+ * 줄에서는 그 줄의 가운데 높이에서 끝난다. 4단계 줄에는 제 선(::before)과 함께 3단계 선(::after)도 지나가되, 부모가 3단계
+ * 목록의 마지막 줄이면 3단계 선은 부모 줄에서 이미 끝났으므로 긋지 않는다. 선은 떠 있어 목차 글자의 자리를 바꾸지 않는다. */
 #toc .toc > li li li > a .content { position: relative; }
-#toc .toc > li li li > a .content::before {
+#toc .toc > li li li > a .content::before,
+#toc .toc > li li li li > a .content::after {
 	content: "";
 	position: absolute;
 	top: -4px;
@@ -668,10 +670,13 @@ a.kr-ch-lbl:hover { text-decoration: underline; }
 	background: #cbd5e0;
 	pointer-events: none;
 }
-#toc .toc > li li li li > a .content::before { box-shadow: -16px 0 0 #cbd5e0; }
-#toc .toc > li li li li li > a .content::before { box-shadow: -16px 0 0 #cbd5e0, -32px 0 0 #cbd5e0; }
+#toc .toc > li li li li > a .content::after { left: -27px; }
+#toc .toc > li li li:last-child > a .content::before { bottom: 50%; }
+#toc .toc > li li li:last-child > ol > li > a .content::after,
+#toc .toc > li li li:last-child > ul > li > a .content::after { display: none; }
 @media print {
-	#toc .toc > li li li > a .content::before { display: none; }
+	#toc .toc > li li li > a .content::before,
+	#toc .toc > li li li li > a .content::after { display: none; }
 }
 
 /* 휴대폰의 목차 사이드바 단추(원본 페이지의 #toc-nav — 화면 왼쪽 아래) — 번역본은 레이아웃 폭을 880px로 고정해 화면에 맞춰
