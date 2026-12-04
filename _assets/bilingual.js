@@ -4487,9 +4487,11 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		if (scroller.style.getPropertyValue('--kr-ch-gw') !== v) scroller.style.setProperty('--kr-ch-gw', v);
 	}
 
-	// 줄의 점 높이 — 펼침 단추 칸의 세로 가운데(제목이 줄바꿈해도 첫 줄에 맞음). 목록 내용 기준 좌표.
+	// 줄의 점 높이 — 펼침 단추 칸의 세로 가운데(제목이 줄바꿈해도 첫 줄에 맞음). 상위 절 제목을 윗줄에 덧붙인 두 줄 항목은
+	// 두 줄이 한 절을 가리키므로 제목 전체의 세로 가운데에 둔다. 목록 내용 기준 좌표.
 	function dotY(row, oy) {
-		var r = row.firstChild.getBoundingClientRect();
+		var up = row.querySelector('.kr-ch-upline');
+		var r = (up ? up.parentNode : row.firstChild).getBoundingClientRect();
 		return r.top + r.height / 2 - oy;
 	}
 
