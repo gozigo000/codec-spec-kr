@@ -3093,7 +3093,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
  *                제목 낱말이 맞으면(titleScore — 함수 낱말의 50% 이상·제목 낱말의 34% 이상) 가장 잘 맞는 것, 아니면 본문
  *                문장으로만 대응한 함수가 하나일 때 그것이다. 그래도 정해지지 않는 절은 모두 주 함수로 본다(잘못 가려지는 것보다
  *                덜 가려지는 편이 안전하므로).
- * 패널 — 머리줄은 단추(참조 보임, 보조 보임, 모두 접기, 깃 그래프, 깃 그래프에서는 모두 접기 대신 깊이 1·2·3)다. 고정 단추는 지금 절 줄의 오른쪽 끝에 둔다(placePin). 관계가 없는 절은 지금 절 줄 하나만, 번호 없는 절(머리말·Index 등)은 그 제목 한 줄만 보인다. 그 아래가 한 줄기 호출 나무다. 가운데 줄이 지금 보고 있는 절(화면 위에서 화면
+ * 패널 — 머리줄은 단추(참조 보임, 보조 보임, 깃 그래프, 모두 접기, 깃 그래프에서는 모두 접기 대신 깊이 1·2·3 — 깃 그래프 단추가 두 보기에서 같은 자리에 있도록 그 뒤에서만 바뀐다)다. 고정 단추는 지금 절 줄의 오른쪽 끝에 둔다(placePin). 관계가 없는 절은 지금 절 줄 하나만, 번호 없는 절(머리말·Index 등)은 그 제목 한 줄만 보인다. 그 아래가 한 줄기 호출 나무다. 가운데 줄이 지금 보고 있는 절(화면 위에서 화면
  *   높이 × BASE 지점을 지난 마지막 절 제목 — 스크롤을 따라감)이고 굵은 글자·바탕으로 구별한다. 그 위에 이 절을 호출하는 절,
  *   아래에 이 절이 호출하는 절을 둔다. 묶음 머리말은 두지 않고 방향은 자리로 읽는다(펼침 단추의 title만 방향을 말함).
  *   항목은 번호·제목과 자리 수(×N)다. 호출이 있는 항목이 지금 절 쪽, 참조만 있는 항목(흐린 글자에 "참조" 표지)이 그 바깥이다
@@ -3995,9 +3995,9 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		head.appendChild(refBtn);
 		head.appendChild(auxBtn);
 		collapseBtn = button('kr-ch-btn kr-ch-collapsebtn', '모두 접기', '펼친 항목을 모두 접어 처음 모습으로 돌립니다');
-		head.appendChild(collapseBtn);
 		graphBtn = button('kr-ch-btn kr-ch-graphbtn', '깃 그래프', '호출 관계를 깃 그래프 모양(한 절 한 점, 레인·연결선)으로 봅니다');
 		head.appendChild(graphBtn);
+		head.appendChild(collapseBtn);
 		depthEl = el('span', 'kr-ch-depth');
 		depthEl.setAttribute('role', 'group');
 		depthEl.setAttribute('aria-label', '깊이');
