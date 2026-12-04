@@ -4443,7 +4443,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 				(e.p.calls ? '' : ' class="kr-ch-gref"') + '/>';
 			if (e.p.calls) callPaths += s; else refPaths += s;
 			if (e.kind === 'back') {  // 화살촉 — 끝은 도착 점(고리가 있으면 그 고리)의 테두리, 마지막 가로 결(b) 쪽을 가리킴
-				var rt = t === gm.root ? 5 : gm.open.has(t.i) || gm.more.has(t.i) ? 5.6 : 3.2;
+				var rt = t === gm.root ? 5 : gm.open.has(t.i) ? 4.4 : gm.more.has(t.i) ? 5.6 : 3.2;
 				var tx = xt - b * (rt + 0.6), bx = tx - b * 4.6;
 				arrows += '<polygon points="' + fmt(tx) + ',' + fmt(yt) + ' ' + fmt(bx) + ',' + fmt(yt - 2.7) + ' ' + fmt(bx) + ',' + fmt(yt + 2.7) +
 					'" fill="' + LANE_COLORS[gm.gcolor.get(o.i) % k] + '" data-e="' + i + '" class="kr-ch-garrow' + (e.p.calls ? '' : ' kr-ch-gref') + '"/>';
@@ -4478,12 +4478,12 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			// 점 세 종류 — 눌러서 거둘 수 있는 점(펼친 점)은 고리 크기로 꽉 채운 점, 눌러서 더 놓을 수 있는 점은 빈 고리를 두른 점,
 			// 눌러도 바뀌지 않는 점(끝 점, 깊이 단추로 이미 다 놓인 점)은 작은 점이다.
 			var ref = !gm.pair.get(idx).calls, more = gm.more.has(idx), open = gm.open.has(idx), out = gm.side.get(idx).dir === 'out';
-			if (open) dots += at + 'r="5.6" fill="' + C(x) + '" stroke="' + C(x) + '" class="kr-ch-gopen"/>';
+			if (open) dots += at + 'r="4.4" fill="' + C(x) + '" stroke="' + C(x) + '" class="kr-ch-gopen"/>';
 			else {
 				if (more) dots += at + 'r="5.6" fill="none" stroke="' + C(x) + '" class="kr-ch-gring"/>';
 				dots += at + 'r="3.2" ' + (ref ? 'fill="#fff" stroke="' + C(x) + '" class="kr-ch-gref"' : 'fill="' + C(x) + '" stroke="#fff"') + '/>';
 			}
-			dots += selfMark(idx, +cx, +cy, more || open ? 5.6 : 3.2, C(x));
+			dots += selfMark(idx, +cx, +cy, open ? 4.4 : more ? 5.6 : 3.2, C(x));
 			var tip = open ? '다시 누르면 이 점을 눌러 놓은 절을 거둡니다' : more ? '누르면 ' + (out ? '이 절이 ' + what + ' 절' : '이 절을 ' + what + ' 절') +
 				'을 더 놓습니다' : '더 놓을 절이 없습니다';
 			hits += hitRect(idx, more || open ? ' kr-ch-gtap' : '', tip + selfTip(idx));
