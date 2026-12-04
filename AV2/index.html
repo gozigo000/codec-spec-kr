@@ -36620,8 +36620,8 @@ MD5Final(frame_hash, context)
 <div class="note" role="note">
 <p data-kr-u="6.17.2-p125">참고: 손실·무손실 혼합 부호화에서(<code>CodedLossless</code>가 <code>false</code>이고 <code>HasLosslessSegment</code>가 <code>true</code>일 때), 무손실 세그먼트에 속하며 (<code>segment_id</code>가 서로 다를 수 있는) 여러 루마 블록을 덮는 크로마 블록의 일부로 부호화되는 크로마 픽셀에 대해 무손실 복원을 보장하려면, 크로마 블록이 <code>segment_id</code>를 물려받는 동일 위치 루마 블록도 무손실 모드로 부호화되어야 한다. 크로마 블록이 여러 루마 블록에 대응할 수 있는 시나리오는 두 가지이다. 이 두 시나리오는 다음과 같이 처리되어야 한다:</p>
 <ul>
-<li> <!--kr-u:6.17.2-t39-->루마 블록은 분할될 수 있지만 크로마 블록은 분할되지 않은 채로 남는 크로마 병합 영역에서는, 크로마 블록의 우하단 모서리와 동일 위치인 루마 블록이 무손실 모드로 부호화되어야 한다.<!--/kr-u--> 
-     <li> <!--kr-u:6.17.2-t40-->루마 블록과 크로마 블록이 서로 다른 분할 구조를 따를 수 있는 SDP의 경우, 크로마 블록의 좌상단 모서리와 동일 위치인 루마 블록이 무손실 모드로 부호화되어야 한다.<!--/kr-u--> 
+<li> <!--kr-u:6.17.2-t39-->루마 블록은 분할될 수 있지만 크로마 블록은 분할되지 않은 채로 남는 크로마 병합 영역에서는, 크로마 블록의 우하단 코너와 동일 위치인 루마 블록이 무손실 모드로 부호화되어야 한다.<!--/kr-u--> 
+     <li> <!--kr-u:6.17.2-t40-->루마 블록과 크로마 블록이 서로 다른 분할 구조를 따를 수 있는 SDP의 경우, 크로마 블록의 좌상단 코너와 동일 위치인 루마 블록이 무손실 모드로 부호화되어야 한다.<!--/kr-u--> 
     </li></li></ul>
 <p data-kr-u="6.17.2-p126">손실·무손실 혼합 부호화에서 무손실 크로마 부호화를 달성하는, 더 간단하지만 더 제한적이라고 볼 수 있는 방법은 SDP를 끄고 최소 분할 폭과 높이를 8로 제한하는 것이다.</p>
 </div>
@@ -40913,7 +40913,7 @@ MD5Final(frame_hash, context)
 <h5 class="heading settled" data-level="7.12.2.3" id="generate_points_from_corners_process"><span class="secno">7.12.2.3. </span><span class="content">Generate points from corners process</span><a class="self-link" href="#generate_points_from_corners_process"></a></h5>
 <p data-kr-u="7.12.2.3-p1">이 프로세스의 입력은 현재 블록에 대해 이 프로세스가 몇 번 호출되었는지를 지정하는 변수 iter이다.</p>
 <p data-kr-u="7.12.2.3-p2">이 프로세스는 현재 블록 주변에서 찾은 모션 벡터들로 warp 모델을 만든다.</p>
-<p data-kr-u="7.12.2.3-p3">배열 CornerPts, CornerMvs와 변수 CornersFound를 현재 블록의 모서리 세 곳에 있는 블록들로부터 다음과 같이 만든다:</p>
+<p data-kr-u="7.12.2.3-p3">배열 CornerPts, CornerMvs와 변수 CornersFound를 현재 블록의 코너 세 곳에 있는 블록들로부터 다음과 같이 만든다:</p>
 <pre class="language-c highlight"><c- n="">bw4</c-> <c- o="">=</c-> <c- n="">Num_4x4_Blocks_Wide</c-><c- p="">[</c-> <c- n="">MiSize</c-> <c- p="">]</c->
 <c- n="">bh4</c-> <c- o="">=</c-> <c- n="">Num_4x4_Blocks_High</c-><c- p="">[</c-> <c- n="">MiSize</c-> <c- p="">]</c->
 <c- n="">CornersFound</c-> <c- o="">=</c-> <c- mi="">0</c->
@@ -40921,7 +40921,7 @@ MD5Final(frame_hash, context)
 <c- n="">warp_corner</c-><c- p="">(</c-> <c- mi="">-1</c-><c- p="">,</c-> <c- n="">bw4</c-> <c- o="">-</c-> <c- mi="">1</c-><c- p="">,</c-> <c- n="">iter</c-> <c- p="">)</c->
 <c- n="">warp_corner</c-><c- p="">(</c-> <c- n="">bh4</c-> <c- o="">-</c-> <c- mi="">1</c-><c- p="">,</c-> <c- mi="">-1</c-><c- p="">,</c-> <c- mi="">0</c-> <c- p="">)</c->
 </pre>
-<p data-kr-u="7.12.2.3-p4">여기서 warp_corner 호출은 <a href="#warp_corner_process">§ 7.12.2.4 Warp corner process</a> 절에 규정된 warp 모서리 프로세스를 호출한다.</p>
+<p data-kr-u="7.12.2.3-p4">여기서 warp_corner 호출은 <a href="#warp_corner_process">§ 7.12.2.4 Warp corner process</a> 절에 규정된 warp 코너 프로세스를 호출한다.</p>
 <p data-kr-u="7.12.2.3-p5">CornersFound != 3이면, 이 프로세스는 즉시 종료한다.</p>
 <p data-kr-u="7.12.2.3-p6">그렇지 않으면, 모션 벡터들이 모두 같지는 않은지 다음과 같이 검사한다:</p>
 <pre class="language-c highlight"><c- n="">allMvsSame</c-> <c- o="">=</c-> <c- mi="">1</c->
@@ -40968,7 +40968,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.12.2.4-p4">deltaCol 위치에 대한 조정을 지정하는 변수 adjustCol.</p>
 </li></li></li></ul>
-<p data-kr-u="7.12.2.4-p5">변수 isSbBorder(블록이 수평 superblock 경계 위에 있는지를 지정함), mvRow 및 mvCol(모서리 위치를 지정함), mvCol2(모션 벡터를 담고 있는 위치를 지정함)를 다음과 같이 계산한다:</p>
+<p data-kr-u="7.12.2.4-p5">변수 isSbBorder(블록이 수평 superblock 경계 위에 있는지를 지정함), mvRow 및 mvCol(코너 위치를 지정함), mvCol2(모션 벡터를 담고 있는 위치를 지정함)를 다음과 같이 계산한다:</p>
 <pre class="language-c highlight"><c- n="">mvRow</c-> <c- o="">=</c-> <c- n="">MiRow</c-> <c- o="">+</c-> <c- n="">deltaRow</c->
 <c- n="">mvCol</c-> <c- o="">=</c-> <c- n="">MiCol</c-> <c- o="">+</c-> <c- n="">deltaCol</c->
 <c- n="">isSbBorder</c-> <c- o="">=</c-> <c- p="">(</c-> <c- n="">MiRow</c-> <c- o="">&amp;</c-> <c- p="">(</c-><c- n="">Num_4x4_Blocks_High</c-><c- p="">[</c-> <c- n="">SbSize</c-> <c- p="">]</c-> <c- o="">-</c-> <c- mi="">1</c-><c- p="">)</c-> <c- p="">)</c-> <c- o="">==</c-> <c- mi="">0</c->
@@ -42874,7 +42874,7 @@ MD5Final(frame_hash, context)
 </pre>
 <p data-kr-u="7.13.2.2-p15">이 프로세스의 출력은 배열 pred이다.</p>
 <h5 class="heading settled" data-level="7.13.2.14" id="filter_corner_process"><span class="secno">7.13.2.14. </span><span class="content">Filter corner process</span><a class="self-link" href="#filter_corner_process"></a></h5>
-<p data-kr-u="7.13.2.14-p1">이 프로세스는 3탭 필터를 사용하여 좌상단 모서리에 쓸 값을 계산한다.</p>
+<p data-kr-u="7.13.2.14-p1">이 프로세스는 3탭 필터를 사용하여 좌상단 코너에 쓸 값을 계산한다.</p>
 <p data-kr-u="7.13.2.14-p2">설정: 변수 s = LeftCol[ 0 ] * 5 + AboveRow[ -1 ] * 6 + AboveRow[ 0 ] * 5</p>
 <p data-kr-u="7.13.2.14-p3">이 프로세스의 출력은 Round2(s, 4)이다.</p>
 <h5 class="heading settled" data-level="7.13.2.15" id="intra_filter_type_above_process"><span class="secno">7.13.2.15. </span><span class="content">Intra filter type above process</span><a class="self-link" href="#intra_filter_type_above_process"></a></h5>
@@ -44040,14 +44040,14 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
     <c- n="">origY</c-> <c- o="">=</c-> <c- p="">(</c-> <c- p="">(</c-><c- n="">y</c-> <c- o="">&lt;&lt;</c-> <c- n="">SUBPEL_BITS</c-><c- p="">)</c-> <c- o="">+</c-> <c- p="">(</c-> <c- p="">(</c-> <c- mi="">2</c-> <c- o="">*</c-> <c- n="">mv</c-><c- p="">[</c-><c- mi="">0</c-><c- p="">]</c-> <c- p="">)</c-> <c- o="">&gt;&gt;</c-> <c- n="">subY</c-> <c- p="">)</c-> <c- o="">+</c-> <c- n="">halfSample</c-> <c- p="">)</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.13.3.17-p18">(origX 및 origY는 참조 블록의 좌상단 모서리에 있는 샘플의 중심 위치를, 현재 프레임의 좌표계에서 1/16 샘플 단위로, 즉 분수부 SUBPEL_BITS=4비트로 지정한다.)</p>
+<p data-kr-u="7.13.3.17-p18">(origX 및 origY는 참조 블록의 좌상단 코너에 있는 샘플의 중심 위치를, 현재 프레임의 좌표계에서 1/16 샘플 단위로, 즉 분수부 SUBPEL_BITS=4비트로 지정한다.)</p>
 <p data-kr-u="7.13.3.17-p19">설정: 변수 baseX = <code>(origX * xScale - ( halfSample &lt;&lt; REF_SCALE_SHIFT ) )</code></p>
 <p data-kr-u="7.13.3.17-p20">설정: 변수 baseY = <code>(origY * yScale - ( halfSample &lt;&lt; REF_SCALE_SHIFT ) )</code></p>
-<p data-kr-u="7.13.3.17-p21">(baseX 및 baseY는 참조 프레임 안 블록의 좌상단 모서리 위치를 참조 프레임의 좌표계에서 분수부 18비트로 지정한다.)</p>
+<p data-kr-u="7.13.3.17-p21">(baseX 및 baseY는 참조 프레임 안 블록의 좌상단 코너 위치를 참조 프레임의 좌표계에서 분수부 18비트로 지정한다.)</p>
 <p data-kr-u="7.13.3.17-p22">설정: 변수 off(필터 탭 선택을 위한 반올림 오프셋을 담음) = <code>( ( 1 &lt;&lt; (SCALE_SUBPEL_BITS - SUBPEL_BITS) ) / 2 )</code></p>
 <p data-kr-u="7.13.3.17-p23">설정: 출력 변수 startX = (Round2Signed( baseX, REF_SCALE_SHIFT + SUBPEL_BITS - SCALE_SUBPEL_BITS) + off)</p>
 <p data-kr-u="7.13.3.17-p24">설정: 출력 변수 startY = (Round2Signed( baseY, REF_SCALE_SHIFT + SUBPEL_BITS - SCALE_SUBPEL_BITS) + off)</p>
-<p data-kr-u="7.13.3.17-p25">(startX 및 startY는 참조 프레임 안 블록의 좌상단 모서리 위치를 참조 프레임의 좌표계에서 분수부 SCALE_SUBPEL_BITS=10비트로 지정한다.)</p>
+<p data-kr-u="7.13.3.17-p25">(startX 및 startY는 참조 프레임 안 블록의 좌상단 코너 위치를 참조 프레임의 좌표계에서 분수부 SCALE_SUBPEL_BITS=10비트로 지정한다.)</p>
 <p data-kr-u="7.13.3.17-p26">설정: 출력 변수 stepX = Round2Signed( xScale, REF_SCALE_SHIFT - SCALE_SUBPEL_BITS)</p>
 <p data-kr-u="7.13.3.17-p27">설정: 출력 변수 stepY = Round2Signed( yScale, REF_SCALE_SHIFT - SCALE_SUBPEL_BITS)</p>
 <p data-kr-u="7.13.3.17-p28">(stepX 및 stepY는 참조 프레임의 좌표계에서 분수부 10비트로 나타낸, 현재 프레임 샘플 하나의 크기이다.)</p>
@@ -47380,7 +47380,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.20.1-p12">plane &gt; 0 및 LosslessArray[ChromaSegmentIds[ row ][ col ]] == 1이면, 이 프로세스는 즉시 종료한다.</p>
 <p data-kr-u="7.20.1-p13">설정: 변수 x = <code>col * MI_SIZE &gt;&gt; subX</code></p>
 <p data-kr-u="7.20.1-p14">설정: 변수 y = <code>row * MI_SIZE &gt;&gt; subY</code></p>
-<p data-kr-u="7.20.1-p15">(변수 x 및 y는 현재 평면의 좌상단 모서리를 기준으로 한 블록의 위치를 샘플 단위로 나타낸다.)</p>
+<p data-kr-u="7.20.1-p15">(변수 x 및 y는 현재 평면의 좌상단 코너를 기준으로 한 블록의 위치를 샘플 단위로 나타낸다.)</p>
 <p data-kr-u="7.20.1-p16">설정: 변수 MiColStart = MiColStartGrid[ row ][ col ]</p>
 <p data-kr-u="7.20.1-p17">설정: 변수 MiColEnd = MiColEndGrid[ row ][ col ]</p>
 <p data-kr-u="7.20.1-p18">설정: 변수 MiRowStart = MiRowStartGrid[ row ][ col ]</p>
@@ -47515,7 +47515,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.20.3-p3">루프 복원 단위의 위치를 지정하는 변수 unitRow 및 unitCol,</p>
 <li data-md="">
-<p data-kr-u="7.20.3-p4">현재 평면의 좌상단 모서리를 기준으로 한 블록의 위치를 샘플 단위로 지정하는 변수 x 및 y,</p>
+<p data-kr-u="7.20.3-p4">현재 평면의 좌상단 코너를 기준으로 한 블록의 위치를 샘플 단위로 지정하는 변수 x 및 y,</p>
 <li data-md="">
 <p data-kr-u="7.20.3-p5">블록의 크기를 샘플 단위로 지정하는 변수 w 및 h.</p>
 </li></li></li></li></ul>
@@ -47640,7 +47640,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.20.3-p4">현재 평면의 좌상단 모서리를 기준으로 한 블록의 위치를 샘플 단위로 지정하는 변수 x 및 y,</p>
+<p data-kr-u="7.20.3-p4">현재 평면의 좌상단 코너를 기준으로 한 블록의 위치를 샘플 단위로 지정하는 변수 x 및 y,</p>
 <li data-md="">
 <p data-kr-u="7.20.4-p3">블록의 크기를 샘플 단위로 지정하는 변수 w 및 h,</p>
 <li data-md="">
@@ -55797,9 +55797,9 @@ window.addEventListener("resize", () => {
 })();
 </script><script data-kr-bi src="av2_kr.en.js?v=3a7c4ce81e"></script>
 <script data-kr-bi src="../_assets/bilingual.js?v=59ae98fc84"></script>
-<script data-kr-cm src="av2_kr.cm.js?v=9f40fb73ff"></script>
+<script data-kr-cm src="av2_kr.cm.js?v=62b2d6ab4c"></script>
 <script data-kr-cm src="../_assets/comment.js?v=119514126b"></script>
-<script data-kr-gd src="av2_kr.gd.js?v=4d79b77414"></script>
+<script data-kr-gd src="av2_kr.gd.js?v=84ceb22ffb"></script>
 <script data-kr-gd src="../_assets/guide.js?v=639bbea224"></script>
 </body><style id="annex-figure-suppression">
 figcaption.has-figure-number::before { content: none !important; }

@@ -18524,7 +18524,7 @@ bitstream.</p>
 
         <ul>
           <li>
-            <p data-kr-u="7.11.2.4-p21">(pAngle &gt; 90) 및 (pAngle &lt; 180) 및 (w + h) &gt;= 24)이면, <a href="#filter-corner-process">section 7.11.2.7</a>에 규정된 모서리 필터 프로세스를 호출하고, 그 출력을 LeftCol[ -1 ] 및 AboveRow[ -1 ] 둘 다에 할당한다.</p>
+            <p data-kr-u="7.11.2.4-p21">(pAngle &gt; 90) 및 (pAngle &lt; 180) 및 (w + h) &gt;= 24)이면, <a href="#filter-corner-process">section 7.11.2.7</a>에 규정된 코너 필터 프로세스를 호출하고, 그 출력을 LeftCol[ -1 ] 및 AboveRow[ -1 ] 둘 다에 할당한다.</p>
           </li>
           <li>
             <p data-kr-u="7.11.2.4-p22">호출: filterType = <a href="#intra-filter-type-process">section 7.11.2.8</a> 인트라 필터 타입 프로세스 (plane)</p>
@@ -19005,7 +19005,7 @@ bitstream.</p>
 
 <h5 class="heading settled" data-level="7.11.2.7" id="filter-corner-process"><span class="secno">7.11.2.7. </span><span class="content">Filter corner process</span><a class="self-link" href="#filter-corner-process"></a></h5>
 
-<p data-kr-u="7.11.2.7-p1">이 프로세스는 3탭 필터를 사용하여 좌상단 모서리에 쓸 값을 계산한다.</p>
+<p data-kr-u="7.11.2.7-p1">이 프로세스는 3탭 필터를 사용하여 좌상단 코너에 쓸 값을 계산한다.</p>
 
 <p data-kr-u="7.11.2.7-p2">설정: 변수 s = LeftCol[ 0 ] * 5 + AboveRow[ -1 ] * 6 + AboveRow[ 0 ] * 5</p>
 
@@ -19513,13 +19513,13 @@ bitstream.</p>
 
 <p data-kr-u="7.11.3.3-p22">설정: 변수 origY = ( (y &lt;&lt; SUBPEL_BITS) + ( ( 2 * mv[0] ) &gt;&gt; subY ) + halfSample )</p>
 
-<p data-kr-u="7.11.3.3-p23">(origX 및 origY는 참조 블록의 좌상단 모서리에 있는 샘플의 중심 위치를, 현재 프레임의 좌표계에서 1/16 샘플 단위로, 즉 분수부 SUBPEL_BITS=4비트로 지정한다.)</p>
+<p data-kr-u="7.11.3.3-p23">(origX 및 origY는 참조 블록의 좌상단 코너에 있는 샘플의 중심 위치를, 현재 프레임의 좌표계에서 1/16 샘플 단위로, 즉 분수부 SUBPEL_BITS=4비트로 지정한다.)</p>
 
 <p data-kr-u="7.11.3.3-p24">설정: 변수 baseX = (origX * xScale - ( halfSample &lt;&lt; REF_SCALE_SHIFT ) )</p>
 
 <p data-kr-u="7.11.3.3-p25">설정: 변수 baseY = (origY * yScale - ( halfSample &lt;&lt; REF_SCALE_SHIFT ) )</p>
 
-<p data-kr-u="7.11.3.3-p26">(baseX 및 baseY는 참조 프레임 안 블록의 좌상단 모서리 위치를 참조 프레임의 좌표계에서 분수부 18비트로 지정한다.)</p>
+<p data-kr-u="7.11.3.3-p26">(baseX 및 baseY는 참조 프레임 안 블록의 좌상단 코너 위치를 참조 프레임의 좌표계에서 분수부 18비트로 지정한다.)</p>
 
 <p data-kr-u="7.11.3.3-p27">설정: 변수 off(필터 탭 선택을 위한 반올림 오프셋을 담음) = ( ( 1 &lt;&lt; (SCALE_SUBPEL_BITS - SUBPEL_BITS) ) / 2 )</p>
 
@@ -19527,7 +19527,7 @@ bitstream.</p>
 
 <p data-kr-u="7.11.3.3-p29">설정: 출력 변수 startY = (Round2Signed( baseY, REF_SCALE_SHIFT + SUBPEL_BITS - SCALE_SUBPEL_BITS) + off)</p>
 
-<p data-kr-u="7.11.3.3-p30">(startX 및 startY는 참조 프레임 안 블록의 좌상단 모서리 위치를 참조 프레임의 좌표계에서 분수부 SCALE_SUBPEL_BITS=10비트로 지정한다.)</p>
+<p data-kr-u="7.11.3.3-p30">(startX 및 startY는 참조 프레임 안 블록의 좌상단 코너 위치를 참조 프레임의 좌표계에서 분수부 SCALE_SUBPEL_BITS=10비트로 지정한다.)</p>
 
 <p data-kr-u="7.11.3.3-p31">설정: 출력 변수 stepX = Round2Signed( xScale, REF_SCALE_SHIFT - SCALE_SUBPEL_BITS)</p>
 
@@ -23186,7 +23186,7 @@ bitstream.</p>
 
 <p data-kr-u="7.17.1-p26">설정: 변수 h = Min( MI_SIZE &gt;&gt; subY, PlaneEndY - y + 1 )</p>
 
-<p data-kr-u="7.17.1-p27">(변수 x 및 y는 현재 평면의 좌상단 모서리를 기준으로 한 블록의 위치를 샘플 단위로 나타낸다. 변수 w 및 h는 블록의 크기를 샘플 단위로 나타낸다.)</p>
+<p data-kr-u="7.17.1-p27">(변수 x 및 y는 현재 평면의 좌상단 코너를 기준으로 한 블록의 위치를 샘플 단위로 나타낸다. 변수 w 및 h는 블록의 크기를 샘플 단위로 나타낸다.)</p>
 
 <p data-kr-u="7.17.1-p28" class="note" role="note"><span class="marker">참고:</span> 필터는 작은 블록에서 동작하는 것으로 기술되어 있지만, 더 큰 블록을 쓰더라도 그 안의 모든 샘플이 같은 루프 복원 단위에 속하기만 하면 출력은 같다.</p>
 
@@ -23218,7 +23218,7 @@ bitstream.</p>
     <p data-kr-u="7.17.2-p3">루프 복원 단위의 위치를 지정하는 변수 unitRow 및 unitCol,</p>
   </li>
   <li>
-    <p data-kr-u="7.17.2-p4">현재 평면의 좌상단 모서리를 기준으로 한 블록의 위치를 샘플 단위로 지정하는 변수 x 및 y,</p>
+    <p data-kr-u="7.17.2-p4">현재 평면의 좌상단 코너를 기준으로 한 블록의 위치를 샘플 단위로 지정하는 변수 x 및 y,</p>
   </li>
   <li>
     <p data-kr-u="7.17.2-p5">블록의 크기를 샘플 단위로 지정하는 변수 w 및 h.</p>
@@ -23280,7 +23280,7 @@ bitstream.</p>
     <p data-kr-u="7.14.2-p2">이 프로세스가 Y, U, V 샘플 중 어느 것을 필터링하는지를 지정하는 변수 plane,</p>
   </li>
   <li>
-    <p data-kr-u="7.17.2-p4">현재 평면의 좌상단 모서리를 기준으로 한 블록의 위치를 샘플 단위로 지정하는 변수 x 및 y,</p>
+    <p data-kr-u="7.17.2-p4">현재 평면의 좌상단 코너를 기준으로 한 블록의 위치를 샘플 단위로 지정하는 변수 x 및 y,</p>
   </li>
   <li>
     <p data-kr-u="7.17.3-p4">블록의 크기를 샘플 단위로 지정하는 변수 w 및 h,</p>
@@ -23397,7 +23397,7 @@ bitstream.</p>
     <p data-kr-u="7.17.2-p3">루프 복원 단위의 위치를 지정하는 변수 unitRow 및 unitCol,</p>
   </li>
   <li>
-    <p data-kr-u="7.17.2-p4">현재 평면의 좌상단 모서리를 기준으로 한 블록의 위치를 샘플 단위로 지정하는 변수 x 및 y,</p>
+    <p data-kr-u="7.17.2-p4">현재 평면의 좌상단 코너를 기준으로 한 블록의 위치를 샘플 단위로 지정하는 변수 x 및 y,</p>
   </li>
   <li>
     <p data-kr-u="7.17.2-p5">블록의 크기를 샘플 단위로 지정하는 변수 w 및 h.</p>
