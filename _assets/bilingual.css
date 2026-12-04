@@ -679,6 +679,31 @@ a.kr-ch-lbl:hover { text-decoration: underline; }
 	#toc .toc > li li li li > a .content::after { display: none; }
 }
 
+/* 지금 보는 절의 목차 줄(bilingual.js가 li에 kr-toc-cur를 닮) — 회색 띠를 깐다. 목차의 목록·항목·링크는 상자가 없고 번호 칸과
+ * 제목 칸이 격자에 따로 놓이므로, 띠는 번호 칸의 의사 요소 하나에 그려 그 칸의 그림자로 줄 폭만큼 펼친다. 펼치는 범위는 목차
+ * 상자의 왼쪽 끝(접기 단추 자리 포함)부터 오른쪽 끝까지이며 bilingual.js가 번호 칸에서 두 끝까지의 거리를 --kr-toc-band-l·-r로
+ * 준다. 그림자는 스크롤 범위를 늘리지 않아 목차에 가로 스크롤이 생기지 않는다. 띠는 목차(#toc — isolation으로 쌓임 맥락을 만듦)
+ * 안에서 가장 아래 층(z-index: -1)이라 글자·세로선·접기 단추가 그 위에 그대로 보이고, 위아래로 줄 사이 틈의 절반쯤 넘겨
+ * 그려 줄 높이를 바꾸지 않는다. 가리킬 때의 제목 칸 바탕·밑줄은 그 위에 따로 얹혀 구별된다. 인쇄 때는 칠하지 않는다. */
+#toc { isolation: isolate; }
+#toc .secno { position: relative; }
+#toc li.kr-toc-cur > a .secno::before {
+	content: "";
+	position: absolute;
+	top: -3px;
+	bottom: -3px;
+	left: 0;
+	right: 0;
+	z-index: -1;
+	background: rgba(0, 0, 0, .08);
+	box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .08);
+	clip-path: inset(0 calc(-1 * var(--kr-toc-band-r, 0px)) 0 calc(-1 * var(--kr-toc-band-l, 1.5rem)));
+	pointer-events: none;
+}
+@media print {
+	#toc li.kr-toc-cur > a .secno::before { display: none; }
+}
+
 /* 휴대폰의 목차 사이드바 단추(원본 페이지의 #toc-nav — 화면 왼쪽 아래) — 번역본은 레이아웃 폭을 880px로 고정해 화면에 맞춰
  * 줄여 보이므로 단추가 손가락으로 누르기에 작다. 단추의 치수가 모두 em이라 글자 크기를 원본(1.5em)의 두 배로 주어 가로세로를
  * 두 배로 한다. 손가락 화면(가리키기 없음·굵은 포인터)에서만 적용하고 데스크톱은 원본 그대로다. */

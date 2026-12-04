@@ -1619,6 +1619,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
  * 사람이 접거나 편 상태는 localStorage에 기억하며 처음 상태보다 앞선다. 접힌 항목 안의 절로 이동하면
  * (목차·본문 링크, 주소의 #위치) 그 절까지 가는 길의 항목을 편다. 단추는 줄 위에 떠 있어 목차 글자의 자리는
  * 그대로다. 인쇄 때는 단추를 숨기고 전부 편다(bilingual.css).
+ * 지금 보는 절의 목차 줄은 회색 띠로 칠하고 스크롤을 따라 옮긴다(아래 "지금 보는 절").
  */
 (function () {
 	'use strict';
@@ -1697,6 +1698,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		setClosed(li, closed);
 		saved[li.getAttribute('data-kr-toc')] = closed ? 1 : 0;
 		save();
+		schedCur(true, false);
 	}, true);
 
 	// 이동한 절까지 가는 길을 편다 — 편 상태는 기억하지 않는다(다음에 열면 처음 상태로).
@@ -1717,9 +1719,131 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		for (var p = li && li.parentNode; p && p !== toc; p = p.parentNode) {
 			if (p.tagName === 'LI' && p.classList.contains('kr-toc-closed')) setClosed(p, false);
 		}
+		schedCur(true, true);
 	}
+
+	// 지금 보는 절 — 화면 위에서 화면 높이 × CUR_BASE 지점보다 위에 제목 위 끝이 있는 번호 절
+	// 가운데 문서 순서상 마지막 것의 목차 줄에 kr-toc-cur를 단다(첫 번호 절 전에는 달지 않음). 그 줄이 접힌 항목 안이면 보이는
+	// 가장 가까운 상위 줄, 곧 가장 바깥의 접힌 조상에 단다 — 사람이 접어 둔 목차를 펴지 않는다. 띠는 번호 칸에 그리고
+	// (bilingual.css) 띠가 목차 상자의 왼쪽·오른쪽 끝까지 닿도록 번호 칸에서 두 끝까지의 거리를 --kr-toc-band-l·-r로 준다.
+	// 제목 위치는 재어 두고 스크롤 때는 이분 탐색만 한다. 고른 제목과 그 다음 제목의 실제 위치를 기준선과 맞대어 재어 둔 값이
+	// 낡았으면 다시 잰다. 상자가 없는 제목(좁은 화면의 접힌 장·닫힌 details 안)은 앞 제목의 위치를 물려받고 고르지 않는다.
+	// 목차가 화면에 고정된 사이드바이면 칠한 줄이 목차의 보이는 범위 밖일 때 목차 자신의 scrollTop만 옮겨 보이게 한다
+	// (scrollIntoView는 본문도 굴리므로 쓰지 않음). 마우스가 목차 위에 있거나 사람이 목차를 굴린 직후(USER_MS)는 끌어가지 않는다.
+	var CUR_BASE = 0.3;     // 기준선 = 화면 위에서 화면 높이 × 이 값 — 호출 관계 패널의 BASE와 같은 값이라 두 장치가 같은 절을 가리킨다
+	var KEEP = 40;          // 칠한 줄이 목차의 위·아래 끝에서 이만큼 안쪽에 있어야 보인다고 본다(px)
+	var PLACE_AT = 0.3;     // 목차를 옮길 때 칠한 줄을 놓는 높이 = 목차의 보이는 높이 × 이 값
+	var USER_MS = 1000;     // 사람이 목차를 굴린 뒤 끌어가지 않는 시간
+	var BAND_L = 24;        // 띠가 번호 칸 왼쪽으로 적어도 이만큼 나간다(px) — 목차가 본문 안에 놓여 왼쪽 여백이 없어도 접기 단추 자리를 덮음
+	var heads = [], tops = [], boxless = [], curDirty = true, curFrame = 0, curLi = null, follow = false;
+	var hover = false, userAt = 0, ownTop = -1;
+	(function () {
+		var hs = doc.querySelectorAll('[data-level][id]');
+		for (var k = 0; k < hs.length; k++) {
+			var h = hs[k], tli = byHref['#' + h.id];
+			if (tli && !toc.contains(h)) heads.push({ el: h, li: tli });
+		}
+	})();
+
+	function noBox(r) { return !r.width && !r.height; }
+	function rowOf(li) {
+		var a = childLink(li);
+		return a && (a.querySelector('.secno') || a.querySelector('.content'));
+	}
+	function setBand() {
+		var s = toc.querySelector('.secno');
+		if (!s) return;
+		var r = s.getBoundingClientRect(), t = toc.getBoundingClientRect();
+		if (noBox(r)) return;
+		var left = t.left + toc.clientLeft, right = left + toc.clientWidth;
+		toc.style.setProperty('--kr-toc-band-l', Math.max(BAND_L, Math.round(r.left - left)) + 'px');
+		toc.style.setProperty('--kr-toc-band-r', Math.max(0, Math.round(right - r.right)) + 'px');
+	}
+	function measureHeads() {
+		curDirty = false;
+		setBand();
+		var sy = window.pageYOffset, prev = -Infinity;
+		for (var k = 0; k < heads.length; k++) {
+			var r = heads[k].el.getBoundingClientRect();
+			boxless[k] = noBox(r);
+			if (!boxless[k]) prev = Math.max(prev, r.top + sy);
+			tops[k] = prev;
+		}
+	}
+	function pickHead() {
+		if (curDirty) measureHeads();
+		for (var pass = 0; ; pass++) {
+			var base = window.innerHeight * CUR_BASE, y = window.pageYOffset + base;
+			var lo = 0, hi = heads.length - 1, best = -1;
+			while (lo <= hi) {
+				var mid = (lo + hi) >> 1;
+				if (tops[mid] <= y) { best = mid; lo = mid + 1; } else hi = mid - 1;
+			}
+			while (best >= 0 && boxless[best]) best--;
+			var next = best + 1;
+			while (next < heads.length && boxless[next]) next++;
+			var ok = true, r;
+			if (best >= 0) { r = heads[best].el.getBoundingClientRect(); if (noBox(r) || r.top > base) ok = false; }
+			if (ok && next < heads.length) { r = heads[next].el.getBoundingClientRect(); if (noBox(r) || r.top <= base) ok = false; }
+			if (ok || pass) return best;
+			measureHeads();
+		}
+	}
+	function shownLi(li) {
+		var out = li;
+		for (var p = li.parentNode; p && p !== toc; p = p.parentNode) {
+			if (p.tagName === 'LI' && p.classList.contains('kr-toc-closed')) out = p;
+		}
+		return out;
+	}
+	function keepInView() {
+		if (!curLi || hover || Date.now() - userAt < USER_MS) return;
+		if (getComputedStyle(toc).position !== 'fixed') return;
+		var row = rowOf(curLi);
+		if (!row) return;
+		var r = row.getBoundingClientRect(), t = toc.getBoundingClientRect(), h = toc.clientHeight;
+		var top = r.top - t.top - toc.clientTop;
+		if (noBox(r) || (top >= KEEP && top + r.height <= h - KEEP)) return;
+		var want = Math.max(0, Math.min(Math.round(toc.scrollTop + top - h * PLACE_AT), toc.scrollHeight - h));
+		if (Math.abs(want - toc.scrollTop) < 1) return;
+		toc.scrollTop = want;
+		ownTop = toc.scrollTop;
+	}
+	function curTick() {
+		curFrame = 0;
+		var k = pickHead(), li = k < 0 ? null : shownLi(heads[k].li), moved = li !== curLi;
+		if (moved) {
+			if (curLi) curLi.classList.remove('kr-toc-cur');
+			if (li) li.classList.add('kr-toc-cur');
+			curLi = li;
+		}
+		if (moved || follow) keepInView();
+		follow = false;
+	}
+	// dirty — 배치가 바뀌었을 수 있어 다시 잼, keep — 줄이 그대로여도 목차 안에서 보이게 함(사이드바를 연 때 등)
+	function schedCur(dirty, keep) {
+		if (dirty) curDirty = true;
+		if (keep) follow = true;
+		if (!curFrame && heads.length) curFrame = requestAnimationFrame(curTick);
+	}
+
+	toc.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') hover = true; });
+	toc.addEventListener('pointerleave', function () { hover = false; });
+	toc.addEventListener('scroll', function () { if (Math.abs(toc.scrollTop - ownTop) >= 1) userAt = Date.now(); }, { passive: true });
+	window.addEventListener('scroll', function () { schedCur(false, false); }, { passive: true });
+	window.addEventListener('resize', function () { schedCur(true, true); });
+	window.addEventListener('load', function () { schedCur(true, true); });
+	doc.addEventListener('kr-lang', function () { schedCur(true, false); });
+	doc.addEventListener('toggle', function () { schedCur(true, false); }, true);
+	doc.addEventListener('click', function (e) {
+		if (e.target.closest && e.target.closest('.section-toggle')) schedCur(true, false);
+	});
+	if (window.ResizeObserver) new ResizeObserver(function () { schedCur(true, false); }).observe(doc.body);
+	new MutationObserver(function () { schedCur(true, true); }).observe(doc.body, { attributes: true, attributeFilter: ['class'] });
+
 	window.addEventListener('hashchange', function () { reveal(location.hash); });
 	reveal(location.hash);
+	schedCur(true, true);
 })();
 
 /* 식별자 정의 팝업 — 식별자(변수·상수·신택스 요소·함수 이름)를 누르면 3장(Symbols)의 상수 표나 6장(Syntax structures
@@ -3003,7 +3127,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	var MIN_W = 220;       // 여백이 이보다 좁으면 화면 아래 띠
 	var SHEET_H = 0.42;    // 띠 높이 상한 = 화면 높이 × 이 값
 	var SHEET_W = 760;     // 띠 폭 상한(오른쪽 끝에 맞춤 — 항목 글자와 ×N이 멀어지지 않게, 왼쪽 목차 사이드바의 단추를 덮지 않게)
-	var BASE = 0.2;        // 지금 보고 있는 절의 기준선 = 화면 위에서 화면 높이 × 이 값
+	var BASE = 0.3;        // 지금 보고 있는 절의 기준선 = 화면 위에서 화면 높이 × 이 값(목차 강조의 CUR_BASE와 같은 값)
 	var SITE_AT = 0.3;     // 호출 자리로 갈 때 그 자리를 놓는 높이 = 화면 높이 × 이 값
 	var FLASH_MS = 1800;   // 이동한 자리를 짚어 두는 시간
 	var MIN_H = 120;       // 넓은 화면 패널 높이 상한의 하한(길잡이 카드 위로 줄일 때도 이 높이는 둠)
