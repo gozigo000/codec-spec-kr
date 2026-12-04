@@ -676,8 +676,8 @@ a.kr-ch-lbl:hover { text-decoration: underline; }
 #kr-callh .kr-ch-graphsvg circle,
 #kr-callh.kr-ch-graph .kr-ch-row { transition: opacity .12s ease-out; }
 #kr-callh .kr-ch-scroll.kr-ch-hov .kr-ch-graphsvg .kr-ch-glines,
-#kr-callh .kr-ch-scroll.kr-ch-hov .kr-ch-graphsvg circle:not(.kr-ch-hl) { opacity: .15; }
-#kr-callh.kr-ch-graph .kr-ch-scroll.kr-ch-hov .kr-ch-row:not(.kr-ch-hl) { opacity: .5; }
+#kr-callh .kr-ch-scroll.kr-ch-hov .kr-ch-graphsvg circle:not(.kr-ch-hl) { opacity: .4; }
+#kr-callh.kr-ch-graph .kr-ch-scroll.kr-ch-hov .kr-ch-row:not(.kr-ch-hl) { opacity: .7; }
 #kr-callh .kr-ch-graphsvg .kr-ch-ghl > * { animation: kr-ch-hlin .12s ease-out; }
 #kr-callh .kr-ch-graphsvg .kr-ch-ghl path { stroke-width: 2.3; }
 #kr-callh .kr-ch-graphsvg .kr-ch-ghl path.kr-ch-gref { stroke-width: 1.8; opacity: 1; }
