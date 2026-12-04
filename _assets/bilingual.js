@@ -3085,11 +3085,20 @@ window.KR_ADDR = window.KR_ADDR || (function () {
  *                4장(표기 규약 — 수학 함수·서술자)은 대응에서 뺀다.
  *   함수 간선    코드 블록(pre)·신택스 테이블 칸에서 대응이 있는 이름이 f( 꼴로 나오면 그 코드의 절 → f의 절 호출. 정의 줄과
  *                같은 절 안의 호출은 뺀다. 한 이름이 여러 절에 대응하면 모두 간선으로 넣고 "모호"를 단다.
- * 패널 — 머리줄은 단추(참조 보임, 모두 접기, 깃 그래프, 깃 그래프에서는 모두 접기 대신 깊이 1·2·3)다. 고정 단추는 지금 절 줄의 오른쪽 끝에 둔다(placePin). 관계가 없는 절은 지금 절 줄 하나만, 번호 없는 절(머리말·Index 등)은 그 제목 한 줄만 보인다. 그 아래가 한 줄기 호출 나무다. 가운데 줄이 지금 보고 있는 절(화면 위에서 화면
+ *   보조 짝      한 절에 함수가 여럿 대응하면 다른 절이 그 절의 주제가 아닌 보조 함수만 빌려 쓰는 짝이 생기고(7.12.2 →
+ *                5.20.7.6의 is_inter_ref_frame), 이런 짝이 절 단위 순환을 만들어 그래프를 복잡하게 한다. 그래서 절마다 주 함수를
+ *                정하고(mainFns), 짝의 호출 자리가 모두 주 함수가 아닌 함수 이름이고 참조 자리가 없으면 그 짝을 보조 짝(p.aux)으로
+ *                둔다. 링크 호출 자리("… process is invoked")는 주제 호출이고, 주제 호출과 섞이거나 참조를 겸한 짝은 보조 짝이
+ *                아니다. 주 함수 — 대응한 함수가 하나면 그것, 제목이 "… functions"인 함수 모음 절은 모두, 함수 이름 낱말과 절
+ *                제목 낱말이 맞으면(titleScore — 함수 낱말의 50% 이상·제목 낱말의 34% 이상) 가장 잘 맞는 것, 아니면 본문
+ *                문장으로만 대응한 함수가 하나일 때 그것이다. 그래도 정해지지 않는 절은 모두 주 함수로 본다(잘못 가려지는 것보다
+ *                덜 가려지는 편이 안전하므로).
+ * 패널 — 머리줄은 단추(참조 보임, 보조 보임, 모두 접기, 깃 그래프, 깃 그래프에서는 모두 접기 대신 깊이 1·2·3)다. 고정 단추는 지금 절 줄의 오른쪽 끝에 둔다(placePin). 관계가 없는 절은 지금 절 줄 하나만, 번호 없는 절(머리말·Index 등)은 그 제목 한 줄만 보인다. 그 아래가 한 줄기 호출 나무다. 가운데 줄이 지금 보고 있는 절(화면 위에서 화면
  *   높이 × BASE 지점을 지난 마지막 절 제목 — 스크롤을 따라감)이고 굵은 글자·바탕으로 구별한다. 그 위에 이 절을 호출하는 절,
  *   아래에 이 절이 호출하는 절을 둔다. 묶음 머리말은 두지 않고 방향은 자리로 읽는다(펼침 단추의 title만 방향을 말함).
  *   항목은 번호·제목과 자리 수(×N)다. 호출이 있는 항목이 지금 절 쪽, 참조만 있는 항목(흐린 글자에 "참조" 표지)이 그 바깥이다
- *   — 아래쪽은 호출 다음 참조, 위쪽은 거울상이라 참조 다음 호출이다. 같은 무리 안은 위에서 아래로 본문에 나오는 순서다 — 짝의
+ *   — 아래쪽은 호출 다음 참조, 위쪽은 거울상이라 참조 다음 호출이다. 보조 짝은 "보조" 단추(기억, 기본 꺼짐)를 켰을 때만 보이고
+ *   호출 무리 안에서 흐린 글자에 "보조" 표지(title이 빌려 쓴 함수 이름)를 단다. 같은 무리 안은 위에서 아래로 본문에 나오는 순서다 — 짝의
  *   자리(×N이 도는 자리) 가운데 호출하는 절 안에서 가장 앞선 자리의 문서 순서라, 아래쪽은 이 절 본문이 부르는 차례대로, 위쪽은
  *   부르는 자리가 문서에 나오는 차례대로 놓인다(절 번호 순이 아니라 읽는 차례를 따르게). 호출하는 절 안에 자리가 없는 짝(방향
  *   뒤집기만 있음)은 무리의 끝이다. 자리마다 매기는 문서 순번은 그래프를 만들 때 한 번 정한다(같은 번역 단위 안은 원문 글자 위치
@@ -3107,14 +3116,14 @@ window.KR_ADDR = window.KR_ADDR || (function () {
  *   ROOT_AT 자리에 둠).
  * 깃 그래프 보기 — "깃 그래프" 단추(켜짐 기억, 기본 꺼짐)는 호출 관계를 커밋 그래프 모양으로 보인다. 나무와 달리 펼치기가
  *   없고("모두 접기"와 ▸를 쓰지 않음), 머리줄의 깊이 단추 1·2·3(기억, 기본 1)이 지금 절에서 위쪽(이 절을 호출하는 쪽)·아래쪽
- *   (이 절이 호출하는 쪽)으로 처음에 몇 단계까지 한 번에 그릴지 정한다. "참조" 단추를 끄면 참조만 있는 간선은 따라가지도
- *   그리지도 않는다.
+ *   (이 절이 호출하는 쪽)으로 처음에 몇 단계까지 한 번에 그릴지 정한다. "참조" 단추를 끄면 참조만 있는 간선은, "보조" 단추를
+ *   끄면 보조 짝은 따라가지도 그리지도 않는다(visible — 선 수·깊이·레인·더 놓을 것 판정에서도 빠짐).
  *   점 누름 — 지금 절이 아닌 점을 누르면 그 절에서 그 쪽 방향으로 한 단계 더 나아간 절을 모두 놓는다(깊이 밖이어도). 이미 놓인
  *     절은 새 점 없이 선으로 잇는다. 다시 누르면 그 누름으로 놓인 절과 그 아래로 더 펼친 것을 거둔다. 점 모양은 누르면 무엇이
  *     되는지를 말한다 — 눌러서 거둘 수 있는 점(펼친 점)은 고리 크기로 꽉 채운 점, 눌러서 더 놓을 수 있는 점은 빈 고리를 두른
  *     점, 눌러도 바뀌지 않는 점(끝 점, 깊이 단추로 이미 짝을 다 그린 점)은 작은 점이다. 누름 영역은 그래프 칸 폭 × 이웃 줄과의
  *     가운데까지라 점보다 넓다(SVG에 직접 단 처리기 — 폰의 터치 보정이 누름을 항목 줄로 옮기지 않게). 펼친 상태(gexp)는
- *     절·깊이·참조·보기가 바뀌면 비운다(render).
+ *     절·깊이·참조·보조·보기가 바뀌면 비운다(render).
  *   점 위 강조 — 마우스(또는 펜)를 점의 누름 영역(지금 절 포함)에 올리면 그 점에서 나가고 드는 선 전부와 이어진 점·항목 줄을
  *     강조하고 나머지는 흐리게 한다(setHover). 선은 간선마다 따로 그리므로 세로선을 함께 쓰는 형제 선도 하나씩 강조된다. 손가락
  *     누름은 hover가 없으므로 강조하지 않고(pointerType), 벗어나거나 다시 그리면(펼침·깊이·참조·절 바뀜·크기 변화) 지운다.
@@ -3141,10 +3150,12 @@ window.KR_ADDR = window.KR_ADDR || (function () {
  *     모두 그래프 칸 오른쪽의 한 세로 줄에서 시작한다. 절 수가 MAX_ROWS를 넘으면(점 누름으로 놓인 절 포함) 가까운 절부터 그만큼만
  *     그리고 알림 줄을 둔다.
  *   색·점 — 선을 내는 출발 점마다 LANE_COLORS를 돌려 쓰고(지금 절의 선은 첫 색), 점은 그 점으로 드는 부모 선의 색이다. 참조만
- *     있는 간선은 점선, 그 점은 속이 빈 점이며(펼친 점은 참조여도 꽉 채움), 지금 절의 점은 크고 테두리가 있다.
+ *     있는 간선은 점선, 그 점은 속이 빈 점이며(펼친 점은 참조여도 꽉 채움), 지금 절의 점은 크고 테두리가 있다. 보조 짝의 선은
+ *     출발 점과 무관하게 회색(AUX_COLOR) 실선이고 화살촉도 회색이다 — 주제 호출의 색 선과 참조의 점선 어느 쪽과도 구별되게.
+ *     보조 선으로 놓인 점은 같은 규칙으로 회색이고, 그 점에서 나가는 선은 출발 점 색 규칙을 따른다.
  *   줄 — 항목 글자는 그 절로 가고, ×N은 그 줄을 놓은 부모와의 짝의 자리를 돈다(한 줄로 여러 간선이 들어와도 대상이 하나로
- *     정해지게 — title이 그 부모를 말함). 고정·참조·hold 알림·띠·길잡이 카드 위 높이 처리는 나무와 같다. 절이 바뀌면 다시 계산해
- *     그리고 지금 절 줄이 보이게 한다(centerRoot). 나무의 펼친 상태는 그래프로 갈 때 떼어 두었다가 같은 절·같은 참조 상태로
+ *     정해지게 — title이 그 부모를 말함). 고정·참조·보조·hold 알림·띠·길잡이 카드 위 높이 처리는 나무와 같다. 절이 바뀌면 다시 계산해
+ *     그리고 지금 절 줄이 보이게 한다(centerRoot). 나무의 펼친 상태는 그래프로 갈 때 떼어 두었다가 같은 절·같은 참조·보조 상태로
  *     돌아오면 되붙인다. 줄 높이는 제목 줄바꿈으로 달라지므로 점 자리를 재어 목록 내용 위에 겹친 SVG 하나에 그리고(점의 누름
  *     영역 밖에서는 누름을 가로채지 않음), 목록 크기가 바뀌면(패널 폭, 글꼴 로드, 띠 펴기 — ResizeObserver) 다음 프레임에 다시
  *     맞춘다.
@@ -3159,7 +3170,8 @@ window.KR_ADDR = window.KR_ADDR || (function () {
  * 성능 — 절 제목 위치를 재어 두고 스크롤 때는 이분 탐색만 한다(rAF로 묶음). 본문 크기·창 크기·body class·한/영 전환으로
  *   배치가 바뀌면 다시 잰다. 패널은 절이 바뀔 때만 다시 그린다.
  * 확인용으로 window.KR_CALLH에 그래프 크기·구축 시간, 마지막 스크롤 처리(tickMs)·다시 그리기(renderMs) 시간, 간선 목록
- * edges(), 자기 호출 selfCalls(), 함수 대응 fns(), 상태 state(), 깃 그래프 모형 요약 graph()를 둔다.
+ * edges()(짝마다 보조 여부 aux·빌려 쓴 보조 함수 auxFns), 자기 호출 selfCalls(), 함수 대응 fns()(보조 함수로 보는 절 auxAt),
+ * 상태 state(), 깃 그래프 모형 요약 graph()를 둔다.
  */
 (function () {
 	'use strict';
@@ -3168,6 +3180,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 
 	var STORE_KEY = 'kr-callh';        // 켜짐·꺼짐
 	var STORE_REF = 'kr-callh-ref';    // 참조만 있는 항목을 보임(기본 보임)
+	var STORE_AUX = 'kr-callh-aux';    // 보조 짝을 보임(기본 숨김)
 	var STORE_FOLD = 'kr-callh-fold';  // 화면 아래 띠를 접음
 	var STORE_GRAPH = 'kr-callh-graph';  // 깃 그래프 보기(기본 꺼짐 — 들여쓴 나무)
 	var STORE_DEPTH = 'kr-callh-depth';  // 깃 그래프의 깊이(1·2·3, 기본 1)
@@ -3178,6 +3191,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	var HIT_END = 12;      // 깃 그래프 맨 위·맨 아래 줄 점의 누름 영역 — 점 가운데에서 바깥쪽으로(다른 줄은 이웃 줄과의 가운데까지)
 	var MAX_ROWS = 300;    // 깃 그래프에 놓는 절 수의 상한(지금 절 빼고) — 넘으면 가까운 절부터 이만큼만 그리고 알림 줄을 둠
 	var LANE_COLORS = ['#2b6cb0', '#dd6b20', '#2f855a', '#d53f8c', '#6b46c1', '#0987a0'];  // 선을 내는 주인마다 돌려 씀(지금 절의 선이 첫 색)
+	var AUX_COLOR = '#a0aec0';  // 보조 짝의 선·화살촉과 보조 선으로 놓인 점(주인 색과 무관)
 	var GAP = 16;          // 본문 칼럼 오른쪽 끝과 패널 사이
 	var EDGE = 12;         // 화면 가장자리 여백
 	var MIN_W = 220;       // 여백이 이보다 좁으면 화면 아래 띠
@@ -3226,8 +3240,8 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 
 	var G = null;  // 그래프
 	var stat = window.KR_CALLH = { nodes: 0, pairs: 0, callPairs: 0, sites: { call: 0, ref: 0, decl: 0, fn: 0 }, fnCount: 0, ambiguous: 0, buildMs: 0 };
-	var on = false, pinned = false, hold = false, showRef = true, folded = false, narrow = false, graph = false;
-	var btn = null, panel = null, headTitle = null, refBtn = null, pinBtn = null, foldBtn = null, holdEl = null, scroller = null;
+	var on = false, pinned = false, hold = false, showRef = true, showAux = false, folded = false, narrow = false, graph = false;
+	var btn = null, panel = null, headTitle = null, refBtn = null, auxBtn = null, pinBtn = null, foldBtn = null, holdEl = null, scroller = null;
 	var graphBtn = null, collapseBtn = null, depthEl = null, svg = null, gro = null, topD = 0;
 	var depth = 1, gm = null, lanePx = LANE, treeSave = null, graphFrame = 0;
 	var gexp = [];  // 깃 그래프에서 눌러 펼친 점(절 번호, 누른 차례) — render가 비우고 점 누름만 바꾼다
@@ -3446,6 +3460,123 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		return false;
 	}
 
+	// ------------------------------------------------------------ 주 함수·보조 짝
+
+	// 제목 맞대기에서 빼는 낱말과 함수 이름의 약어 → 제목 낱말 앞머리
+	var TITLE_STOP = new Set(['process', 'processes', 'syntax', 'semantics', 'function', 'functions', 'the', 'of', 'a', 'an', 'for',
+		'and', 'to', 'in', 'on', 'from', 'with', 'by']);
+	var ABBR = { tpl: ['temporal'], dist: ['distance'], ref: ['reference'], refs: ['references', 'reference'], info: ['information'],
+		ctx: ['context'], mvs: ['mv', 'motion'], intra: ['intra'], pred: ['prediction'], coef: ['coefficient', 'coefficients'],
+		coeffs: ['coefficients'], tx: ['transform'], bsize: ['block'], params: ['parameters'], param: ['parameter'] };
+
+	// 절 제목의 낱말(소문자, TITLE_STOP 뺌) — 제목이 "General"이면 상위 절 제목으로 본다(제목만으로는 주제를 알 수 없으므로).
+	function titleWords(node) {
+		var t = node.title;
+		if (/^general$/i.test(t.trim()) && node.level.indexOf('.') >= 0) {
+			var up = G.byLevel.get(node.level.replace(/[.][^.]+$/, ''));
+			if (up) t = up.title;
+		}
+		return (t.toLowerCase().match(/[a-z0-9]+/g) || []).filter(function (w) { return !TITLE_STOP.has(w); });
+	}
+
+	// 함수 이름의 낱말 — 밑줄과 대소문자 경계로 나눈다(is_inter_ref_frame → is·inter·ref·frame, MHCCPPred → mhccp·pred).
+	function fnWords(f) {
+		var out = [], parts = f.split('_');
+		for (var i = 0; i < parts.length; i++) {
+			var m = parts[i].match(/[A-Z]?[a-z0-9]+|[A-Z]+(?![a-z])/g);
+			if (m) for (var k = 0; k < m.length; k++) out.push(m[k].toLowerCase());
+		}
+		return out;
+	}
+
+	// 함수 낱말 t가 맞는 제목 낱말의 자리 — 같은 낱말·앞머리 일치·약어(ABBR), 없으면 이어진 제목 낱말의 머리글자(mv = motion
+	// vector, pc = pixel classified). 맞지 않으면 빈 목록.
+	function tokMatch(t, words) {
+		var i, j, k, a = ABBR.hasOwnProperty(t) ? ABBR[t] : [];
+		for (i = 0; i < words.length; i++) {
+			var w = words[i];
+			if (w === t || (t.length >= 2 && w.lastIndexOf(t, 0) === 0) || (w.length >= 3 && t.lastIndexOf(w, 0) === 0)) return [i];
+			for (k = 0; k < a.length; k++) if (w.lastIndexOf(a[k], 0) === 0 || a[k].lastIndexOf(w, 0) === 0) return [i];
+		}
+		var tt = t.length > 2 && t.charAt(t.length - 1) === 's' ? t.slice(0, -1) : t;
+		for (i = 0; i < words.length; i++) {
+			for (j = i + 2; j <= Math.min(words.length, i + 6); j++) {
+				var s = '';
+				for (k = i; k < j; k++) s += words[k].charAt(0);
+				if (s === tt) { var r = []; for (k = i; k < j; k++) r.push(k); return r; }
+			}
+		}
+		return [];
+	}
+
+	// 함수 이름과 절 제목이 맞는 정도 — [맞은 함수 낱말의 비율, 맞은 제목 낱말의 비율]. get은 제목에 get이 없으면 세지 않는다.
+	function titleScore(f, words) {
+		var toks = fnWords(f).filter(function (t) { return !(t === 'get' && words.indexOf('get') < 0); });
+		if (!toks.length || !words.length) return [0, 0];
+		var hit = 0, cov = new Set();
+		for (var i = 0; i < toks.length; i++) {
+			var m = tokMatch(toks[i], words);
+			if (m.length) { hit++; for (var k = 0; k < m.length; k++) cov.add(m[k]); }
+		}
+		return [hit / toks.length, cov.size / words.length];
+	}
+
+	// 절의 주 함수(머리 주석 "보조 짝") — 주 함수가 아닌 대응 함수(보조 함수)의 이름 집합을 돌려준다. 정해지지 않으면 빈 집합.
+	function auxOf(node, fl, defs) {
+		var none = new Set();
+		if (fl.length < 2 || /\bfunctions\s*$/i.test(node.title)) return none;
+		var words = titleWords(node), sc = new Map(), best = null, i, f;
+		for (i = 0; i < fl.length; i++) {
+			var s = titleScore(fl[i], words);
+			sc.set(fl[i], s);
+			if (!best || s[0] > best[0] || (s[0] === best[0] && s[1] > best[1])) best = s;
+		}
+		var main = new Set();
+		if (best[0] >= 0.5 && best[1] >= 0.34) {
+			for (i = 0; i < fl.length; i++) {
+				var v = sc.get(fl[i]);
+				if (v[0] >= 0.5 && v[1] >= 0.34 && v[0] >= best[0] - 0.01) main.add(fl[i]);
+			}
+		} else {
+			var sent = fl.filter(function (x) { return !(defs && defs.has(x)); });
+			if (sent.length !== 1) return none;
+			main.add(sent[0]);
+		}
+		var aux = new Set();
+		for (i = 0; i < fl.length; i++) if (!main.has(f = fl[i])) aux.add(f);
+		return aux;
+	}
+
+	// 보조 짝 — 호출 자리가 모두 호출받는 절의 보조 함수 이름이고 참조 자리가 없는 짝(p.aux, 빌려 쓴 함수 p.auxFns).
+	function markAux(defAt) {
+		var fnsAt = new Map();
+		G.fns.forEach(function (list, f) {
+			for (var k = 0; k < list.length; k++) {
+				if (!fnsAt.has(list[k].i)) fnsAt.set(list[k].i, []);
+				fnsAt.get(list[k].i).push(f);
+			}
+		});
+		G.auxAt = new Map();  // 절 번호 → 보조 함수 이름 집합
+		fnsAt.forEach(function (fl, idx) {
+			var s = auxOf(G.nodes[idx], fl, defAt.get(idx));
+			if (s.size) G.auxAt.set(idx, s);
+		});
+		G.pairs.forEach(function (p) {
+			p.aux = false;
+			p.auxFns = null;
+			var set = G.auxAt.get(p.dst.i);
+			if (!set || !p.calls || p.refs) return;
+			var names = [];
+			for (var k = 0; k < p.sites.length; k++) {
+				var s = p.sites[k];
+				if (s.kind === 'call' || (s.kind === 'fn' && !set.has(s.f))) return;
+				if (s.kind === 'fn' && names.indexOf(s.f) < 0) names.push(s.f);
+			}
+			p.aux = true;
+			p.auxFns = names.sort();
+		});
+	}
+
 	function build() {
 		if (G) return;
 		var t0 = performance.now(), i, k, m;
@@ -3518,6 +3649,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		}
 		var inCode = new Set();  // 코드에 f( 꼴로 나오는 이름
 		var own = new Map();  // 코드 덩어리(pre 하나·문법 표 하나) → 그 안에서 정의하는 함수 이름(재귀 판정)
+		var defAt = new Map();  // 절 번호 → 그 절의 코드가 정의하는 함수 이름(주 함수 판정에서 문장으로만 대응한 함수를 가림)
 		for (i = 0; i < codes.length; i++) {
 			var cd = codes[i], text = cd.el.textContent;
 			cd.text = text;
@@ -3526,6 +3658,8 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			while ((m = DEF_LINE.exec(text))) {
 				if (KEYWORD.test(m[1])) continue;
 				mapFn(m[1], cd.src, true);
+				if (!defAt.has(cd.src.i)) defAt.set(cd.src.i, new Set());
+				defAt.get(cd.src.i).add(m[1]);
 				cd.defs.push(m.index + m[0].indexOf(m[1]));
 				if (!own.has(cd.grp)) own.set(cd.grp, new Set());
 				own.get(cd.grp).add(m[1]);
@@ -3585,6 +3719,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			for (q = 0; q < list.length; q++) list[q].ord = ord++;
 		});
 		G.pairs.forEach(function (p) { p.first = firstSite(p, ord); });
+		markAux(defAt);
 		// 형제의 차례 — 짝이 본문에 처음 나오는 자리 순(firstSite). 아래쪽은 이 절 본문에서 부르는 차례, 위쪽은 부르는 절들의 자리 차례다.
 		for (i = 0; i < G.nodes.length; i++) {
 			G.out[i].sort(function (x, y) { return x.first - y.first || x.dst.i - y.dst.i; });
@@ -3852,10 +3987,13 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		cur.appendChild(cap);
 		cur.appendChild(headTitle);
 		refBtn = button('kr-ch-btn kr-ch-refbtn', '참조', '참조만 있는 절(호출 표지가 없는 링크)도 흐린 글자로 보입니다');
+		auxBtn = button('kr-ch-btn kr-ch-auxbtn', '보조', '절의 주제가 아닌 보조 함수만 빌려 쓰는 관계(예: 7.12.2가 5.20.7.6의 is_inter_ref_frame만 부름)도 ' +
+			'보입니다 — 나무는 흐린 글자에 "보조" 표지, 깃 그래프는 회색 선');
 		pinBtn = button('kr-ch-btn kr-ch-pinbtn', 'fix', '지금 절에 고정 — 스크롤해도 바꾸지 않습니다');
 		foldBtn = button('kr-ch-btn kr-ch-foldbtn', '▾', '접기 (Esc)');
 		head.appendChild(cur);
 		head.appendChild(refBtn);
+		head.appendChild(auxBtn);
 		collapseBtn = button('kr-ch-btn kr-ch-collapsebtn', '모두 접기', '펼친 항목을 모두 접어 처음 모습으로 돌립니다');
 		head.appendChild(collapseBtn);
 		graphBtn = button('kr-ch-btn kr-ch-graphbtn', '깃 그래프', '호출 관계를 깃 그래프 모양(한 절 한 점, 레인·연결선)으로 봅니다');
@@ -3884,6 +4022,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	function paintButtons() {
 		if (!panel) return;
 		refBtn.setAttribute('aria-pressed', showRef ? 'true' : 'false');
+		auxBtn.setAttribute('aria-pressed', showAux ? 'true' : 'false');
 		graphBtn.setAttribute('aria-pressed', graph ? 'true' : 'false');
 		panel.classList.toggle('kr-ch-graph', graph);
 		collapseBtn.hidden = graph;  // 깃 그래프에는 펼침이 없다(깊이 단추가 대신함)
@@ -3946,15 +4085,28 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		return n;
 	}
 
-	// 보이는 짝을 위에서 아래로 놓을 차례 — 호출이 지금 절 쪽이므로 아래쪽(out)은 호출·참조, 위쪽(in)은 참조·호출.
+	// 보이는 짝을 위에서 아래로 놓을 차례 — 호출이 지금 절 쪽이므로 아래쪽(out)은 호출·참조, 위쪽(in)은 참조·호출. 보조 짝은
+	// 호출 무리 안에서 본문에 나오는 순서를 따르고, "보조" 단추를 끄면 뺀다.
 	function visible(pairs, dir) {
 		var calls = [], refs = [];
 		for (var i = 0; i < pairs.length; i++) {
-			if (pairs[i].calls) calls.push(pairs[i]);
+			if (pairs[i].calls) { if (showAux || !pairs[i].aux) calls.push(pairs[i]); }
 			else if (showRef) refs.push(pairs[i]);
 		}
 		return dir === 'in' ? refs.concat(calls) : calls.concat(refs);
 	}
+
+	// 한쪽의 짝이 모두 숨겨졌을 때의 알림 — 숨긴 까닭(참조·보조)에 맞는 단추를 말한다.
+	function hiddenNote(dir, pairs) {
+		var ref = false, aux = false;
+		for (var i = 0; i < pairs.length; i++) { if (!pairs[i].calls) ref = true; else if (pairs[i].aux) aux = true; }
+		var e = el('div', 'kr-ch-empty kr-ch-' + dir);
+		e.textContent = (dir === 'in' ? '이 절을 가리키는' : '이 절이 가리키는') + ' 절은 ' +
+			(ref && aux ? '참조·보조 함수 호출만 있음 — "참조"·"보조" 단추로' : aux ? '보조 함수 호출만 있음 — "보조" 단추로' : '참조만 있음 — "참조" 단추로') + ' 봅니다';
+		scroller.appendChild(e);
+	}
+
+	var AUX_TIP = '절의 주제가 아닌 보조 함수만 빌려 쓰는 관계입니다 — ';
 
 	function tag(row, text, cls, title) {
 		var t = el('span', 'kr-ch-tag ' + cls);
@@ -3965,7 +4117,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 
 	function item(p, dir, path) {
 		var other = dir === 'in' ? p.src : p.dst;
-		var li = el('li', 'kr-ch-item' + (p.calls ? '' : ' kr-ch-ref'));
+		var li = el('li', 'kr-ch-item' + (p.calls ? p.aux ? ' kr-ch-aux' : '' : ' kr-ch-ref'));
 		li._pair = p;
 		li._dir = dir;
 		li._path = path;
@@ -3990,6 +4142,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		row.appendChild(a);
 		if (cyc) tag(row, '순환', 'kr-ch-cyc', '이미 이 호출 사슬에 나온 절입니다 — 더 펼치지 않습니다');
 		if (!p.calls) tag(row, '참조', 'kr-ch-reftag', '호출 표지 없이 가리키는 링크(설명·참조)만 있습니다');
+		if (p.aux) tag(row, '보조', 'kr-ch-auxtag', AUX_TIP + p.auxFns.join(', '));
 		if (p.amb) tag(row, '모호', 'kr-ch-amb', '여러 절에 대응하는 함수 이름으로 단 간선이 들어 있습니다');
 		var n = p.calls || p.refs;
 		row.appendChild(button('kr-ch-n', '×' + n, (p.calls ? '호출 자리 ' : '참조 자리 ') + n + '곳 — 누를 때마다 다음 자리로 이동'));
@@ -4005,7 +4158,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		return ul;
 	}
 
-	// 한쪽(위 = 이 절을 호출하는 절, 아래 = 이 절이 호출하는 절). 짝이 없으면 비우고, 참조만 있는데 숨겼으면 그렇다고 알린다.
+	// 한쪽(위 = 이 절을 호출하는 절, 아래 = 이 절이 호출하는 절). 짝이 없으면 비우고, 참조·보조 짝만 있는데 숨겼으면 그렇다고 알린다.
 	function side(dir, n) {
 		var pairs = dir === 'in' ? G.inn[n.i] : G.out[n.i];
 		var ul = items(pairs, dir, [n.i]);
@@ -4013,11 +4166,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			ul.classList.add('kr-ch-' + dir);
 			ul.setAttribute('aria-label', dir === 'in' ? '이 절을 호출하는 절' : '이 절이 호출하는 절');
 			scroller.appendChild(ul);
-		} else if (pairs.length) {
-			var e = el('div', 'kr-ch-empty kr-ch-' + dir);
-			e.textContent = (dir === 'in' ? '이 절을 가리키는' : '이 절이 가리키는') + ' 절은 참조만 있음 — "참조" 단추로 봅니다';
-			scroller.appendChild(e);
-		}
+		} else if (pairs.length) hiddenNote(dir, pairs);
 		return ul;
 	}
 
@@ -4239,13 +4388,14 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			(segs[M] || (segs[M] = [])).push({ a: Math.min(a, b), b: Math.max(a, b), o: o });
 			if (M > maxLane) maxLane = M;
 		});
-		// 색 — 선을 내는 주인마다 LANE_COLORS를 돌려 쓰고(지금 절의 선은 첫 색), 점은 그 점으로 드는 부모 선의 색이다.
+		// 색 — 선을 내는 주인마다 LANE_COLORS를 돌려 쓰고(지금 절의 선은 첫 색), 점은 그 점으로 드는 부모 선의 색이다. 보조 짝의
+		// 선은 주인과 무관하게 회색이라 주인의 색 차례에 들지 않고, 보조 선으로 놓인 점은 회색(-1)이다.
 		color.set(n.i, 0);
-		edges.forEach(function (e) { if (e.kind === 'child') e.vl = lane.get(e.owner.i); gcolor.set(e.owner.i, -1); });
+		edges.forEach(function (e) { if (e.kind === 'child') e.vl = lane.get(e.owner.i); if (!e.p.aux) gcolor.set(e.owner.i, -1); });
 		['out', 'in'].forEach(function (f) {
 			frames[f].forEach(function (x, k) {
 				if (gcolor.get(x.i) === -1) gcolor.set(x.i, x === n ? 0 : ++colorN);
-				if (k) color.set(x.i, gcolor.get(parent.get(x.i).i));
+				if (k) color.set(x.i, pair.get(x.i).aux ? -1 : gcolor.get(parent.get(x.i).i));
 			});
 		});
 		// 더 놓을 것이 있는 점 — 깊이 안의 절(거리 < N)은 짝을 이미 다 따라갔다. 깊이 끝의 절은 그 쪽 짝 가운데 아직 그리지 않은
@@ -4263,7 +4413,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	// 깃 그래프 보기의 줄 — 번호·제목, 표지(참조·모호), 이 줄을 놓은 부모와의 짝의 ×N. 펼침 단추 칸은 점 높이를 재는 자리로만 둔다.
 	function gitem(x) {
 		var p = gm.pair.get(x.i), par = gm.parent.get(x.i), dir = gm.side.get(x.i).dir;
-		var li = el('li', 'kr-ch-item' + (p.calls ? '' : ' kr-ch-ref'));
+		var li = el('li', 'kr-ch-item' + (p.calls ? p.aux ? ' kr-ch-aux' : '' : ' kr-ch-ref'));
 		li._pair = p;
 		li._dir = dir;
 		li._path = [];
@@ -4277,6 +4427,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		label(x, a);
 		row.appendChild(a);
 		if (!p.calls) tag(row, '참조', 'kr-ch-reftag', '호출 표지 없이 가리키는 링크(설명·참조)만 있습니다');
+		if (p.aux) tag(row, '보조', 'kr-ch-auxtag', AUX_TIP + p.auxFns.join(', '));
 		if (p.amb) tag(row, '모호', 'kr-ch-amb', '여러 절에 대응하는 함수 이름으로 단 간선이 들어 있습니다');
 		var k = p.calls || p.refs;
 		row.appendChild(button('kr-ch-n', '×' + k, (p.calls ? '호출 자리 ' : '참조 자리 ') + k + '곳 — 이 줄을 놓은 절(' +
@@ -4284,13 +4435,6 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		li.appendChild(row);
 		gm.rowEl.set(x.i, row);
 		return li;
-	}
-
-	// 한쪽에 짝이 있으나 모두 참조라 숨겼을 때의 알림(나무와 같은 글).
-	function emptySide(dir) {
-		var e = el('div', 'kr-ch-empty kr-ch-' + dir);
-		e.textContent = (dir === 'in' ? '이 절을 가리키는' : '이 절이 가리키는') + ' 절은 참조만 있음 — "참조" 단추로 봅니다';
-		scroller.appendChild(e);
 	}
 
 	// 점 누름 — 더 놓을 것이 있는 점이면 펼치고, 펼친 점이면 그 누름으로 놓인 절과 그 아래로 더 펼친 것을 거둔다(놓은 펼친 점을
@@ -4319,7 +4463,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			ul.setAttribute('aria-label', '이 절을 호출하는 절');
 			for (k = 0; k < at; k++) ul.appendChild(gitem(r[k]));
 			scroller.appendChild(ul);
-		} else if (G.inn[n.i].length) emptySide('in');
+		} else if (G.inn[n.i].length) hiddenNote('in', G.inn[n.i]);  // 한쪽에 짝이 있으나 모두 숨겼음(나무와 같은 글)
 		rootRow = makeRootRow(n);
 		gm.rowEl.set(n.i, rootRow);
 		scroller.appendChild(rootRow);
@@ -4328,7 +4472,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			ul.setAttribute('aria-label', '이 절이 호출하는 절');
 			for (k = at + 1; k < r.length; k++) ul.appendChild(gitem(r[k]));
 			scroller.appendChild(ul);
-		} else if (G.out[n.i].length) emptySide('out');
+		} else if (G.out[n.i].length) hiddenNote('out', G.out[n.i]);
 		if (gm.cut) note('줄이 많아 가까운 절 ' + MAX_ROWS + '개까지만 그렸습니다 — 깊이를 줄이면 모두 보입니다.');
 		placePin();
 	}
@@ -4393,8 +4537,8 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	// 선은 거슬러 올라가는 같은 꼴이다. 세로선 레인이 주인 레인이 아니면(비켜 가는 선) 주인 점과 이웃 줄 사이에서 세로로 나가 둥글게
 	// 꺾이는 짧은 가로 결로 그 레인에 옮겨 탄다. 같은 주인의 선은 세로선이 겹쳐 한 줄로 보인다. 색은 주인의 색이다. 되돌아가는 선은 위→아래
 	// 규약을 거스르므로 도착 점 쪽 끝에 화살촉을 단다(앞으로 가는 선은 위가 호출하는 절이라 화살촉 없이 읽힘). 자기 자신을 호출하는
-	// 절은 점 오른쪽 위에 작은 고리를 둔다. 참조만 있는 간선은 점선으로 먼저 그려, 같은 세로선을 지나는 호출 간선의 실선이 그
-	// 위에 온다. 배치를 바꾸지 않으므로 크기 감시에서 불러도 된다.
+	// 절은 점 오른쪽 위에 작은 고리를 둔다. 참조만 있는 간선은 점선, 보조 짝은 회색 실선으로 그 차례대로 먼저 그려, 같은 세로선을
+	// 지나는 주제 호출 간선의 색 실선이 그 위에 온다. 배치를 바꾸지 않으므로 크기 감시에서 불러도 된다.
 	function drawGraph() {
 		if (!graph || !panel || !scroller) return;
 		clearHover();
@@ -4420,9 +4564,9 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		var sr = scroller.getBoundingClientRect(), lp = lanePx, k = LANE_COLORS.length;
 		var ox = sr.left + scroller.clientLeft - scroller.scrollLeft, oy = sr.top + scroller.clientTop - scroller.scrollTop;
 		var x0 = rootRow.getBoundingClientRect().left - px(getComputedStyle(rootRow).marginLeft) - ox;  // 레인 0의 왼쪽 끝
-		var ys = new Map(), maxY = 0, refPaths = '', callPaths = '', arrows = '', dots = '', i;
+		var ys = new Map(), maxY = 0, refPaths = '', auxPaths = '', callPaths = '', arrows = '', dots = '', i;
 		function X(L) { return x0 + L * lp + lp / 2; }
-		function C(x) { return LANE_COLORS[gm.color.get(x.i) % k]; }
+		function C(x) { var c = gm.color.get(x.i); return c < 0 ? AUX_COLOR : LANE_COLORS[c % k]; }
 		gm.rowEl.forEach(function (row, idx) { var y = dotY(row, oy); ys.set(idx, y); if (y > maxY) maxY = y; });
 		for (i = 0; i < gm.edges.length; i++) {
 			var e = gm.edges[i], o = e.owner, t = e.other, yo = ys.get(o.i), yt = ys.get(t.i);
@@ -4439,14 +4583,15 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			}
 			var R = Math.min(lp, Math.abs(xt - xv), span / 2, span - h);
 			d += 'V' + fmt(yt - sg * R) + 'Q' + fmt(xv) + ' ' + fmt(yt) + ' ' + fmt(xv + b * R) + ' ' + fmt(yt) + 'H' + fmt(xt);
-			var s = '<path d="' + d + '" stroke="' + LANE_COLORS[gm.gcolor.get(o.i) % k] + '" data-o="' + o.i + '" data-e="' + i + '"' +
-				(e.p.calls ? '' : ' class="kr-ch-gref"') + '/>';
-			if (e.p.calls) callPaths += s; else refPaths += s;
+			var col = e.p.aux ? AUX_COLOR : LANE_COLORS[gm.gcolor.get(o.i) % k];  // 보조 짝은 주인과 무관하게 회색
+			var s = '<path d="' + d + '" stroke="' + col + '" data-o="' + o.i + '" data-e="' + i + '"' +
+				(e.p.calls ? e.p.aux ? ' class="kr-ch-gaux"' : '' : ' class="kr-ch-gref"') + '/>';
+			if (!e.p.calls) refPaths += s; else if (e.p.aux) auxPaths += s; else callPaths += s;
 			if (e.kind === 'back') {  // 화살촉 — 끝은 도착 점(고리가 있으면 그 고리)의 테두리, 마지막 가로 결(b) 쪽을 가리킴
 				var rt = t === gm.root ? 5 : gm.open.has(t.i) ? 4.4 : gm.more.has(t.i) ? 5.6 : 3.2;
 				var tx = xt - b * (rt + 0.6), bx = tx - b * 4.6;
 				arrows += '<polygon points="' + fmt(tx) + ',' + fmt(yt) + ' ' + fmt(bx) + ',' + fmt(yt - 2.7) + ' ' + fmt(bx) + ',' + fmt(yt + 2.7) +
-					'" fill="' + LANE_COLORS[gm.gcolor.get(o.i) % k] + '" data-e="' + i + '" class="kr-ch-garrow' + (e.p.calls ? '' : ' kr-ch-gref') + '"/>';
+					'" fill="' + col + '" data-e="' + i + '" class="kr-ch-garrow' + (e.p.calls ? e.p.aux ? ' kr-ch-gaux' : '' : ' kr-ch-gref') + '"/>';
 			}
 		}
 		// 자기 자신을 호출하는 절의 고리 — 점(고리가 둘러 있으면 그 고리) 오른쪽 위
@@ -4490,14 +4635,14 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		});
 		svg.setAttribute('width', String(Math.ceil(gx1)));  // 누름 영역이 항목 줄 앞까지
 		svg.setAttribute('height', String(Math.ceil(maxY + 8)));
-		svg.innerHTML = '<g class="kr-ch-glines">' + refPaths + callPaths + arrows + '</g><g class="kr-ch-ghl"></g>' + dots + hits;
+		svg.innerHTML = '<g class="kr-ch-glines">' + refPaths + auxPaths + callPaths + arrows + '</g><g class="kr-ch-ghl"></g>' + dots + hits;
 	}
 
-	// 나무 ↔ 깃 그래프. 나무의 펼친 상태는 그래프로 갈 때 떼어 두었다가, 같은 절·같은 참조 상태로 돌아오면 그대로 되붙인다.
+	// 나무 ↔ 깃 그래프. 나무의 펼친 상태는 그래프로 갈 때 떼어 두었다가, 같은 절·같은 참조·보조 상태로 돌아오면 그대로 되붙인다.
 	function setGraph(v) {
 		clearHover();
 		if (v) {
-			treeSave = { idx: shownIdx, ref: showRef, kids: Array.prototype.slice.call(scroller.childNodes), rootRow: rootRow,
+			treeSave = { idx: shownIdx, ref: showRef, aux: showAux, kids: Array.prototype.slice.call(scroller.childNodes), rootRow: rootRow,
 				inList: inList, outList: outList, topD: topD, st: scroller.scrollTop };
 		}
 		graph = v;
@@ -4505,7 +4650,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		paintButtons();
 		var t = v ? null : treeSave;
 		if (!v) treeSave = null;
-		if (!v && t && G && t.idx >= 0 && t.idx === rootIdx && t.ref === showRef) {
+		if (!v && t && G && t.idx >= 0 && t.idx === rootIdx && t.ref === showRef && t.aux === showAux) {
 			gm = null;
 			scroller.textContent = '';
 			for (var i = 0; i < t.kids.length; i++) scroller.appendChild(t.kids[i]);
@@ -4585,7 +4730,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 
 	function related(n) { return G.inn[n.i].length + G.out[n.i].length > 0; }
 
-	// keep — 깃 그래프의 점 누름으로 다시 그릴 때만 참이다. 그 밖(절 바뀜·깊이·참조·보기 전환·다시 모음)은 펼친 점을 비워
+	// keep — 깃 그래프의 점 누름으로 다시 그릴 때만 참이다. 그 밖(절 바뀜·깊이·참조·보조·보기 전환·다시 모음)은 펼친 점을 비워
 	// 깊이 단추가 정한 모양부터 다시 그린다.
 	function render(keep) {
 		if (!keep) gexp = [];
@@ -4669,6 +4814,13 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		if (t.closest('.kr-ch-refbtn')) {
 			showRef = !showRef;
 			writeFlag(STORE_REF, showRef);
+			paintButtons();
+			render();
+			return;
+		}
+		if (t.closest('.kr-ch-auxbtn')) {
+			showAux = !showAux;
+			writeFlag(STORE_AUX, showAux);
 			paintButtons();
 			render();
 			return;
@@ -4833,6 +4985,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		btn.addEventListener('click', function () { setOn(!on, false); });
 		toolbar().appendChild(btn);
 		showRef = readFlag(STORE_REF, true);
+		showAux = readFlag(STORE_AUX, false);
 		folded = readFlag(STORE_FOLD, false);
 		graph = readFlag(STORE_GRAPH, false);
 		depth = readDepth();
@@ -4852,7 +5005,8 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			build();
 			var out = [];
 			G.pairs.forEach(function (p) {
-				out.push({ src: p.src.level, dst: p.dst.level, calls: p.calls, refs: p.refs, rev: p.rev, kinds: p.kinds, amb: p.amb });
+				out.push({ src: p.src.level, dst: p.dst.level, calls: p.calls, refs: p.refs, rev: p.rev, kinds: p.kinds, amb: p.amb,
+					aux: p.aux, auxFns: p.auxFns ? p.auxFns.slice() : [] });
 			});
 			return out;
 		};
@@ -4865,7 +5019,10 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		stat.fns = function () {
 			build();
 			var out = {};
-			G.fns.forEach(function (list, f) { out[f] = { to: list.map(function (n) { return n.level; }), calls: G.fnUse.get(f) || 0 }; });
+			G.fns.forEach(function (list, f) {
+				out[f] = { to: list.map(function (n) { return n.level; }), calls: G.fnUse.get(f) || 0,
+					auxAt: list.filter(function (n) { return G.auxAt.has(n.i) && G.auxAt.get(n.i).has(f); }).map(function (n) { return n.level; }) };
+			});
 			return out;
 		};
 		stat.graph = function () {
@@ -4874,7 +5031,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			return { rows: gm.rows.map(lv), lanes: gm.lanes, lanePx: lanePx, cut: gm.cut,
 				edges: gm.edges.map(function (e) {
 					return { src: e.p.src.level, dst: e.p.dst.level, kind: e.kind, frame: e.frame, owner: e.owner.level,
-						lane: gm.lane.get(e.owner.i), to: gm.lane.get(e.other.i), vl: e.vl };
+						lane: gm.lane.get(e.owner.i), to: gm.lane.get(e.other.i), vl: e.vl, aux: e.p.aux, ref: !e.p.calls };
 				}),
 				open: Array.from(gm.open, function (i) { return G.nodes[i].level; }),
 				more: Array.from(gm.more, function (i) { return G.nodes[i].level; }),
@@ -4884,7 +5041,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		};
 		stat.rebuild = function () { G = null; pos = null; posDirty = true; build(); shownIdx = -2; schedule(); return stat.buildMs; };
 		stat.state = function () {
-			return { on: on, narrow: narrow, pinned: pinned, hold: hold, folded: folded, showRef: showRef, graph: graph, depth: depth,
+			return { on: on, narrow: narrow, pinned: pinned, hold: hold, folded: folded, showRef: showRef, showAux: showAux, graph: graph, depth: depth,
 				root: G && rootIdx >= 0 ? G.nodes[rootIdx].level : null };
 		};
 		if (readFlag(STORE_KEY, false)) setOn(true, true);

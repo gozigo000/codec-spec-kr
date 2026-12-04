@@ -411,9 +411,15 @@ pre c-.kr-const { color: #005f8a; }
 }
 #kr-callh.kr-ch-folded .kr-ch-hold,
 #kr-callh.kr-ch-folded .kr-ch-scroll { display: none; }
+/* 머리줄 — 이름 칸(.kr-ch-cur)이 남는 폭을 다 쓰고 단추가 오른쪽에 붙는다. 폭이 모자라면 먼저 이름 칸의 "호출 관계"가 낱말
+ * 사이에서 두 줄로 접히고(이름 칸의 기준 폭이 두 줄 폭), 그래도 모자라면 뒤쪽 단추가 다음 줄 오른쪽으로 넘어간다 — 단추가 패널
+ * 밖으로 나가거나 이름이 한 글자씩 세로로 쪼개지지 않게. 넓은 화면의 여백 패널은 폭이 220~250px까지 좁아지므로 단추 안쪽
+ * 여백과 간격을 조금 줄여 한 줄에 들게 한다. */
 .kr-ch-head {
 	flex: none;
 	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
 	align-items: flex-start;
 	gap: 4px;
 	padding: 6px 6px 6px 10px;
@@ -421,9 +427,11 @@ pre c-.kr-const { color: #005f8a; }
 	border-bottom: 1px solid rgba(128, 128, 128, .3);
 	border-radius: 6px 6px 0 0;
 }
+#kr-callh.kr-ch-side .kr-ch-head { gap: 4px 3px; }
+#kr-callh.kr-ch-side .kr-ch-head > .kr-ch-btn { padding-left: 5px; padding-right: 5px; }
 #kr-callh.kr-ch-folded .kr-ch-head { border-bottom: 0; }
 .kr-ch-cur {
-	flex: 1 1 auto;
+	flex: 1 1 24px;
 	min-width: 0;
 	overflow-wrap: anywhere;
 }
@@ -431,6 +439,7 @@ pre c-.kr-const { color: #005f8a; }
 	display: block;
 	font-size: 11px;
 	color: #718096;
+	word-break: keep-all;
 }
 a.kr-ch-title {
 	font-size: 14px;
@@ -577,7 +586,9 @@ a.kr-ch-lbl {
 	overflow-wrap: anywhere;
 }
 a.kr-ch-lbl:hover { text-decoration: underline; }
-.kr-ch-ref > .kr-ch-row a.kr-ch-lbl { opacity: .6; }
+/* 참조만 있는 짝과 보조 짝(절의 주제가 아닌 보조 함수만 빌려 씀 — "보조" 단추를 켰을 때만 보임)은 흐린 글자다. */
+.kr-ch-ref > .kr-ch-row a.kr-ch-lbl,
+.kr-ch-aux > .kr-ch-row a.kr-ch-lbl { opacity: .6; }
 .kr-ch-tag {
 	flex: none;
 	align-self: center;
@@ -609,12 +620,14 @@ a.kr-ch-lbl:hover { text-decoration: underline; }
 	white-space: nowrap;
 	font-variant-numeric: tabular-nums;
 }
-.kr-ch-ref .kr-ch-n { color: #718096; background: transparent; border-color: #cbd5e0; }
+.kr-ch-ref .kr-ch-n,
+.kr-ch-aux > .kr-ch-row .kr-ch-n { color: #718096; background: transparent; border-color: #cbd5e0; }
 .kr-ch-n:hover { background: rgba(49, 130, 206, .18); }
 /* 깃 그래프 보기(#kr-callh.kr-ch-graph) — 한 절 한 줄의 평평한 목록이다. 모든 줄이 그래프 칸 폭(--kr-ch-gw — 레인 수 × 레인
  * 간격, bilingual.js가 정함) 오른쪽의 한 세로 줄에서 시작하고, 레인·점·연결선은 목록 내용 위에 겹친 SVG(.kr-ch-graphsvg)가
  * 그 칸 안에 그린다. SVG는 목록과 함께 스크롤되고 점의 누름 영역 밖에서는 누름을 가로채지 않는다. 펼침 단추 칸은 점 높이를 재는 자리로만 남아 폭이
- * 거의 없다. 참조만 있는 간선과 그 점은 점선·속 빈 점으로 흐리게, 지금 절의 점은 크게 테두리를 둘러 구별한다. 머리줄의 깊이
+ * 거의 없다. 참조만 있는 간선과 그 점은 점선·속 빈 점으로 흐리게, 보조 짝의 선(.kr-ch-gaux)은 회색 실선(색은 bilingual.js의
+ * AUX_COLOR — 선마다 stroke로 줌)으로, 지금 절의 점은 크게 테두리를 둘러 구별한다. 머리줄의 깊이
  * 단추(1·2·3)는 이 보기에서만 보이고 "모두 접기"는 숨는다(bilingual.js). */
 #kr-callh.kr-ch-graph .kr-ch-scroll { position: relative; }
 #kr-callh.kr-ch-graph .kr-ch-row { margin-left: var(--kr-ch-gw, 0px); }
