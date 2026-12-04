@@ -300,3 +300,6 @@
 @media print {
 	#kr-cm-toggle, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom { display: none !important; }
 }
+
+/* 스크롤되는 떠 있는 상자(코멘트 팝업·크게 보기) — 상자 끝까지 굴린 휠이 본문으로 넘어가 본문이 스크롤되지 않게 한다. */
+#kr-cm-pop, #kr-cm-zoom .kr-cm-zoom-box { overscroll-behavior: contain; }

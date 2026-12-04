@@ -360,3 +360,6 @@
 	#kr-gd-toggle, #kr-gd-layer, #kr-gd-hl, #kr-gd-card, #kr-gd-list, #kr-gd-zoom { display: none !important; }
 	::highlight(kr-gd-text) { background-color: transparent; }
 }
+
+/* 스크롤되는 떠 있는 상자(목록·크게 보기) — 상자 끝까지 굴린 휠이 본문으로 넘어가 본문이 스크롤되지 않게 한다. */
+.kr-gd-lbody, #kr-gd-zoom .kr-gd-zoom-box { overscroll-behavior: contain; }

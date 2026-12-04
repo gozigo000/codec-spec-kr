@@ -714,3 +714,7 @@ a.kr-ch-lbl:hover { text-decoration: underline; }
 /* 원본 페이지의 "목차로 이동" 단추(#toc-jump — 목차 사이드바 단추 위)는 숨긴다. 목차는 사이드바 단추로 열어 보므로 쓰지 않고,
  * 휴대폰에서는 사이드바 단추 위에 붙어 잘못 누르기 쉽다. */
 #toc-nav > #toc-jump { display: none !important; }
+
+/* 스크롤되는 떠 있는 상자(펼친 영문 상자·가리키면 뜨는 영문 상자·정의 팝업) — 상자 끝까지 굴린 휠이 본문으로 넘어가 본문이
+ * 스크롤되지 않게 한다. */
+.kr-en.kr-open, .kr-pop, .kr-def-scroll { overscroll-behavior: contain; }
