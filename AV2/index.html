@@ -3649,7 +3649,7 @@ single OBU with obu_type equal to OBU_REGULAR_TILE_GROUP or OBU_LEADING_TILE_GRO
 <tr>
 <td><code>FSC_MAX</code>
 <td style="text-align: center"><code>32</code>
-<td><!--kr-u:3-t235-->forward skip coding을 쓸 블록의 최대 폭/높이<!--/kr-u-->
+<td><!--kr-u:3-t235-->forward skip coding을 쓸 블록의 최대 너비/높이<!--/kr-u-->
      <tr>
 <td><code>FSC_MODES</code>
 <td style="text-align: center"><code>2</code>
@@ -3869,7 +3869,7 @@ single OBU with obu_type equal to OBU_REGULAR_TILE_GROUP or OBU_LEADING_TILE_GRO
      <tr>
 <td><code>IST_4X4_WIDTH</code>
 <td style="text-align: center"><code>16</code>
-<td><!--kr-u:3-t400-->4x4 2차 변환에 쓰는 행렬의 폭<!--/kr-u-->
+<td><!--kr-u:3-t400-->4x4 2차 변환에 쓰는 행렬의 너비<!--/kr-u-->
      <tr>
 <td><code>IST_8X8_HEIGHT</code>
 <td style="text-align: center"><code>32</code>
@@ -3881,7 +3881,7 @@ single OBU with obu_type equal to OBU_REGULAR_TILE_GROUP or OBU_LEADING_TILE_GRO
      <tr>
 <td><code>IST_8X8_WIDTH</code>
 <td style="text-align: center"><code>48</code>
-<td><!--kr-u:3-t409-->8x8 2차 변환에 쓰는 행렬의 폭<!--/kr-u-->
+<td><!--kr-u:3-t409-->8x8 2차 변환에 쓰는 행렬의 너비<!--/kr-u-->
      <tr>
 <td><code>IST_DIR_SIZE</code>
 <td style="text-align: center"><code>7</code>
@@ -4105,7 +4105,7 @@ single OBU with obu_type equal to OBU_REGULAR_TILE_GROUP or OBU_LEADING_TILE_GRO
      <tr>
 <td><code>MAX_TILE_WIDTH</code>
 <td style="text-align: center"><code>4096</code>
-<td><!--kr-u:3-t577-->루마 샘플 단위로 나타낸 <a data-link-type="dfn" href="#tile" id="ref-for-tile">타일</a>의 최대 폭<!--/kr-u-->
+<td><!--kr-u:3-t577-->루마 샘플 단위로 나타낸 <a data-link-type="dfn" href="#tile" id="ref-for-tile">타일</a>의 최대 너비<!--/kr-u-->
      <tr>
 <td><code>MAX_WARP_REF_CANDIDATES</code>
 <td style="text-align: center"><code>4</code>
@@ -4625,7 +4625,7 @@ single OBU with obu_type equal to OBU_REGULAR_TILE_GROUP or OBU_LEADING_TILE_GRO
      <tr>
 <td><code>WARP_PARAM_REDUCE_BITS</code>
 <td style="text-align: center"><code>6</code>
-<td><!--kr-u:3-t967-->shear 프로세스에 넘기는 파라미터의 반올림 비트 폭<!--/kr-u-->
+<td><!--kr-u:3-t967-->shear 프로세스에 넘기는 파라미터의 반올림 비트 너비<!--/kr-u-->
      <tr>
 <td><code>WEDGE_ANGLES</code>
 <td style="text-align: center"><code>20</code>
@@ -34586,9 +34586,9 @@ colors from above and left together.</p>
 <p data-kr-u="6.4.1-p32"><strong>max_mlayer_id</strong>는 이 시퀀스 헤더가 나타내는 OBU에 대한 obu_mlayer_id의 최댓값을 지정한다.</p>
 <p data-kr-u="6.4.1-p33"><strong>seq_max_mlayer_cnt_minus_1</strong> 더하기 1은 이 시퀀스 헤더에 연관된 coded video sequence에 포함될 수 있는 embedded layer의 최대 수를 지정한다. seq_max_mlayer_cnt_minus_1 &lt;= max_mlayer_id인 것은 비트스트림 적합성 요건이다. 이 시퀀스 헤더에 연관된 coded video sequence에 존재하는 서로 다른 obu_mlayer_id 값의 수가 SeqMaxMlayerCnt를 넘지 않는 것은 비트스트림 적합성 요건이다.</p>
 <p data-kr-u="6.4.1-p34" class="note" role="note"><span class="marker">참고:</span> 이 개수 세기는 레이어 종속이 아닌 OBU를 포함해 모든 OBU에 적용된다. 이는 embedded layer 1만 포함하는 시퀀스가 레이어 두 개로 세어진다는 뜻인데, OBU_SEQUENCE_HEADER는 embedded layer 0을 쓰도록 강제되기 때문이다.</p>
-<p data-kr-u="6.4.1-p35"><strong>frame_width_bits_minus_1</strong>은 프레임 폭 신택스 요소를 전송하는 데 쓰는 비트 수 빼기 1을 지정한다.</p>
+<p data-kr-u="6.4.1-p35"><strong>frame_width_bits_minus_1</strong>은 프레임 너비 신택스 요소를 전송하는 데 쓰는 비트 수 빼기 1을 지정한다.</p>
 <p data-kr-u="6.4.1-p36"><strong>frame_height_bits_minus_1</strong>은 프레임 높이 신택스 요소를 전송하는 데 쓰는 비트 수 빼기 1을 지정한다.</p>
-<p data-kr-u="6.4.1-p37"><strong>max_frame_width_minus_1</strong>은 이 시퀀스 헤더가 나타내는 프레임의 최대 프레임 폭 빼기 1을 지정한다.</p>
+<p data-kr-u="6.4.1-p37"><strong>max_frame_width_minus_1</strong>은 이 시퀀스 헤더가 나타내는 프레임의 최대 프레임 너비 빼기 1을 지정한다.</p>
 <p data-kr-u="6.4.1-p38"><strong>max_frame_height_minus_1</strong>은 이 시퀀스 헤더가 나타내는 프레임의 최대 프레임 높이 빼기 1을 지정한다.</p>
 <p data-kr-u="6.4.1-p39"><strong>seq_cropping_window_present_flag</strong> == 1은 크로핑 사각형을 정의하기 위한 크로핑 윈도우 신택스 요소 seq_cropping_win_left_offset, seq_cropping_win_right_offset, seq_cropping_win_top_offset, seq_cropping_win_bottom_offset이 시퀀스 헤더에 존재함을 지정한다. seq_cropping_window_present_flag == 0은 크로핑 윈도우 신택스 요소가 존재하지 않으며 모든 크롭 오프셋 값이 0으로 추론됨(크로핑을 적용하지 않음)을 지정한다.</p>
 <p data-kr-u="6.4.1-p40"><strong>seq_cropping_win_left_offset</strong>은 프레임의 좌측에서 잘라 낼 양이다.</p>
@@ -34775,7 +34775,7 @@ colors from above and left together.</p>
 <h4 class="heading settled" data-level="6.4.8" id="sequence_transform_quant_entropy_config_semantics"><span class="secno">6.4.8. </span><span class="content">Sequence transform quant entropy config semantics</span><a class="self-link" href="#sequence_transform_quant_entropy_config_semantics"></a></h4>
 <p data-kr-u="6.4.8-p1"><strong>enable_fsc</strong> == 1은 coded video sequence에서 forward skip coding(FSC)이 활성화됨을 지정한다. enable_fsc == 0은 FSC가 비활성화됨을 지정한다.</p>
 <p data-kr-u="6.4.8-p2"><strong>enable_idtx_intra</strong> == 1은 enable_fsc == 0일 때 인트라 블록에 identity 변환이 허용됨을 지정한다. enable_idtx_intra == 0은 enable_fsc == 0일 때 인트라 블록에 identity 변환이 허용되지 않음을 지정한다. enable_fsc == 1이면, enable_idtx_intra는 1로 추론된다.</p>
-<p data-kr-u="6.4.8-p3" class="note" role="note"><span class="marker">참고:</span> (allow_fsc_intra()를 통한) 인트라 블록에 대한 identity 변환의 실제 사용에는 블록 폭 &lt;= FSC_MAX이고 블록 높이 &lt;= FSC_MAX여야 하는 블록 크기 제약도 적용된다.</p>
+<p data-kr-u="6.4.8-p3" class="note" role="note"><span class="marker">참고:</span> (allow_fsc_intra()를 통한) 인트라 블록에 대한 identity 변환의 실제 사용에는 블록 너비 &lt;= FSC_MAX이고 블록 높이 &lt;= FSC_MAX여야 하는 블록 크기 제약도 적용된다.</p>
 <p data-kr-u="6.4.8-p4"><strong>enable_intra_ist</strong> == 1은 coded video sequence에서 인트라 블록에 인트라-인터 2차 변환(IST)이 허용됨을 지정한다. enable_intra_ist == 0은 인트라 블록에 IST가 허용되지 않음을 지정한다.</p>
 <p data-kr-u="6.4.8-p5"><strong>enable_inter_ist</strong> == 1은 coded video sequence에서 인터 블록에 인트라-인터 2차 변환(IST)이 허용됨을 지정한다. enable_inter_ist == 0은 인터 블록에 IST가 허용되지 않음을 지정한다.</p>
 <p data-kr-u="6.4.8-p6"><strong>enable_chroma_dctonly</strong> == 1은 크로마 변환이 <a data-link-type="dfn" href="#dct" id="ref-for-dct①">DCT</a>만으로 강제됨을 지정한다. enable_chroma_dctonly == 0은 크로마에 다른 변환 타입이 허용됨을 지정한다.</p>
@@ -34883,7 +34883,7 @@ colors from above and left together.</p>
 <p data-kr-u="6.7-p5"><strong>mfh_frame_size_present_flag</strong> == 1은 시퀀스 수준 프레임 크기를 오버라이드하기 위해 신택스 요소 mfh_frame_width_minus_1 및 mfh_frame_height_minus_1이 multi-frame header에 존재함을 지정한다. mfh_frame_size_present_flag == 0은 이 신택스 요소들이 존재하지 않으며 이 multi-frame header를 쓰는 프레임에 시퀀스 헤더의 프레임 크기가 적용됨을 지정한다.</p>
 <p data-kr-u="6.7-p6"><strong>mfh_frame_width_bits_minus_1</strong> 더하기 1은 mfh_frame_width_minus_1을 읽는 데 쓰는 비트 수를 지정한다.</p>
 <p data-kr-u="6.7-p7"><strong>mfh_frame_height_bits_minus_1</strong> 더하기 1은 mfh_frame_height_minus_1을 읽는 데 쓰는 비트 수를 지정한다.</p>
-<p data-kr-u="6.7-p8"><strong>mfh_frame_width_minus_1</strong> 더하기 1은 multi-frame header를 참조하는 프레임의 폭을 루마 샘플 단위로 지정한다.</p>
+<p data-kr-u="6.7-p8"><strong>mfh_frame_width_minus_1</strong> 더하기 1은 multi-frame header를 참조하는 프레임의 너비를 루마 샘플 단위로 지정한다.</p>
 <p data-kr-u="6.7-p9"><strong>mfh_frame_height_minus_1</strong> 더하기 1은 multi-frame header를 참조하는 프레임의 높이를 루마 샘플 단위로 지정한다.</p>
 <p data-kr-u="6.7-p10"><strong>mfh_deblocking_filter_update</strong> == 1은 신택스 요소 mfh_apply_deblocking_filter가 multi-frame header에 존재함을 지정한다. mfh_deblocking_filter_update == 0은 mfh_apply_deblocking_filter 신택스 요소가 존재하지 않음을 지정한다.</p>
 <p data-kr-u="6.7-p11"><strong>mfh_apply_deblocking_filter</strong>는 특정 평면과 방향에 대해 디블로킹 필터를 적용하는지를 지정하는 플래그들을 담은 배열이다. multi-frame header를 참조하는 프레임 헤더 또는 부호화된 프레임은, 필터링되는 이미지 평면과 필터링되는 경계 방향(수직 또는 수평)에 따라, 이 배열에서 서로 다른 mfh_apply_deblocking_filter 값을 쓴다.</p>
@@ -35078,10 +35078,10 @@ colors from above and left together.</p>
    </td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></tbody></th></th></tr></thead></table>
 <p data-kr-u="6.8.7-p9">예약된 해석에 대응하는 값은 AOMedia가 향후 사용하기 위한 것이다. 이 스펙의 이 버전에 적합한 복호화기는 이 값들을 무시해야 한다.</p>
 <h4 class="heading settled" data-level="6.8.8" id="lcr_rep_info_semantics"><span class="secno">6.8.8. </span><span class="content">LCR rep info semantics</span><a class="self-link" href="#lcr_rep_info_semantics"></a></h4>
-<p data-kr-u="6.8.8-p1"><strong>lcr_max_pic_width[ i ][ j ]</strong>는 전역(i == 1일 때) 또는 지역(i == 0일 때) LCR OBU에서 extended layer j에 연관된 복호화된 픽처의 최대 픽처 폭을 지정한다. 인덱스 j인 extended layer의 활성화된 LCR OBU에서 lcr_max_pic_width[ i ][ j ] == max_frame_width_minus_1 + 1이어야 한다.</p>
+<p data-kr-u="6.8.8-p1"><strong>lcr_max_pic_width[ i ][ j ]</strong>는 전역(i == 1일 때) 또는 지역(i == 0일 때) LCR OBU에서 extended layer j에 연관된 복호화된 픽처의 최대 픽처 너비를 지정한다. 인덱스 j인 extended layer의 활성화된 LCR OBU에서 lcr_max_pic_width[ i ][ j ] == max_frame_width_minus_1 + 1이어야 한다.</p>
 <p data-kr-u="6.8.8-p2"><strong>lcr_max_pic_height[ i ][ j ]</strong>는 전역(i == 1일 때) 또는 지역(i == 0일 때) LCR OBU에서 extended layer j에 연관된 복호화된 픽처의 최대 픽처 높이를 지정한다. 인덱스 j인 extended layer의 활성화된 LCR OBU에서 lcr_max_pic_height[ i ][ j ] == max_frame_height_minus_1 + 1이어야 한다.</p>
 <p data-kr-u="6.8.8-p3"><strong>lcr_format_info_present_flag[ i ][ j ]</strong>는 전역(i == 1일 때) 또는 지역(i == 0일 때) LCR OBU에서 extended layer j에 연관된 복호화된 픽처의 비트 깊이와 크로마 형식을 나타내는 lcr_bit_depth_idc[ i ][ j] 및 lcr_chroma_format_idc[ i ][ j ] 신택스 요소의 존재 여부를 지정한다. lcr_format_info_present_flag[ i ][ j ] == 1이면, 신택스 요소 lcr_bit_depth_idc[ i ][ j ] 및 lcr_chroma_format_idc[ i ][ j ]가 LCR OBU에 존재한다. lcr_format_info_present_flag[ i ][ j ] == 0이면, 신택스 요소 lcr_bit_depth_idc[ i ][ j ] 및 lcr_chroma_format_idc[ i ][ j ]가 LCR OBU에 존재하지 않는다.</p>
-<p data-kr-u="6.8.8-p4"><strong>lcr_cropping_window_present_flag[ i ][ j ]</strong>는 전역(i == 1일 때) 또는 지역(i == 0일 때) LCR OBU에서 extended layer j에 연관된 복호화된 픽처를 폭 lcr_max_pic_width[ i ][ j ]와 높이 lcr_max_pic_height[ i ][ j ]로 업스케일한 뒤 그 픽처에 적용할 크로핑 윈도우의 존재 여부를 지정한다. 인덱스 j인 extended layer의 활성화된 LCR OBU에 존재할 때, lcr_cropping_window_present_flag[ i ][ j ] == seq_cropping_window_present_flag여야 한다.</p>
+<p data-kr-u="6.8.8-p4"><strong>lcr_cropping_window_present_flag[ i ][ j ]</strong>는 전역(i == 1일 때) 또는 지역(i == 0일 때) LCR OBU에서 extended layer j에 연관된 복호화된 픽처를 너비 lcr_max_pic_width[ i ][ j ]와 높이 lcr_max_pic_height[ i ][ j ]로 업스케일한 뒤 그 픽처에 적용할 크로핑 윈도우의 존재 여부를 지정한다. 인덱스 j인 extended layer의 활성화된 LCR OBU에 존재할 때, lcr_cropping_window_present_flag[ i ][ j ] == seq_cropping_window_present_flag여야 한다.</p>
 <p data-kr-u="6.8.8-p5"><strong>lcr_bit_depth_idc[ i ][ j ]</strong>는 전역(i == 1일 때) 또는 지역(i == 0일 때) LCR OBU에서 extended layer j에 연관된 복호화된 픽처의 bit_depth를 지정한다. 인덱스 j인 extended layer의 활성화된 LCR OBU에서 lcr_bit_depth_idc[ i ][ j ] == bit_depth_idc여야 한다.</p>
 <p data-kr-u="6.8.8-p6"><strong>lcr_chroma_format_idc[ i ][ j ]</strong>는 전역(i == 1일 때) 또는 지역(i == 0일 때) LCR OBU에서 extended layer j에 연관된 복호화된 픽처의 크로마 형식 idc를 지정한다. 인덱스 j인 extended layer의 활성화된 LCR OBU에서 lcr_chroma_format_idc[ i ][ j ] == chroma_format_idc여야 한다.</p>
 <p data-kr-u="6.8.8-p7"><strong>lcr_cropping_win_left_offset[ i ][ j ]</strong>, <strong>lcr_cropping_win_right_offset[ i ][ j ]</strong>, <strong>lcr_cropping_win_top_offset[ i ][ j ]</strong>, <strong>lcr_cropping_win_bottom_offset[ i ][ j ]</strong>은 전역(i == 1일 때) 또는 지역(i == 0일 때) LCR OBU에서 extended layer j에 연관된 복호화된 픽처를 사용하여, lcr_max_pic_width[ i][ j ] 및 lcr_max_pic_height[ i][ j ] 신택스 요소와 함께 복호화 프로세스의 출력을 생성하는 데 쓸 크로핑 윈도우를 지정한다. 인덱스 j인 extended layer의 활성화된 LCR OBU에서 lcr_cropping_win_left_offset[ i ][ j ], lcr_cropping_win_right_offset[ i ][ j ], lcr_cropping_win_top_offset[ i ][ j ], lcr_cropping_win_bottom_offset[ i ][ j ]의 값은 seq_cropping_win_left_offset, seq_cropping_win_right_offset, seq_cropping_win_top_offset, seq_cropping_win_bottom_offset의 값과 일치해야 한다.</p>
@@ -35292,14 +35292,14 @@ colors from above and left together.</p>
    </td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></td></td></td></tr></tbody></th></th></th></tr></thead></table>
 <p data-kr-u="6.9.1-p28">ats_atlas_segment_mode_idc &lt;= 4인 것은 비트스트림 적합성 요건이다.</p>
 <p data-kr-u="6.9.1-p29">ats_atlas_segment_mode_idc[ xAId ] == MULTISTREAM_ATLAS 또는 MULTISTREAM_ALPHA_ATLAS일 때, obu_xlayer_id == GLOBAL_XLAYER_ID인 것은 비트스트림 적합성 요건이다.</p>
-<p data-kr-u="6.9.1-p30"><strong>ats_nominal_width_minus_1</strong> 더하기 1은 atlas의 명목 폭을 지정한다.</p>
+<p data-kr-u="6.9.1-p30"><strong>ats_nominal_width_minus_1</strong> 더하기 1은 atlas의 명목 너비를 지정한다.</p>
 <p data-kr-u="6.9.1-p31"><strong>ats_nominal_height_minus_1</strong> 더하기 1은 atlas의 명목 높이를 지정한다.</p>
 <h4 class="heading settled" data-level="6.9.2" id="ats_label_segment_info_semantics"><span class="secno">6.9.2. </span><span class="content">Atlas label segment info semantics</span><a class="self-link" href="#ats_label_segment_info_semantics"></a></h4>
 <p data-kr-u="6.9.2-p1"><strong>ats_signaled_atlas_segment_ids_flag</strong>는 atlas segment에 명시적 ID가 할당되는지, 아니면 ID가 그 인덱스와 같게 설정되는지를 나타낸다. ats_signaled_atlas_segment_ids_flag == 1이면, 각 atlas segment에 명시적 ID가 할당된다. ats_signaled_atlas_segment_ids_flag == 0이면, 각 atlas segment의 ID는 그 인덱스와 같다.</p>
 <p data-kr-u="6.9.2-p2"><strong>ats_atlas_segment_id[ xlayerId ][ xAId ][ i ]</strong>는 인덱스 i인 atlas segment에 연관된 ID를 나타낸다.</p>
 <h4 class="heading settled" data-level="6.9.3" id="ats_enhanced_atlas_info_semantics"><span class="secno">6.9.3. </span><span class="content">Atlas enhanced atlas info semantics</span><a class="self-link" href="#ats_enhanced_atlas_info_semantics"></a></h4>
 <p data-kr-u="6.9.3-p1">Enhanced Atlas(<code>ats_atlas_segment_mode_idc == ENHANCED_ATLAS</code>)는 atlas의 공간 레이아웃을 직사각형 영역의 2차원 그리드로 기술한다. <code>ats_enhanced_atlas_info</code> 신택스 구조는 이 기술의 최상위 컨테이너이다. 이 구조는 그리드 기하를 정의하기 위해 <code>ats_region_info</code>를 호출하고, 그리드 영역을 이름 붙은 atlas segment로 묶기 위해 <code>ats_region_to_segment_mapping</code>을 호출한다.</p>
-<p data-kr-u="6.9.3-p2"><strong>Purpose and spatial layout</strong>(목적과 공간 레이아웃): atlas 그리드는 가상 캔버스를 <code>(ats_num_region_columns_minus_1 + 1)</code>개의 열과 <code>(ats_num_region_rows_minus_1 + 1)</code>개의 행으로 나눈다. 그리드의 각 칸은 직사각형 영역이다. <code>ats_uniform_spacing_flag</code> == 1이면, 모든 영역이 같은 폭과 높이를 가진다. 그 값이 0이면, 각 열의 폭과 각 행의 높이가 개별적으로 시그널링되어, 큰 주 영역 양옆에 더 작은 참가자 창들이 놓이는 것 같은 불균일한 레이아웃을 가능하게 한다. 그다음 <code>ats_region_to_segment_mapping</code>이 영역들의 인접한 직사각형 묶음 하나 이상을 atlas segment로 결합한다.</p>
+<p data-kr-u="6.9.3-p2"><strong>Purpose and spatial layout</strong>(목적과 공간 레이아웃): atlas 그리드는 가상 캔버스를 <code>(ats_num_region_columns_minus_1 + 1)</code>개의 열과 <code>(ats_num_region_rows_minus_1 + 1)</code>개의 행으로 나눈다. 그리드의 각 칸은 직사각형 영역이다. <code>ats_uniform_spacing_flag</code> == 1이면, 모든 영역이 같은 너비와 높이를 가진다. 그 값이 0이면, 각 열의 너비와 각 행의 높이가 개별적으로 시그널링되어, 큰 주 영역 양옆에 더 작은 참가자 창들이 놓이는 것 같은 불균일한 레이아웃을 가능하게 한다. 그다음 <code>ats_region_to_segment_mapping</code>이 영역들의 인접한 직사각형 묶음 하나 이상을 atlas segment로 결합한다.</p>
 <p data-kr-u="6.9.3-p3"><strong>Association with the LCR</strong>(LCR과의 연관): <code>ats_enhanced_atlas_info</code>가 (인덱스 0, 1, 2, …로 암시적으로, 또는 <code>ats_signaled_atlas_segment_ids_flag</code> == 1일 때 <code>ats_label_segment_info</code>를 통해 명시적으로) 할당한 세그먼트 ID는 복호화기가 레이어 구성 기록의 <code>lcr_layer_atlas_segment_id[ isGlobal ][ xId ][ j ]</code>와 대조해야 하는 값이다. <code>lcr_local_atlas_id_present_flag[ xId ]</code> == 1이면, extended layer <code>xId</code>의 지역 LCR은 <code>lcr_local_atlas_id[ xId ]</code>를 통해 연관된 atlas를 식별하고, 그 extended layer 안의 각 embedded layer <code>j</code>는 <code>lcr_layer_atlas_segment_id</code>를 통해 자신이 어느 atlas segment에 기여하는지를 나타낸다. 이것이 Enhanced Atlas가 주어진 세그먼트에 어느 레이어가 콘텐츠를 제공하는지를 결정하는 유일한 메커니즘이다 — atlas 자체에는 스트림 식별자가 존재하지 않는다.</p>
 <p data-kr-u="6.9.3-p4"><strong>Multiple layers per segment</strong>(세그먼트당 여러 레이어): 매핑이 atlas가 아니라 LCR에서 표현되므로, 같은 extended layer 또는 서로 다른 extended layer의 여러 embedded layer가 같은 세그먼트 ID를 참조할 수 있다. 이는 같은 위치에 놓인 보조 데이터를 지원한다. 예를 들어, 같은 공간 영역에 대한 텍스처 레이어, 알파 레이어, 깊이 레이어가 모두 같은 <code>lcr_layer_atlas_segment_id</code>를 가진다. 세그먼트를 공유하는 레이어 사이의 렌더링 순서는 <code>lcr_priority_order</code>가 제어하고, 합성 연산은 <code>lcr_rendering_method</code>가 제어한다.</p>
 <h5 class="heading settled" data-level="6.9.3.1" id="ats_region_info_semantics"><span class="secno">6.9.3.1. </span><span class="content">Atlas region info semantics</span><a class="self-link" href="#ats_region_info_semantics"></a></h5>
@@ -35307,10 +35307,10 @@ colors from above and left together.</p>
 <p data-kr-u="6.9.3.1-p2">ats_num_region_columns_minus_1 &lt; MAX_ATLAS_COLS인 것은 비트스트림 적합성 요건이다.</p>
 <p data-kr-u="6.9.3.1-p3"><strong>ats_num_region_rows_minus_1[ xAId ]</strong> 더하기 1은 ID == xAId인 atlas가 분할되어야 하는 행 영역의 수를 지정한다.</p>
 <p data-kr-u="6.9.3.1-p4">ats_num_region_rows_minus_1 &lt; MAX_ATLAS_ROWS인 것은 비트스트림 적합성 요건이다.</p>
-<p data-kr-u="6.9.3.1-p5"><strong>ats_uniform_spacing_flag[ xAId ]</strong> == 1은 atlas가 분할되는 영역들이 균일한 간격으로 놓임을 지정한다. ats_uniform_spacing_flag[ xAId ] == 0은 atlas 영역들이 균일한 간격으로 놓이지 않으며 영역의 폭과 높이가 개별적으로 시그널링됨을 지정한다.</p>
-<p data-kr-u="6.9.3.1-p6"><strong>ats_column_width_minus_1[ xAId ][ i ]</strong> 더하기 1은 ID xAId인 atlas에서 열 i에 있는 영역의 폭을 나타낸다.</p>
+<p data-kr-u="6.9.3.1-p5"><strong>ats_uniform_spacing_flag[ xAId ]</strong> == 1은 atlas가 분할되는 영역들이 균일한 간격으로 놓임을 지정한다. ats_uniform_spacing_flag[ xAId ] == 0은 atlas 영역들이 균일한 간격으로 놓이지 않으며 영역의 너비와 높이가 개별적으로 시그널링됨을 지정한다.</p>
+<p data-kr-u="6.9.3.1-p6"><strong>ats_column_width_minus_1[ xAId ][ i ]</strong> 더하기 1은 ID xAId인 atlas에서 열 i에 있는 영역의 너비를 나타낸다.</p>
 <p data-kr-u="6.9.3.1-p7"><strong>ats_row_height_minus_1[ xAId ][ i ]</strong> 더하기 1은 ID xAId인 atlas에서 행 i에 있는 영역의 높이를 나타낸다.</p>
-<p data-kr-u="6.9.3.1-p8"><strong>ats_region_width_minus_1[ xAId ]</strong> 더하기 1은 ID xAId인 atlas의 모든 영역의 폭을 나타낸다.</p>
+<p data-kr-u="6.9.3.1-p8"><strong>ats_region_width_minus_1[ xAId ]</strong> 더하기 1은 ID xAId인 atlas의 모든 영역의 너비를 나타낸다.</p>
 <p data-kr-u="6.9.3.1-p9"><strong>ats_region_height_minus_1[ xAId ]</strong> 더하기 1은 ID xAId인 atlas의 모든 영역의 높이를 나타낸다.</p>
 <h5 class="heading settled" data-level="6.9.3.2" id="ats_region_to_segment_mapping_semantics"><span class="secno">6.9.3.2. </span><span class="content">Atlas region to segment mapping semantics</span><a class="self-link" href="#ats_region_to_segment_mapping_semantics"></a></h5>
 <p data-kr-u="6.9.3.2-p1"><strong>ats_single_region_per_atlas_segment_flag[ xAId ]</strong>는 atlas 영역과 atlas segment가 일대일로 매핑되는지를 나타낸다.</p>
@@ -35335,7 +35335,7 @@ colors from above and left together.</p>
 <p data-kr-u="6.9.5-p3" class="note" role="note"><span class="marker">참고:</span> ats_msi_input_stream_id, ats_msi_width, ats_msi_height, ats_msi_num_atlas_segments_minus_1, ats_msi_segment_top_left_pos_x, ats_msi_segment_top_left_pos_y, ats_msi_segment_width, ats_msi_segment_height, ats_msi_background_info_present_flag, ats_msi_background_red_value, ats_msi_background_green_value, ats_msi_background_blue_value의 의미는 <a href="#ats_multistream_info_semantics">§ 6.9.4 Atlas multistream info semantics</a>에 제공되어 있다.</p>
 <h4 class="heading settled" data-level="6.9.6" id="ats_basic_info_semantics"><span class="secno">6.9.6. </span><span class="content">Atlas basic info semantics</span><a class="self-link" href="#ats_basic_info_semantics"></a></h4>
 <p data-kr-u="6.9.6-p1"><strong>ats_stream_id_present[ xAId ]</strong>는 ats_input_stream_id가 시그널링됨을 나타낸다.</p>
-<p data-kr-u="6.9.6-p2"><strong>ats_width[ xAId ]</strong>는 ID xAId인 atlas의 폭을 나타낸다.</p>
+<p data-kr-u="6.9.6-p2"><strong>ats_width[ xAId ]</strong>는 ID xAId인 atlas의 너비를 나타낸다.</p>
 <p data-kr-u="6.9.6-p3"><strong>ats_height[ xAId ]</strong>는 ID xAId인 atlas의 높이를 나타낸다.</p>
 <p data-kr-u="6.9.6-p4"><strong>ats_num_atlas_segments_minus_1[ xAId ]</strong> 더하기 1은 ID xAId인 atlas의 atlas segment 수를 나타낸다.</p>
 <p data-kr-u="6.9.6-p5">ats_num_atlas_segments_minus_1 &lt; MAX_NUM_ATLAS_SEGMENTS인 것은 비트스트림 적합성 요건이다.</p>
@@ -35343,7 +35343,7 @@ colors from above and left together.</p>
 <p data-kr-u="6.9.6-p7">ats_input_stream_id[ xAId ][]의 모든 값은 서로 달라야 한다.</p>
 <p data-kr-u="6.9.6-p8"><strong>ats_segment_top_left_pos_x[ xAId ][ i ]</strong>는 인덱스 i인 atlas segment의 좌상단 위치의 수평 좌표를 나타낸다.</p>
 <p data-kr-u="6.9.6-p9"><strong>ats_segment_top_left_pos_y[ xAId ][ i ]</strong>는 인덱스 i인 atlas segment의 좌상단 위치의 수직 좌표를 나타낸다.</p>
-<p data-kr-u="6.9.6-p10"><strong>ats_segment_width[ xAId ][ i ]</strong>는 인덱스 i인 atlas segment의 폭을 나타낸다.</p>
+<p data-kr-u="6.9.6-p10"><strong>ats_segment_width[ xAId ][ i ]</strong>는 인덱스 i인 atlas segment의 너비를 나타낸다.</p>
 <p data-kr-u="6.9.6-p11"><strong>ats_segment_height[ xAId ][ i ]</strong>는 인덱스 i인 atlas segment의 높이를 나타낸다.</p>
 <h3 class="heading settled" data-level="6.10" id="operating_point_set_obu_semantics"><span class="secno">6.10. </span><span class="content">Operating point set OBU semantics</span><a class="self-link" href="#operating_point_set_obu_semantics"></a></h3>
 <h4 class="heading settled" data-level="6.10.1" id="ops_general_semantics"><span class="secno">6.10.1. </span><span class="content">General</span><a class="self-link" href="#ops_general_semantics"></a></h4>
@@ -35811,7 +35811,7 @@ colors from above and left together.</p>
 <p data-kr-u="6.14-p8"><strong>ci_timing_info_present_flag</strong> == 1은 프레임 타이밍 파라미터를 나타내기 위해 타이밍 정보가 존재함을 지정한다. ci_timing_info_present_flag == 0은 타이밍 정보가 존재하지 않음을 지정한다.</p>
 <p data-kr-u="6.14-p9"><strong>ci_reserved_2bit</strong>는 0으로 설정되어야 한다. 복호화기는 그 값을 무시해야 한다.</p>
 <p data-kr-u="6.14-p10"><strong>ci_color_description_idc</strong>, <strong>ci_color_primaries</strong>, <strong>ci_matrix_coefficients</strong>, <strong>ci_transfer_characteristics</strong>, <strong>ci_full_range_flag</strong>는 ops_color_description_idc, ops_color_primaries, ops_matrix_coefficients, ops_transfer_characteristics, ops_full_range_flag와 같은 해석으로 이 레이어의 색 정보를 지정한다.</p>
-<p data-kr-u="6.14-p11"><strong>ci_chroma_sample_position_top</strong>은 4:2:0(두 크로마 배열의 폭과 높이가 연관된 루마 배열의 절반임) 또는 4:2:2(두 크로마 배열의 폭이 연관된 루마 배열의 절반임) 색 형식을 쓰는, 상위 비디오 필드 또는 프레임에 대해 크로마 샘플링 그리드 정렬을 나타낸다. 4:2:0 형식에서 이 해석들은 ISO/IEC 23091-4/ITU-T H.273에 규정된 Chroma420SampleLocType 변수의 해석과 일치한다.</p>
+<p data-kr-u="6.14-p11"><strong>ci_chroma_sample_position_top</strong>은 4:2:0(두 크로마 배열의 너비와 높이가 연관된 루마 배열의 절반임) 또는 4:2:2(두 크로마 배열의 너비가 연관된 루마 배열의 절반임) 색 형식을 쓰는, 상위 비디오 필드 또는 프레임에 대해 크로마 샘플링 그리드 정렬을 나타낸다. 4:2:0 형식에서 이 해석들은 ISO/IEC 23091-4/ITU-T H.273에 규정된 Chroma420SampleLocType 변수의 해석과 일치한다.</p>
 <p data-kr-u="6.14-p12">허용되는 크로마 샘플 위치는 다음과 같다:</p>
 <table class="table table-sm table-bordered table-striped">
 <thead>
@@ -35858,9 +35858,9 @@ colors from above and left together.</p>
       <td><!--kr-u:6.14-t41-->알 수 없거나 응용이 정함<!--/kr-u-->
    </td></td></td></td></tr></td></td></td></td></tr></td></td></td></td></tr></td></td></td></td></tr></td></td></td></td></tr></td></td></td></td></tr></td></td></td></td></tr></tbody></th></th></th></th></tr></thead></table>
 <p data-kr-u="6.14-p13">ci_chroma_sample_position_top이 비트스트림에 존재하면, ci_chroma_sample_position_top &lt;= 5인 것은 비트스트림 적합성 요건이다.</p>
-<p data-kr-u="6.14-p14"><strong>ci_chroma_sample_position_bottom</strong>은 4:2:0(두 크로마 배열의 폭과 높이가 연관된 루마 배열의 절반임) 또는 4:2:2(두 크로마 배열의 폭이 연관된 루마 배열의 절반임) 색 형식을 쓰는 하위 비디오 필드에 대해 크로마 샘플링 그리드 정렬을 나타낸다. 4:2:0 형식에서 이 해석들은 ISO/IEC 23091-4/ITU-T H.273에 규정된 Chroma420SampleLocType 변수의 해석과 일치한다.</p>
+<p data-kr-u="6.14-p14"><strong>ci_chroma_sample_position_bottom</strong>은 4:2:0(두 크로마 배열의 너비와 높이가 연관된 루마 배열의 절반임) 또는 4:2:2(두 크로마 배열의 너비가 연관된 루마 배열의 절반임) 색 형식을 쓰는 하위 비디오 필드에 대해 크로마 샘플링 그리드 정렬을 나타낸다. 4:2:0 형식에서 이 해석들은 ISO/IEC 23091-4/ITU-T H.273에 규정된 Chroma420SampleLocType 변수의 해석과 일치한다.</p>
 <p data-kr-u="6.14-p15">ci_chroma_sample_position_bottom이 비트스트림에 존재하면, ci_chroma_sample_position_bottom &lt;= 5인 것은 비트스트림 적합성 요건이다.</p>
-<p data-kr-u="6.14-p16"><strong>ci_aspect_ratio_idc</strong>는 부호화된 루마 샘플의 샘플 종횡비 값을 나타낸다. 샘플 종횡비는 샘플의 폭이 그 높이와 어떻게 비교되는지를 기술하는 양이다.</p>
+<p data-kr-u="6.14-p16"><strong>ci_aspect_ratio_idc</strong>는 부호화된 루마 샘플의 샘플 종횡비 값을 나타낸다. 샘플 종횡비는 샘플의 너비가 그 높이와 어떻게 비교되는지를 기술하는 양이다.</p>
 <p data-kr-u="6.14-p17">ci_aspect_ratio_idc == 255이면, 샘플 종횡비는 신택스 요소 ci_sar_width 및 ci_sar_height를 사용해 명시적으로 나타내어진다.</p>
 <p data-kr-u="6.14-p18">ci_aspect_ratio_idc != 255이면, ci_aspect_ratio_idc &lt;= 16인 것은 비트스트림 적합성 요건이다.</p>
 <p data-kr-u="6.14-p19"><strong>ci_sar_width</strong> 및 <strong>ci_sar_height</strong>는 샘플 종횡비의 수평 크기와 수직 크기를 (같은 임의의 단위로) 나타낸다.</p>
@@ -36197,7 +36197,7 @@ colors from above and left together.</p>
 <p data-kr-u="6.16.8-p5"><strong>banding_hints_flag</strong> == 1은 밴딩 특성에 대한 추가 정보 힌트가 이 메타데이터 메시지에 존재함을 나타낸다. banding_hints_flag == 0은 밴딩 특성에 대한 추가 정보 힌트가 이 메타데이터 메시지에 존재하지 않음을 나타낸다.</p>
 <p data-kr-u="6.16.8-p6"><strong>three_color_components_flag</strong> == 1은 밴딩 관련 추가 정보가 세 색 성분에 대해 시그널링됨을 나타낸다. three_color_components_flag == 0은 밴딩 관련 추가 정보가 색 성분 0에 대해서만 시그널링됨을 나타낸다.</p>
 <p data-kr-u="6.16.8-p7"><strong>banding_in_component_present_flag</strong> == 1은 색 성분 평면에 밴딩이 존재함을 나타낸다. banding_in_component_present_flag == 0은 색 성분 평면에 밴딩이 존재하지 않음을 나타낸다.</p>
-<p data-kr-u="6.16.8-p8"><strong>max_band_width_minus_4</strong> 더하기 4는 현재 프레임의 색 성분 평면에서 전형적인 최대 밴딩 폭을 성분 평면의 샘플 단위로 지정한다.</p>
+<p data-kr-u="6.16.8-p8"><strong>max_band_width_minus_4</strong> 더하기 4는 현재 프레임의 색 성분 평면에서 전형적인 최대 밴딩 너비를 성분 평면의 샘플 단위로 지정한다.</p>
 <p data-kr-u="6.16.8-p9"><strong>max_band_step_minus_1</strong> 더하기 1은 현재 프레임의 색 성분 평면에서 연속한 두 밴드 사이의 전형적인 최대 차이를 지정한다.</p>
 <p data-kr-u="6.16.8-p10"><strong>band_units_information_present_flag</strong> == 1은 밴드 단위별 추가 정보 힌트가 존재함을 나타낸다. band_units_information_present_flag == 0은 밴드 단위에 대한 밴딩 존재 여부의 추가 정보가 존재하지 않음을 나타낸다.</p>
 <p data-kr-u="6.16.8-p11"><strong>num_band_units_rows_minus_1</strong> 더하기 1은 밴드 단위 행의 수를 지정한다.</p>
@@ -36623,7 +36623,7 @@ MD5Final(frame_hash, context)
 <li> <!--kr-u:6.17.2-t39-->루마 블록은 분할될 수 있지만 크로마 블록은 분할되지 않은 채로 남는 크로마 병합 영역에서는, 크로마 블록의 우하단 코너와 동일 위치인 루마 블록이 무손실 모드로 부호화되어야 한다.<!--/kr-u--> 
      <li> <!--kr-u:6.17.2-t40-->루마 블록과 크로마 블록이 서로 다른 분할 구조를 따를 수 있는 SDP의 경우, 크로마 블록의 좌상단 코너와 동일 위치인 루마 블록이 무손실 모드로 부호화되어야 한다.<!--/kr-u--> 
     </li></li></ul>
-<p data-kr-u="6.17.2-p126">손실·무손실 혼합 부호화에서 무손실 크로마 부호화를 달성하는, 더 간단하지만 더 제한적이라고 볼 수 있는 방법은 SDP를 끄고 최소 분할 폭과 높이를 8로 제한하는 것이다.</p>
+<p data-kr-u="6.17.2-p126">손실·무손실 혼합 부호화에서 무손실 크로마 부호화를 달성하는, 더 간단하지만 더 제한적이라고 볼 수 있는 방법은 SDP를 끄고 최소 분할 너비와 높이를 8로 제한하는 것이다.</p>
 </div>
 <p data-kr-u="6.17.2-p127"><strong>allow_parity_hiding</strong> == 1은 이 프레임이 일부 DC 계수의 패리티를 숨길 수 있음을 지정한다.</p>
 <p data-kr-u="6.17.2-p128"><strong>allow_bawp</strong> == 1은 신택스 요소 use_bawp가 존재할 수 있음을 나타낸다. allow_bawp == 0은 신택스 요소 use_bawp가 존재하지 않음을 나타낸다. (이것은 allow_bawp == 0이면 <a data-link-type="dfn" href="#bawp" id="ref-for-bawp">BAWP</a>를 시그널링할 수 없음을 뜻한다.)</p>
@@ -37069,13 +37069,13 @@ MD5Final(frame_hash, context)
 <p data-kr-u="6.17.3.3-p6"><strong>max_bvp_drl_bits_minus_1</strong> 더하기 1은 인트라 블록 복사를 쓰는 블록에 대해 read_intrabc_info 안에서 intrabc_drl_mode 신택스 요소를 읽는 최대 횟수를 지정한다.</p>
 <h4 class="heading settled" data-level="6.17.4" id="frame_size_structures_semantics"><span class="secno">6.17.4. </span><span class="content">Frame size structures</span><a class="self-link" href="#frame_size_structures_semantics"></a></h4>
 <h5 class="heading settled" data-level="6.17.4.1" id="frame_size_semantics"><span class="secno">6.17.4.1. </span><span class="content">Frame size semantics</span><a class="self-link" href="#frame_size_semantics"></a></h5>
-<p data-kr-u="6.17.4.1-p1"><strong>frame_width_minus_1</strong> 더하기 1은 루마 샘플 단위의 프레임 폭이다.</p>
+<p data-kr-u="6.17.4.1-p1"><strong>frame_width_minus_1</strong> 더하기 1은 루마 샘플 단위의 프레임 너비다.</p>
 <p data-kr-u="6.17.4.1-p2"><strong>frame_height_minus_1</strong> 더하기 1은 루마 샘플 단위의 프레임 높이이다.</p>
 <p data-kr-u="6.17.4.1-p3">frame_width_minus_1 &lt;= max_frame_width_minus_1인 것은 비트스트림 적합성 요건이다.</p>
 <p data-kr-u="6.17.4.1-p4">frame_height_minus_1 &lt;= max_frame_height_minus_1인 것은 비트스트림 적합성 요건이다.</p>
 <p data-kr-u="6.17.4.1-p5">FrameIsIntra == 0이면(이 프레임이 인터 예측을 쓸 수 있음을 나타냄), [section 6.8.6]의 frame size with refs 의미에 기술된 요건도 충족되어야 한다.</p>
 <h5 class="heading settled" data-level="6.17.4.2" id="frame_size_with_bridge_semantics"><span class="secno">6.17.4.2. </span><span class="content">Frame size with bridge semantics</span><a class="self-link" href="#frame_size_with_bridge_semantics"></a></h5>
-<p data-kr-u="6.17.4.2-p1"><strong>bridge_frame_width_minus_1</strong> 더하기 1은 <a data-link-type="dfn" href="#bridge-frame" id="ref-for-bridge-frame②">bridge 프레임</a>의 목표 폭을 지정한다.</p>
+<p data-kr-u="6.17.4.2-p1"><strong>bridge_frame_width_minus_1</strong> 더하기 1은 <a data-link-type="dfn" href="#bridge-frame" id="ref-for-bridge-frame②">bridge 프레임</a>의 목표 너비를 지정한다.</p>
 <p data-kr-u="6.17.4.2-p2"><strong>bridge_frame_height_minus_1</strong> 더하기 1은 <a data-link-type="dfn" href="#bridge-frame" id="ref-for-bridge-frame③">bridge 프레임</a>의 목표 높이를 지정한다.</p>
 <p data-kr-u="6.17.4.2-p3" class="note" role="note"><span class="marker">참고:</span> <a data-link-type="dfn" href="#bridge-frame" id="ref-for-bridge-frame④">bridge 프레임</a>은 프레임을 더 작게 만드는 데 쓰인다. 참조 프레임이 이미 목표 크기보다 작으면 프레임 치수는 바뀌지 않는다.</p>
 <h5 class="heading settled" data-level="6.17.4.3" id="frame_size_with_refs_semantics"><span class="secno">6.17.4.3. </span><span class="content">Frame size with refs semantics</span><a class="self-link" href="#frame_size_with_refs_semantics"></a></h5>
@@ -37211,7 +37211,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="6.17.7.3-p4">uniform_tile_spacing_flag == 0이면, sbColStarts를 기록하는 루프가 끝날 때 startSb == sbCols인 것은 비트스트림 적합성 요건이다.</p>
 <p data-kr-u="6.17.7.3-p5">uniform_tile_spacing_flag == 0이면, sbRowStarts를 기록하는 루프가 끝날 때 startSb == sbRows인 것은 비트스트림 적합성 요건이다.</p>
 <p data-kr-u="6.17.7.3-p6" class="note" role="note"><span class="marker">참고:</span> startSb에 대한 요건은 superblock 단위로 잴 때 각 타일의 크기를 모두 더하면 프레임의 전체 크기가 되도록 보장한다.</p>
-<p data-kr-u="6.17.7.3-p7"><strong>width_in_sbs_minus_1</strong>은 superblock 단위로 나타낸 타일의 폭 빼기 1을 지정한다.</p>
+<p data-kr-u="6.17.7.3-p7"><strong>width_in_sbs_minus_1</strong>은 superblock 단위로 나타낸 타일의 너비 빼기 1을 지정한다.</p>
 <p data-kr-u="6.17.7.3-p8"><strong>height_in_sbs_minus_1</strong>은 superblock 단위로 나타낸 타일의 높이 빼기 1을 지정한다.</p>
 <p data-kr-u="6.17.7.3-p9"><strong>maxTileHeightSb</strong>는 (면적이 너무 큰 타일을 만들지 않도록) 타일에 쓸 수 있는 최대 높이(superblock 단위)를 지정한다.</p>
 <h5 class="heading settled" data-level="6.17.7.4" id="quantizer_index_delta_parameters_semantics"><span class="secno">6.17.7.4. </span><span class="content">Quantizer index delta parameters semantics</span><a class="self-link" href="#quantizer_index_delta_parameters_semantics"></a></h5>
@@ -37534,7 +37534,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="6.19.2.2-p3"><strong>RefMvUnitHits</strong>는 현재 블록이 마지막으로 단위 경계에 정렬되었던 때 이후로 update_ref_mv_bank가 호출된 횟수를 센다. 단위 크기는 8×8 단위의 그리드가 superblock 안에 들어맞도록 superblock 크기에 상대적으로 정의된다.</p>
 <p data-kr-u="6.19.2.2-p4"><strong>RefMvRemainHits</strong>는 update_ref_mv_bank의 호출이 몇 번 허용되는지를 정의한다. 이 변수는 update_ref_mv_bank가 호출되면 줄어들지만, 단위 경계에 정렬된 큰 블록이 처리되면 늘어날 수 있다.</p>
 <h5 class="heading settled" data-level="6.19.2.3" id="clear_block_decoded_flags_semantics"><span class="secno">6.19.2.3. </span><span class="content">Clear block decoded flags function semantics</span><a class="self-link" href="#clear_block_decoded_flags_semantics"></a></h5>
-<p data-kr-u="6.19.2.3-p1"><strong>BlockDecoded</strong>는 현재 superblock 안의 평면별 4x4 샘플 블록마다 불리언 값 하나를 저장하는 배열이며, 여기에 superblock의 모든 변을 둘러싸는 4x4 샘플 블록 하나 폭의 테두리가 더해진다. 테두리를 제외하면, BlockDecoded의 값 1은 대응하는 4x4 샘플 블록이 복호화되었음을 나타낸다. 테두리는 superblock의 상단 경계와 좌측 경계를 따라 우상단과 좌하단의 이용 가능성을 계산할 때 쓰인다.</p>
+<p data-kr-u="6.19.2.3-p1"><strong>BlockDecoded</strong>는 현재 superblock 안의 평면별 4x4 샘플 블록마다 불리언 값 하나를 저장하는 배열이며, 여기에 superblock의 모든 변을 둘러싸는 4x4 샘플 블록 하나 너비의 테두리가 더해진다. 테두리를 제외하면, BlockDecoded의 값 1은 대응하는 4x4 샘플 블록이 복호화되었음을 나타낸다. 테두리는 superblock의 상단 경계와 좌측 경계를 따라 우상단과 좌하단의 이용 가능성을 계산할 때 쓰인다.</p>
 <h4 class="heading settled" data-level="6.19.3" id="partition_structures_semantics"><span class="secno">6.19.3. </span><span class="content">Partition structures</span><a class="self-link" href="#partition_structures_semantics"></a></h4>
 <h5 class="heading settled" data-level="6.19.3.1" id="decode_partition_semantics"><span class="secno">6.19.3.1. </span><span class="content">Decode partition semantics</span><a class="self-link" href="#decode_partition_semantics"></a></h5>
 <p data-kr-u="6.19.3.1-p1"><strong>hasChroma</strong> 파라미터는 이 분할이 크로마 모드 정보를 가진 블록을 1개 이상 포함함을 지정한다.</p>
@@ -37682,7 +37682,7 @@ MD5Final(frame_hash, context)
       <td style="text-align: center">BLOCK_64X8
    </td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></td></td></tr></tbody></th></th></tr></thead></table>
 <p data-kr-u="6.19.3.1-p13" class="note" role="note"><span class="marker">참고:</span> 한 분할이 서로 다른 크기의 블록들로 나뉠 때, 첫 블록과 마지막 블록의 크기는 subSize가 된다.</p>
-<p data-kr-u="6.19.3.1-p14">이 블록들의 치수는 폭, 높이 순으로 주어진다(예: BLOCK_8X16은 폭이 8 샘플이고 높이가 16 샘플인 블록에 해당한다).</p>
+<p data-kr-u="6.19.3.1-p14">이 블록들의 치수는 너비, 높이 순으로 주어진다(예: BLOCK_8X16은 너비가 8 샘플이고 높이가 16 샘플인 블록에 해당한다).</p>
 <p data-kr-u="6.19.3.1-p15"><strong>ChromaFollowsLuma</strong>는 크로마 분할이 루마를 따르는지를 결정하는 데 쓰이는 변수이다. 루마가 분할되고 분할된 부분 중 어느 것도 32×32보다 작은 블록을 포함하지 않으면 크로마 분할은 루마를 따른다.</p>
 <p data-kr-u="6.19.3.1-p16"><strong>ChromaPartitionKnown</strong>은 크로마 분할이 이미 알려진 곳을 기록하는 배열이다(크로마 분할이 루마 분할을 따르도록 강제되기 때문이다).</p>
 <p data-kr-u="6.19.3.1-p17"><strong>region_type</strong> == INTRA_REGION은 루마 분할 트리를 먼저 보내고 이어서 단일 크로마 블록에 대한 정보를 보냄을 나타낸다. 이 경우 모든 블록은 인트라 블록이 된다.</p>
@@ -38454,10 +38454,10 @@ MD5Final(frame_hash, context)
 <p data-kr-u="6.19.7.20-p6"><strong>intra_mode_variant_mask</strong>는 <a href="#intra_mode_variant_mask_process">§ 7.13.3.29 Intra mode variant mask process</a>에 규정된 인트라 모드 변형 마스크 프로세스를 호출함을 나타내는 함수 호출이다.</p>
 <p data-kr-u="6.19.7.20-p7"><strong>mask_blend</strong>는 <a href="#mask_blend_process">§ 7.13.3.30 Mask blend process</a>에 규정된 마스크 혼합 프로세스를 호출함을 나타내는 함수 호출이다.</p>
 <p data-kr-u="6.19.7.20-p8" class="note" role="note"><span class="marker">참고:</span> predict_inter, predict_intra, wedge_mask, intra_mode_variant_mask, mask_blend 함수는 신택스 복호화 프로세스에 영향을 주지 않는다. predict_inter는 모션 벡터 예측 프로세스가 쓰는 SubMvs 배열에 영향을 주지만, 신택스 복호화에는 모션 벡터 예측이 필요하지 않다.</p>
-<p data-kr-u="6.19.7.20-p9" class="note" role="note"><span class="marker">참고:</span> 크로마 잔차 블록 크기는 폭과 높이가 항상 4 이상이다. 이는 4보다 작은 변환 폭이나 높이가 필요하지 않음을 뜻한다. 따라서 크로마 잔차가 실제로 여러 루마 블록을 덮을 수 있다.</p>
+<p data-kr-u="6.19.7.20-p9" class="note" role="note"><span class="marker">참고:</span> 크로마 잔차 블록 크기는 너비와 높이가 항상 4 이상이다. 이는 4보다 작은 변환 너비나 높이가 필요하지 않음을 뜻한다. 따라서 크로마 잔차가 실제로 여러 루마 블록을 덮을 수 있다.</p>
 <h5 class="heading settled" data-level="6.19.7.21" id="residual_semantics"><span class="secno">6.19.7.21. </span><span class="content">Residual semantics</span><a class="self-link" href="#residual_semantics"></a></h5>
 <p data-kr-u="6.19.7.21-p1">잔차는 여러 변환 블록으로 이루어진다.</p>
-<p data-kr-u="6.19.7.21-p2">블록의 폭이나 높이가 64 루마 샘플보다 크면, 잔차를 64×64 조각으로 나눈다.</p>
+<p data-kr-u="6.19.7.21-p2">블록의 너비나 높이가 64 루마 샘플보다 크면, 잔차를 64×64 조각으로 나눈다.</p>
 <h5 class="heading settled" data-level="6.19.7.22" id="transform_block_semantics"><span class="secno">6.19.7.22. </span><span class="content">Transform block semantics</span><a class="self-link" href="#transform_block_semantics"></a></h5>
 <p data-kr-u="6.19.7.22-p1"><strong>reconstruct</strong>는 <a data-link-type="dfn" href="#inverse-transform" id="ref-for-inverse-transform①">역변환</a>과 <a data-link-type="dfn" href="#reconstruction" id="ref-for-reconstruction">복원</a>이 일어나는 개념상의 지점을 나타내는 함수 호출이다. 이 함수가 호출되면, <a href="#reconstruct_process">§ 7.14.3 Reconstruct process</a>에 규정된 복원 프로세스를 호출한다.</p>
 <p data-kr-u="6.19.7.22-p2"><strong>predict_palette</strong>는 팔레트 예측이 일어나는 개념상의 지점을 나타내는 함수 호출이다. 이 함수가 호출되면, <a href="#palette_prediction_process">§ 7.13.4 Palette prediction process</a>에 규정된 팔레트 예측 프로세스를 호출한다.</p>
@@ -38854,7 +38854,7 @@ MD5Final(frame_hash, context)
     <c- k="">return</c-> <c- mi="">1</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.2-p25" class="note" role="note"><span class="marker">참고:</span> <code>bru_region_valid</code>는 BRU_ACTIVE 블록들로 된 직사각형들이 (한 블록 폭의 경계를 포함하여) 겹치면 그 직사각형들을 병합한 다음, 병합된 각 직사각형 안에 비활성 블록이 없는지, 그리고 병합된 각 직사각형의 가장자리가 화면 밖이거나 support로 표시되어 있는지 확인한다.</p>
+<p data-kr-u="7.2-p25" class="note" role="note"><span class="marker">참고:</span> <code>bru_region_valid</code>는 BRU_ACTIVE 블록들로 된 직사각형들이 (한 블록 너비의 경계를 포함하여) 겹치면 그 직사각형들을 병합한 다음, 병합된 각 직사각형 안에 비활성 블록이 없는지, 그리고 병합된 각 직사각형의 가장자리가 화면 밖이거나 support로 표시되어 있는지 확인한다.</p>
 <h3 class="heading settled" data-level="7.3" id="ordering_of_obus"><span class="secno">7.3. </span><span class="content">Ordering of OBUs</span><a class="self-link" href="#ordering_of_obus"></a></h3>
 <h4 class="heading settled" data-level="7.3.1" id="ordering_of_obus_general"><span class="secno">7.3.1. </span><span class="content">General</span><a class="self-link" href="#ordering_of_obus_general"></a></h4>
     <!--kr-u:7.3.1-t1-->이 스펙에 적합한 비트스트림은 하나 이상의 coded video sequence로 구성된다.<!--/kr-u--> 
@@ -39653,7 +39653,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.9.1-p3">모션 필드는 참조 프레임들에서 저장해 둔 모션 벡터와 상대적인 프레임 거리를 바탕으로 추정한다.</p>
 <p data-kr-u="7.9.1-p4">프레임 거리는 참조되는 프레임에 따라 달라지므로, 현재 프레임이 사용하는 각 참조 프레임마다 별도의 모션 필드를 추정한다.</p>
 <p data-kr-u="7.9.1-p5">8x8 루마 샘플 격자의 각 위치에서 (각 참조 프레임 타입에 대한) 모션 벡터를 준비한다.</p>
-<p data-kr-u="7.9.1-p6">설정: 변수 w8(8x8 루마 샘플 단위로 모션 필드의 폭을 나타냄) = <code>MiCols &gt;&gt; 1</code></p>
+<p data-kr-u="7.9.1-p6">설정: 변수 w8(8x8 루마 샘플 단위로 모션 필드의 너비를 나타냄) = <code>MiCols &gt;&gt; 1</code></p>
 <p data-kr-u="7.9.1-p7">설정: 변수 h8(8x8 루마 샘플 단위로 모션 필드의 높이를 나타냄) = <code>MiRows &gt;&gt; 1</code></p>
 <p data-kr-u="7.9.1-p8">선형 투영은 구멍이 있는 필드를 만들 수 있으므로, 모션 필드를 다음과 같이 무효한 모션 벡터로 초기화한다:</p>
 <pre class="language-c highlight"><c- k="">for</c-> <c- p="">(</c-> <c- n="">y</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">y</c-> <c- o="">&lt;</c-> <c- n="">h8</c-> <c- p="">;</c-> <c- n="">y</c-><c- o="">++</c-> <c- p="">)</c->
@@ -40049,7 +40049,7 @@ MD5Final(frame_hash, context)
     <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.9.1-p6">설정: 변수 w8(8x8 루마 샘플 단위로 모션 필드의 폭을 나타냄) = <code>MiCols &gt;&gt; 1</code></p>
+<p data-kr-u="7.9.1-p6">설정: 변수 w8(8x8 루마 샘플 단위로 모션 필드의 너비를 나타냄) = <code>MiCols &gt;&gt; 1</code></p>
 <p data-kr-u="7.9.1-p7">설정: 변수 h8(8x8 루마 샘플 단위로 모션 필드의 높이를 나타냄) = <code>MiRows &gt;&gt; 1</code></p>
 <p data-kr-u="7.12.2.8-p13">이 프로세스는 다음과 같이 규정된다:</p>
 <pre class="language-c highlight"><c- k="">for</c-> <c- p="">(</c-> <c- n="">y8</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">y8</c-> <c- o="">&lt;</c-> <c- n="">h8</c-><c- p="">;</c-> <c- n="">y8</c-> <c- o="">+=</c-> <c- n="">ProjStep</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -40803,7 +40803,7 @@ MD5Final(frame_hash, context)
     <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.12.2-p14">설정: 변수 bw4(블록의 폭을 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_Wide[ MiSize ]</p>
+<p data-kr-u="7.12.2-p14">설정: 변수 bw4(블록의 너비를 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_Wide[ MiSize ]</p>
 <p data-kr-u="7.12.2-p15">설정: 변수 bh4(블록의 높이를 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_High[ MiSize ]</p>
 <p data-kr-u="7.12.2-p16">변수 useTemporal(시간 스캔 프로세스를 사용하는지를 지정함), useTemporalFirst(시간 스캔을 다른 예측 단계보다 먼저 하는지를 지정함), isSbBorder(블록이 superblock의 상단 경계에 있는지를 지정함)는 다음과 같이 규정된다:</p>
 <pre class="language-c highlight"><c- n="">useTemporal</c-> <c- o="">=</c-> <c- p="">(</c-> <c- n="">use_ref_frame_mvs</c-> <c- o="">==</c-> <c- mi="">1</c-> <c- o="">&amp;&amp;</c-> <c- o="">!</c-><c- n="">use_intrabc</c-> <c- o="">&amp;&amp;</c-> 
@@ -40884,7 +40884,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.12.2.2-p3">모션 벡터에 요구되는 정밀도를 지정하는 변수 precision.</p>
 </li></li></ul>
 <p data-kr-u="7.12.2.2-p4">이 프로세스의 출력은 warp 파라미터로부터 유도한, 요청된 정밀도의 모션 벡터 mv이다.</p>
-<p data-kr-u="7.12.2.2-p5">설정: 변수 bw(블록의 폭을 루마 샘플 단위로 나타냄) = Block_Width[ MiSize ]</p>
+<p data-kr-u="7.12.2.2-p5">설정: 변수 bw(블록의 너비를 루마 샘플 단위로 나타냄) = Block_Width[ MiSize ]</p>
 <p data-kr-u="7.12.2.2-p6">설정: 변수 bh(블록의 높이를 루마 샘플 단위로 나타냄) = Block_Height[ MiSize ]</p>
 <p data-kr-u="7.12.2.2-p7">출력 모션 벡터 mv는 블록의 가운데 루마 샘플을 다음과 같이 투영하여 규정된다:</p>
 <pre class="language-c highlight"><c- n="">x</c-> <c- o="">=</c-> <c- n="">MiCol</c-> <c- o="">*</c-> <c- n="">MI_SIZE</c-> <c- o="">+</c-> <c- n="">bw</c-> <c- o="">/</c-> <c- mi="">2</c-> <c- o="">-</c-> <c- mi="">1</c->
@@ -41085,7 +41085,7 @@ MD5Final(frame_hash, context)
 <h5 class="heading settled" data-level="7.12.2.7" id="temporal_scan_process"><span class="secno">7.12.2.7. </span><span class="content">Temporal scan process</span><a class="self-link" href="#temporal_scan_process"></a></h5>
 <p data-kr-u="7.12.2.7-p1">이 프로세스의 입력은 단일 예측이면 0을, <a data-link-type="dfn" href="#compound-prediction" id="ref-for-compound-prediction④">복합 예측</a>을 나타내려면 1을 담는 변수 isCompound이다.</p>
 <p data-kr-u="7.12.2.7-p2">이 프로세스는 MotionFieldMvs에 든 모션 벡터들로부터 모션 벡터 후보를 생성한다.</p>
-<p data-kr-u="7.12.2-p14">설정: 변수 bw4(블록의 폭을 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_Wide[ MiSize ]</p>
+<p data-kr-u="7.12.2-p14">설정: 변수 bw4(블록의 너비를 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_Wide[ MiSize ]</p>
 <p data-kr-u="7.12.2-p15">설정: 변수 bh4(블록의 높이를 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_High[ MiSize ]</p>
 <p data-kr-u="7.12.2.7-p5">설정: 변수 stepW4 = ( bw4 &gt;= 16 ) ? 4 : 2</p>
 <p data-kr-u="7.12.2.7-p6">설정: 변수 stepH4 = ( bh4 &gt;= 16 ) ? 4 : 2</p>
@@ -41895,7 +41895,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.12.3.1-p2">이 프로세스는 이웃한 인터 예측 블록들을 검사하고, 그 모션 벡터들을 바탕으로 지역 warp 변환을 추정한다.</p>
 <p data-kr-u="7.12.3.1-p3">이 프로세스는 찾은 유효한 후보의 수를 담는 변수 NumSamples와, 정렬된 후보를 담는 배열 CandList를 만든다.</p>
 <p data-kr-u="7.12.3.1-p4">설정: 변수 NumSamples[ ref ] = 0</p>
-<p data-kr-u="7.12.3.1-p5">설정: 변수 w4(블록의 폭을 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_Wide[ MiSize ]</p>
+<p data-kr-u="7.12.3.1-p5">설정: 변수 w4(블록의 너비를 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_Wide[ MiSize ]</p>
 <p data-kr-u="7.12.3.1-p6">설정: 변수 h4(블록의 높이를 4x4 루마 샘플 단위로 지정함) = Num_4x4_Blocks_High[ MiSize ]</p>
 <p data-kr-u="7.12.2.19-p6">이 프로세스는 다음과 같이 규정된다:</p>
 <pre class="language-c highlight"><c- n="">doTopLeft</c-> <c- o="">=</c-> <c- mi="">1</c->
@@ -42013,7 +42013,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.2.1-p10">적용할 인트라 예측의 타입을 지정하는 변수 mode,</p>
 <li data-md="">
-<p data-kr-u="7.13.2.1-p11">예측할 영역 폭의 밑이 2인 로그 값을 지정하는 변수 log2W,</p>
+<p data-kr-u="7.13.2.1-p11">예측할 영역 너비의 밑이 2인 로그 값을 지정하는 변수 log2W,</p>
 <li data-md="">
 <p data-kr-u="7.13.2.1-p12">예측할 영역 높이의 밑이 2인 로그 값을 지정하는 변수 log2H.</p>
 </li></li></li></li></li></li></li></li></li></ul>
@@ -42216,7 +42216,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.13.2.2-p2">예측할 영역의 폭을 지정하는 변수 w,</p>
+<p data-kr-u="7.13.2.2-p2">예측할 영역의 너비를 지정하는 변수 w,</p>
 <li data-md="">
 <p data-kr-u="7.13.2.2-p3">예측할 영역의 높이를 지정하는 변수 h.</p>
 </li></li></ul>
@@ -42251,7 +42251,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.13.2.2-p2">예측할 영역의 폭을 지정하는 변수 w,</p>
+<p data-kr-u="7.13.2.2-p2">예측할 영역의 너비를 지정하는 변수 w,</p>
 <li data-md="">
 <p data-kr-u="7.13.2.2-p3">예측할 영역의 높이를 지정하는 변수 h.</p>
 </li></li></ul>
@@ -42269,7 +42269,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.13.2.2-p2">예측할 영역의 폭을 지정하는 변수 w,</p>
+<p data-kr-u="7.13.2.2-p2">예측할 영역의 너비를 지정하는 변수 w,</p>
 <li data-md="">
 <p data-kr-u="7.13.2.2-p3">예측할 영역의 높이를 지정하는 변수 h.</p>
 </li></li></ul>
@@ -42321,7 +42321,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.13.2.2-p2">예측할 영역의 폭을 지정하는 변수 w,</p>
+<p data-kr-u="7.13.2.2-p2">예측할 영역의 너비를 지정하는 변수 w,</p>
 <li data-md="">
 <p data-kr-u="7.13.2.6-p3">예측할 영역의 높이를 지정하는 변수 h,</p>
 <li data-md="">
@@ -42371,7 +42371,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.2.1-p10">적용할 인트라 예측의 타입을 지정하는 변수 mode,</p>
 <li data-md="">
-<p data-kr-u="7.13.2.2-p2">예측할 영역의 폭을 지정하는 변수 w,</p>
+<p data-kr-u="7.13.2.2-p2">예측할 영역의 너비를 지정하는 변수 w,</p>
 <li data-md="">
 <p data-kr-u="7.13.2.6-p3">예측할 영역의 높이를 지정하는 변수 h,</p>
 <li data-md="">
@@ -42514,7 +42514,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.2.8-p2">방향성 예측에 쓸 각도를 지정하는 변수 pAngle,</p>
 <li data-md="">
-<p data-kr-u="7.13.2.2-p2">예측할 영역의 폭을 지정하는 변수 w,</p>
+<p data-kr-u="7.13.2.2-p2">예측할 영역의 너비를 지정하는 변수 w,</p>
 <li data-md="">
 <p data-kr-u="7.13.2.6-p3">예측할 영역의 높이를 지정하는 변수 h,</p>
 <li data-md="">
@@ -42698,7 +42698,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.2.1-p7">이 변환 블록의 상단에 유효한 샘플이 있으면 값이 1인 변수 haveAbove,</p>
 <li data-md="">
-<p data-kr-u="7.13.2.1-p11">예측할 영역 폭의 밑이 2인 로그 값을 지정하는 변수 log2W,</p>
+<p data-kr-u="7.13.2.1-p11">예측할 영역 너비의 밑이 2인 로그 값을 지정하는 변수 log2W,</p>
 <li data-md="">
 <p data-kr-u="7.13.2.1-p12">예측할 영역 높이의 밑이 2인 로그 값을 지정하는 변수 log2H.</p>
 </li></li></li></li></ul>
@@ -42745,7 +42745,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.2.1-p7">이 변환 블록의 상단에 유효한 샘플이 있으면 값이 1인 변수 haveAbove,</p>
 <li data-md="">
-<p data-kr-u="7.13.2.1-p11">예측할 영역 폭의 밑이 2인 로그 값을 지정하는 변수 log2W,</p>
+<p data-kr-u="7.13.2.1-p11">예측할 영역 너비의 밑이 2인 로그 값을 지정하는 변수 log2W,</p>
 <li data-md="">
 <p data-kr-u="7.13.2.1-p12">예측할 영역 높이의 밑이 2인 로그 값을 지정하는 변수 log2H.</p>
 </li></li></li></li></ul>
@@ -42793,11 +42793,11 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.2.1-p7">이 변환 블록의 상단에 유효한 샘플이 있으면 값이 1인 변수 haveAbove,</p>
 <li data-md="">
-<p data-kr-u="7.13.2.1-p11">예측할 영역 폭의 밑이 2인 로그 값을 지정하는 변수 log2W,</p>
+<p data-kr-u="7.13.2.1-p11">예측할 영역 너비의 밑이 2인 로그 값을 지정하는 변수 log2W,</p>
 <li data-md="">
 <p data-kr-u="7.13.2.12-p5">예측할 영역 높이의 밑이 2인 로그 값을 지정하는 변수 log2H,</p>
 <li data-md="">
-<p data-kr-u="7.13.2.2-p2">예측할 영역의 폭을 지정하는 변수 w,</p>
+<p data-kr-u="7.13.2.2-p2">예측할 영역의 너비를 지정하는 변수 w,</p>
 <li data-md="">
 <p data-kr-u="7.13.2.6-p3">예측할 영역의 높이를 지정하는 변수 h,</p>
 <li data-md="">
@@ -42838,11 +42838,11 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.2.1-p10">적용할 인트라 예측의 타입을 지정하는 변수 mode,</p>
 <li data-md="">
-<p data-kr-u="7.13.2.1-p11">예측할 영역 폭의 밑이 2인 로그 값을 지정하는 변수 log2W,</p>
+<p data-kr-u="7.13.2.1-p11">예측할 영역 너비의 밑이 2인 로그 값을 지정하는 변수 log2W,</p>
 <li data-md="">
 <p data-kr-u="7.13.2.12-p5">예측할 영역 높이의 밑이 2인 로그 값을 지정하는 변수 log2H,</p>
 <li data-md="">
-<p data-kr-u="7.13.2.2-p2">예측할 영역의 폭을 지정하는 변수 w,</p>
+<p data-kr-u="7.13.2.2-p2">예측할 영역의 너비를 지정하는 변수 w,</p>
 <li data-md="">
 <p data-kr-u="7.13.2.2-p3">예측할 영역의 높이를 지정하는 변수 h.</p>
 </li></li></li></li></li></ul>
@@ -42929,7 +42929,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.13.2.17-p2">변환의 폭을 샘플 단위로 담는 변수 w,</p>
+<p data-kr-u="7.13.2.17-p2">변환의 너비를 샘플 단위로 담는 변수 w,</p>
 <li data-md="">
 <p data-kr-u="7.13.2.17-p3">변환의 높이를 샘플 단위로 담는 변수 h,</p>
 <li data-md="">
@@ -43021,7 +43021,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.3.1-p4">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x 및 y,</p>
 <li data-md="">
-<p data-kr-u="7.13.3.1-p5">예측할 영역의 폭과 높이를 지정하는 변수 w 및 h,</p>
+<p data-kr-u="7.13.3.1-p5">예측할 영역의 너비와 높이를 지정하는 변수 w 및 h,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.1-p6">사용할 모션 벡터 정보의 위치를 (4x4 블록 단위로) 지정하는 변수 candRow 및 candCol,</p>
 <li data-md="">
@@ -43157,7 +43157,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.3.2-p5">인터 예측 블록 안에서 서브블록의 y 오프셋을 지정하는 변수 i,</p>
 <li data-md="">
-<p data-kr-u="7.13.3.1-p5">예측할 영역의 폭과 높이를 지정하는 변수 w 및 h,</p>
+<p data-kr-u="7.13.3.1-p5">예측할 영역의 너비와 높이를 지정하는 변수 w 및 h,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.13-p5">예측에 사용할 참조로 된 배열 refFrames,</p>
 <li data-md="">
@@ -43205,7 +43205,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.3.2-p5">인터 예측 블록 안에서 서브블록의 y 오프셋을 지정하는 변수 i,</p>
 <li data-md="">
-<p data-kr-u="7.13.3.1-p5">예측할 영역의 폭과 높이를 지정하는 변수 w 및 h,</p>
+<p data-kr-u="7.13.3.1-p5">예측할 영역의 너비와 높이를 지정하는 변수 w 및 h,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.3-p7">시작 모션 벡터로 된 배열 candMvs,</p>
 <li data-md="">
@@ -43266,7 +43266,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.3.1-p4">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x 및 y,</p>
 <li data-md="">
-<p data-kr-u="7.13.3.1-p5">예측할 영역의 폭과 높이를 지정하는 변수 w 및 h,</p>
+<p data-kr-u="7.13.3.1-p5">예측할 영역의 너비와 높이를 지정하는 변수 w 및 h,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.3-p7">시작 모션 벡터로 된 배열 candMvs,</p>
 <li data-md="">
@@ -43282,7 +43282,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.3.1-p4">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x 및 y,</p>
 <li data-md="">
-<p data-kr-u="7.13.3.1-p5">예측할 영역의 폭과 높이를 지정하는 변수 w 및 h,</p>
+<p data-kr-u="7.13.3.1-p5">예측할 영역의 너비와 높이를 지정하는 변수 w 및 h,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.3-p7">시작 모션 벡터로 된 배열 candMvs,</p>
 <li data-md="">
@@ -43324,7 +43324,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.3.1-p4">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x 및 y,</p>
 <li data-md="">
-<p data-kr-u="7.13.3.1-p5">예측할 영역의 폭과 높이를 지정하는 변수 w 및 h,</p>
+<p data-kr-u="7.13.3.1-p5">예측할 영역의 너비와 높이를 지정하는 변수 w 및 h,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.6-p4">이 블록이 <a data-link-type="dfn" href="#tip" id="ref-for-tip④①">TIP</a>을 사용하는지를 지정하는 변수 tipPred,</p>
 <li data-md="">
@@ -43407,7 +43407,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.3.1-p4">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x 및 y,</p>
 <li data-md="">
-<p data-kr-u="7.13.3.1-p5">예측할 영역의 폭과 높이를 지정하는 변수 w 및 h,</p>
+<p data-kr-u="7.13.3.1-p5">예측할 영역의 너비와 높이를 지정하는 변수 w 및 h,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.2-p4">인터 예측 블록 안에서 서브블록의 x 오프셋을 지정하는 변수 j,</p>
 <li data-md="">
@@ -43467,7 +43467,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.3.1-p4">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x 및 y,</p>
 <li data-md="">
-<p data-kr-u="7.13.3.1-p5">예측할 영역의 폭과 높이를 지정하는 변수 w 및 h,</p>
+<p data-kr-u="7.13.3.1-p5">예측할 영역의 너비와 높이를 지정하는 변수 w 및 h,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.2-p4">인터 예측 블록 안에서 서브블록의 x 오프셋을 지정하는 변수 j,</p>
 <li data-md="">
@@ -43556,7 +43556,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.3.12-p3">인터 예측 블록 안에서 서브블록의 y 오프셋을 지정하는 변수 optY,</p>
 <li data-md="">
-<p data-kr-u="7.13.3.10-p2">서브블록의 폭과 높이를 지정하는 변수 w 및 h,</p>
+<p data-kr-u="7.13.3.10-p2">서브블록의 너비와 높이를 지정하는 변수 w 및 h,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.12-p6">optical flow 블록의 크기가 n×n임을 지정하는 변수 n,</p>
 <li data-md="">
@@ -43596,7 +43596,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.13.3.10-p2">서브블록의 폭과 높이를 지정하는 변수 w 및 h,</p>
+<p data-kr-u="7.13.3.10-p2">서브블록의 너비와 높이를 지정하는 변수 w 및 h,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.10-p3">각 참조 목록에 대한 스케일링된 order hint 거리를 담는 배열 dist.</p>
 </li></li></ul>
@@ -43615,7 +43615,7 @@ MD5Final(frame_hash, context)
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.13.3.10-p2">서브블록의 폭과 높이를 지정하는 변수 w 및 h,</p>
+<p data-kr-u="7.13.3.10-p2">서브블록의 너비와 높이를 지정하는 변수 w 및 h,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.11-p3">두 참조 목록에서 얻은 예측된 샘플 사이의 스케일링된 차이를 담는 배열 tmp.</p>
 </li></li></ul>
@@ -43779,7 +43779,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.3.1-p4">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x 및 y,</p>
 <li data-md="">
-<p data-kr-u="7.13.3.1-p5">예측할 영역의 폭과 높이를 지정하는 변수 w 및 h,</p>
+<p data-kr-u="7.13.3.1-p5">예측할 영역의 너비와 높이를 지정하는 변수 w 및 h,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.13-p4">예측에 사용할 모션 벡터로 된 배열 mvs,</p>
 <li data-md="">
@@ -43809,7 +43809,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.3.1-p4">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x 및 y,</p>
 <li data-md="">
-<p data-kr-u="7.13.3.1-p5">예측할 영역의 폭과 높이를 지정하는 변수 w 및 h,</p>
+<p data-kr-u="7.13.3.1-p5">예측할 영역의 너비와 높이를 지정하는 변수 w 및 h,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.14-p5">예측에 사용할 모션 벡터로 된 배열 candMvs,</p>
 <li data-md="">
@@ -43974,7 +43974,7 @@ MD5Final(frame_hash, context)
 <li data-md="">
 <p data-kr-u="7.13.3.1-p4">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 x 및 y,</p>
 <li data-md="">
-<p data-kr-u="7.13.3.15-p4">예측할 영역의 폭과 높이를 지정하는 변수 w 및 h.</p>
+<p data-kr-u="7.13.3.15-p4">예측할 영역의 너비와 높이를 지정하는 변수 w 및 h.</p>
 </li></li></li></ul>
 <p data-kr-u="7.13.3.15-p5">w == PuWidth 및 h == PuHeight이면, 이 프로세스는 즉시 종료한다.</p>
 <p data-kr-u="7.13.3.15-p6">그렇지 않으면, 서브 예측 단위의 크기를 (디블로킹 필터링에 사용하기 위해) 다음과 같이 저장한다:</p>
@@ -44065,7 +44065,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.13.3.18-p6">스텝 크기를 1/1024 샘플 단위로 주는 변수 xStep 및 yStep,</p>
 <li data-md="">
-<p data-kr-u="7.13.3.18-p7">블록의 폭과 높이를 샘플 단위로 주는 변수 w 및 h,</p>
+<p data-kr-u="7.13.3.18-p7">블록의 너비와 높이를 샘플 단위로 주는 변수 w 및 h,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.18-p8">예측이 참조 영역 안에서만 샘플링하도록 클리핑되어야 하는지를 지정하는 변수 useRefArea,</p>
 <li data-md="">
@@ -44380,7 +44380,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.13.3.20-p6">좌상단 샘플을 기준으로 한 오프셋을 (4 샘플 단위로) 지정하는 변수 i4 및 j4,</p>
 <li data-md="">
-<p data-kr-u="7.13.3.20-p7">블록의 폭과 높이를 샘플 단위로 주는 변수 w 및 h.</p>
+<p data-kr-u="7.13.3.20-p7">블록의 너비와 높이를 샘플 단위로 주는 변수 w 및 h.</p>
 </li></li></li></li></li></li></ul>
 <p data-kr-u="7.13.3.20-p8">이 프로세스는 extended warp로 인터 예측된 샘플을 담는 Preds 배열을 갱신한다.</p>
 <p data-kr-u="7.13.3.20-p9">이 프로세스는 Preds 배열의 한 구역만 갱신한다. 갱신되는 구역의 크기는 4x4 샘플이다. 변수 i4 및 j4가 갱신할 구역의 위치를 준다.</p>
@@ -44777,7 +44777,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.13.3.25-p3">적응시킬 영역의 좌상단 샘플이 CurrFrame[ 0 ] 배열 안에서 갖는 위치를 지정하는 변수 x 및 y,</p>
 <li data-md="">
-<p data-kr-u="7.13.3.25-p4">블록의 폭과 높이를 지정하는 변수 w 및 h,</p>
+<p data-kr-u="7.13.3.25-p4">블록의 너비와 높이를 지정하는 변수 w 및 h,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.25-p5">블록의 모션 벡터를 지정하는 배열 mv,</p>
 <li data-md="">
@@ -44972,7 +44972,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.13.3.25-p3">적응시킬 영역의 좌상단 샘플이 CurrFrame[ 0 ] 배열 안에서 갖는 위치를 지정하는 변수 x 및 y,</p>
 <li data-md="">
-<p data-kr-u="7.13.3.25-p4">블록의 폭과 높이를 지정하는 변수 w 및 h,</p>
+<p data-kr-u="7.13.3.25-p4">블록의 너비와 높이를 지정하는 변수 w 및 h,</p>
 <li data-md="">
 <p data-kr-u="7.13.3.26-p4">인트라 블록 복사에 사용되는 모션 벡터를 지정하는 배열 mv.</p>
 </li></li></li></ul>
@@ -44981,7 +44981,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.13.3.27-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.13.3.15-p4">예측할 영역의 폭과 높이를 지정하는 변수 w 및 h.</p>
+<p data-kr-u="7.13.3.15-p4">예측할 영역의 너비와 높이를 지정하는 변수 w 및 h.</p>
 </li></ul>
 <p data-kr-u="7.13.3.27-p3">이 프로세스는 루마 샘플에 대한 마스크 배열을 설정한다.</p>
 <p data-kr-u="7.13.3.27-p4">마스크는 다음과 같이 규정된다:</p>
@@ -45093,7 +45093,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <c- p="">}</c->
 </pre>
 <h5 class="heading settled" data-level="7.13.3.28" id="difference_weight_mask_process"><span class="secno">7.13.3.28. </span><span class="content">Difference weight mask process</span><a class="self-link" href="#difference_weight_mask_process"></a></h5>
-<p data-kr-u="7.13.3.28-p1">이 프로세스의 입력은 예측할 영역의 폭과 높이를 지정하는 변수 w 및 h이다.</p>
+<p data-kr-u="7.13.3.28-p1">이 프로세스의 입력은 예측할 영역의 너비와 높이를 지정하는 변수 w 및 h이다.</p>
 <p data-kr-u="7.13.3.28-p2">이 프로세스는 루마 샘플에 대한 혼합 가중치를 담는 배열 Mask를 준비한다.</p>
 <p data-kr-u="7.13.3.28-p3">이 프로세스는 다음과 같이 두 예측 사이의 차이를 바탕으로 배열을 설정한다:</p>
 <pre class="language-c highlight"><c- k="">for</c-> <c- p="">(</c-> <c- n="">i</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">i</c-> <c- o="">&lt;</c-> <c- n="">h</c-><c- p="">;</c-> <c- n="">i</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -45113,7 +45113,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.13.3.27-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.13.3.15-p4">예측할 영역의 폭과 높이를 지정하는 변수 w 및 h.</p>
+<p data-kr-u="7.13.3.15-p4">예측할 영역의 너비와 높이를 지정하는 변수 w 및 h.</p>
 </li></ul>
 <p data-kr-u="7.13.3.28-p2">이 프로세스는 루마 샘플에 대한 혼합 가중치를 담는 배열 Mask를 준비한다.</p>
 <p data-kr-u="7.13.3.29-p4">이 프로세스는 다음과 같이 <a data-link-type="dfn" href="#intra-prediction" id="ref-for-intra-prediction⑨">인트라 예측</a>에 사용된 모드를 바탕으로 배열을 설정한다:</p>
@@ -45151,7 +45151,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.13.3.30-p3">예측할 영역의 좌상단 샘플이 CurrFrame[ plane ] 배열 안에서 갖는 위치를 지정하는 변수 dstX 및 dstY,</p>
 <li data-md="">
-<p data-kr-u="7.13.3.15-p4">예측할 영역의 폭과 높이를 지정하는 변수 w 및 h.</p>
+<p data-kr-u="7.13.3.15-p4">예측할 영역의 너비와 높이를 지정하는 변수 w 및 h.</p>
 </li></li></li></ul>
 <p data-kr-u="7.13.3.30-p5">이 프로세스는 마스크에 따라 두 예측을 결합한다. 이 프로세스는 적용할 혼합 가중치를 담는 배열 Mask를 사용한다(가중치는 compound_type == COMPOUND_INTRA이면 현재 평면의 샘플에 대해, 그렇지 않으면 루마 평면에 대해 정의된다).</p>
 <p data-kr-u="7.13.3.30-p6">현재 평면의 서브샘플링을 나타내는 변수 subX 및 subY를 다음과 같이 유도한다:</p>
@@ -45199,7 +45199,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.13.4-p5">현재 변환 블록의 크기를 지정하는 변수 txSz.</p>
 </li></li></li></ul>
 <p data-kr-u="7.13.4-p6">이 프로세스의 출력은 현재 프레임 CurrFrame 안의 팔레트 예측된 샘플이다.</p>
-<p data-kr-u="7.13.4-p7">설정: <a data-link-type="dfn" href="#transform-block" id="ref-for-transform-block④">변환 블록</a>의 폭을 지정하는 변수 w = Tx_Width[ txSz ]</p>
+<p data-kr-u="7.13.4-p7">설정: <a data-link-type="dfn" href="#transform-block" id="ref-for-transform-block④">변환 블록</a>의 너비를 지정하는 변수 w = Tx_Width[ txSz ]</p>
 <p data-kr-u="7.13.4-p8">설정: <a data-link-type="dfn" href="#transform-block" id="ref-for-transform-block⑤">변환 블록</a>의 높이를 지정하는 변수 h = Tx_Height[ txSz ]</p>
 <p data-kr-u="7.13.2.1-p46">현재 프레임을 다음과 같이 갱신한다:</p>
 <ul>
@@ -45219,7 +45219,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 </li></li></li></ul>
 <p data-kr-u="7.13.5-p6">이 프로세스의 출력은 현재 프레임 CurrFrame 안의, 수정된 크로마 예측 샘플이다.</p>
 <p data-kr-u="7.13.5-p7">cfl_index == CFL_MULTI이면, <a href="#mhccp_process">§ 7.13.6 MHCCP process</a>에 규정된 MHCCP 프로세스를 plane, startX, startY, txSz를 입력으로 하여 호출한 다음, 이 프로세스는 즉시 종료한다.</p>
-<p data-kr-u="7.13.5-p8">설정: 변환 블록의 폭을 지정하는 변수 w = Tx_Width[ txSz ]</p>
+<p data-kr-u="7.13.5-p8">설정: 변환 블록의 너비를 지정하는 변수 w = Tx_Width[ txSz ]</p>
 <p data-kr-u="7.13.5-p9">설정: <a data-link-type="dfn" href="#transform-block" id="ref-for-transform-block⑥">변환 블록</a>의 높이를 지정하는 변수 h = Tx_Height[ txSz ]</p>
 <p data-kr-u="7.13.5-p10">설정: 변수 subX = SubsamplingX</p>
 <p data-kr-u="7.13.5-p11">설정: 변수 subY = SubsamplingY</p>
@@ -45451,7 +45451,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.13.4-p5">현재 변환 블록의 크기를 지정하는 변수 txSz.</p>
 </li></li></li></ul>
 <p data-kr-u="7.13.5-p6">이 프로세스의 출력은 현재 프레임 CurrFrame 안의, 수정된 크로마 예측 샘플이다.</p>
-<p data-kr-u="7.13.5-p8">설정: 변환 블록의 폭을 지정하는 변수 w = Tx_Width[ txSz ]</p>
+<p data-kr-u="7.13.5-p8">설정: 변환 블록의 너비를 지정하는 변수 w = Tx_Width[ txSz ]</p>
 <p data-kr-u="7.13.6-p7">설정: 변환 블록의 높이를 지정하는 변수 h = Tx_Height[ txSz ]</p>
 <p data-kr-u="7.13.6-p8">호출: multiParams = <a href="#derive_multi_param_process">§ 7.13.7 Derive multi param process</a> ( )</p>
 <p data-kr-u="7.13.6-p9">샘플을 다음과 같이 예측한다:</p>
@@ -45703,9 +45703,9 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.14.3-p5">변환 블록의 크기를 지정하는 변수 txSz.</p>
 </li></li></li></ul>
 <p data-kr-u="7.14.3-p6">이 프로세스의 출력은 현재 프레임 CurrFrame 안의 복원 샘플이다.</p>
-<p data-kr-u="7.14.3-p7">설정: 변수 log2W(변환 블록 폭의 밑이 2인 로그 값을 지정함) = Tx_Width_Log2[ txSz ]</p>
+<p data-kr-u="7.14.3-p7">설정: 변수 log2W(변환 블록 너비의 밑이 2인 로그 값을 지정함) = Tx_Width_Log2[ txSz ]</p>
 <p data-kr-u="7.14.3-p8">설정: 변수 log2H(<a data-link-type="dfn" href="#transform-block" id="ref-for-transform-block⑦">변환 블록</a> 높이의 밑이 2인 로그 값을 지정함) = Tx_Height_Log2[ txSz ]</p>
-<p data-kr-u="7.14.3-p9">설정: 변수 w(<a data-link-type="dfn" href="#transform-block" id="ref-for-transform-block⑧">변환 블록</a>의 폭을 지정함) = <code>1 &lt;&lt; log2W</code></p>
+<p data-kr-u="7.14.3-p9">설정: 변수 w(<a data-link-type="dfn" href="#transform-block" id="ref-for-transform-block⑧">변환 블록</a>의 너비를 지정함) = <code>1 &lt;&lt; log2W</code></p>
 <p data-kr-u="7.14.3-p10">설정: 변수 h(<a data-link-type="dfn" href="#transform-block" id="ref-for-transform-block⑨">변환 블록</a>의 높이를 지정함) = <code>1 &lt;&lt; log2H</code></p>
 <p data-kr-u="7.12.2-p17">다음 순서의 단계가 적용된다:</p>
 <ol>
@@ -46391,7 +46391,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
     <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.16-p4">filter_maximum_width 함수 호출은 <a href="#filter_maximum_width_process">§ 7.17.3 Filter maximum width process</a>에 규정된 필터 최대 폭 프로세스를 호출함을 나타낸다.</p>
+<p data-kr-u="7.16-p4">filter_maximum_width 함수 호출은 <a href="#filter_maximum_width_process">§ 7.17.3 Filter maximum width process</a>에 규정된 필터 최대 너비 프로세스를 호출함을 나타낸다.</p>
 <p data-kr-u="7.16-p5">filter_choice 함수 호출은 <a href="#filter_choice_process">§ 7.17.7.2 Filter choice process</a>에 규정된 필터 선택 프로세스를 호출함을 나타낸다.</p>
 <p data-kr-u="7.16-p6">sample_filtering 함수 호출은 <a href="#sample_filtering_process">§ 7.17.7 Sample filtering process</a>에 규정된 샘플 필터링 프로세스를 호출함을 나타낸다.</p>
 <p data-kr-u="7.16-p7">함수 is_vert_tile_edge(필터가 수직 타일 경계를 가로지르는지를 판정함)는 다음과 같이 규정된다:</p>
@@ -46780,7 +46780,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.17.7.1-p9">현재 샘플이 무손실 세그먼트에 있는지를 지정하는 변수 currLossless.</p>
 </li></li></li></li></li></li></li></li></ul>
 <p data-kr-u="7.17.2-p5">이 프로세스의 출력은 배열 CurrFrame의 수정된 값이다.</p>
-<p data-kr-u="7.17.7.1-p11">설정: 폭(width) = Max(maxWidthNeg, maxWidthPos)</p>
+<p data-kr-u="7.17.7.1-p11">설정: 너비(width) = Max(maxWidthNeg, maxWidthPos)</p>
 <p data-kr-u="7.13.2.8-p25">샘플을 다음과 같이 필터링한다:</p>
 <pre class="language-c highlight"><c- n="">q0</c-> <c- o="">=</c-> <c- n="">CurrFrame</c-><c- p="">[</c-> <c- n="">plane</c-> <c- p="">][</c-> <c- n="">y</c-> <c- p="">][</c-> <c- n="">x</c-> <c- p="">]</c->
 <c- n="">q1</c-> <c- o="">=</c-> <c- n="">CurrFrame</c-><c- p="">[</c-> <c- n="">plane</c-> <c- p="">][</c-> <c- n="">y</c-> <c- o="">+</c-> <c- n="">dy</c->     <c- p="">][</c-> <c- n="">x</c-> <c- o="">+</c-> <c- n="">dx</c->     <c- p="">]</c->
@@ -46828,7 +46828,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <li data-md="">
 <p data-kr-u="7.17.7.2-p8">경계의 길이를 지정하는 변수 count.</p>
 </li></li></li></li></li></li></li></ul>
-<p data-kr-u="7.17.7.2-p9">이 프로세스의 출력은 선택된 필터 폭이다.</p>
+<p data-kr-u="7.17.7.2-p9">이 프로세스의 출력은 선택된 필터 너비다.</p>
 <p data-kr-u="7.17.7.2-p10">qThr == 0 또는 sideThr == 0이면, 이 프로세스는 0을 출력으로 하여 즉시 종료한다.</p>
 <p data-kr-u="7.17.7.2-p11">설정: 변수 maxSamplesPos = Clip3(3, 8, maxWidthPos + 1)</p>
 <p data-kr-u="7.17.7.2-p12">설정: 변수 maxSamplesNeg = Clip3(3, 8, maxWidthNeg + 1)</p>
@@ -46861,7 +46861,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
     <c- n="">secondDeriv</c-><c- p="">[</c-><c- n="">dist</c-><c- p="">]</c-> <c- o="">=</c-> <c- p="">(</c-><c- n="">derivS</c-> <c- o="">+</c-> <c- n="">derivT</c-> <c- o="">+</c-> <c- mi="">1</c-><c- p="">)</c-> <c- o="">&gt;&gt;</c-> <c- mi="">1</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.17.7.2-p15">반환할 폭을 다음과 같이 계산한다:</p>
+<p data-kr-u="7.17.7.2-p15">반환할 너비를 다음과 같이 계산한다:</p>
 <pre class="language-c highlight"><c- k="">if</c-> <c- p="">(</c-><c- n="">secondDeriv</c-><c- p="">[</c-><c- mi="">-2</c-><c- p="">]</c-> <c- o="">&gt;</c-> <c- n="">sideThr</c-> <c- o="">||</c-> <c- n="">secondDeriv</c-><c- p="">[</c-><c- mi="">1</c-><c- p="">]</c-> <c- o="">&gt;</c-> <c- n="">sideThr</c-><c- p="">)</c-> <c- k="">return</c-> <c- mi="">0</c->
 <c- k="">if</c-> <c- p="">(</c-><c- n="">maxWidthPos</c-> <c- o="">==</c-> <c- mi="">1</c-><c- p="">)</c-> <c- k="">return</c-> <c- mi="">1</c->
 
@@ -48105,7 +48105,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.21.7.1-p2">프레임의 폭과 높이를 지정하는 변수 w 및 h,</p>
+<p data-kr-u="7.21.7.1-p2">프레임의 너비와 높이를 지정하는 변수 w 및 h,</p>
 <li data-md="">
 <p data-kr-u="7.21.7.1-p3">프레임의 서브샘플링 파라미터를 지정하는 변수 subX 및 subY,</p>
 <li data-md="">
@@ -48151,7 +48151,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.21.7.3-p3">샘플당 비트 수를 지정하는 변수 bitDepth.</p>
 </li></li></ul>
 <p data-kr-u="7.21.7.3-p4">이 프로세스는 자기회귀 필터로 잡음을 생성한다.</p>
-<p data-kr-u="7.21.7.3-p5">먼저 루마에 대해 폭 82 샘플, 높이 73 샘플의 백색 잡음 배열 LumaGrain을 다음과 같이 생성한다:</p>
+<p data-kr-u="7.21.7.3-p5">먼저 루마에 대해 너비 82 샘플, 높이 73 샘플의 백색 잡음 배열 LumaGrain을 다음과 같이 생성한다:</p>
 <pre class="language-c highlight"><c- n="">shift</c-> <c- o="">=</c-> <c- mi="">12</c-> <c- o="">-</c-> <c- n="">bitDepth</c-> <c- o="">+</c-> <c- n="">grain_scale_shift</c->
 <c- k="">for</c-> <c- p="">(</c-> <c- n="">y</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">y</c-> <c- o="">&lt;</c-> <c- mi="">73</c-><c- p="">;</c-> <c- n="">y</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
   <c- k="">for</c-> <c- p="">(</c-> <c- n="">x</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">x</c-> <c- o="">&lt;</c-> <c- mi="">82</c-><c- p="">;</c-> <c- n="">x</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -48185,9 +48185,9 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
   <c- p="">}</c->
 <c- p="">}</c->
 </pre>
-<p data-kr-u="7.21.7.3-p8">설정: 변수 chromaW(크로마 잡음 배열의 폭을 나타냄) = (subX ? 44 : 82)</p>
+<p data-kr-u="7.21.7.3-p8">설정: 변수 chromaW(크로마 잡음 배열의 너비를 나타냄) = (subX ? 44 : 82)</p>
 <p data-kr-u="7.21.7.3-p9">설정: 변수 chromaH(크로마 잡음 배열의 높이를 나타냄) = (subY ? 38 : 73)</p>
-<p data-kr-u="7.21.7.3-p10">폭 chromaW 샘플, 높이 chromaH 샘플의 백색 잡음 배열 CbGrain 및 CrGrain을 다음과 같이 생성한다:</p>
+<p data-kr-u="7.21.7.3-p10">너비 chromaW 샘플, 높이 chromaH 샘플의 백색 잡음 배열 CbGrain 및 CrGrain을 다음과 같이 생성한다:</p>
 <pre class="language-c highlight"><c- n="">shift</c-> <c- o="">=</c-> <c- mi="">12</c-> <c- o="">-</c-> <c- n="">bitDepth</c-> <c- o="">+</c-> <c- n="">grain_scale_shift</c->
 <c- n="">RandomRegister</c-> <c- o="">=</c-> <c- n="">grain_seed</c-> <c- o="">^</c-> <c- mh="">0xb524</c->
 <c- k="">for</c-> <c- p="">(</c-> <c- n="">y</c-> <c- o="">=</c-> <c- mi="">0</c-><c- p="">;</c-> <c- n="">y</c-> <c- o="">&lt;</c-> <c- n="">chromaH</c-><c- p="">;</c-> <c- n="">y</c-><c- o="">++</c-> <c- p="">)</c-> <c- p="">{</c->
@@ -48307,7 +48307,7 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 <p data-kr-u="7.11.3-p1">이 프로세스의 입력은 다음과 같다:</p>
 <ul>
 <li data-md="">
-<p data-kr-u="7.21.7.1-p2">프레임의 폭과 높이를 지정하는 변수 w 및 h,</p>
+<p data-kr-u="7.21.7.1-p2">프레임의 너비와 높이를 지정하는 변수 w 및 h,</p>
 <li data-md="">
 <p data-kr-u="7.21.7.1-p3">프레임의 서브샘플링 파라미터를 지정하는 변수 subX 및 subY,</p>
 <li data-md="">
@@ -48317,8 +48317,8 @@ for ( r = 0; r &lt; h &gt;&gt; (MI_SIZE_LOG2 - subY); r++ ) {
 </li></li></li></li></ul>
 <p data-kr-u="7.21.7.5-p6">이 프로세스는 film grain을 이미지 데이터와 결합한다.</p>
 <p data-kr-u="7.21.7.5-p7">먼저 이미지에서 높이 32 루마 샘플인 stripe마다 잡음 데이터 배열 noiseStripe를 생성한다.</p>
-<p data-kr-u="7.21.7.5-p8">noiseStripe[ lumaNum ][ 0 ]는 높이 34 샘플, 폭 w 샘플이며(실제로는 가로로 몇 개의 샘플이 배열에 더 기록되지만, 이 샘플들은 결코 읽히지 않는다), 루마 <a data-link-type="dfn" href="#component" id="ref-for-component①①">성분</a>에 대한 잡음을 담는다.</p>
-<p data-kr-u="7.21.7.5-p9">noiseStripe[ lumaNum ][ 1 ] 및 noiseStripe[ lumaNum ][ 2 ]는 높이 <code>(34 &gt;&gt; subY)</code> 샘플, 폭 Round2(w, subX) 샘플이며, 크로마 성분에 대한 잡음을 담는다.</p>
+<p data-kr-u="7.21.7.5-p8">noiseStripe[ lumaNum ][ 0 ]는 높이 34 샘플, 너비 w 샘플이며(실제로는 가로로 몇 개의 샘플이 배열에 더 기록되지만, 이 샘플들은 결코 읽히지 않는다), 루마 <a data-link-type="dfn" href="#component" id="ref-for-component①①">성분</a>에 대한 잡음을 담는다.</p>
+<p data-kr-u="7.21.7.5-p9">noiseStripe[ lumaNum ][ 1 ] 및 noiseStripe[ lumaNum ][ 2 ]는 높이 <code>(34 &gt;&gt; subY)</code> 샘플, 너비 Round2(w, subX) 샘플이며, 크로마 성분에 대한 잡음을 담는다.</p>
 <p data-kr-u="7.21.7.5-p10">noiseStripe는 정사각형 grain 블록을 구성하고 가로로 인접한 블록들을 서로 혼합한 결과를 나타내며(단, 혼합은 overlap_flag == 1일 때만 적용된다), 다음과 같이 구성된다:</p>
 <pre class="language-c highlight"><c- n="">lumaSize</c-> <c- o="">=</c-> <c- n="">film_grain_block_size</c-> <c- o="">?</c-> <c- mi="">32</c-> <c- o="">:</c-> <c- mi="">16</c->
 <c- n="">lumaNum</c-> <c- o="">=</c-> <c- mi="">0</c->
@@ -55797,9 +55797,9 @@ window.addEventListener("resize", () => {
 })();
 </script><script data-kr-bi src="av2_kr.en.js?v=3a7c4ce81e"></script>
 <script data-kr-bi src="../_assets/bilingual.js?v=59ae98fc84"></script>
-<script data-kr-cm src="av2_kr.cm.js?v=62b2d6ab4c"></script>
+<script data-kr-cm src="av2_kr.cm.js?v=480232ec1e"></script>
 <script data-kr-cm src="../_assets/comment.js?v=119514126b"></script>
-<script data-kr-gd src="av2_kr.gd.js?v=84ceb22ffb"></script>
+<script data-kr-gd src="av2_kr.gd.js?v=67cef5f548"></script>
 <script data-kr-gd src="../_assets/guide.js?v=639bbea224"></script>
 </body><style id="annex-figure-suppression">
 figcaption.has-figure-number::before { content: none !important; }
