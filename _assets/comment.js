@@ -208,7 +208,7 @@
 
 		var obs = [], cand = body.querySelectorAll(OBSTACLES), i, r;
 		for (i = 0; i < cand.length; i++) {
-			if (cand[i].closest('#kr-cm-layer, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-bar, #kr-find, #kr-cm-pop, ' +
+			if (cand[i].closest('#kr-cm-layer, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-step, #kr-bar, #kr-find, #kr-cm-pop, ' +
 				'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer')) continue;
 			r = cand[i].getBoundingClientRect();
 			if (r.width && r.height && r.right + sx > colRight + 1) obs.push({ top: r.top + sy, bottom: r.bottom + sy, right: r.right + sx });

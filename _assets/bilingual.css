@@ -709,6 +709,162 @@ a.kr-ch-lbl:hover { text-decoration: underline; }
 	::highlight(kr-callh-site) { background-color: transparent; }
 }
 
+/* 따라가기 — 지금 절 줄의 ▶ 단추(.kr-ch-stepbtn, 고정 단추 앞)로 시작한다. 여백 패널은 폭이 좁아 ▶만 보이고, 띠(좁은 화면)는
+ * "따라가기" 글자를 붙인다. 고정 단추와 같은 알약 꼴에 자리 수 단추와 같은 파랑이다. */
+.kr-ch-rootrow .kr-ch-stepbtn,
+.kr-ch-head .kr-ch-stepbtn {
+	align-self: center;
+	min-width: 2.4em;
+	padding: 0 5px;
+	font-size: 11px;
+	line-height: 18px;
+	font-weight: 700;
+	color: #2b6cb0;
+	background: rgba(49, 130, 206, .1);
+	border-color: rgba(43, 108, 176, .45);
+	border-radius: 9px;
+	white-space: nowrap;
+}
+.kr-ch-stepbtn:hover { background: rgba(49, 130, 206, .22); }
+.kr-ch-rootrow .kr-ch-stepbtn[aria-pressed="true"] { color: #fff; background: #2b6cb0; border-color: #2c5282; }
+#kr-callh.kr-ch-side .kr-ch-steplbl { display: none; }
+/* 지금 걸음 — 코드 속 함수 이름은 바탕색(하이라이트 kr-step-site), 링크·절 제목은 테두리(.kr-step-site — outline이라 배치가
+ * 바뀌지 않음). 지금 몸의 범위 — 코드 블록 안 함수는 옅은 바탕(kr-step-body), 구문 표·절 제목은 왼쪽 막대(.kr-step-body). 걸음을
+ * 옮기거나 끝낼 때까지 그대로 둔다(bilingual.js 따라가기). */
+::highlight(kr-step-site) { background-color: rgba(255, 166, 0, .6); }
+::highlight(kr-step-body) { background-color: rgba(49, 130, 206, .08); }
+.kr-step-site {
+	outline: 2px solid rgba(214, 120, 0, .85) !important;
+	outline-offset: 2px;
+}
+.kr-step-body { box-shadow: -6px 0 0 rgba(49, 130, 206, .45); }
+/* 구문 표는 가로 스크롤 상자 안이라 바깥 그림자가 잘리므로 안쪽 테두리로 */
+table.kr-step-body {
+	box-shadow: none;
+	outline: 2px solid rgba(49, 130, 206, .4);
+	outline-offset: -2px;
+}
+/* 띠 — 화면 고정, 자리·폭은 bilingual.js가 정한다(데스크톱은 본문 칼럼 가운데 아래, 좁은 창은 호출 관계 띠·길잡이 시트 위,
+ * 휴대폰은 보이는 화면 아래에 같은 크기). z-index는 호출 관계 패널(30) 위·길잡이 카드(40) 아래 — 겹치는 자리에 두지 않으므로
+ * 차례는 만일을 위한 것이다. 손가락 기기(.kr-st-big)는 단추를 40px로 키운다. */
+#kr-step {
+	position: fixed;
+	z-index: 35;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 6px 8px;
+	font-family: inherit;
+	font-size: 13px;
+	line-height: 1.35;
+	text-align: left;
+	color: var(--text, #1a202c);
+	background: var(--bg, #fff);
+	border: 1px solid #cbd5e0;
+	border-radius: 8px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+}
+.kr-st-path {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	font-size: 12px;
+	color: #4a5568;
+}
+.kr-st-cap { flex: none; margin-right: 4px; font-size: 11px; color: #718096; }
+.kr-st-crumb {
+	flex: 0 1 auto;
+	min-width: 2.5em;
+	max-width: 16em;
+	margin: 0;
+	padding: 1px 4px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font: inherit;
+	color: inherit;
+	background: transparent;
+	border: 0;
+	border-radius: 3px;
+}
+button.kr-st-crumb { color: #2b6cb0; cursor: pointer; }
+button.kr-st-crumb:hover { background: rgba(49, 130, 206, .12); }
+.kr-st-crumb.kr-st-cur { flex-shrink: 0; max-width: 60%; font-weight: 600; color: var(--text, #1a202c); }
+.kr-st-sep, .kr-st-gap { flex: none; color: #a0aec0; }
+.kr-st-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 8px;
+}
+.kr-st-row[hidden] { display: none; }
+.kr-st-info {
+	flex: 1 1 180px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+}
+.kr-st-pos { flex: none; color: #4a5568; font-variant-numeric: tabular-nums; }
+.kr-st-what { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.kr-st-wtext { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.kr-st-tag {
+	flex: none;
+	padding: 0 4px;
+	font-size: 11px;
+	line-height: 16px;
+	color: #718096;
+	border: 1px solid #cbd5e0;
+	border-radius: 3px;
+}
+.kr-st-tag.kr-st-seen { color: #805ad5; border-color: #d6bcfa; }
+.kr-st-tag.kr-st-end { color: #2f855a; border-color: #9ae6b4; }
+.kr-st-btns,
+.kr-st-list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+}
+.kr-st-btns { flex: none; margin-left: auto; justify-content: flex-end; }
+.kr-st-list[hidden] { display: none; }
+.kr-st-btn {
+	flex: none;
+	min-height: 28px;
+	margin: 0;
+	padding: 2px 9px;
+	font: inherit;
+	font-size: 12px;
+	color: #2d3748;
+	background: transparent;
+	border: 1px solid #cbd5e0;
+	border-radius: 4px;
+	cursor: pointer;
+	white-space: nowrap;
+	touch-action: manipulation;
+}
+.kr-st-btn:hover { background: rgba(0, 0, 0, .06); }
+.kr-st-btn.kr-st-main { color: #fff; background: #2b6cb0; border-color: #2c5282; }
+.kr-st-btn.kr-st-main:hover { background: #2c5282; }
+.kr-st-btn:disabled { opacity: .4; cursor: default; }
+.kr-st-btn:disabled:hover { background: transparent; }
+.kr-st-btn.kr-st-main:disabled:hover { background: #2b6cb0; }
+#kr-step.kr-st-big { font-size: 14px; }
+#kr-step.kr-st-big .kr-st-btn { min-width: 40px; min-height: 40px; padding: 4px 10px; font-size: 14px; }
+#kr-step.kr-st-big .kr-st-path { font-size: 13px; }
+@media print {
+	#kr-step { display: none !important; }
+	::highlight(kr-step-site),
+	::highlight(kr-step-body) { background-color: transparent; }
+	.kr-step-site, table.kr-step-body { outline: 0 !important; }
+	.kr-step-body { box-shadow: none; }
+}
+
 /* 목차 접기 — 단추는 번호 칸(.secno) 왼쪽의 여백 위에 떠 있어 목차 글자의 자리를 바꾸지 않는다. */
 #toc .kr-toc-host { position: relative; }
 #toc .kr-toc-tw {

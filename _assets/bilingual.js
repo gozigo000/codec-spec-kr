@@ -118,7 +118,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 
 	var STORE_KEY = 'kr-lang';
 	// 위치 기준으로 삼지 않는 떠 있는 것 — 버튼 줄·목차·화면 장치의 층과 패널(코멘트 포함)·원본 페이지의 떠 있는 안내 상자
-	var SKIP_AT = '#kr-bar, #toc, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
+	var SKIP_AT = '#kr-bar, #toc, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-step, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
 		'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer, .dfn-panel, .ref-hint';
 	var units = null, hosts = [], btn = null, anchorTimer = 0, anchorPrev = '';
 
@@ -1922,7 +1922,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	// 머리줄·코멘트와 길잡이의 그림 크게 보기·길잡이 목록과 절 표지. 코멘트 상자(#kr-cm-layer·#kr-cm-pop)와 길잡이 카드(#kr-gd-card)의 글은
 	// 넣지 않는다 — 해설·이어 주는 글이 식별자를 들어 설명하므로 거기서 정의를 바로 보는 것이 쓸모 있다(팝업 층이 코멘트 떠 있는
 	// 상자·길잡이 카드보다 위에 뜸 — bilingual.css #kr-def-layer).
-	var IGNORE = 'a, button, input, select, textarea, summary, label, #toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, ' +
+	var IGNORE = 'a, button, input, select, textarea, summary, label, #toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, #kr-step, ' +
 		'.dfn-panel, .ref-hint, .table-modal-overlay, .kr-def-head, #kr-cm-zoom, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer';
 	var EN = window.KR_EN || {};
 	var KI = window.KR_IDENT || null;  // 식별자 색 장치(없는 브라우저에서는 복제본을 칠하지 않음)
@@ -2688,11 +2688,11 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	var WORD_CH = /[A-Za-z0-9_]/;
 	// 세지 않는 곳 — 목차·장치 자신(버튼 줄·찾기 막대·영문 병기 상자·호출 관계 패널·코멘트 상자·길잡이 카드·목록·절 표지)·문서의
 	// 단추·떠 있는 안내 상자 등. 코멘트 상자·길잡이 카드의 글은 해설이라 본문의 출현이 아니고, 켜고 끔에 따라 건수가 달라지지 않게 뺀다.
-	var EXCLUDE = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
+	var EXCLUDE = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, #kr-step, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
 		'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer, ' +
 		'script, style, noscript, template, button, .dfn-panel, .ref-hint, [hidden], mjx-assistive-mml';
 	// 더블클릭해도 찾지 않는 곳 — 링크(첫 클릭이 이동함)·조작부·목차·장치(세지 않는 장치 글에서 찾기를 열면 누른 출현이 목록에 없음)
-	var NO_DBL = 'a, button, input, select, textarea, label, #toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, ' +
+	var NO_DBL = 'a, button, input, select, textarea, label, #toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, #kr-step, ' +
 		'#kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, #kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer, .kr-def-head';
 
 	var hlAll = new Highlight(), hlCur = new Highlight();
@@ -3205,7 +3205,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	var ROOT_AT = 0.4;     // 목록이 넘칠 때 지금 절 줄을 놓는 높이 = 목록의 보이는 높이 × 이 값(위쪽 가까운 호출자와 아래쪽이 함께 보이게)
 	var EN = window.KR_EN || {};
 	var HL = !!(window.CSS && CSS.highlights && typeof Highlight === 'function');
-	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
+	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-step, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
 		'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer';
 	var BLOCK = 'p, li, td, th, dd, dt, figcaption, caption, blockquote';
 	var BLOCK_TAG = /^(?:P|LI|TD|TH|DD|DT|DIV|FIGCAPTION|CAPTION|BLOCKQUOTE|SECTION|BODY|UL|OL|TABLE|TR|PRE)$/;
@@ -3581,7 +3581,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		if (G) return;
 		var t0 = performance.now(), i, k, m;
 		G = { nodes: [], heads: [], byId: new Map(), byLevel: new Map(), pairs: new Map(), out: [], inn: [],
-			units: [], strong: new Map(), weak: new Map(), weakSrc: [], fns: new Map(), fnUse: new Map(), selfCall: new Map() };
+			units: [], strong: new Map(), weak: new Map(), weakSrc: [], fns: new Map(), fnUse: new Map(), selfCall: new Map(), codes: [], calls: [] };
 		var hs = body.querySelectorAll('h2[id], h3[id], h4[id], h5[id], h6[id]');
 		for (i = 0; i < hs.length; i++) {
 			var h = hs[i], lv = h.getAttribute('data-level');
@@ -3654,6 +3654,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			var cd = codes[i], text = cd.el.textContent;
 			cd.text = text;
 			cd.defs = [];
+			cd.defF = [];  // 정의 줄 { f, pos: 이름 위치, line: 줄 시작, open: 여는 중괄호 } — 따라가기의 함수 몸(stepData)
 			DEF_LINE.lastIndex = 0;
 			while ((m = DEF_LINE.exec(text))) {
 				if (KEYWORD.test(m[1])) continue;
@@ -3661,6 +3662,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 				if (!defAt.has(cd.src.i)) defAt.set(cd.src.i, new Set());
 				defAt.get(cd.src.i).add(m[1]);
 				cd.defs.push(m.index + m[0].indexOf(m[1]));
+				cd.defF.push({ f: m[1], pos: m.index + m[0].indexOf(m[1]), line: m.index, open: m.index + m[0].lastIndexOf('{') });
 				if (!own.has(cd.grp)) own.set(cd.grp, new Set());
 				own.get(cd.grp).add(m[1]);
 			}
@@ -3684,13 +3686,17 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			if (list.length) G.fns.set(f, list);
 		});
 
-		// 함수 간선 — 코드에서 f( 꼴로 부름
+		// 함수 간선 — 코드에서 f( 꼴로 부름. 같은 절 안의 호출을 포함한 모든 호출 자리는 G.calls에도 남긴다(따라가기의 걸음 —
+		// 간선·짝은 아래 규칙 그대로).
+		G.codes = codes;
+		G.calls = [];
 		for (i = 0; i < codes.length; i++) {
 			cd = codes[i];
 			CALL_TOK.lastIndex = 0;
 			while ((m = CALL_TOK.exec(cd.text))) {
 				var targets = G.fns.get(m[1]);
 				if (!targets || cd.defs.indexOf(m.index) >= 0) continue;
+				G.calls.push({ cd: cd, off: m.index, f: m[1] });
 				for (k = 0; k < targets.length; k++) {
 					if (targets[k] === cd.src) {  // 같은 절 — 같은 코드 덩어리에서 정의한 함수를 부르면 재귀로 보고 짝 없이 자기 호출로만 센다(addSite)
 						if (own.has(cd.grp) && own.get(cd.grp).has(m[1])) addSite(cd.src, cd.src, { kind: 'fn' });
@@ -3990,6 +3996,12 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		auxBtn = button('kr-ch-btn kr-ch-auxbtn', '보조', '절의 주제가 아닌 보조 함수만 빌려 쓰는 관계(예: 7.12.2가 5.20.7.6의 is_inter_ref_frame만 부름)도 ' +
 			'보입니다 — 나무는 흐린 글자에 "보조" 표지, 깃 그래프는 회색 선');
 		pinBtn = button('kr-ch-btn kr-ch-pinbtn', 'fix', '지금 절에 고정 — 스크롤해도 바꾸지 않습니다');
+		stepBtn = button('kr-ch-btn kr-ch-stepbtn', '▶', '따라가기 — 이 절에서 시작해 호출 자리를 한 걸음씩 따라갑니다(디버거의 한 걸음 실행처럼). ' +
+			'키: N 다음 걸음 · O 건너가기 · I 들어가기 · U 나오기 · B 이전 · Q 끝내기');
+		var sl = el('span', 'kr-ch-steplbl');
+		sl.textContent = ' 따라가기';
+		stepBtn.appendChild(sl);
+		stepBtn.setAttribute('aria-pressed', stepOn ? 'true' : 'false');
 		foldBtn = button('kr-ch-btn kr-ch-foldbtn', '▾', '접기 (Esc)');
 		head.appendChild(cur);
 		head.appendChild(refBtn);
@@ -4172,10 +4184,16 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 
 	// 고정 단추는 고정되는 대상인 지금 절 줄의 오른쪽 끝(다른 줄의 자리 수 단추 자리)에 둔다. 번호 있는 절이 아니면 고정할 절이
 	// 없으므로 숨긴다(머리줄에 붙여 둠).
+	// 따라가기 단추는 같은 줄의 고정 단추 앞이다(따라가기는 지금 절에서 시작하므로).
 	function placePin() {
-		pinBtn.hidden = !rootRow;
-		if (rootRow) rootRow.appendChild(pinBtn);
-		else panel.querySelector('.kr-ch-head').insertBefore(pinBtn, foldBtn);
+		pinBtn.hidden = stepBtn.hidden = !rootRow;
+		if (rootRow) {
+			rootRow.appendChild(stepBtn);
+			rootRow.appendChild(pinBtn);
+		} else {
+			panel.querySelector('.kr-ch-head').insertBefore(pinBtn, foldBtn);
+			panel.querySelector('.kr-ch-head').insertBefore(stepBtn, pinBtn);
+		}
 	}
 
 	// 번호 없는 절(머리말·Index·References 등)의 줄 — 제목만 보인다. 첫 제목 앞이면 문서 제목(h1).
@@ -4825,8 +4843,10 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			writeFlag(STORE_AUX, showAux);
 			paintButtons();
 			render();
+			if (stepOn && !ask) renderBand();  // 보조 걸음을 세거나 빼므로 걸음 수가 바뀜
 			return;
 		}
+		if (t.closest('.kr-ch-stepbtn')) { stepClick(); return; }
 		if (t.closest('.kr-ch-collapsebtn')) { render(); return; }  // 펼침 상태는 줄에만 있으므로 다시 그리면 모두 접힌다
 		if (t.closest('.kr-ch-graphbtn')) { setGraph(!graph); return; }
 		var db = t.closest('.kr-ch-depthbtn');
@@ -4895,12 +4915,698 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		place();
 	}
 
+	// ------------------------------------------------------------ 따라가기
+
+	var STEP_KEY = 'kr-callh-step';  // 문서(page)마다의 진행 — 스택·본 몸·되돌리기 기록
+	var STEP_KINDS = { fn: true, call: true };  // 걸음 종류(코드 호출 f( · 과정 호출 링크) — 새 종류는 stepData가 걸음을 만들고 여기에 넣는다
+	var STEP_KEYS = { KeyN: 'next', KeyO: 'over', KeyI: 'into', KeyU: 'out', KeyB: 'back', KeyQ: 'stop' };
+	var HIST_MAX = 2000;   // 되돌리기 기록 상한(메모리)
+	var HIST_SAVE = 200;   // 저장하는 되돌리기 기록 상한(localStorage가 커지지 않게)
+	var BAND_W = 720;      // 띠 폭 상한
+	var BAND_GAP = 8;      // 띠와 그 아래 시트·띠 사이, 보이는 자리의 가장자리 틈
+	var CRUMB_MAX = 4;     // 지나온 길에 다 적는 프레임 수 — 넘으면 첫 프레임과 끝 CRUMB_MAX − 1개만 적고 가운데를 줄인다
+	var STEP_AT = 0.3;     // 걸음이 보이는 자리 밖이면 그 자리를 놓는 높이 = 보이는 자리 높이 × 이 값
+	var SD = null;         // 몸·걸음(stepData — 처음 쓸 때 G에서 만든다)
+	var stp = null;        // 진행 { stack: [{ b: 몸, i: 걸음 색인(−1 = 머리) }], seen: 본 몸 열쇠 Set, hist: 되돌리기 기록, done, choose: 대상을 고르는 걸음 }
+	var stepOn = false, ask = null, pend = null;
+	var band = null, bandPath = null, bandPos = null, bandWhat = null, bandRow = null, bandList = null, bandB = {}, stepBtn = null;
+	var hlStep = null, hlBody = null, stepEls = [], bandRo = null, bandFrame = 0;
+
+	function docCmp(x, y) { return x === y ? 0 : x.compareDocumentPosition(y) & 4 ? -1 : 1; }
+
+	// 여는 중괄호 t[open]의 짝이 되는 닫는 중괄호 다음 위치(주석 // … · /* … */ 안은 세지 않음). 없으면 −1.
+	function closeBrace(t, open) {
+		var d = 0;
+		for (var i = open; i < t.length; i++) {
+			var c = t.charCodeAt(i);
+			if (c === 47 && t.charCodeAt(i + 1) === 47) { i = t.indexOf('\n', i); if (i < 0) return -1; continue; }
+			if (c === 47 && t.charCodeAt(i + 1) === 42) { i = t.indexOf('*/', i + 2); if (i < 0) return -1; i++; continue; }
+			if (c === 123) d++;
+			else if (c === 125 && --d === 0) return i + 1;
+		}
+		return -1;
+	}
+
+	// 몸과 걸음 — 그래프를 만들 때 모아 둔 코드 덩어리(G.codes — 정의 줄 cd.defF)와 코드 호출 자리(G.calls), 짝의 링크 자리로 만든다
+	// (문서를 다시 훑지 않음).
+	//   함수 몸 — 구문 표 하나(머리 칸이 정의하는 함수 — 표 안 정의가 여럿이면 정의 칸부터 다음 정의 칸 앞까지) 또는 코드 블록 안의
+	//     정의 하나(정의 줄부터 짝 맞는 닫는 중괄호까지 — 못 찾으면 다음 정의 줄 앞까지, broken).
+	//   절 몸 — 절 전체. 과정 호출의 대상이고, 함수 몸에 들지 않는 그 절의 걸음(문장 링크, 함수 밖 코드)을 담는다.
+	//   걸음 { type, at(resolve가 되짚는 자리), f, into(들어갈 몸 하나), cand(대상이 여럿 — 들어갈 때 고름), aux } — 코드 호출(f( —
+	//     같은 절 안의 호출 포함)과 과정 호출(호출 표지 문장 링크, 방향 뒤집기는 뺌). 참조·선언 링크는 걸음이 아니다.
+	//   들어갈 곳 — 코드 호출은 f를 코드로 정의한 함수 몸, 없으면 f가 대응한 절의 절 몸. 과정 호출은 링크가 가리키는 절의 절 몸.
+	//   차례 — 함수 몸은 덩어리 안 칸 차례·글자 위치, 절 몸은 자리를 품은 요소의 문서 순서·글자 위치(자리 순번과 같은 원칙).
+	//   보조 — 코드 호출의 f가 대상 절들 모두에서 보조 함수이고 대상 절이 부르는 절이 아니면 보조 걸음("보조" 단추를 끄면 건너뜀).
+	function stepData() {
+		build();
+		if (SD && SD.G === G) return SD;
+		var bodies = [], byKey = new Map(), fnOf = new Map(), secB = new Map(), grpB = new Map(), grpCodes = new Map(), fnSteps = [];
+		var info = { broken: 0, overlap: 0 };
+		function add(b) {
+			var k0 = b.key, n = 2;
+			while (byKey.has(b.key)) b.key = k0 + '~' + n++;
+			b.steps = [];
+			bodies.push(b);
+			byKey.set(b.key, b);
+			return b;
+		}
+		function secBody(node) {
+			var b = secB.get(node.i);
+			if (!b) secB.set(node.i, b = add({ key: 's:' + node.level, kind: 'sec', f: null, sec: node, head: { a: node.el } }));
+			return b;
+		}
+		G.codes.forEach(function (cd) {
+			var l = grpCodes.get(cd.grp);
+			if (!l) grpCodes.set(cd.grp, l = []);
+			cd.gi = l.length;
+			l.push(cd);
+		});
+		grpCodes.forEach(function (list, grp) {
+			var out = [], j, d;
+			if (grp.tagName === 'PRE') {
+				var cd = list[0], t = cd.text, defs = cd.defF;
+				for (j = 0; j < defs.length; j++) {
+					d = defs[j];
+					var lim = j + 1 < defs.length ? defs[j + 1].line : t.length, end = closeBrace(t, d.open), broken = end < 0;
+					if (broken) { end = lim; info.broken++; } else if (end > lim) info.overlap++;
+					out.push(add({ key: 'f:' + cd.src.level + ':' + d.f, kind: 'fn', f: d.f, sec: cd.src, grp: grp, cd: cd, from: d.line, to: end,
+						broken: broken, head: { el: cd.el, off: d.pos, len: d.f.length } }));
+				}
+			} else {
+				var at = [];
+				list.forEach(function (c) { c.defF.forEach(function (x) { at.push({ c: c, d: x }); }); });
+				for (j = 0; j < at.length; j++) {
+					var c0 = at[j].c.gi, c1 = j + 1 < at.length ? Math.max(c0 + 1, at[j + 1].c.gi) : list.length;
+					d = at[j].d;
+					out.push(add({ key: 'f:' + at[j].c.src.level + ':' + d.f, kind: 'fn', f: d.f, sec: at[j].c.src, grp: grp, cd: null, from: c0, to: c1,
+						broken: false, head: { el: at[j].c.el, off: d.pos, len: d.f.length } }));
+				}
+			}
+			for (j = 0; j < out.length; j++) {
+				if (!fnOf.has(out[j].f)) fnOf.set(out[j].f, []);
+				fnOf.get(out[j].f).push(out[j]);
+			}
+			if (out.length) grpB.set(grp, out);
+		});
+		// 코드 호출 자리가 든 몸 — 그 자리를 품은 함수 몸(겹치면 가장 안쪽), 없으면 절 몸
+		function hostOf(cd, off) {
+			var L = grpB.get(cd.grp), best = null;
+			if (L) {
+				for (var q = 0; q < L.length; q++) {
+					var b = L[q], x = b.cd ? off : cd.gi;
+					if (b.from <= x && x < b.to && (!best || b.from >= best.from)) best = b;
+				}
+			}
+			return best || secBody(cd.src);
+		}
+		G.calls.forEach(function (c) {
+			var hb = hostOf(c.cd, c.off);
+			var st = { type: 'fn', at: { el: c.cd.el, off: c.off, len: c.f.length }, f: c.f, host: hb, cd: c.cd, off: c.off, into: null, cand: null, aux: false };
+			hb.steps.push(st);
+			fnSteps.push(st);
+		});
+		G.pairs.forEach(function (p) {
+			for (var q = 0; q < p.sites.length; q++) {
+				var s = p.sites[q];
+				if (s.kind !== 'call' || s.rev) continue;
+				var hb = secBody(s.sec);
+				hb.steps.push({ type: 'call', at: s, f: null, host: hb, into: secBody(p.dst), cand: null, aux: false });
+			}
+		});
+		var amb = { code: 0, sec: 0 };
+		fnSteps.forEach(function (st) {
+			var cb = fnOf.get(st.f) || [], ts = G.fns.get(st.f) || [], list = cb.length ? cb : ts.map(secBody), hs = st.host.sec;
+			if (list.length === 1) st.into = list[0];
+			else if (list.length > 1) { st.cand = list; amb[cb.length ? 'code' : 'sec']++; }
+			st.aux = ts.length > 0 && ts.every(function (t) { return t !== hs && G.auxAt.has(t.i) && G.auxAt.get(t.i).has(st.f); });
+		});
+		function hostEl(st) { return st.type === 'fn' ? st.cd.el : host(st.at); }
+		function atOf(st) { return st.type === 'fn' ? st.off : st.at.at; }
+		var total = 0;
+		bodies.forEach(function (b) {
+			total += b.steps.length;
+			if (b.kind === 'fn') { b.steps.sort(function (x, y) { return x.cd.gi - y.cd.gi || x.off - y.off; }); return; }
+			if (b.steps.length < 2) return;
+			var rank = new Map(), hosts = [];
+			b.steps.forEach(function (st) { var h = hostEl(st); if (!rank.has(h)) { rank.set(h, 0); hosts.push(h); } });
+			hosts.sort(docCmp);
+			hosts.forEach(function (h, k) { rank.set(h, k); });
+			b.steps.sort(function (x, y) { return rank.get(hostEl(x)) - rank.get(hostEl(y)) || atOf(x) - atOf(y); });
+		});
+		SD = { G: G, bodies: bodies, byKey: byKey, fnOf: fnOf, secBody: secBody, info: info, amb: amb, total: total,
+			sig: bodies.length + ':' + total + ':' + G.nodes.length };
+		return SD;
+	}
+
+	function bodyName(b) {
+		var no = b.sec.no ? b.sec.no + ' ' : '';
+		return no + (b.kind === 'fn' ? b.f : b.sec.title);
+	}
+
+	function bodyByKey(key) {
+		var b = SD.byKey.get(key);
+		if (!b && typeof key === 'string' && key.lastIndexOf('s:', 0) === 0) {
+			var n = G.byLevel.get(key.slice(2));
+			if (n) b = SD.secBody(n);
+		}
+		return b || null;
+	}
+
+	// 절에서 시작할 몸 — 그 절에 함수 몸이 있으면 주 함수(보조 함수가 아닌 것 가운데 문서 순서로 첫째, 없으면 첫 함수)의 몸, 아니면 절 몸
+	function startBody(node) {
+		var fl = SD.bodies.filter(function (b) { return b.kind === 'fn' && b.sec === node; });
+		if (!fl.length) return SD.secBody(node);
+		fl.sort(function (x, y) { return x.head.el === y.head.el ? x.from - y.from : docCmp(x.head.el, y.head.el); });
+		var aux = G.auxAt.get(node.i);
+		for (var k = 0; k < fl.length; k++) if (!aux || !aux.has(fl[k].f)) return fl[k];
+		return fl[0];
+	}
+
+	function topF() { return stp.stack[stp.stack.length - 1]; }
+	function curStep() { var F = topF(); return F.i >= 0 ? F.b.steps[F.i] : null; }
+	function shownStep(st) { return !!STEP_KINDS[st.type] && (showAux || !st.aux); }
+	function nextIdx(b, i) {
+		for (var j = i + 1; j < b.steps.length; j++) if (shownStep(b.steps[j])) return j;
+		return -1;
+	}
+	function inStack(b) {
+		for (var k = 0; k < stp.stack.length; k++) if (stp.stack[k].b === b) return true;
+		return false;
+	}
+	function snapStack() { return stp.stack.map(function (F) { return [F.b.key, F.i]; }); }
+	function restoreStack(s) {
+		if (!Array.isArray(s) || !s.length) return null;
+		var out = [];
+		for (var k = 0; k < s.length; k++) {
+			var b = Array.isArray(s[k]) ? bodyByKey(s[k][0]) : null, i = Array.isArray(s[k]) ? s[k][1] : NaN;
+			if (!b || typeof i !== 'number' || i < -1 || i >= b.steps.length || i !== Math.floor(i)) return null;
+			out.push({ b: b, i: i });
+		}
+		return out;
+	}
+
+	// 조작 하나 — 바꾸기 전 상태를 되돌리기 기록에 둔다(fn이 'ask'를 돌려주면 대상 고르기만 연 것이라 기록하지 않음).
+	function op(fn) {
+		if (!stp || !stepOn || ask) return false;
+		var h = pend = { s: snapStack(), d: stp.done, a: [] };
+		var r = fn();
+		pend = null;
+		if (r === 'ask') { renderBand(); placeLaterBand(); return true; }
+		if (!r) return false;
+		stp.hist.push(h);
+		if (stp.hist.length > HIST_MAX) stp.hist.splice(0, stp.hist.length - HIST_MAX);
+		moved(true);
+		return true;
+	}
+	function enter(b) {
+		stp.stack.push({ b: b, i: -1 });
+		stp.done = false;
+		stp.choose = null;
+		if (!stp.seen.has(b.key)) {
+			stp.seen.add(b.key);
+			if (pend) pend.a.push(b.key);
+		}
+	}
+	// 같은 몸의 다음 걸음 — 몸의 끝이면 나와서 부른 몸의 다음 걸음(거듭), 맨 바닥 몸의 끝이면 끝(done).
+	function advance() {
+		stp.choose = null;
+		for (;;) {
+			var F = topF(), j = nextIdx(F.b, F.i);
+			if (j >= 0) { F.i = j; stp.done = false; return true; }
+			if (stp.stack.length === 1) {
+				if (stp.done) return false;
+				stp.done = true;
+				return true;
+			}
+			stp.stack.pop();
+		}
+	}
+	function unseen(b) { return !stp.seen.has(b.key) && !inStack(b); }
+	function doNext() {
+		return op(function () {
+			if (stp.done) return false;
+			if (stp.choose) return advance();  // 고르는 중에 다시 누르면 들어가지 않고 다음 걸음
+			var s = curStep();
+			if (s && shownStep(s)) {
+				if (s.into && unseen(s.into)) { enter(s.into); return true; }
+				if (s.cand && s.cand.some(unseen)) { stp.choose = s; return 'ask'; }
+			}
+			return advance();
+		});
+	}
+	function doOver() { return op(function () { return stp.done && !stp.choose ? false : advance(); }); }
+	function doInto() {
+		return op(function () {
+			var s = curStep();
+			if (!s) return false;
+			if (s.into) { enter(s.into); return true; }
+			if (s.cand) { stp.choose = s; return 'ask'; }
+			return false;
+		});
+	}
+	function doPick(k) {
+		return op(function () {
+			var s = stp.choose;
+			if (!s || !s.cand || !s.cand[k]) return false;
+			enter(s.cand[k]);
+			return true;
+		});
+	}
+	function doOut() {
+		return op(function () {
+			if (stp.stack.length < 2) return false;
+			stp.stack.pop();
+			stp.done = false;
+			stp.choose = null;
+			return true;
+		});
+	}
+	function doCrumb(k) {
+		return op(function () {
+			if (!(k >= 0 && k < stp.stack.length - 1)) return false;
+			stp.stack.length = k + 1;
+			stp.done = false;
+			stp.choose = null;
+			return true;
+		});
+	}
+	function doBack() {
+		if (!stp || !stepOn || ask || !stp.hist.length) return false;
+		var h = stp.hist.pop(), s = restoreStack(h.s);
+		if (!s) return false;
+		stp.stack = s;
+		stp.done = !!h.d;
+		stp.choose = null;
+		for (var k = 0; k < h.a.length; k++) stp.seen.delete(h.a[k]);
+		moved(true);
+		return true;
+	}
+
+	// ---- 기억 — localStorage STEP_KEY에 문서(주소의 파일 이름)마다 { sig, s: 스택, d, seen, h: 되돌리기 기록 }. sig(몸 수·걸음 수·절
+	// 수)나 몸 열쇠·걸음 색인이 지금 문서와 맞지 않으면(문서가 바뀜) 버리고 처음부터 한다.
+	function pageKey() { return (location.pathname.split('/').pop() || '').replace(/\.x?html?$/i, '') || 'page'; }
+	function readSaved() {
+		try {
+			var o = JSON.parse(localStorage.getItem(STEP_KEY) || '{}');
+			return o && typeof o === 'object' ? o : {};
+		} catch (e) { return {}; }
+	}
+	function saveStep() {
+		if (!stp || !SD) return;
+		var o = readSaved();
+		o[pageKey()] = { sig: SD.sig, s: snapStack(), d: stp.done, seen: Array.from(stp.seen), h: stp.hist.slice(-HIST_SAVE) };
+		try { localStorage.setItem(STEP_KEY, JSON.stringify(o)); } catch (e) { /* 저장 불가 — 무시 */ }
+	}
+	function loadStep() {
+		var v = readSaved()[pageKey()];
+		if (!v || typeof v !== 'object' || v.sig !== SD.sig) return null;
+		var s = restoreStack(v.s);
+		if (!s) return null;
+		var hist = (Array.isArray(v.h) ? v.h : []).filter(function (h) { return h && restoreStack(h.s); });
+		hist.forEach(function (h) { h.d = !!h.d; h.a = Array.isArray(h.a) ? h.a.filter(function (k) { return typeof k === 'string'; }) : []; });
+		var seen = new Set((Array.isArray(v.seen) ? v.seen : []).filter(function (k) { return typeof k === 'string'; }));
+		s.forEach(function (F) { seen.add(F.b.key); });
+		return { stack: s, seen: seen, hist: hist, done: !!v.d, choose: null };
+	}
+
+	// ---- 강조 — 지금 걸음(코드 호출은 함수 이름 글자 바탕, 링크·제목은 테두리)과 지금 몸의 범위(코드 블록 안 함수는 옅은 바탕, 구문
+	// 표·절 제목은 왼쪽 막대)를 걸음을 옮길 때까지 칠해 둔다. 자리는 걸음의 at을 resolve로 되짚으므로 한/영 전환 뒤 다시 칠하면 맞는다.
+	function clearPaint() {
+		if (hlStep) hlStep.clear();
+		if (hlBody) hlBody.clear();
+		for (var i = 0; i < stepEls.length; i++) stepEls[i][0].classList.remove(stepEls[i][1]);
+		stepEls = [];
+	}
+	function markEl(e, cls) {
+		if (!e || e.nodeType !== 1) return;
+		e.classList.add(cls);
+		stepEls.push([e, cls]);
+	}
+	function stepAt() { var F = topF(); return F.i >= 0 ? F.b.steps[F.i].at : F.b.head; }
+	function siteNow() { return stp ? resolve(stepAt()) : null; }
+
+	// 보이는 자리(뷰포트 좌표) — 위는 버튼 줄·찾기 막대 아래, 아래는 띠·좁은 화면의 호출 관계 띠·길잡이 시트 위
+	function viewArea() {
+		var vv = window.visualViewport, s = window.KR_VIEW ? window.KR_VIEW.scale() : 1, mob = s !== 1 && vv;
+		var t = mob ? vv.offsetTop : 0, b = t + (mob ? vv.height : window.innerHeight), r, i;
+		var tops = [doc.getElementById('kr-bar'), doc.getElementById('kr-find')];
+		for (i = 0; i < tops.length; i++) if (tops[i] && tops[i].isConnected && (r = tops[i].getBoundingClientRect()).height) t = Math.max(t, r.bottom);
+		var lows = [band, sheetPanel(), guideSheet()];
+		for (i = 0; i < lows.length; i++) if (lows[i] && lows[i].isConnected && (r = lows[i].getBoundingClientRect()).height) b = Math.min(b, r.top);
+		var g = BAND_GAP / s;
+		return { top: t + g, bottom: Math.max(t + g + 40, b - g) };
+	}
+
+	function paintStep(scroll) {
+		clearPaint();
+		if (!stp || !stepOn || ask) return;
+		var b = topF().b, r = siteNow();
+		if (!r || !r.el || !r.el.isConnected) return;
+		reveal(r.el);
+		if (HL && !hlStep) {
+			hlBody = new Highlight();
+			CSS.highlights.set('kr-step-body', hlBody);
+			hlStep = new Highlight();
+			hlStep.priority = 1;
+			CSS.highlights.set('kr-step-site', hlStep);
+		}
+		if (r.range && HL) hlStep.add(r.range);
+		else markEl(r.el, 'kr-step-site');
+		if (b.kind === 'fn' && b.cd) {
+			var br = HL ? textRange(b.cd.el, b.from, b.to - b.from) : null;
+			if (br) hlBody.add(br);
+		} else markEl(b.kind === 'fn' ? b.grp : b.sec.el, 'kr-step-body');
+		if (!scroll) return;
+		if (hold) setHold(false);  // ×N으로 호출 자리를 보던 중이면 패널이 다시 절을 따라가게
+		scrollInside(r);
+		var q = r.range ? r.range.getBoundingClientRect() : r.el.getBoundingClientRect();
+		if (q.width || q.height) {
+			var v = viewArea();
+			if (q.top < v.top || Math.min(q.bottom, q.top + 48) > v.bottom) {
+				window.scrollTo({ left: window.pageXOffset, top: window.pageYOffset + q.top - (v.top + (v.bottom - v.top) * STEP_AT), behavior: 'instant' });
+			}
+		}
+		var sec = secOf(r.el);
+		if (sec && history.replaceState && location.hash !== '#' + sec.id) {
+			try { history.replaceState(history.state, '', '#' + sec.id); } catch (e) { /* 주소 갱신 불가 — 무시 */ }
+		}
+	}
+
+	function moved(scroll) {
+		saveStep();
+		renderBand();
+		placeBand();  // 띠 높이가 바뀌었을 수 있으므로 보이는 자리를 재기 전에 놓는다
+		paintStep(scroll);
+	}
+
+	// ---- 띠
+
+	function sheetPanel() { return panel && panel.isConnected && panel.classList.contains('kr-ch-sheet') ? panel : null; }
+	function guideSheet() {
+		var c = doc.getElementById('kr-gd-card');
+		return c && c.isConnected && c.classList.contains('kr-gd-sheet') ? c : null;
+	}
+
+	function sbtn(act, text, title, cls) {
+		var b = button('kr-st-btn' + (cls ? ' ' + cls : ''), text, title);
+		b.setAttribute('data-act', act);
+		return b;
+	}
+
+	function ensureBand() {
+		if (band) return;
+		band = el('div');
+		band.id = 'kr-step';
+		band.setAttribute('role', 'region');
+		band.setAttribute('aria-label', '따라가기');
+		bandPath = el('div', 'kr-st-path');
+		bandRow = el('div', 'kr-st-row');
+		var inf = el('div', 'kr-st-info');
+		bandPos = el('span', 'kr-st-pos');
+		bandWhat = el('span', 'kr-st-what');
+		inf.appendChild(bandPos);
+		inf.appendChild(bandWhat);
+		var bs = el('div', 'kr-st-btns');
+		bandB.back = sbtn('back', '◀', '이전 — 한 걸음 되돌립니다 (B)');
+		bandB.next = sbtn('next', '다음 ▶', '다음 걸음 (N) — 지금 걸음이 부르는 곳을 아직 안 봤으면 들어가고, 아니면 같은 곳의 다음 걸음, 끝이면 부른 자리로 나옵니다', 'kr-st-main');
+		bandB.over = sbtn('over', '건너가기', '건너가기 (O) — 들어가지 않고 같은 곳의 다음 걸음으로 갑니다');
+		bandB.into = sbtn('into', '들어가기', '들어가기 (I) — 지금 걸음이 부르는 곳으로 들어갑니다(이미 본 곳이어도)');
+		bandB.out = sbtn('out', '나오기', '나오기 (U) — 부른 자리로 돌아갑니다');
+		bandB.stop = sbtn('stop', '×', '끝내기 (Q) — 진행은 기억합니다');
+		['back', 'next', 'over', 'into', 'out', 'stop'].forEach(function (k) { bs.appendChild(bandB[k]); });
+		bandRow.appendChild(inf);
+		bandRow.appendChild(bs);
+		bandList = el('div', 'kr-st-list');
+		bandList.hidden = true;
+		band.appendChild(bandPath);
+		band.appendChild(bandRow);
+		band.appendChild(bandList);
+		band.addEventListener('click', onBandClick);
+	}
+
+	function stepTag(into, text, cls, title) {
+		var t = el('span', 'kr-st-tag' + (cls ? ' ' + cls : ''));
+		t.textContent = text;
+		if (title) t.title = title;
+		into.appendChild(t);
+	}
+
+	// 지나온 길 — live면 앞 프레임을 누르면 그 프레임으로 돌아가는 단추, 아니면(묻는 중) 글자만
+	function crumbs(list, into, live) {
+		var n = list.length, idx = [], k;
+		if (n <= CRUMB_MAX) for (k = 0; k < n; k++) idx.push(k);
+		else { idx.push(0, -1); for (k = n - CRUMB_MAX + 1; k < n; k++) idx.push(k); }
+		for (k = 0; k < idx.length; k++) {
+			if (k) { var sp = el('span', 'kr-st-sep'); sp.textContent = '→'; into.appendChild(sp); }
+			var j = idx[k];
+			if (j < 0) {
+				var gap = el('span', 'kr-st-gap');
+				gap.textContent = '…';
+				gap.title = list.slice(1, n - CRUMB_MAX + 1).map(bodyName).join(' → ');
+				into.appendChild(gap);
+				continue;
+			}
+			var c;
+			if (j === n - 1 || !live) {
+				c = el('span', 'kr-st-crumb' + (j === n - 1 ? ' kr-st-cur' : ''));
+				if (j === n - 1) c.setAttribute('aria-current', 'step');
+				c.title = bodyName(list[j]);
+			} else {
+				c = button('kr-st-crumb', '', bodyName(list[j]) + ' — 이 곳으로 돌아갑니다(그 위로 들어간 곳을 걷음)');
+				c.setAttribute('data-k', String(j));
+			}
+			c.textContent = bodyName(list[j]);
+			c.lang = 'en';
+			into.appendChild(c);
+		}
+	}
+
+	function renderBand() {
+		if (!band) return;
+		bandPath.textContent = '';
+		bandList.textContent = '';
+		bandList.hidden = true;
+		bandWhat.textContent = '';
+		if (ask) {
+			bandRow.hidden = true;
+			var cap = el('span', 'kr-st-cap');
+			cap.textContent = '지난 따라가기';
+			bandPath.appendChild(cap);
+			crumbs(ask.saved.stack.map(function (F) { return F.b; }), bandPath, false);
+			bandList.hidden = false;
+			bandList.appendChild(sbtn('resume', '이어서', '지난 자리에서 이어 갑니다', 'kr-st-main'));
+			if (ask.node) bandList.appendChild(sbtn('fresh', '처음부터 — ' + (ask.node.no || ask.node.title), '지금 절(' + (ask.node.no || ask.node.title) + ')에서 새로 시작합니다'));
+			bandList.appendChild(sbtn('stop', '×', '닫기'));
+			return;
+		}
+		bandRow.hidden = false;
+		var F = topF(), b = F.b, s = curStep(), tot = 0, at = 0;
+		crumbs(stp.stack.map(function (x) { return x.b; }), bandPath, true);
+		for (var j = 0; j < b.steps.length; j++) {
+			if (shownStep(b.steps[j])) tot++;
+			if (j === F.i) at = tot;
+		}
+		bandPos.textContent = (F.i < 0 ? 0 : at) + '/' + tot;
+		bandPos.title = '지금 걸음 / 이 곳의 걸음 수' + (showAux ? '' : ' — "보조" 단추가 꺼져 있어 보조 함수 호출은 세지 않습니다');
+		var w = el('span', 'kr-st-wtext');
+		w.lang = 'en';
+		if (!s) w.textContent = b.kind === 'fn' ? b.f + '( ) 정의' : '절 제목';
+		else if (s.type === 'call') w.textContent = '과정 호출 → ' + bodyName(s.into);
+		else w.textContent = s.f + '( ) → ' + (s.into ? bodyName(s.into) : s.cand ? '대상 ' + s.cand.length + '곳' : '들어갈 곳 없음');
+		bandWhat.appendChild(w);
+		if (s && s.aux) stepTag(bandWhat, '보조', 'kr-st-auxtag', '이 절의 주제가 아닌 보조 함수 호출입니다');
+		if (s && s.into && inStack(s.into)) stepTag(bandWhat, '재귀', 'kr-st-seen', '지나온 길에 이미 있는 곳입니다 — 다음 걸음은 들어가지 않습니다');
+		else if (s && (s.into ? stp.seen.has(s.into.key) : s.cand && !s.cand.some(unseen))) stepTag(bandWhat, '본 곳', 'kr-st-seen', '이미 들어가 본 곳입니다 — 다음 걸음은 들어가지 않고 넘어갑니다(들어가기로는 들어감)');
+		if (stp.done) stepTag(bandWhat, '끝', 'kr-st-end', '처음 곳의 끝까지 왔습니다');
+		bandB.back.disabled = !stp.hist.length;
+		bandB.next.disabled = stp.done && !stp.choose;
+		bandB.over.disabled = stp.done && !stp.choose;
+		bandB.into.disabled = !(s && (s.into || s.cand));
+		bandB.out.disabled = stp.stack.length < 2;
+		if (stp.choose) {
+			bandList.hidden = false;
+			var lc = el('span', 'kr-st-cap');
+			lc.textContent = '들어갈 곳:';
+			bandList.appendChild(lc);
+			stp.choose.cand.forEach(function (c, k) {
+				var cb = sbtn('pick', bodyName(c) + (stp.seen.has(c.key) ? ' (본 곳)' : ''), '여기로 들어갑니다');
+				cb.setAttribute('data-k', String(k));
+				cb.lang = 'en';
+				bandList.appendChild(cb);
+			});
+		}
+	}
+
+	// 띠의 자리 — 화면을 줄여 보는 동안(휴대폰)은 보이는 화면 아래에 같은 크기로(CSS 값을 화면 px로 적고 KR_VIEW.sync가 배율을
+	// 되돌림 — 길잡이 시트와 같은 방식), 그 밖에는 본문 칼럼 가운데 아래. 어느 쪽이든 좁은 화면의 호출 관계 띠와 길잡이 시트 위에 둔다.
+	function placeBand() {
+		if (!band || !band.isConnected) return;
+		var V = window.KR_VIEW, s = V ? V.scale() : 1, vv = window.visualViewport, st = band.style, low, w, k, r;
+		var below = [sheetPanel(), guideSheet()];
+		band.classList.toggle('kr-st-big', s !== 1 || !!(window.matchMedia && matchMedia('(pointer: coarse)').matches));
+		if (s !== 1 && vv && V) {
+			var svw = vv.width * s, svh = vv.height * s;
+			w = Math.min(BAND_W, svw - 2 * EDGE);
+			low = svh - EDGE;
+			for (k = 0; k < below.length; k++) if (below[k] && (r = below[k].getBoundingClientRect()).height) low = Math.min(low, (r.top - vv.offsetTop) * s - BAND_GAP);
+			st.left = 'auto';
+			st.bottom = 'auto';
+			st.right = EDGE + 'px';
+			st.width = Math.round(w) + 'px';
+			st.top = Math.round(Math.max(EDGE, low - band.offsetHeight)) + 'px';
+			V.sync(band);
+			return;
+		}
+		if (V) V.sync(band);  // 배율이 1로 돌아왔으면 변환을 걷는다
+		var vw = de.clientWidth, vh = window.innerHeight, bs = getComputedStyle(body), bb = body.getBoundingClientRect();
+		low = vh - EDGE;
+		for (k = 0; k < below.length; k++) if (below[k] && (r = below[k].getBoundingClientRect()).height) low = Math.min(low, r.top - BAND_GAP);
+		var c0 = bb.left + px(bs.paddingLeft) + px(bs.borderLeftWidth), c1 = bb.right - px(bs.paddingRight) - px(bs.borderRightWidth);
+		w = Math.min(BAND_W, vw - 2 * EDGE, Math.max(c1 - c0, 360));
+		var left = Math.max(EDGE, Math.min(vw - EDGE - w, (c0 + c1 - w) / 2));
+		st.top = 'auto';
+		st.right = 'auto';
+		st.left = Math.round(left) + 'px';
+		st.width = Math.round(w) + 'px';
+		st.bottom = Math.round(vh - low) + 'px';
+	}
+	function placeLaterBand() {
+		if (!bandFrame) bandFrame = requestAnimationFrame(function () { bandFrame = 0; placeBand(); });
+	}
+	function watchBand(v) {
+		if (v) {
+			window.addEventListener('resize', placeLaterBand);
+			doc.addEventListener('kr-view', placeLaterBand);
+			doc.addEventListener('kr-guide-card', placeLaterBand);
+			if (window.ResizeObserver && !bandRo) {
+				bandRo = new ResizeObserver(placeLaterBand);
+				bandRo.observe(band);
+				if (panel) bandRo.observe(panel);
+			}
+		} else {
+			window.removeEventListener('resize', placeLaterBand);
+			doc.removeEventListener('kr-view', placeLaterBand);
+			doc.removeEventListener('kr-guide-card', placeLaterBand);
+			if (bandRo) bandRo.disconnect();
+			bandRo = null;
+			if (bandFrame) { cancelAnimationFrame(bandFrame); bandFrame = 0; }
+		}
+	}
+
+	function showBand() {
+		ensureBand();
+		if (!band.isConnected) {
+			window.KR_UI().appendChild(band);
+			watchBand(true);
+		}
+		stepOn = true;
+		if (stepBtn) stepBtn.setAttribute('aria-pressed', 'true');
+	}
+
+	// 시작 — level 절에서 처음부터. 그 절에 함수 몸이 있으면 주 함수 몸, 아니면 절 몸의 머리에 선다.
+	function stepStart(level) {
+		stepData();
+		var node = level != null ? G.byLevel.get(String(level)) : rootIdx >= 0 ? G.nodes[rootIdx] : null;
+		if (!node) return false;
+		stp = { stack: [], seen: new Set(), hist: [], done: false, choose: null };
+		enter(startBody(node));
+		ask = null;
+		showBand();
+		moved(true);
+		return true;
+	}
+	function stepResume(saved) {
+		stepData();
+		var sv = saved || loadStep();
+		if (!sv) return false;
+		stp = sv;
+		ask = null;
+		showBand();
+		moved(true);
+		return true;
+	}
+	// 패널의 따라가기 단추 — 기억한 진행(이 화면에서 멈춘 것, 아니면 저장한 것)이 있으면 "이어서 / 처음부터"를 묻고, 없으면 지금 절에서 시작한다.
+	function stepClick() {
+		stepData();
+		var node = rootIdx >= 0 ? G.nodes[rootIdx] : null, sv = stp || loadStep();
+		if (!sv) { if (node) stepStart(node.level); return; }
+		clearPaint();
+		ask = { saved: sv, node: node };
+		showBand();
+		renderBand();
+		placeBand();
+	}
+	function stepStop() {
+		if (!stepOn) return false;
+		stepOn = false;
+		ask = null;
+		clearPaint();
+		watchBand(false);
+		if (band && band.isConnected) band.remove();
+		if (stepBtn) stepBtn.setAttribute('aria-pressed', 'false');
+		return true;
+	}
+
+	function stepAct(a, k) {
+		switch (a) {
+			case 'next': return doNext();
+			case 'over': return doOver();
+			case 'into': return doInto();
+			case 'out': return doOut();
+			case 'back': return doBack();
+			case 'pick': return doPick(k);
+			case 'crumb': return doCrumb(k);
+			case 'stop': return stepStop();
+			case 'resume': return stepResume(ask && ask.saved);
+			case 'fresh': return !!(ask && ask.node) && stepStart(ask.node.level);
+		}
+		return false;
+	}
+
+	function onBandClick(e) {
+		var t = e.target;
+		if (!t || t.nodeType !== 1) return;
+		var c = t.closest('.kr-st-crumb[data-k]');
+		if (c) { stepAct('crumb', +c.getAttribute('data-k')); return; }
+		var b = t.closest('[data-act]');
+		if (b && !b.disabled) stepAct(b.getAttribute('data-act'), +b.getAttribute('data-k'));
+	}
+
+	// 키 — 따라가기 중(묻는 중이 아닐 때)이고 입력 칸에 초점이 없을 때 수식 키 없는 N·O·I·U·B·Q(자판 배열과 무관하게 e.code로 봄)
+	function onStepKey(e) {
+		if (!stepOn || ask || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.isComposing) return;
+		var a = STEP_KEYS[e.code], t = e.target;
+		if (!a || (t && t.closest && t.closest('input, textarea, select, [contenteditable]'))) return;
+		e.preventDefault();
+		stepAct(a);
+	}
+
+	function stepState() {
+		if (!stp) return { on: stepOn, ask: !!ask, depth: 0 };
+		var s = curStep(), r = stepOn ? siteNow() : null, q = null;
+		if (r && r.el && r.el.isConnected) {
+			var x = r.range ? r.range.getBoundingClientRect() : r.el.getBoundingClientRect();
+			q = { top: x.top, bottom: x.bottom, left: x.left, right: x.right };
+		}
+		return { on: stepOn, ask: !!ask, depth: stp.stack.length, done: stp.done, seen: stp.seen.size, hist: stp.hist.length,
+			stack: stp.stack.map(function (F) { return { key: F.b.key, name: bodyName(F.b), i: F.i, n: F.b.steps.length }; }),
+			choose: stp.choose ? stp.choose.cand.map(function (b) { return b.key; }) : null,
+			cur: s ? { type: s.type, f: s.f, into: s.into ? s.into.key : null, cand: s.cand ? s.cand.map(function (b) { return b.key; }) : null,
+				aux: s.aux, seen: !!(s.into && stp.seen.has(s.into.key)), inStack: !!(s.into && inStack(s.into)) } : null,
+			site: q, view: stepOn ? viewArea() : null };
+	}
+
 	// ------------------------------------------------------------ 켜기·끄기
 
 	function onScroll() { schedule(); }
 	function onResize() { relayout(); }
 	function onHash() { setHold(false); }
-	function onLang() { posDirty = true; unflash(); relayout(); }
+	function onLang() {
+		posDirty = true;
+		unflash();
+		relayout();
+		if (stepOn) paintStep(false);  // 번역 단위의 링크 노드가 바뀌었으므로 걸음 자리를 다시 되짚어 칠한다
+	}
 
 	function buildNow() {
 		buildTimer = 0;
@@ -4951,6 +5657,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		window.removeEventListener('hashchange', onHash);
 		unflash();
 		setHold(false);
+		stepStop();  // 따라가기는 패널에서 시작하므로 패널과 함께 닫는다(진행은 기억)
 		if (panel && panel.parentNode) panel.remove();
 	}
 
@@ -5041,7 +5748,47 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 				parent: gm.rows.map(function (x) { var p = gm.parent.get(x.i); return p ? p.level : null; }),
 				self: Array.from(gm.self.keys(), function (i) { return G.nodes[i].level; }) };
 		};
-		stat.rebuild = function () { G = null; pos = null; posDirty = true; build(); shownIdx = -2; schedule(); return stat.buildMs; };
+		stat.rebuild = function () { stepStop(); stp = SD = null; G = null; pos = null; posDirty = true; build(); shownIdx = -2; schedule(); return stat.buildMs; };
+		window.addEventListener('keydown', onStepKey);
+		// 따라가기 확인용 — bodies(): 몸과 걸음, stat(): 크기, state(): 지금 상태, 조작 함수(돌려주는 값은 바뀌었는지)
+		window.KR_STEP = {
+			bodies: function (level) {  // level을 주면 그 절의 몸만, 코드 블록 안 함수 몸은 본문 글자(text)도
+				var d = stepData();
+				return d.bodies.filter(function (b) { return level == null || b.sec.level === String(level); }).map(function (b) {
+					return { key: b.key, kind: b.kind, f: b.f, sec: b.sec.level, broken: !!b.broken, from: b.from, to: b.to, pre: !!b.cd,
+						text: level != null && b.cd ? b.cd.text.slice(b.from, b.to) : undefined,
+						steps: b.steps.map(function (s) {
+							return { type: s.type, f: s.f, into: s.into ? s.into.key : null, cand: s.cand ? s.cand.map(function (c) { return c.key; }) : null,
+								aux: s.aux, gi: s.cd ? s.cd.gi : null, off: s.type === 'fn' ? s.off : null, code: s.cd ? s.cd.text.slice(s.off, s.off + s.f.length) : null };
+						}) };
+				});
+			},
+			stat: function () {
+				var d = stepData(), o = { fnBodies: 0, secBodies: 0, steps: 0, fnSteps: 0, callSteps: 0, auxSteps: 0, withSteps: 0, broken: d.info.broken,
+					overlap: d.info.overlap, ambCode: d.amb.code, ambSec: d.amb.sec, multiDef: {}, ambFns: {} };
+				d.bodies.forEach(function (b) {
+					o[b.kind === 'fn' ? 'fnBodies' : 'secBodies']++;
+					o.steps += b.steps.length;
+					if (b.steps.length) o.withSteps++;
+					b.steps.forEach(function (s) { o[s.type + 'Steps']++; if (s.aux) o.auxSteps++; });
+				});
+				d.fnOf.forEach(function (l, f) { if (l.length > 1) o.multiDef[f] = l.map(function (b) { return b.key; }); });
+				G.fns.forEach(function (l, f) { if (l.length > 1) o.ambFns[f] = l.map(function (n) { return n.level; }); });
+				return o;
+			},
+			state: stepState,
+			start: function (level) { stepStart(level); return stepState(); },
+			resume: function () { stepResume(null); return stepState(); },
+			click: function () { stepClick(); return stepState(); },
+			next: function () { return doNext(); },
+			over: function () { return doOver(); },
+			into: function () { return doInto(); },
+			out: function () { return doOut(); },
+			back: function () { return doBack(); },
+			pick: function (k) { return doPick(k); },
+			crumb: function (k) { return doCrumb(k); },
+			stop: function () { return stepStop(); }
+		};
 		stat.state = function () {
 			return { on: on, narrow: narrow, pinned: pinned, hold: hold, folded: folded, showRef: showRef, showAux: showAux, graph: graph, depth: depth,
 				root: G && rootIdx >= 0 ? G.nodes[rootIdx].level : null };
@@ -5072,7 +5819,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 
 	var EDGE = 4;  // 뷰포트 오른쪽 끝 여백
 	var SEL = 'table, pre, mjx-container[display="true"]';
-	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
+	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-step, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
 		'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer';
 	var marked = [], timer = 0;
 	var stat = window.KR_WIDE = { count: 0, ms: 0 };
