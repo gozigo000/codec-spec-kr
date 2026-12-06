@@ -5150,6 +5150,10 @@ window.KR_MARK = window.KR_MARK || (function () {
 			byKey.set(b.key, b);
 			return b;
 		}
+		// 정의 줄의 서명 — 함수 이름부터 여는 중괄호 앞까지(공백은 한 칸으로). 띠의 머리·정의 걸음 글이 파라미터를 보이게 한다.
+		function defSig(text, d) {
+			return text.slice(d.pos, d.open).replace(/\s+/g, ' ').trim();
+		}
 		function secBody(node) {
 			var b = secB.get(node.i);
 			if (!b) secB.set(node.i, b = add({ key: 's:' + node.level, kind: 'sec', f: null, sec: node, head: { a: node.el } }));
@@ -5170,7 +5174,7 @@ window.KR_MARK = window.KR_MARK || (function () {
 					var lim = j + 1 < defs.length ? defs[j + 1].line : t.length, end = closeBrace(t, d.open), broken = end < 0;
 					if (broken) { end = lim; info.broken++; } else if (end > lim) info.overlap++;
 					out.push(add({ key: 'f:' + cd.src.level + ':' + d.f, kind: 'fn', f: d.f, sec: cd.src, grp: grp, cd: cd, from: d.line, to: end, open: d.open,
-						broken: broken, head: { el: cd.el, off: d.pos, len: d.f.length } }));
+						broken: broken, head: { el: cd.el, off: d.pos, len: d.f.length }, sig: defSig(t, d) }));
 				}
 			} else {
 				var at = [];
@@ -5181,7 +5185,7 @@ window.KR_MARK = window.KR_MARK || (function () {
 					var dr = rowOf(at[j].c.el), nr = j + 1 < at.length ? rowOf(at[j + 1].c.el) : grp.rows.length;
 					d = at[j].d;
 					out.push(add({ key: 'f:' + at[j].c.src.level + ':' + d.f, kind: 'fn', f: d.f, sec: at[j].c.src, grp: grp, cd: null, from: c0, to: c1,
-						rf: dr + 1, rt: Math.max(dr + 1, nr), broken: false, head: { el: at[j].c.el, off: d.pos, len: d.f.length } }));
+						rf: dr + 1, rt: Math.max(dr + 1, nr), broken: false, head: { el: at[j].c.el, off: d.pos, len: d.f.length }, sig: defSig(at[j].c.text, d) }));
 				}
 			}
 			for (j = 0; j < out.length; j++) {
@@ -6113,9 +6117,9 @@ window.KR_MARK = window.KR_MARK || (function () {
 		w.lang = 'en';
 		var callText = s && s.f ? s.f + '( ) → ' + (s.into ? bodyName(s.into) : s.cand ? '대상 ' + s.cand.length + '곳' : '들어갈 곳 없음') :
 			s && s.via === 'call' ? '과정 호출 → ' + bodyName(s.into) : '';
-		if (!s) w.textContent = b.kind === 'fn' ? b.f + '( ) 정의' : '절 제목';
+		if (!s) w.textContent = b.kind === 'fn' ? (b.sig || b.f + '( )') + ' 정의' : '절 제목';
 		else if (s.type === 'call') w.textContent = '과정 호출 → ' + bodyName(s.into);
-		else if (s.type === 'def') w.textContent = s.df + '( ) 정의 → ' + bodyName(s.into);
+		else if (s.type === 'def') w.textContent = (s.into.sig || s.df + '( )') + ' 정의 → ' + bodyName(s.into);
 		else if (s.type === 'rows') {
 			// 줄 범위 — "r3–5"(표의 행 번호, 머리 행 = r1) 뒤에 호출, 없으면 구문 요소, 그것도 없으면 첫 줄 글자
 			var rg = el('span', 'kr-st-rows');
@@ -6141,6 +6145,7 @@ window.KR_MARK = window.KR_MARK || (function () {
 			if (!callText && s.type === 'block') w.lang = '';
 		}
 		else w.textContent = callText;
+		w.title = w.textContent;  // 띠가 좁아 말줄임으로 잘린 글(긴 서명 등)을 가리켜 다 보게
 		bandWhat.appendChild(w);
 		if (s && (s.aux || s.auxCall)) stepTag(bandWhat, '보조', 'kr-st-auxtag', '이 절의 주제가 아닌 보조 함수 호출입니다' + (s.auxCall && !showAux ? ' — "보조" 단추가 꺼져 있어 들어가지 않습니다' : ''));
 		if (s && s.into && inStack(s.into)) stepTag(bandWhat, '재귀', 'kr-st-seen', '지나온 길에 이미 있는 곳입니다 — 다음 걸음은 들어가지 않습니다');
