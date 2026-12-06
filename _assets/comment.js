@@ -1,9 +1,10 @@
 /* 코멘트 — 스펙 본문 옆에 그 대목의 기능·의미·동작을 풀어 적은 글과 참고 그림을 보인다(코덱 공용).
  *
  * 입력은 window.KR_CM = { items: [{ sec, hid, title, k, n, u, html }] }이다. spec_kr.py build가 코덱 폴더의 코멘트 원천
- *   (comments/*.md)으로 산출 파일 옆 `{산출 이름}.cm.js`를 쓴다. 데이터가 없으면 아무것도 하지 않는다(버튼도 없음).
- * 대상 찾기 — 항목은 절 제목 id(hid)와 대상(k·n·u)으로 본문의 한 대목을 가리킨다. 주소 규칙은 길잡이와 함께 쓰는
- *   window.KR_ADDR(bilingual.js 대목 주소 머리 주석)이 정하고 comments_kr.py와 같다. 대상은 처음 켤 때 한 번 찾는다.
+ *   (comments/*.md)으로 산출 파일 옆 `{산출 이름}.cm.js`를 쓴다. 같은 파일의 steps(걸음 설명)는 따라가기(bilingual.js)가 읽는다.
+ *   코멘트 항목이 없으면 버튼·층을 만들지 않고 그림·표 크게 보기(window.KR_CM.zoom)만 내놓는다.
+ * 대상 찾기 — 항목은 절 제목 id(hid)와 대상(k·n·u)으로 본문의 한 대목을 가리킨다. 주소 규칙은 따라가기의 걸음 설명과 함께
+ *   쓰는 window.KR_ADDR(bilingual.js 대목 주소 머리 주석)이 정하고 comments_kr.py와 같다. 대상은 처음 켤 때 한 번 찾는다.
  * 보이기 — 화면 오른쪽 위 버튼 줄(#kr-bar)의 "코멘트" 버튼으로 켜고 끈다(상태는 localStorage에 기억).
  *   본문 칼럼 오른쪽 여백이 SIDE_MIN 이상이면 대상 옆 여백에 상자를 문서 좌표로 둔다(층 #kr-cm-layer, 흐름 밖이라 본문의
  *   자리와 크기는 그대로). 상자는 대상 위 끝에 맞추되 앞 상자·칼럼 밖으로 나온 요소(넓은 표·코드 등)를 피해 아래로 밀리고,
@@ -18,9 +19,6 @@
  *   표에만 kr-cm-table-wide를 달고(배치할 때·떠 있는 상자를 놓을 때 잼), 데스크톱에서 그 표를 누르면 그림 크게 보기와 같은 층에
  *   표를 복제해 크게 보인다(층의 빈 곳을 누르거나 Esc로 닫음). 표 안 식별자를 누른 클릭(정의 팝업이 맡음 — krDef 표지)·링크·
  *   글자 고르기·더블클릭은 크게 보기를 열지 않는다. 표 안 글자도 상자 글과 같이 식별자 색을 칠하고 정의 팝업이 뜬다.
- * 길잡이와의 관계 — 코멘트는 그 절(요소)의 일반 설명이고, 길잡이(guide.js)는 카드가 설명을 갖고 코멘트에 기대지 않는다(카드로
- *   옮겨 가도 코멘트를 켜지 않음). 둘은 함께 켜진다. 떠 있는 상자는 길잡이의 아래쪽 시트(window.KR_GUIDE.reserve()가 돌려주는 화면
- *   아래 높이)를 가리지 않게 높이를 줄이고, 카드가 나타나고 사라지거나 크기가 바뀌면(kr-guide-card) 다시 놓는다.
  * 다른 장치와의 관계
  *   오른쪽 여백 — 영문 병기·호출 관계와 같은 여백을 쓴다(규약은 bilingual.js 영문 병기 머리 주석). 영문 병기와는 함께
  *     켜지지 않고 호출 관계와는 함께 켜진다. 켤 때 kr-margin-on(detail.by = 'cm')을 보내 영문 병기가 스스로 물러나게 하고,
@@ -40,7 +38,7 @@
 	'use strict';
 	var CM = window.KR_CM;
 	var doc = document, body = doc.body, de = doc.documentElement;
-	if (!CM || !CM.items || !CM.items.length || !body) return;
+	if (!CM || !body) return;
 	// 층·떠 있는 상자·그림 크게 보기를 넣고 빼는 그릇 — body에 바로 넣고 빼면 문서 전체의 스타일을 다시 계산한다(bilingual.js의
 	// window.KR_UI 머리 주석). bilingual.js가 없는 화면에서는 body에 넣는다.
 	function ui() { return window.KR_UI ? window.KR_UI() : body; }
@@ -61,11 +59,18 @@
 	var LABEL = { sec: '절', p: '문단', pre: '코드 블록', li: '목록 항목', ul: '목록', ol: '목록', table: '표', syntax: '신택스 표', u: '문단' };
 	var BUBBLE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1H7l-3 2.6V11H2.5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z" fill="currentColor"/></svg>';
 
-	var stat = CM.stat = { items: CM.items.length, found: 0, mode: '', boxes: 0, folds: 0, marks: 0, ms: 0 };
 	var on = false, btn = null, layer = null, items = null;
 	var ro = null, mo = null, frame = 0, painted = [];
 	var pop = null, popItem = null, hot = null, hotItem = null, zoom = null, zoomPainted = [];
 	var defOpen = false;   // 식별자 정의 팝업이 열려 있음(kr-def-open ~ kr-def-close)
+	// 그림·표 크게 보기를 다른 장치(따라가기의 걸음 설명 상자 — bilingual.js)도 쓰게 내놓는다 — hook(root): root 안의 그림·표를
+	// 누르면 크게 보기, wide(root): 그릇보다 넓은 표에 표지(폭을 정한 뒤 부름). 코멘트 항목이 없어도 둔다(걸음 설명만 있는 화면).
+	CM.zoom = { hook: hookZoom, wide: markWide };
+	if (!CM.items || !CM.items.length) {
+		doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && zoom) closeZoom(); }, true);
+		return;
+	}
+	var stat = CM.stat = { items: CM.items.length, found: 0, mode: '', boxes: 0, folds: 0, marks: 0, ms: 0 };
 
 	function px(v) { return parseFloat(v) || 0; }
 	function readStore() { try { return localStorage.getItem(STORE_KEY) === 'on'; } catch (e) { return false; } }
@@ -80,7 +85,7 @@
 
 	// ------------------------------------------------------------ 대상 찾기
 
-	// 항목마다 본문 대목을 찾는다 — 주소 규칙은 bilingual.js의 window.KR_ADDR(길잡이와 같은 규칙).
+	// 항목마다 본문 대목을 찾는다 — 주소 규칙은 bilingual.js의 window.KR_ADDR(따라가기의 걸음 설명과 같은 규칙).
 	function resolve() {
 		var cache = {}, list = [], A = window.KR_ADDR;
 		for (var i = 0; i < CM.items.length && A; i++) {
@@ -153,6 +158,12 @@
 		}
 	}
 
+	function hookZoom(root) {
+		var imgs = root.querySelectorAll('img');
+		for (var i = 0; i < imgs.length; i++) imgs[i].addEventListener('click', onImgClick);
+		hookTables(root);
+	}
+
 	function hookTables(root) {
 		var ts = root.querySelectorAll('.kr-cm-table');
 		for (var i = 0; i < ts.length; i++) ts[i].addEventListener('click', onTableClick);
@@ -209,7 +220,7 @@
 		var obs = [], cand = body.querySelectorAll(OBSTACLES), i, r;
 		for (i = 0; i < cand.length; i++) {
 			if (cand[i].closest('#kr-cm-layer, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-step, #kr-bar, #kr-find, #kr-cm-pop, ' +
-				'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer')) continue;
+				'#kr-st-starts, #kr-st-hl')) continue;
 			r = cand[i].getBoundingClientRect();
 			if (r.width && r.height && r.right + sx > colRight + 1) obs.push({ top: r.top + sy, bottom: r.bottom + sy, right: r.right + sx });
 		}
@@ -412,19 +423,13 @@
 		if (KI && KI.unpaint) { KI.unpaint(painted); if (layer) paint(layer); }
 	}
 
-	// 화면 아래에서 길잡이 시트가 차지하는 높이(화면 px, 시트가 없으면 0) — 떠 있는 상자가 시트를 가리지 않게 그만큼 비운다.
-	function reserve() {
-		var G = window.KR_GUIDE;
-		return G && G.reserve ? G.reserve() : 0;
-	}
-
 	// 화면에 맞춰 둔다 — 화면을 줄여 보는 동안(배율 s ≠ 1)은 보이는 화면 위쪽 버튼 줄 아래에, CSS 값을 화면 px로 적고
-	// KR_VIEW.sync가 배율을 되돌린다. 데스크톱은 표지 높이 근처 오른쪽에 둔다. 아래 끝은 길잡이 시트 위에서 멈춘다.
+	// KR_VIEW.sync가 배율을 되돌린다. 데스크톱은 표지 높이 근처 오른쪽에 둔다.
 	function placePop() {
 		if (!pop) return;
 		var s = scale(), vv = window.visualViewport, st = pop.style;
 		var vw = vv && s !== 1 ? vv.width * s : de.clientWidth;
-		var vh = (vv && s !== 1 ? vv.height * s : window.innerHeight) - reserve();
+		var vh = vv && s !== 1 ? vv.height * s : window.innerHeight;
 		var bar = doc.getElementById('kr-bar');
 		var barBottom = bar && window.KR_VIEW ? window.KR_VIEW.bottom(bar) : 44;
 		st.width = Math.max(200, Math.min(POP_W, vw - 28)) + 'px';
@@ -588,7 +593,6 @@
 		doc.addEventListener('kr-def-open', function () { defOpen = true; });
 		doc.addEventListener('kr-def-close', function () { defOpen = false; });
 		doc.addEventListener('kr-view', function () { if (on && pop) placePop(); });
-		doc.addEventListener('kr-guide-card', function () { if (on && pop) placePop(); });
 		doc.addEventListener('click', function (e) {
 			if (on && e.target && e.target.closest && e.target.closest('.section-toggle')) schedule();
 		});

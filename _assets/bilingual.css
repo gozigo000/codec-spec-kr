@@ -32,7 +32,7 @@ body.mobile-optimized .section-toggle { display: block; }
  * (그릇을 두는 이유는 bilingual.js의 window.KR_UI 머리 주석). */
 #kr-ui { display: contents; }
 
-/* 화면 오른쪽 위의 버튼 줄 — 왼쪽부터 한/영 전환, 영문 병기, 호출 관계, 코멘트(comment.js가 붙임 — 코멘트 데이터가 있는 코덱만). 화면이 좁아 한 줄에 들지 않으면 오른쪽 끝을 맞춘 채
+/* 화면 오른쪽 위의 버튼 줄 — 왼쪽부터 한/영 전환, 영문 병기, 호출 관계, 따라가기, 코멘트(comment.js가 붙임 — 코멘트 데이터가 있는 코덱만). 화면이 좁아 한 줄에 들지 않으면 오른쪽 끝을 맞춘 채
  * 다음 줄로 넘긴다(버튼끼리 겹치거나 화면 밖으로 나가지 않게). 줄 자체는 클릭을 받지 않아 버튼 사이 틈의 본문을 누를 수 있다.
  * 휴대폰에서 확대·축소하면 bilingual.js(보이는 화면 따라가기)가 transform으로 보이는 화면 오른쪽 위에 일정한 크기로 둔다. */
 #kr-bar {
@@ -52,7 +52,8 @@ body.mobile-optimized .section-toggle { display: block; }
 
 #kr-bi-toggle,
 #kr-lang-toggle,
-#kr-callh-toggle {
+#kr-callh-toggle,
+#kr-st-toggle {
 	flex: none;
 	margin: 0;
 	padding: 6px 12px;
@@ -69,7 +70,8 @@ body.mobile-optimized .section-toggle { display: block; }
 }
 #kr-bi-toggle:hover,
 #kr-lang-toggle:hover,
-#kr-callh-toggle:hover { background: #edf2f7; }
+#kr-callh-toggle:hover,
+#kr-st-toggle:hover { background: #edf2f7; }
 #kr-bi-toggle[aria-pressed="true"],
 #kr-callh-toggle[aria-pressed="true"] {
 	color: #fff;
@@ -732,8 +734,7 @@ a.kr-ch-lbl:hover { text-decoration: underline; }
  * 크기는 제목 글자에 맞추되 위아래 한계(clamp)를 두어 h2가 커도 튀지 않고 h6이 작아도 누를 만하다. ▶는 글자가 아니라 그린 삼각형
  * (::before의 clip-path)이라 제목을 복사해도 따라 나오지 않고 글꼴(안드로이드의 그림 문자 ▶)에 흔들리지 않는다. 평소에는 옅게
  * 두어 제목 읽기를 덜 방해하고(§ 고리와 같은 방식), 가리키거나 초점이 오면 짙어진다. 손가락 누름 기기에서는 hover가 없으므로 늘
- * 짙고, 보이는 원보다 넓은 누름 영역(::after)을 둔다 — 영역은 흐름 밖이라 제목 줄 높이를 바꾸지 않는다. 길잡이 절 표지는 이
- * 단추 뒤에 놓인다(guide.js). */
+ * 짙고, 보이는 원보다 넓은 누름 영역(::after)을 둔다 — 영역은 흐름 밖이라 제목 줄 높이를 바꾸지 않는다. */
 .kr-hstep {
 	position: relative;
 	display: inline-block;
@@ -814,9 +815,9 @@ tr.kr-step-row-a > td,
 tr.kr-step-row-a > th { --kr-sa: inset 0 1px 0 rgba(214, 120, 0, .6); }
 tr.kr-step-row-z > td,
 tr.kr-step-row-z > th { --kr-sz: inset 0 -1px 0 rgba(214, 120, 0, .6); }
-/* 띠 — 화면 고정, 자리·폭은 bilingual.js가 정한다(데스크톱은 본문 칼럼 가운데 아래, 좁은 창은 호출 관계 띠·길잡이 시트 위,
- * 휴대폰은 보이는 화면 아래에 같은 크기). z-index는 호출 관계 패널(30) 위·길잡이 카드(40) 아래 — 겹치는 자리에 두지 않으므로
- * 차례는 만일을 위한 것이다. 손가락 기기(.kr-st-big)는 단추를 40px로 키운다. */
+/* 띠 — 화면 고정, 자리·폭은 bilingual.js가 정한다(데스크톱은 본문 칼럼 가운데 아래, 좁은 창은 호출 관계 띠 위,
+ * 휴대폰은 보이는 화면 아래에 같은 크기). z-index는 호출 관계 패널(30) 위 — 겹치는 자리에 두지 않으므로 차례는 만일을 위한
+ * 것이다. 손가락 기기(.kr-st-big)는 단추를 40px로 키운다. */
 #kr-step {
 	position: fixed;
 	z-index: 35;
@@ -987,6 +988,135 @@ button.kr-st-crumb:hover { background: rgba(49, 130, 206, .12); }
 .kr-st-def .kr-def-content > :first-child { margin-top: 0; }
 .kr-st-def .kr-def-content > :last-child { margin-bottom: 0; }
 .kr-st-def .kr-def-content p { margin: .2em 0; }
+/* 줄 범위·블록 걸음과 덧표시 — 층(#kr-st-hl, 크기 0, 문서 좌표) 안의 상자. 곱하기 섞기라 밑의 글자·식별자 색은 그대로 진하게
+ * 보이고 바탕만 물든다. 범위(.kr-st-span)는 걸음 색(주황 — 신택스 표의 줄 범위와 같은 색), 덧표시(.kr-st-mk·하이라이트
+ * kr-st-mark)는 걸음 자리와 구별되는 청록이다. z-index는 본문 위·코멘트 층(3) 아래. */
+#kr-st-hl {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 0;
+	height: 0;
+	overflow: visible;
+	z-index: 2;
+	mix-blend-mode: multiply;
+	pointer-events: none;
+}
+.kr-st-span,
+.kr-st-mk {
+	position: absolute;
+	box-sizing: border-box;
+	border-radius: 2px;
+	pointer-events: none;
+}
+.kr-st-span {
+	background: #ffecc9;
+	border-left: 3px solid #d67800;
+	box-shadow: inset 0 1px 0 #f0b866, inset 0 -1px 0 #f0b866;
+}
+.kr-st-mk {
+	background: #c9f2ea;
+	border-left: 3px solid #319795;
+}
+::highlight(kr-st-mark) { background-color: rgba(56, 178, 172, .42); }
+/* 걸음 설명의 그림·넓은 표는 눌러 크게 본다(데스크톱 — 코멘트의 크게 보기) */
+.kr-st-note .kr-cm-fig img,
+.kr-st-note .kr-cm-table-wide { cursor: zoom-in; }
+/* 따라가기가 도는 동안의 버튼 줄 버튼 — 띠의 걸음 색 계열 */
+#kr-st-toggle[aria-pressed="true"] {
+	color: #fff;
+	background: #c05621;
+	border-color: #9c4221;
+}
+/* 출발점 목록 — 버튼 줄 아래 오른쪽(자리·폭·높이 상한은 bilingual.js). z-index는 코멘트의 떠 있는 상자·정의 팝업·찾기 막대·
+ * 버튼 줄 아래. */
+#kr-st-starts {
+	position: fixed;
+	z-index: 2147482450;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	overflow: hidden;
+	font-family: inherit;
+	font-size: 13.5px;
+	line-height: 1.4;
+	text-align: left;
+	color: #1a202c;
+	background: #fff;
+	border: 1px solid #cbd5e0;
+	border-radius: 6px;
+	box-shadow: 0 6px 24px rgba(0, 0, 0, .2);
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+.kr-st-lhead {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: space-between;
+	padding: 4px 6px 4px 12px;
+	font-weight: 700;
+	color: #9c4221;
+	background: #fffaf0;
+	border-bottom: 1px solid #fbe3c5;
+}
+.kr-st-lclose {
+	flex: none;
+	min-width: 28px;
+	min-height: 28px;
+	margin: 0;
+	padding: 0 6px;
+	font: inherit;
+	font-size: 16px;
+	line-height: 1;
+	color: #4a5568;
+	background: none;
+	border: 0;
+	border-radius: 4px;
+	cursor: pointer;
+}
+.kr-st-lclose:hover { background: rgba(0, 0, 0, .06); }
+.kr-st-lbody { flex: 1 1 auto; overflow: auto; padding: 4px 0 6px; overscroll-behavior: contain; }
+.kr-st-litem {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+	padding: 4px 12px;
+	font: inherit;
+	text-align: left;
+	color: inherit;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+.kr-st-litem:hover { background: #fff5e8; }
+.kr-st-litem:disabled { color: #a0aec0; cursor: default; }
+.kr-st-litem:disabled:hover { background: none; }
+.kr-st-resume {
+	margin: 2px 0 6px;
+	padding: 6px 12px;
+	background: #fffaf0;
+	border-top: 1px solid #fbd38d;
+	border-bottom: 1px solid #fbd38d;
+}
+.kr-st-llabel { font-weight: 700; color: #9c4221; }
+.kr-st-litem:disabled .kr-st-llabel { color: inherit; }
+.kr-st-lwhere { color: #2d3748; }
+.kr-st-lat { display: block; font-size: 12px; color: #718096; }
+.kr-st-topic + .kr-st-topic { margin-top: 4px; border-top: 1px solid #edf2f7; }
+.kr-st-ttitle { padding: 6px 12px 2px; font-weight: 700; color: #c05621; }
+.kr-st-start { padding-left: 22px; }
+.kr-st-lsec { font-weight: 600; color: #9c4221; font-variant-numeric: tabular-nums; }
+.kr-st-litem:disabled .kr-st-lsec { color: inherit; }
+.kr-st-ldesc { display: block; margin-top: 1px; font-size: 12.5px; color: #4a5568; }
+.kr-st-ldesc code { font-size: .92em; padding: 0 .15em; background: rgba(0, 0, 0, .05); border-radius: 3px; }
+.kr-st-here { margin-top: 4px; padding: 6px 12px; border-top: 1px solid #edf2f7; }
+/* 손가락 화면 — 항목을 누를 만한 높이로 */
+@media (pointer: coarse) {
+	.kr-st-litem { min-height: 40px; }
+	.kr-st-lclose { min-width: 40px; min-height: 40px; }
+}
 @media print {
 	#kr-step { display: none !important; }
 	tr.kr-step-row > td,
@@ -995,6 +1125,8 @@ button.kr-st-crumb:hover { background: rgba(49, 130, 206, .12); }
 	::highlight(kr-step-body) { background-color: transparent; }
 	.kr-step-site, table.kr-step-body { outline: 0 !important; }
 	.kr-step-body { box-shadow: none; }
+	#kr-st-toggle, #kr-st-starts, #kr-st-hl { display: none !important; }
+	::highlight(kr-st-mark) { background-color: transparent; }
 }
 
 /* 목차 접기 — 단추는 번호 칸(.secno) 왼쪽의 여백 위에 떠 있어 목차 글자의 자리를 바꾸지 않는다. */

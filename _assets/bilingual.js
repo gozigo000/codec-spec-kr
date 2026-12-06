@@ -36,7 +36,7 @@ window.KR_UI = window.KR_UI || function () {
 };
 if (document.body) window.KR_UI();
 
-/* 대목 주소 — 코멘트·길잡이 데이터의 항목({ hid, k, n, u })이 가리키는 본문 대목을 찾는다(두 장치가 같은 규칙을 쓰게 여기 둠).
+/* 대목 주소 — 코멘트 데이터의 항목({ hid, k, n, u })이 가리키는 본문 대목을 찾는다(코멘트와 따라가기의 걸음 설명·덧표시가 같은 규칙을 쓰게 여기 둠).
  *
  * k가 'sec'이면 절 제목(id = hid), 'u'면 그 절 안의 번역 단위(data-kr-u 요소 또는 kr-u 주석 짝 사이), 그 밖(p·pre·li·ul·ol·
  *   table·syntax)은 절 제목 다음부터 다음 제목(h2~h6) 앞까지 그 종류의 요소를 문서 순서로 센 n번째다. 세는 규칙은 build의 주소
@@ -109,6 +109,137 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	return { find: find, rect: rect };
 })();
 
+/* 덧표시 — 따라가기 걸음 설명의 표시({ sec, hid, k, n, u } + 고르개 하나 — r: [a, b] 행 · l: [a, b] 줄 · s·i 글자와 번째, 없으면
+ * 요소 전체)를 지금 본문에서 푼다(줄 범위 걸음의 줄 Range도 같은 코드로 잼). 대상은 window.KR_ADDR로 찾는다.
+ *   글자 — 대상의 글자 노드를 문서 순서로 이어 붙인 글자에서 찾는다(수식 mjx-container는 한 글자로 막고 script·style은 건너뜀,
+ *     공백 덩어리는 WS의 어느 글자 몇 개와도 맞음 — comments_kr.py seg_text·needle_re와 같은 규칙). 한/영 전환으로 글자가 바뀌어
+ *     맞지 않으면 null이다(한글 상태에서 맞는지는 build·verify가 봄).
+ *   행 — 대상 안 tr을 문서 순서로 센 a~b번째. 줄 — 대상 글자를 줄바꿈으로 나눈 a~b번째(DOM을 쪼개지 않고 Range로 잼).
+ * window.KR_MARK — resolve(m, cache, faint): { t, kind: 'el'|'rows'|'lines'|'text', rows, range, faint } 또는 null.
+ *   rect(x): 화면 사각형(뷰포트 좌표 — 줄은 대상의 보이는 폭, 글자는 글자 자리). clipX(node, r): 가로로 스크롤되는 node·조상의
+ *   보이는 폭으로 r을 자른다. lineRange(t, a, b): 대상 t의 a~b번째 줄 Range(없으면 null). host(x): 자를 기준 요소.
+ */
+window.KR_MARK = window.KR_MARK || (function () {
+	'use strict';
+	var doc = document;
+	var WS = '[ \\t\\n\\r\\f\\u00a0\\u2000-\\u200a\\u202f\\u205f\\u3000]';
+	var MATH_MARK = '￼';
+
+	function textIndex(t) {
+		var parts = [], s = '';
+		function walk(n) {
+			if (n.nodeType === 3) { parts.push({ n: n, a: s.length }); s += n.data; return; }
+			if (n.nodeType !== 1) return;
+			var tag = n.tagName;
+			if (tag === 'MJX-CONTAINER') { s += MATH_MARK; return; }
+			if (tag === 'SCRIPT' || tag === 'STYLE') return;
+			for (var c = n.firstChild; c; c = c.nextSibling) walk(c);
+		}
+		if (t.el) walk(t.el);
+		else for (var x = t.open.nextSibling; x && x !== t.close; x = x.nextSibling) walk(x);
+		return { s: s, parts: parts };
+	}
+
+	// 글자 자리 off → (노드, 노드 안 자리). end가 참이면 노드 끝에 붙는 자리를 앞 노드에서 고른다.
+	function pointAt(ix, off, end) {
+		var ps = ix.parts;
+		for (var i = 0; i < ps.length; i++) {
+			var p = ps[i], len = p.n.data.length;
+			if (end ? off > p.a && off <= p.a + len : off >= p.a && off < p.a + len) return { n: p.n, o: off - p.a };
+		}
+		return null;
+	}
+
+	function rangeOf(ix, a, b) {
+		var s = pointAt(ix, a, false), e = pointAt(ix, b, true);
+		if (!s || !e) return null;
+		var r = doc.createRange();
+		r.setStart(s.n, s.o);
+		r.setEnd(e.n, e.o);
+		return r;
+	}
+
+	function needleRe(s) {
+		var parts = String(s).trim().split(new RegExp(WS + '+'));
+		return new RegExp(parts.map(function (p) { return p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join(WS + '+'), 'g');
+	}
+
+	// 대상 t의 a~b번째 줄(1부터, 끝 포함)의 Range — 끝의 빈 줄은 세지 않는다. 줄 수를 넘으면 undefined, 글자가 없는 줄들이면 null.
+	function lineRange(t, a, b) {
+		var ix = textIndex(t), ls = ix.s.split('\n'), starts = [0], i;
+		for (i = 0; i < ix.s.length; i++) if (ix.s.charAt(i) === '\n') starts.push(i + 1);
+		if (ls.length && ls[ls.length - 1] === '') ls.pop();
+		if (!(a >= 1 && b >= a && b <= ls.length)) return undefined;
+		var x = starts[a - 1], y = starts[b - 1] + ls[b - 1].length;
+		return y > x ? rangeOf(ix, x, y) : null;
+	}
+
+	function resolve(m, cache, faint) {
+		var A = window.KR_ADDR, t = A ? A.find(m, cache) : null;
+		if (!t) return null;
+		var out = { t: t, faint: !!faint, kind: 'el', rows: null, range: null };
+		if (m.r) {
+			if (!t.el) return null;
+			var rows = t.el.querySelectorAll('tr');
+			if (m.r[1] > rows.length) return null;
+			out.kind = 'rows';
+			out.rows = [rows[m.r[0] - 1], rows[m.r[1] - 1]];
+		} else if (m.l) {
+			if (!t.el) return null;
+			var lr = lineRange(t, m.l[0], m.l[1]);
+			if (lr === undefined) return null;
+			out.kind = 'lines';
+			out.range = lr;
+		} else if (m.s) {
+			var ix = textIndex(t), re = needleRe(m.s), hit = null, k = 0, mm;
+			while ((mm = re.exec(ix.s))) {
+				if (++k === (m.i || 1)) { hit = mm; break; }
+			}
+			if (!hit) return null;
+			var r = rangeOf(ix, hit.index, hit.index + hit[0].length);
+			if (!r) return null;
+			out.kind = 'text';
+			out.range = r;
+		}
+		return out;
+	}
+
+	function rect(x) {
+		var r;
+		if (x.kind === 'rows') {
+			var a = x.rows[0].getBoundingClientRect(), b = x.rows[1].getBoundingClientRect();
+			r = { left: Math.min(a.left, b.left), right: Math.max(a.right, b.right), top: a.top, bottom: b.bottom };
+		} else if (x.kind === 'lines') {
+			var pr = x.t.el.getBoundingClientRect(), rs = x.range ? x.range.getClientRects() : [], top = Infinity, bot = -Infinity;
+			for (var i = 0; i < rs.length; i++) if (rs[i].height) { top = Math.min(top, rs[i].top); bot = Math.max(bot, rs[i].bottom); }
+			if (top === Infinity) { top = pr.top; bot = pr.bottom; }
+			r = { left: pr.left, right: pr.right, top: top, bottom: bot };
+		} else if (x.kind === 'text') {
+			var tr = x.range.getBoundingClientRect();
+			r = { left: tr.left, right: tr.right, top: tr.top, bottom: tr.bottom };
+		} else {
+			var er = window.KR_ADDR.rect(x.t);
+			r = { left: er.left, right: er.right, top: er.top, bottom: er.bottom };
+		}
+		return r;
+	}
+
+	function clipX(node, r) {
+		var body = doc.body, de = doc.documentElement;
+		for (var a = node; a && a !== body && a !== de; a = a.parentElement) {
+			if (getComputedStyle(a).overflowX === 'visible') continue;
+			var ar = a.getBoundingClientRect();
+			r.left = Math.max(r.left, ar.left);
+			r.right = Math.min(r.right, ar.right);
+		}
+		return r;
+	}
+
+	function host(x) { return x.kind === 'rows' ? x.rows[0] : (x.t.el || x.t.open.parentNode); }
+
+	return { resolve: resolve, rect: rect, clipX: clipX, lineRange: lineRange, host: host };
+})();
+
 (function () {
 	'use strict';
 	var EN = window.KR_EN;
@@ -118,8 +249,8 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 
 	var STORE_KEY = 'kr-lang';
 	// 위치 기준으로 삼지 않는 떠 있는 것 — 버튼 줄·목차·화면 장치의 층과 패널(코멘트 포함)·제목 옆 따라가기 단추·원본 페이지의 떠 있는 안내 상자
-	var SKIP_AT = '#kr-bar, #toc, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-step, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
-		'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer, .kr-hstep, .dfn-panel, .ref-hint';
+	var SKIP_AT = '#kr-bar, #toc, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-step, #kr-st-starts, #kr-st-hl, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
+		'.kr-hstep, .dfn-panel, .ref-hint';
 	var units = null, hosts = [], btn = null, anchorTimer = 0, anchorPrev = '';
 
 	function readStore() { try { return localStorage.getItem(STORE_KEY) === 'en' ? 'en' : 'ko'; } catch (e) { return 'ko'; } }
@@ -336,13 +467,11 @@ window.KR_ADDR = window.KR_ADDR || (function () {
  *   한글 단위에 마우스를 올리거나 누르면 그 단위의 영문을 떠 있는 상자로 보인다.
  * 성능 — 상자는 화면 근처 단위에만 만든다(IntersectionObserver). 창 크기·본문 크기(이미지·글꼴·수식 로드)·
  *   목차 사이드바 접힘(body class)이 바뀌면 다시 잰다. 스크롤 때는 다시 재지 않는다(상자가 문서 좌표라 함께 움직임).
- * 오른쪽 여백 규약 — 영문 병기·호출 관계·코멘트·길잡이 카드(여백 자리일 때)는 본문 칼럼 오른쪽 여백을 쓴다. 영문 병기는
- *   여백을 단위마다 빈틈없이 채우므로 혼자 쓰고, 호출 관계(화면 고정 패널 — 여백 위쪽), 길잡이 카드(화면 고정 — 여백 아래쪽,
- *   패널은 카드 위 끝에서 멈춤)와 코멘트(문서 좌표 상자)는 함께 켤 수 있다 — 겹치는 자리에서는 카드가 맨 위, 그 아래 패널이
- *   z 순서로 코멘트 상자를 가린다(bilingual.css #kr-callh, guide.css #kr-gd-card). 켜는 장치는 문서에 kr-margin-on 이벤트
- *   (detail.by = 'bi'·'callh'·'cm'·'guide')를 보낸다. 영문 병기는 다른 이름의 그 이벤트를 받으면, 호출 관계·코멘트는 'bi'를
- *   받으면 스스로 끄고 기억한 상태도 끄며, 길잡이는 'bi'를 받으면 여백 자리의 카드를 닫는다. 장치끼리 서로의 버튼을 누르지 않아
- *   어느 장치가 없는 화면(코멘트 없는 코덱)에서도 그대로 동작한다.
+ * 오른쪽 여백 규약 — 영문 병기·호출 관계·코멘트는 본문 칼럼 오른쪽 여백을 쓴다. 영문 병기는 여백을 단위마다 빈틈없이
+ *   채우므로 혼자 쓰고, 호출 관계(화면 고정 패널)와 코멘트(문서 좌표 상자)는 함께 켤 수 있다 — 겹치는 자리에서는 패널이 z 순서로
+ *   코멘트 상자를 가린다(bilingual.css #kr-callh). 켜는 장치는 문서에 kr-margin-on 이벤트(detail.by = 'bi'·'callh'·'cm')를
+ *   보낸다. 영문 병기는 다른 이름의 그 이벤트를 받으면, 호출 관계·코멘트는 'bi'를 받으면 스스로 끄고 기억한 상태도 끈다.
+ *   장치끼리 서로의 버튼을 누르지 않아 어느 장치가 없는 화면(코멘트 없는 코덱)에서도 그대로 동작한다.
  */
 (function () {
 	'use strict';
@@ -454,7 +583,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 
 		var obs = [], cand = body.querySelectorAll(OBSTACLES);
 		for (i = 0; i < cand.length; i++) {
-			if (layer.contains(cand[i]) || cand[i].closest('#kr-def-layer, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, #kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer')) continue;
+			if (layer.contains(cand[i]) || cand[i].closest('#kr-def-layer, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, #kr-st-starts, #kr-st-hl')) continue;
 			r = cand[i].getBoundingClientRect();
 			if (r.width && r.height && r.right + sx > colRight + 1) {
 				obs.push({ top: r.top + sy, bottom: r.bottom + sy, right: r.right + sx });
@@ -1922,12 +2051,12 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	var CONST_HEAD = /^([A-Z][A-Z0-9_]*)(?![A-Za-z0-9_])/;  // 이름 칸 글자의 앞머리 대문자 상수(NONE (this block …) → NONE)
 	var CONST_ALL = /^[A-Z][A-Z0-9]*_[A-Z0-9_]*$/;          // 칸 전체가 밑줄 든 대문자 상수
 	// 누르거나 가리켜도 식별자로 보지 않는 곳 — 링크·조작부·목차·영문 병기 상자·호출 관계 패널·다른 떠 있는 상자·팝업
-	// 머리줄·코멘트와 길잡이의 그림 크게 보기·길잡이 목록과 절 표지. 코멘트 상자(#kr-cm-layer·#kr-cm-pop)와 길잡이 카드(#kr-gd-card)의 글은
-	// 넣지 않는다 — 해설·이어 주는 글이 식별자를 들어 설명하므로 거기서 정의를 바로 보는 것이 쓸모 있다(팝업 층이 코멘트 떠 있는
-	// 상자·길잡이 카드보다 위에 뜸 — bilingual.css #kr-def-layer).
+	// 머리줄·코멘트의 그림 크게 보기·따라가기 출발점 목록과 칠한 층. 코멘트 상자(#kr-cm-layer·#kr-cm-pop)의 글은 넣지 않는다 —
+	// 해설이 식별자를 들어 설명하므로 거기서 정의를 바로 보는 것이 쓸모 있다(팝업 층이 코멘트의 떠 있는 상자보다 위에 뜸 —
+	// bilingual.css #kr-def-layer).
 	// 따라가기 띠(#kr-step)는 조작부만 넣는다 — 띠의 걸음 설명 상자(.kr-st-desc)는 해설과 정의를 싣는 곳이라 코멘트 상자와 같다.
 	var IGNORE = 'a, button, input, select, textarea, summary, label, #toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, #kr-step > :not(.kr-st-desc), ' +
-		'.dfn-panel, .ref-hint, .table-modal-overlay, .kr-def-head, #kr-cm-zoom, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer';
+		'.dfn-panel, .ref-hint, .table-modal-overlay, .kr-def-head, #kr-cm-zoom, #kr-st-starts, #kr-st-hl';
 	var EN = window.KR_EN || {};
 	var KI = window.KR_IDENT || null;  // 식별자 색 장치(없는 브라우저에서는 복제본을 칠하지 않음)
 	var HL = !!(window.CSS && CSS.highlights && typeof Highlight === 'function');
@@ -2684,7 +2813,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
  *   식별자 꼴이 아니면(한글·공백·기호가 섞임) 부분 문자열·대소문자 무시로 찾고, 검색어의 공백은 스페이스와 줄어들지 않는
  *   공백(U+00A0·U+202F 등) 어느 것과도 맞는다(SPACE_CH). 텍스트 노드 하나 안에서만 맞춘다.
  * 범위 — body의 텍스트 전부(번역문·원문·코드·표·열린 정의 팝업). 목차, 장치 자신(버튼 줄·찾기 막대·영문 병기 상자·호출 관계
- *   패널·코멘트 상자·길잡이 카드·목록·절 표지 — 이 장치들 안에서는 더블클릭으로 찾기를 열지도 않음), 문서의
+ *   패널·따라가기 띠·출발점 목록·코멘트 상자 — 이 장치들 안에서는 더블클릭으로 찾기를 열지도 않음), 문서의
  *   단추·떠 있는 안내 상자·스크립트·hidden 요소·수식의 보조 MathML은 뺀다. 좁은 화면에서 접힌 장(div.section-content)과 닫힌
  *   details는 세고, 그 안의 출현으로 이동할 때 편다.
  * 칠하기 — CSS Custom Highlight(kr-find 전체, kr-find-cur 현재 — 바탕색만 주어 식별자 글자색과 함께 보임). StaticRange라 본문
@@ -2714,15 +2843,14 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	var GAP = 6;       // 버튼 줄과 막대 사이
 	var IDENT = /^[A-Za-z_][A-Za-z0-9_]*$/;
 	var WORD_CH = /[A-Za-z0-9_]/;
-	// 세지 않는 곳 — 목차·장치 자신(버튼 줄·찾기 막대·영문 병기 상자·호출 관계 패널·코멘트 상자·길잡이 카드·목록·절 표지·제목 옆
-	// 따라가기 단추)·문서의 단추·떠 있는 안내 상자 등. 코멘트 상자·길잡이 카드의 글은 해설이라 본문의 출현이 아니고, 켜고 끔에 따라
-	// 건수가 달라지지 않게 뺀다.
-	var EXCLUDE = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, #kr-step, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
-		'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer, .kr-hstep, ' +
+	// 세지 않는 곳 — 목차·장치 자신(버튼 줄·찾기 막대·영문 병기 상자·호출 관계 패널·따라가기 띠·출발점 목록·코멘트 상자·제목 옆
+	// 따라가기 단추)·문서의 단추·떠 있는 안내 상자 등. 코멘트 상자와 따라가기 띠의 글은 해설이라 본문의 출현이 아니고, 켜고 끔에
+	// 따라 건수가 달라지지 않게 뺀다.
+	var EXCLUDE = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, #kr-step, #kr-st-starts, #kr-st-hl, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, .kr-hstep, ' +
 		'script, style, noscript, template, button, .dfn-panel, .ref-hint, [hidden], mjx-assistive-mml';
 	// 더블클릭해도 찾지 않는 곳 — 링크(첫 클릭이 이동함)·조작부·목차·장치(세지 않는 장치 글에서 찾기를 열면 누른 출현이 목록에 없음)
-	var NO_DBL = 'a, button, input, select, textarea, label, #toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, #kr-step, ' +
-		'#kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, #kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer, .kr-def-head';
+	var NO_DBL = 'a, button, input, select, textarea, label, #toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, #kr-step, #kr-st-starts, #kr-st-hl, ' +
+		'#kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, .kr-def-head';
 
 	var hlAll = new Highlight(), hlCur = new Highlight();
 	hlCur.priority = 1;
@@ -3183,7 +3311,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
  *     출발 점과 무관하게 회색(AUX_COLOR) 실선이고 화살촉도 회색이다 — 주제 호출의 색 선과 참조의 점선 어느 쪽과도 구별되게.
  *     보조 선으로 놓인 점은 같은 규칙으로 회색이고, 그 점에서 나가는 선은 출발 점 색 규칙을 따른다.
  *   줄 — 항목 글자는 그 절로 가고, ×N은 그 줄을 놓은 부모와의 짝의 자리를 돈다(한 줄로 여러 간선이 들어와도 대상이 하나로
- *     정해지게 — title이 그 부모를 말함). 고정·참조·보조·hold 알림·띠·길잡이 카드 위 높이 처리는 나무와 같다. 절이 바뀌면 다시 계산해
+ *     정해지게 — title이 그 부모를 말함). 고정·참조·보조·hold 알림·띠의 높이 처리는 나무와 같다. 절이 바뀌면 다시 계산해
  *     그리고 지금 절 줄이 보이게 한다(centerRoot). 나무의 펼친 상태는 그래프로 갈 때 떼어 두었다가 같은 절·같은 참조·보조 상태로
  *     돌아오면 되붙인다. 줄 높이는 제목 줄바꿈으로 달라지므로 점 자리를 재어 목록 내용 위에 겹친 SVG 하나에 그리고(점의 누름
  *     영역 밖에서는 누름을 가로채지 않음), 목록 크기가 바뀌면(패널 폭, 글꼴 로드, 띠 펴기 — ResizeObserver) 다음 프레임에 다시
@@ -3193,8 +3321,6 @@ window.KR_ADDR = window.KR_ADDR || (function () {
  *   kr-margin-on(detail.by = 'callh')을 보내고, 영문 병기의 것('bi')을 받으면 끈다. 코멘트와는 함께 켜지며, 패널이 코멘트
  *   층(여백 상자·표지)보다 위에 뜨고 코멘트의 떠 있는 상자·그림 크게 보기보다는 아래다(z-index — bilingual.css #kr-callh).
  *   그래서 좁은 화면의 띠가 떠 있는 상자를 가리지 않는다. Esc는 떠 있는 상자·그림 크게 보기가 열려 있으면 그쪽이 먼저 받는다.
- *   길잡이 카드와는 함께 켜진다 — 카드가 여백 아래쪽에 떠 있으면(window.KR_GUIDE.sideTop()) 넓은 화면 패널의 아래 끝을 카드 위로
- *   올리고(그래도 MIN_H는 둠 — 그때는 카드가 패널 위에 겹쳐 뜸), 카드가 들고 나거나 크기가 바뀌면(kr-guide-card) 다시 놓는다.
  * 따라가기 — 지금 절 줄의 ▶, 또는 본문 절 제목 옆의 ▶(걸음이 있는 절만 — 제목 옆 단추 주석)로 그 절에서 시작해 호출 자리를 디버거처럼
  *   한 걸음씩 따라간다(띠 #kr-step, 몸·걸음은 stepData). 패널과 따로 돈다 — 패널이 꺼진 채로 시작·진행·끝내기가 되고, 패널을 켜고
  *   꺼도 따라가기는 이어지며 띠만 다시 놓는다(bandFollow).
@@ -3235,13 +3361,11 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	var BASE = 0.3;        // 지금 보고 있는 절의 기준선 = 화면 위에서 화면 높이 × 이 값(목차 강조의 CUR_BASE와 같은 값)
 	var SITE_AT = 0.3;     // 호출 자리로 갈 때 그 자리를 놓는 높이 = 화면 높이 × 이 값
 	var FLASH_MS = 1800;   // 이동한 자리를 짚어 두는 시간
-	var MIN_H = 120;       // 넓은 화면 패널 높이 상한의 하한(길잡이 카드 위로 줄일 때도 이 높이는 둠)
-	var GUIDE_GAP = 8;     // 패널 아래 끝과 길잡이 카드 사이
+	var MIN_H = 120;       // 넓은 화면 패널 높이 상한의 하한(창이 낮아도 이 높이는 둠)
 	var ROOT_AT = 0.4;     // 목록이 넘칠 때 지금 절 줄을 놓는 높이 = 목록의 보이는 높이 × 이 값(위쪽 가까운 호출자와 아래쪽이 함께 보이게)
 	var EN = window.KR_EN || {};
 	var HL = !!(window.CSS && CSS.highlights && typeof Highlight === 'function');
-	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-step, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
-		'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer, .kr-hstep';
+	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-step, #kr-st-starts, #kr-st-hl, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, .kr-hstep';
 	var BLOCK = 'p, li, td, th, dd, dt, figcaption, caption, blockquote';
 	var BLOCK_TAG = /^(?:P|LI|TD|TH|DD|DT|DIV|FIGCAPTION|CAPTION|BLOCKQUOTE|SECTION|BODY|UL|OL|TABLE|TR|PRE)$/;
 	var NO_FN = /^4(?:\.|$)/;  // 함수 대응에서 빼는 장(표기 규약)
@@ -4111,15 +4235,14 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			s.bottom = '0px';
 			s.maxHeight = Math.round(vh * SHEET_H) + 'px';
 		} else {
-			// 아래 끝 — 화면 아래, 길잡이 카드가 여백 아래쪽에 떠 있으면 그 위(카드를 가리지 않게). 그래도 MIN_H보다 낮아지면
-			// 그 높이를 두고 카드가 패널 위에 겹쳐 뜬다(guide.css z-index).
-			var top = topLine(), G = window.KR_GUIDE, gt = G && G.sideTop ? G.sideTop() : null;
+			// 아래 끝 — 화면 아래 끝 - EDGE. 창이 낮아 MIN_H보다 낮아지면 그 높이를 둔다.
+			var top = topLine();
 			s.left = left + 'px';
 			s.right = '';
 			s.width = w + 'px';
 			s.top = top + 'px';
 			s.bottom = '';
-			s.maxHeight = Math.max(MIN_H, (gt == null ? vh - EDGE : gt - GUIDE_GAP) - top) + 'px';
+			s.maxHeight = Math.max(MIN_H, vh - EDGE - top) + 'px';
 		}
 		paintButtons();
 		if (needCenter) centerRoot();
@@ -4940,11 +5063,11 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 
 	function onEsc(e) {
 		if (e.key !== 'Escape' || !on || !narrow || folded) return;
-		// 정의 팝업·찾기 막대·코멘트의 떠 있는 상자·그림 크게 보기(코멘트·길잡이)·길잡이 목록이 열려 있으면 그쪽이 Esc를 맡는다(이 처리는 그보다 먼저
+		// 정의 팝업·찾기 막대·코멘트의 떠 있는 상자·그림 크게 보기·따라가기 출발점 목록이 열려 있으면 그쪽이 Esc를 맡는다(이 처리는 그보다 먼저
 		// 불리므로 열린 상태를 그대로 봄 — 띠보다 위에 뜬, 사람이 방금 연 것부터 닫히게).
 		if (doc.getElementById('kr-def-layer') || doc.getElementById('kr-find') ||
-			doc.getElementById('kr-cm-pop') || doc.getElementById('kr-cm-zoom') || doc.getElementById('kr-gd-zoom') ||
-			doc.getElementById('kr-gd-list')) return;
+			doc.getElementById('kr-cm-pop') || doc.getElementById('kr-cm-zoom') ||
+			doc.getElementById('kr-st-starts')) return;
 		folded = true;
 		writeFlag(STORE_FOLD, true);
 		place();
@@ -4953,7 +5076,10 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	// ------------------------------------------------------------ 따라가기
 
 	var STEP_KEY = 'kr-callh-step';  // 문서(page)마다의 진행 — 스택·본 몸·되돌리기 기록
-	var STEP_KINDS = { fn: true, call: true, rows: true };  // 걸음 종류(코드 호출 f( · 과정 호출 링크 · 신택스 표의 줄 범위) — 새 종류는 stepData가 걸음을 만들고 여기에 넣는다
+	// 걸음 종류(코드 호출 f( · 과정 호출 링크 · 신택스 표의 줄 범위 · 코드 블록의 줄 범위 · 절 본문의 블록) — 새 종류는 stepData가 걸음을 만들고 여기에 넣는다
+	var STEP_KINDS = { fn: true, call: true, rows: true, lines: true, block: true, def: true };
+	var BLOCK_LABEL = { p: '문단', li: '목록 항목', ul: '목록', ol: '목록', table: '표', pre: '코드 블록', u: '문단' };
+	var STRIPE = 6;        // 줄 범위·블록·덧표시 상자를 대상 왼쪽으로 내미는 폭(왼쪽 띠가 글자를 덮지 않게)
 	var STORE_DESC = 'kr-callh-stepdesc';  // 띠의 걸음 설명 상자를 펼침(기본 펼침)
 	var DESC_MAX = 260;    // 걸음 설명 상자 높이 상한(px)
 	var DESC_PART = 0.35;  // 걸음 설명 상자 높이 상한 = 띠를 놓을 수 있는 높이 × 이 값(둘 가운데 작은 쪽 — 좁은 창에서 본문 자리를 남기려고)
@@ -4962,7 +5088,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	var HIST_MAX = 2000;   // 되돌리기 기록 상한(메모리)
 	var HIST_SAVE = 200;   // 저장하는 되돌리기 기록 상한(localStorage가 커지지 않게)
 	var BAND_W = 720;      // 띠 폭 상한
-	var BAND_GAP = 8;      // 띠와 그 아래 시트·띠 사이, 보이는 자리의 가장자리 틈
+	var BAND_GAP = 8;      // 띠와 그 아래 호출 관계 띠 사이, 보이는 자리의 가장자리 틈
 	var CRUMB_MAX = 4;     // 지나온 길에 다 적는 프레임 수 — 넘으면 첫 프레임과 끝 CRUMB_MAX − 1개만 적고 가운데를 줄인다
 	var STEP_AT = 0.3;     // 걸음이 보이는 자리 밖이면 그 자리를 놓는 높이 = 보이는 자리 높이 × 이 값
 	var SD = null;         // 몸·걸음(stepData — 처음 쓸 때 G에서 만든다)
@@ -4970,7 +5096,9 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	var stepOn = false, ask = null, pend = null;
 	var band = null, bandPath = null, bandPos = null, bandWhat = null, bandRow = null, bandList = null, bandB = {}, stepBtn = null;
 	var bandDesc = null, descOn = true, descRanges = [];  // 걸음 설명 상자, 펼침, 상자 안 식별자 색 구간
-	var hlStep = null, hlBody = null, stepEls = [], bandRo = null, bandFrame = 0;
+	var hlStep = null, hlBody = null, hlMark = null, stepEls = [], bandRo = null, bandFrame = 0;
+	var spanLayer = null, spanShown = [];  // 줄 범위·블록·덧표시 상자의 층(#kr-st-hl)과 칠한 것 [{ box, x(window.KR_MARK의 풀린 표시), span }]
+	var startList = null, startBtn = null; // 출발점 목록(#kr-st-starts)과 버튼 줄의 따라가기 버튼(#kr-st-toggle)
 
 	function docCmp(x, y) { return x === y ? 0 : x.compareDocumentPosition(y) & 4 ? -1 : 1; }
 
@@ -5000,6 +5128,15 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	//   줄 범위 걸음 — 신택스 표로 된 함수 몸은 위 코드 호출 걸음을 줄 범위 걸음 { type: 'rows', tab, r0, r1(tr.rowIndex, 끝 포함),
 	//     note(걸음 설명), auto, elems(구문 요소 이름), split, 호출이 있으면 그 호출의 f·at·into·cand·auxCall }으로 바꾼다(rowSteps).
 	//     코드 블록 안 함수 몸과 절 몸은 호출 자리 걸음 그대로다.
+	//   범위 걸음 — 걸음 설명이 코드 블록의 줄 범위(L{a}-{b})나 절 본문의 블록(p·li·ul·ol·table·pre·u:)을 가리키면 그 범위가 한
+	//     걸음이다. 줄 범위 { type: 'lines', cd, a0, a1(글자 자리), la, lb(줄 번호) }는 그 자리를 품은 함수 몸(없으면 절 몸)의 걸음,
+	//     블록 { type: 'block', t(대상) }은 절 몸의 걸음이다. 범위에 든 호출 걸음은 걷어 범위 걸음이 싣는다(via — 'fn' 코드 호출 ·
+	//     'call' 과정 호출, 그 호출의 f·at·into·cand·auxCall). 범위가 없는 자리는 위 규칙 그대로다.
+	//   머리 설명 — 걸음 설명이 함수 머리(f( ))나 절 제목을 가리키면 그 몸의 headNote — 몸의 머리(0/N)에 선 동안 걸음 설명 상자에 보인다.
+	//   정의 걸음 — 걸음 설명이 달린 절 몸(머리 설명이 있거나 걸음 설명이 정한 걸음이 하나라도 있음)에 그 절의 주 함수(mainOf)가 있으면
+	//     주 함수 정의 자리에 걸음 { type: 'def', df(함수 이름), at(정의 줄의 이름 글자), into(주 함수 몸) }을 더한다. 그런 절은 절 몸에서
+	//     시작하므로(startBody) 절 머리 글·문단·함수 밖 코드 줄을 문서 차례대로 걷다가 정의 자리에서 주 함수 몸으로 들어간다. 호출이
+	//     아니므로 코드 호출 수(check의 lostCall)에 들지 않는다(f는 null). 걸음 설명이 없는 절 몸에는 더하지 않는다.
 	function stepData() {
 		build();
 		if (SD && SD.G === G) return SD;
@@ -5032,7 +5169,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 					d = defs[j];
 					var lim = j + 1 < defs.length ? defs[j + 1].line : t.length, end = closeBrace(t, d.open), broken = end < 0;
 					if (broken) { end = lim; info.broken++; } else if (end > lim) info.overlap++;
-					out.push(add({ key: 'f:' + cd.src.level + ':' + d.f, kind: 'fn', f: d.f, sec: cd.src, grp: grp, cd: cd, from: d.line, to: end,
+					out.push(add({ key: 'f:' + cd.src.level + ':' + d.f, kind: 'fn', f: d.f, sec: cd.src, grp: grp, cd: cd, from: d.line, to: end, open: d.open,
 						broken: broken, head: { el: cd.el, off: d.pos, len: d.f.length } }));
 				}
 			} else {
@@ -5092,13 +5229,111 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			b.steps.sort(function (x, y) { return x.cd.gi - y.cd.gi || x.off - y.off; });
 			rowSteps(b, notes, viol, splits);
 		});
+		// 코드 블록의 줄 범위·절 본문의 블록 — 범위에 든 호출 걸음을 걷어 범위 걸음이 싣는다(carry). 몸의 머리 설명은 몸에 단다.
+		var preCd = new Map();
+		G.codes.forEach(function (cd) { if (cd.grp.tagName === 'PRE') preCd.set(cd.grp, cd); });
+		notes.lines.forEach(function (l) { l.forEach(function (n) { if (!n.bad) linesStep(n); }); });
+		notes.blocks.forEach(function (n) { if (!n.bad) blockStep(n); });
+		notes.heads.forEach(function (n) { if (!n.bad) headNote(n); });
 		notes.all.forEach(function (n) { if (!n.used && !n.bad) viol.push({ kind: 'outsideBody', note: n.name }); });
-		function hostEl(st) { return st.type === 'fn' ? st.cd.el : host(st.at); }
-		function atOf(st) { return st.type === 'fn' ? st.off : st.at.at; }
+		secB.forEach(function (sb) {
+			if (!(sb.headNote || sb.steps.some(function (st) { return !!st.note; }))) return;
+			var m = mainOf(sb.sec);
+			if (m) sb.steps.push({ type: 'def', df: m.f, f: null, at: m.head, host: sb, cd: m.cd || null, into: m, cand: null, aux: false, auxCall: false });
+		});
+		// 줄 범위 [a0, a1)가 든 몸 — 그 자리를 품은 함수 몸(가장 안쪽), 없으면 절 몸. 몸의 정의 줄에 걸치거나 몸을 넘거나, 다른 함수
+		// 몸에 일부만 걸치면 위반이다(comments_kr.py가 build에서 먼저 막음).
+		function linesStep(n) {
+			var cd = preCd.get(n.pre);
+			if (!cd) { n.bad = true; viol.push({ kind: 'notFound', note: n.name }); return; }
+			var hb = hostOf(cd, n.a0), L = grpB.get(cd.grp) || [];
+			var cross = (hb.kind === 'fn' && (n.a0 <= hb.open || n.a1 > hb.to)) ||
+				L.some(function (x) { return x !== hb && x.from < n.a1 && n.a0 < x.to && !(x.from <= n.a0 && n.a1 <= x.to); });
+			if (cross) { n.bad = true; viol.push({ kind: 'outsideBody', note: n.name, body: hb.key }); return; }
+			n.used = true;
+			var cs = [];
+			hb.steps = hb.steps.filter(function (st) {
+				if (st.type === 'fn' && st.cd === cd && st.off >= n.a0 && st.off < n.a1) { cs.push(st); return false; }
+				return true;
+			});
+			cs.sort(function (x, y) { return x.off - y.off; });
+			carry(hb, { type: 'lines', cd: cd, a0: n.a0, a1: n.a1, la: n.d.a, lb: n.d.b, note: n.d }, cs, n.name);
+		}
+		// 블록 — 그 절의 절 몸 걸음 가운데 자리가 블록 안인 것(코드 호출·과정 호출)을 싣는다. 블록 안에 함수 몸(정의)이 있으면 위반.
+		function blockStep(n) {
+			var node = G.byId.get(n.d.hid), t = n.t;
+			if (!node) { n.bad = true; viol.push({ kind: 'notFound', note: n.name }); return; }
+			function inside(h) {
+				if (!h) return false;
+				if (t.el) return t.el === h || t.el.contains(h);
+				return h === t.open || !!((t.open.compareDocumentPosition(h) & 4) && (t.close.compareDocumentPosition(h) & 2));
+			}
+			if (bodies.some(function (b) { return b.kind === 'fn' && inside(b.grp); })) { n.bad = true; viol.push({ kind: 'defInBlock', note: n.name }); return; }
+			n.used = true;
+			var sb = secBody(node), cs = [];
+			sb.steps = sb.steps.filter(function (st) {
+				if ((st.type === 'fn' || st.type === 'call') && inside(hostEl(st))) { cs.push(st); return false; }
+				return true;
+			});
+			cs.sort(function (x, y) { return docCmp(hostEl(x), hostEl(y)) || atOf(x) - atOf(y); });
+			carry(sb, { type: 'block', t: t, note: n.d }, cs, n.name);
+		}
+		// 절의 주 함수 몸 — 그 절의 함수 몸 가운데 보조 함수가 아닌 것의 문서 순서로 첫째(모두 보조이면 첫째), 함수 몸이 없으면 null.
+		function mainOf(node) {
+			var fl = bodies.filter(function (b) { return b.kind === 'fn' && b.sec === node; });
+			if (!fl.length) return null;
+			fl.sort(function (x, y) { return x.head.el === y.head.el ? x.from - y.from : docCmp(x.head.el, y.head.el); });
+			var aux = G.auxAt.get(node.i);
+			for (var k = 0; k < fl.length; k++) if (!aux || !aux.has(fl[k].f)) return fl[k];
+			return fl[0];
+		}
+		// 몸의 머리 설명 — 함수 머리는 그 절에서 그 이름을 정의한 함수 몸, 절 제목은 절 몸. 한 몸에 하나.
+		function headNote(n) {
+			var d = n.d, node = G.byId.get(d.hid), b = null;
+			if (!node) { n.bad = true; viol.push({ kind: 'notFound', note: n.name }); return; }
+			if (d.f) {
+				var l = (fnOf.get(d.f) || []).filter(function (x) { return x.sec === node; });
+				if (l.length !== 1) { n.bad = true; viol.push({ kind: l.length ? 'ambiguousHead' : 'notFound', note: n.name }); return; }
+				b = l[0];
+			} else b = secBody(node);
+			if (b.headNote) { n.bad = true; viol.push({ kind: 'dupHead', note: n.name, body: b.key }); return; }
+			b.headNote = d;
+			n.used = true;
+		}
+		// 범위 걸음 — 실은 호출마다 한 걸음(호출이 없으면 한 걸음, 여럿이면 같은 범위를 호출마다 나누고 위반으로 냄).
+		function carry(hb, base, cs, name) {
+			var n = Math.max(1, cs.length);
+			if (n > 1) viol.push({ kind: 'multiCall', note: name, calls: cs.map(function (c) { return c.f || bodyName(c.into); }) });
+			for (var k = 0; k < n; k++) {
+				var c = cs[k] || null, st = {};
+				for (var key in base) st[key] = base[key];
+				st.host = hb;
+				st.split = n > 1 ? { k: k + 1, n: n } : null;
+				st.via = c ? c.type : null;
+				st.f = c ? c.f : null;
+				st.at = c ? c.at : null;
+				if (!st.cd) st.cd = c && c.cd ? c.cd : null;
+				st.off = c && c.type === 'fn' ? c.off : null;
+				st.into = c ? c.into : null;
+				st.cand = c ? c.cand : null;
+				st.auxCall = !!(c && c.aux);
+				st.aux = false;
+				hb.steps.push(st);
+			}
+		}
+		function hostEl(st) {
+			if (st.type === 'block') return st.t.el || st.t.open;
+			if (st.type === 'def') return st.at.el;
+			return st.type === 'fn' || st.type === 'lines' ? st.cd.el : host(st.at);
+		}
+		function atOf(st) {
+			return st.type === 'fn' ? st.off : st.type === 'lines' ? st.a0 : st.type === 'block' ? 0 : st.type === 'def' ? st.at.off : st.at.at;
+		}
+		function posOf(st) { return (st.type === 'lines' ? st.a0 : st.off) + (st.split ? st.split.k / 1000 : 0); }
 		var total = 0;
 		bodies.forEach(function (b) {
 			total += b.steps.length;
-			if (b.kind === 'fn') { if (b.cd) b.steps.sort(function (x, y) { return x.cd.gi - y.cd.gi || x.off - y.off; }); return; }
+			if (b.kind === 'fn') { if (b.cd) b.steps.sort(function (x, y) { return posOf(x) - posOf(y); }); return; }
 			if (b.steps.length < 2) return;
 			var rank = new Map(), hosts = [];
 			b.steps.forEach(function (st) { var h = hostEl(st); if (!rank.has(h)) { rank.set(h, 0); hosts.push(h); } });
@@ -5106,7 +5341,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			hosts.forEach(function (h, k) { rank.set(h, k); });
 			b.steps.sort(function (x, y) { return rank.get(hostEl(x)) - rank.get(hostEl(y)) || atOf(x) - atOf(y); });
 		});
-		SD = { G: G, bodies: bodies, byKey: byKey, fnOf: fnOf, secBody: secBody, secPeek: function (node) { return secB.get(node.i) || null; },
+		SD = { G: G, bodies: bodies, byKey: byKey, fnOf: fnOf, secBody: secBody, secPeek: function (node) { return secB.get(node.i) || null; }, mainOf: mainOf,
 			info: info, amb: amb, total: total,
 			viol: viol, splits: splits, notes: notes.all.length,
 			sig: bodies.length + ':' + total + ':' + G.nodes.length };
@@ -5255,13 +5490,47 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		return out;
 	}
 
-	// 걸음 설명 — 주소(절 제목 id · 신택스 표 순번)로 표를 찾아 { all, by: 표 → [범위] }. 못 찾음·표 밖·겹침은 viol에 둔다.
+	// 걸음 설명 — window.KR_CM.steps의 항목을 꼴(t)마다 본문에서 찾는다. { all, by: 신택스 표 → [행 범위], lines: 코드 블록 → [줄
+	// 범위 { pre, a0, a1(글자 자리 — a1은 끝 줄의 줄바꿈 자리) }], blocks: [블록 { t: 대상 }], heads: [몸의 머리] }. 못 찾음·표 밖·
+	// 코드 블록 밖·겹침은 viol에 둔다(주소 규칙은 window.KR_ADDR — comments_kr.py와 같음).
+	function noteName(d) {
+		var rg = d.a + (d.b !== d.a ? '-' + d.b : '');
+		if (d.t === 'head') return d.sec + ' ' + (d.f ? d.f + '( )' : '절 제목');
+		if (d.t === 'lines') return d.sec + ' pre' + d.n + ' L' + rg;
+		if (d.t === 'block') return d.sec + ' ' + (d.k === 'u' ? 'u:' + d.u : d.k + d.n);
+		return d.sec + ' syntax' + d.n + ' r' + rg;
+	}
 	function noteRanges() {
 		var CMD = window.KR_CM, list = CMD && Array.isArray(CMD.steps) ? CMD.steps : [], A = window.KR_ADDR, cache = {};
-		var all = [], by = new Map(), viol = [];
+		var all = [], by = new Map(), viol = [], lines = new Map(), blocks = [], heads = [];
 		list.forEach(function (d) {
-			var name = d.sec + ' syntax' + d.n + ' r' + d.a + (d.b !== d.a ? '-' + d.b : '');
-			var t = A ? A.find({ hid: d.hid, k: 'syntax', n: d.n }, cache) : null;
+			var name = noteName(d), n, t;
+			if (d.t === 'head') {
+				all.push(n = { d: d, name: name, used: false, bad: false });
+				heads.push(n);
+				return;
+			}
+			if (d.t === 'block') {
+				t = A ? A.find({ hid: d.hid, k: d.k, n: d.n, u: d.u }, cache) : null;
+				if (!t) { viol.push({ kind: 'notFound', note: name }); return; }
+				all.push(n = { d: d, name: name, t: t, used: false, bad: false });
+				blocks.push(n);
+				return;
+			}
+			if (d.t === 'lines') {
+				t = A ? A.find({ hid: d.hid, k: 'pre', n: d.n }, cache) : null;
+				if (!t || !t.el) { viol.push({ kind: 'notFound', note: name }); return; }
+				var text = t.el.textContent, starts = [0];
+				for (var i = 0; i < text.length; i++) if (text.charCodeAt(i) === 10) starts.push(i + 1);
+				var cnt = starts.length - (text.length && text.charCodeAt(text.length - 1) === 10 ? 1 : 0);
+				if (!(d.a >= 1 && d.b >= d.a && d.b <= cnt)) { viol.push({ kind: 'outOfPre', note: name, lines: cnt }); return; }
+				var nx = text.indexOf('\n', starts[d.b - 1]);
+				all.push(n = { d: d, name: name, pre: t.el, a0: starts[d.a - 1], a1: nx < 0 ? text.length : nx, used: false, bad: false });
+				if (!lines.has(t.el)) lines.set(t.el, []);
+				lines.get(t.el).push(n);
+				return;
+			}
+			t = A ? A.find({ hid: d.hid, k: 'syntax', n: d.n }, cache) : null;
 			var tab = t && t.el ? t.el.querySelector('table.sdl-syntax-table') : null;
 			if (!tab) { viol.push({ kind: 'notFound', note: name }); return; }
 			if (!(d.a >= 1 && d.b >= d.a && d.b <= tab.rows.length)) { viol.push({ kind: 'outOfTable', note: name, rows: tab.rows.length }); return; }
@@ -5277,7 +5546,14 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 				else last = l[k];
 			}
 		});
-		return { all: all, by: by, viol: viol };
+		lines.forEach(function (l) {
+			l.sort(function (x, y) { return x.a0 - y.a0 || x.a1 - y.a1; });
+			for (var k = 1, last = l[0]; k < l.length; k++) {
+				if (l[k].a0 < last.a1) { l[k].bad = true; viol.push({ kind: 'overlap', note: l[k].name, with: last.name }); }
+				else last = l[k];
+			}
+		});
+		return { all: all, by: by, viol: viol, lines: lines, blocks: blocks, heads: heads };
 	}
 
 	// 함수 몸 b(신택스 표)의 걸음을 줄 범위 걸음으로 — b.steps(코드 호출 걸음, 칸 차례로 정렬됨)를 줄마다 나눠 걸음에 싣는다.
@@ -5341,16 +5617,20 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		return b || null;
 	}
 
-	// 절에서 시작할 몸 — 그 절에 함수 몸이 있으면 주 함수(보조 함수가 아닌 것 가운데 문서 순서로 첫째, 없으면 첫 함수)의 몸, 아니면 절 몸.
+	// 절에서 시작할 몸 — 그 절에 함수 몸이 없으면 절 몸. 있으면 주 함수(SD.mainOf — 보조 함수가 아닌 것 가운데 문서 순서로 첫째)의
+	// 몸이되, 절 몸에 걸음 설명이 달려 있으면(정의 걸음이 있음 — stepData 머리 주석) 절 몸이다. 절 머리 글·문단·함수 밖 코드 줄에 단
+	// 걸음 설명은 절 몸의 걸음이라, 주 함수 몸에서 시작하면 그 절에 과정 호출로 들어올 때만 보이기 때문이다. 절 몸은 문서 차례대로
+	// 걷고 주 함수 정의 자리의 정의 걸음에서 주 함수 몸으로 들어간다. 주 함수 몸에 걸음·머리 설명이 없고 절 몸에 걸음이 있어도
+	// 절 몸이다(빈 몸에서 시작하면 0/0에서 바로 끝나므로).
 	// peek이면 절 몸을 새로 만들지 않는다(없으면 null — 걸음이 있는 절 몸은 stepData가 이미 만들어 둠). 제목 옆 단추를 가릴 때 몸 수가
 	// 늘지 않게.
 	function startBody(node, peek) {
-		var fl = SD.bodies.filter(function (b) { return b.kind === 'fn' && b.sec === node; });
-		if (!fl.length) return peek ? SD.secPeek(node) : SD.secBody(node);
-		fl.sort(function (x, y) { return x.head.el === y.head.el ? x.from - y.from : docCmp(x.head.el, y.head.el); });
-		var aux = G.auxAt.get(node.i);
-		for (var k = 0; k < fl.length; k++) if (!aux || !aux.has(fl[k].f)) return fl[k];
-		return fl[0];
+		var pick = SD.mainOf(node);
+		if (!pick) return peek ? SD.secPeek(node) : SD.secBody(node);
+		var sb = SD.secPeek(node);
+		if (sb && sb.steps.some(function (st) { return st.type === 'def'; })) return sb;
+		if (!pick.steps.length && !pick.headNote && sb && (sb.steps.length || sb.headNote)) return sb;
+		return pick;
 	}
 
 	function topF() { return stp.stack[stp.stack.length - 1]; }
@@ -5508,8 +5788,66 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	function clearPaint() {
 		if (hlStep) hlStep.clear();
 		if (hlBody) hlBody.clear();
+		if (hlMark) hlMark.clear();
 		for (var i = 0; i < stepEls.length; i++) stepEls[i][0].classList.remove(stepEls[i][1]);
 		stepEls = [];
+		for (i = 0; i < spanShown.length; i++) if (spanShown[i].box) spanShown[i].box.remove();
+		spanShown = [];
+		if (spanLayer && spanLayer.isConnected) spanLayer.remove();
+	}
+	// 줄 범위·블록·덧표시 상자 — 층(#kr-st-hl, 문서 좌표) 안에 둔다(본문 DOM은 그대로).
+	function spanBox(x, cls, span) {
+		if (!spanLayer) {
+			spanLayer = el('div');
+			spanLayer.id = 'kr-st-hl';
+		}
+		if (!spanLayer.isConnected) window.KR_UI().appendChild(spanLayer);
+		var b = el('div', cls);
+		spanLayer.appendChild(b);
+		spanShown.push({ box: b, x: x, span: !!span });
+	}
+	function placeSpans() {
+		var M = window.KR_MARK;
+		if (!M || !spanLayer || !spanLayer.isConnected || !spanShown.length) return;
+		var lr = spanLayer.getBoundingClientRect();
+		for (var i = 0; i < spanShown.length; i++) {
+			var s = spanShown[i];
+			if (!s.box) continue;
+			var r = M.clipX(M.host(s.x), M.rect(s.x)), st = s.box.style;
+			if (r.right <= r.left || r.bottom <= r.top) { st.display = 'none'; continue; }
+			st.display = '';
+			st.left = (r.left - lr.left - STRIPE) + 'px';
+			st.top = (r.top - lr.top) + 'px';
+			st.width = (r.right - r.left + STRIPE) + 'px';
+			st.height = (r.bottom - r.top) + 'px';
+		}
+	}
+	// 지금 걸음(없으면 몸의 머리 설명)의 덧표시를 칠한다 — 글자는 바탕색(하이라이트 kr-st-mark), 행·줄·요소는 상자(.kr-st-mk).
+	// 한/영 전환으로 글자가 맞지 않는 표시는 건너뛴다.
+	function paintMarks(note) {
+		var M = window.KR_MARK, list = note && note.marks;
+		if (!M || !list || !list.length) return;
+		var cache = {};
+		for (var i = 0; i < list.length; i++) {
+			var x = M.resolve(list[i], cache);
+			if (!x) continue;
+			if (x.kind === 'text') {
+				if (HL) { hlMark.add(x.range); spanShown.push({ box: null, x: x, span: false }); }
+			} else spanBox(x, 'kr-st-mk', false);
+		}
+	}
+	function firstMarkRect() {
+		for (var i = 0; i < spanShown.length; i++) {
+			if (spanShown[i].span) continue;
+			var r = window.KR_MARK.rect(spanShown[i].x);
+			return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, width: r.right - r.left, height: r.bottom - r.top };
+		}
+		return null;
+	}
+	function noteNow() {
+		if (!stp || ask) return null;
+		var F = topF(), s = curStep();
+		return s ? s.note || null : F.b.headNote || null;
 	}
 	function markEl(e, cls) {
 		if (!e || e.nodeType !== 1) return;
@@ -5520,7 +5858,29 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	function siteNow() {
 		if (!stp) return null;
 		var s = curStep();
-		return s && s.type === 'rows' ? rowsSite(s) : resolve(stepAt());
+		if (s && s.type === 'rows') return rowsSite(s);
+		if (s && (s.type === 'lines' || s.type === 'block')) return spanSite(s);
+		return resolve(stepAt());
+	}
+	// 범위 걸음의 자리 — { el: 코드 블록·블록 요소(맨 텍스트 단위는 부모), span: 칠할 범위(window.KR_MARK의 풀린 표시 꼴),
+	// range: 실은 코드 호출의 함수 이름 글자, link: 실은 과정 호출의 링크 }
+	function spanSite(s) {
+		var x;
+		if (s.type === 'lines') {
+			var M = window.KR_MARK, lr = M ? M.lineRange({ el: s.cd.el }, s.la, s.lb) : null;
+			x = { kind: 'lines', t: { el: s.cd.el }, range: lr || null, rows: null };
+		} else {
+			var t = window.KR_ADDR.find({ hid: s.note.hid, k: s.note.k, n: s.note.n, u: s.note.u }, {});
+			if (!t) return null;
+			x = { kind: 'el', t: t, range: null, rows: null };
+		}
+		var out = { el: x.t.el || x.t.open.parentNode, span: x, range: null, link: null };
+		if (s.at) {
+			var c = resolve(s.at);
+			if (c && c.range) out.range = c.range;
+			else if (c && c.el) out.link = c.el;
+		}
+		return out;
 	}
 	// 줄 범위 걸음의 자리 — { el: 첫 줄 tr, rows: [tr…], range: 호출이 있으면 그 함수 이름 글자 }
 	function rowsSite(s) {
@@ -5532,19 +5892,23 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	}
 	// 자리의 화면 사각형 — 줄 범위는 첫 줄 위부터 끝 줄 아래까지
 	function siteRect(r) {
+		if (r.span && window.KR_MARK) {
+			var M = window.KR_MARK, q = M.clipX(M.host(r.span), M.rect(r.span));
+			return { top: q.top, bottom: q.bottom, left: q.left, right: q.right, width: Math.max(0, q.right - q.left), height: q.bottom - q.top };
+		}
 		if (!r.rows) return r.range ? r.range.getBoundingClientRect() : r.el.getBoundingClientRect();
 		var a = r.rows[0].getBoundingClientRect(), z = r.rows[r.rows.length - 1].getBoundingClientRect();
 		return { top: a.top, bottom: z.bottom, left: Math.min(a.left, z.left), right: Math.max(a.right, z.right),
 			width: Math.max(a.right, z.right) - Math.min(a.left, z.left), height: z.bottom - a.top };
 	}
 
-	// 보이는 자리(뷰포트 좌표) — 위는 버튼 줄·찾기 막대 아래, 아래는 띠·좁은 화면의 호출 관계 띠·길잡이 시트 위
+	// 보이는 자리(뷰포트 좌표) — 위는 버튼 줄·찾기 막대 아래, 아래는 띠·좁은 화면의 호출 관계 띠 위
 	function viewArea() {
 		var vv = window.visualViewport, s = window.KR_VIEW ? window.KR_VIEW.scale() : 1, mob = s !== 1 && vv;
 		var t = mob ? vv.offsetTop : 0, b = t + (mob ? vv.height : window.innerHeight), r, i;
 		var tops = [doc.getElementById('kr-bar'), doc.getElementById('kr-find')];
 		for (i = 0; i < tops.length; i++) if (tops[i] && tops[i].isConnected && (r = tops[i].getBoundingClientRect()).height) t = Math.max(t, r.bottom);
-		var lows = [band, sheetPanel(), guideSheet()];
+		var lows = [band, sheetPanel()];
 		for (i = 0; i < lows.length; i++) if (lows[i] && lows[i].isConnected && (r = lows[i].getBoundingClientRect()).height) b = Math.min(b, r.top);
 		var g = BAND_GAP / s;
 		return { top: t + g, bottom: Math.max(t + g + 40, b - g) };
@@ -5564,8 +5928,17 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			hlStep = new Highlight();
 			hlStep.priority = 1;
 			CSS.highlights.set('kr-step-site', hlStep);
+			hlMark = new Highlight();
+			hlMark.priority = 2;
+			CSS.highlights.set('kr-st-mark', hlMark);
 		}
-		if (r.rows) {
+		if (r.span) {
+			// 코드 블록의 줄 범위·블록 — 층의 상자(옅은 바탕 + 왼쪽 띠, .kr-st-span), 실은 호출이 코드 호출이면 그 함수 이름은 걸음 바탕,
+			// 과정 호출이면 그 링크에 테두리
+			spanBox(r.span, 'kr-st-span', true);
+			if (r.range && HL) hlStep.add(r.range);
+			if (r.link) markEl(r.link, 'kr-step-site');
+		} else if (r.rows) {
 			// 줄 범위 — 줄마다 옅은 바탕, 첫 줄·끝 줄에 테두리 선(.kr-step-row-a·-z), 호출이 있으면 그 함수 이름은 걸음 바탕
 			for (var k = 0; k < r.rows.length; k++) {
 				markEl(r.rows[k], 'kr-step-row');
@@ -5579,20 +5952,23 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			var br = HL ? textRange(b.cd.el, b.from, b.to - b.from) : null;
 			if (br) hlBody.add(br);
 		} else markEl(b.kind === 'fn' ? b.grp : b.sec.el, 'kr-step-body');
+		paintMarks(noteNow());
+		placeSpans();
 		if (!scroll) return;
 		if (hold) setHold(false);  // ×N으로 호출 자리를 보던 중이면 패널이 다시 절을 따라가게
 		scrollInside(r);
+		if (spanShown.length) placeSpans();  // 가로 스크롤로 자를 폭이 바뀌었을 수 있음
 		var q = siteRect(r);
 		if (q.width || q.height) {
 			var v = viewArea(), H = v.bottom - v.top, y = null;
-			if (r.rows) {
-				// 줄 범위는 다 보이게 — 들어가면 보이는 자리의 STEP_AT 높이(아래가 넘치면 그만큼 올림), 넘치면 첫 줄을 위 끝에 두되
-				// 호출 이름이 아래로 밀려나면 이름을 STEP_AT 높이에 둔다.
+			if (r.rows || r.span) {
+				// 줄 범위·블록은 다 보이게 — 들어가면 보이는 자리의 STEP_AT 높이(아래가 넘치면 그만큼 올림), 넘치면 첫 줄을 위 끝에
+				// 두되 호출 이름(없으면 첫 덧표시)이 아래로 밀려나면 그것을 STEP_AT 높이에 둔다.
 				if (q.top < v.top || q.bottom > v.bottom) {
 					if (q.height <= H) y = v.top + Math.max(0, Math.min(H * STEP_AT, H - q.height));
 					else {
 						y = v.top;
-						var cq = r.range ? r.range.getBoundingClientRect() : null;
+						var cq = r.range ? r.range.getBoundingClientRect() : r.link ? r.link.getBoundingClientRect() : firstMarkRect();
 						if (cq && cq.height && cq.bottom - q.top > H) { q = cq; y = v.top + H * STEP_AT; }
 					}
 				}
@@ -5620,10 +5996,6 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	// ---- 띠
 
 	function sheetPanel() { return panel && panel.isConnected && panel.classList.contains('kr-ch-sheet') ? panel : null; }
-	function guideSheet() {
-		var c = doc.getElementById('kr-gd-card');
-		return c && c.isConnected && c.classList.contains('kr-gd-sheet') ? c : null;
-	}
 
 	function sbtn(act, text, title, cls) {
 		var b = button('kr-st-btn' + (cls ? ' ' + cls : ''), text, title);
@@ -5739,9 +6111,11 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		bandPos.title = '지금 걸음 / 이 곳의 걸음 수' + (showAux ? '' : ' — "보조" 단추가 꺼져 있어 보조 함수 호출은 세지 않습니다');
 		var w = el('span', 'kr-st-wtext');
 		w.lang = 'en';
-		var callText = s && s.f ? s.f + '( ) → ' + (s.into ? bodyName(s.into) : s.cand ? '대상 ' + s.cand.length + '곳' : '들어갈 곳 없음') : '';
+		var callText = s && s.f ? s.f + '( ) → ' + (s.into ? bodyName(s.into) : s.cand ? '대상 ' + s.cand.length + '곳' : '들어갈 곳 없음') :
+			s && s.via === 'call' ? '과정 호출 → ' + bodyName(s.into) : '';
 		if (!s) w.textContent = b.kind === 'fn' ? b.f + '( ) 정의' : '절 제목';
 		else if (s.type === 'call') w.textContent = '과정 호출 → ' + bodyName(s.into);
+		else if (s.type === 'def') w.textContent = s.df + '( ) 정의 → ' + bodyName(s.into);
 		else if (s.type === 'rows') {
 			// 줄 범위 — "r3–5"(표의 행 번호, 머리 행 = r1) 뒤에 호출, 없으면 구문 요소, 그것도 없으면 첫 줄 글자
 			var rg = el('span', 'kr-st-rows');
@@ -5750,6 +6124,21 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 				(s.split ? ' — 한 줄에 호출이 여럿이라 호출마다 나눈 ' + s.split.k + '번째' : '');
 			bandWhat.appendChild(rg);
 			w.textContent = callText || (s.elems.length ? '구문 요소 ' + s.elems.join(', ') : rowText(s.tab.rows[s.r0]));
+		}
+		else if (s.type === 'lines' || s.type === 'block') {
+			// 범위 — 줄 범위는 "L4–5"(코드 블록의 줄 번호), 블록은 그 종류 뒤에 실은 호출, 없으면 첫 줄 글자
+			var lg = el('span', 'kr-st-rows'), sp = s.split ? ' (' + s.split.k + '/' + s.split.n + ')' : '';
+			if (s.type === 'lines') {
+				lg.textContent = 'L' + s.la + (s.lb > s.la ? '–' + s.lb : '') + sp;
+				lg.title = '코드 블록의 줄 ' + s.la + (s.lb > s.la ? '~' + s.lb : '') + ' — 걸음 설명이 있는 걸음';
+			} else {
+				lg.textContent = (BLOCK_LABEL[s.note.k] || s.note.k) + sp;
+				lg.title = '절 본문의 ' + (BLOCK_LABEL[s.note.k] || s.note.k) + ' — 걸음 설명이 있는 걸음';
+			}
+			if (s.split) lg.title += ' — 범위에 호출이 여럿이라 호출마다 나눈 ' + s.split.k + '번째';
+			bandWhat.appendChild(lg);
+			w.textContent = callText || spanText(s);
+			if (!callText && s.type === 'block') w.lang = '';
 		}
 		else w.textContent = callText;
 		bandWhat.appendChild(w);
@@ -5780,35 +6169,51 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		var c = tr && tr.querySelector(ROW_CODE);
 		return c ? c.textContent.replace(/\s+/g, ' ').trim() : '';
 	}
+	// 범위 걸음의 첫 줄 글자 — 줄 범위는 그 첫 줄, 블록은 지금 보이는 글자(80자까지)
+	function spanText(s) {
+		if (s.type === 'lines') return s.cd.text.slice(s.a0, s.a1).split('\n')[0].replace(/\s+/g, ' ').trim();
+		var t = s.t, x = '';
+		if (t.el) x = t.el.textContent;
+		else for (var n = t.open.nextSibling; n && n !== t.close; n = n.nextSibling) x += n.textContent;
+		x = x.replace(/\s+/g, ' ').trim();
+		return x.length > 80 ? x.slice(0, 80) + '…' : x;
+	}
 
-	// 걸음 설명 상자 — 줄 범위 걸음이면 띠 맨 위에 (1) 걸음 설명(코멘트 원천의 글 — 코멘트 상자와 같은 HTML이라 § 링크·코드 글꼴이
-	// 같고 식별자 색을 칠함)과 (2) 그 줄들에 든 구문 요소마다 정의 팝업과 같은 정의(window.KR_DEF.fill — 지금 보이는 언어)를 싣는다.
+	// 걸음 설명 상자 — 띠 맨 위에 (1) 걸음 설명(지금 걸음의 것, 몸의 머리에 서 있으면 머리 설명 — 코멘트 원천의 글이고 코멘트 상자와
+	// 같은 HTML이라 § 링크·코드 글꼴·그림·표가 같고 식별자 색을 칠함)과 (2) 신택스 표의 줄 범위 걸음이면 그 줄들에 든 구문 요소마다
+	// 정의 팝업과 같은 정의(window.KR_DEF.fill — 지금 보이는 언어)를 싣는다.
 	// 둘 다 없거나 "설명" 단추로 접었으면 상자를 감춘다. 상자 안은 스크롤되고 높이 상한은 placeBand가 정한다. 상자 안의 식별자는 눌러
 	// 정의 팝업을 띄울 수 있다(정의 팝업의 IGNORE가 이 상자를 뺌).
 	function renderDesc(s) {
 		var KI = window.KR_IDENT, D = window.KR_DEF;
 		if (KI && KI.unpaint) KI.unpaint(descRanges); else descRanges.length = 0;
 		bandDesc.textContent = '';
-		var has = !!(s && s.type === 'rows' && (s.note || s.elems.length));
+		var note = noteNow(), elems = s && s.type === 'rows' ? s.elems : [];
+		var has = !!(note || elems.length);
 		bandB.desc.disabled = !has;
 		bandB.desc.hidden = !!ask;  // 묻는 중(지난 따라가기)에는 감춤
 		bandB.desc.setAttribute('aria-pressed', has && descOn ? 'true' : 'false');
 		bandDesc.hidden = !(has && descOn);
 		if (bandDesc.hidden) return;
-		if (s.note) {
+		if (note) {
 			var nb = el('div', 'kr-st-note');
-			nb.innerHTML = s.note.html;
+			nb.innerHTML = note.html;
 			bandDesc.appendChild(nb);
 			if (KI && KI.paint) {
 				var tw = doc.createTreeWalker(nb, NodeFilter.SHOW_TEXT, null), t;
 				while ((t = tw.nextNode())) KI.paint(t, descRanges);
 			}
+			// 그림·넓은 표는 눌러 크게 본다(코멘트와 같은 크게 보기 — comment.js의 window.KR_CM.zoom). 그림이 읽히면 상자 높이가 바뀌므로 띠를 다시 놓는다.
+			var Z = window.KR_CM && window.KR_CM.zoom;
+			if (Z) Z.hook(nb);
+			var im = nb.querySelectorAll('img');
+			for (var q = 0; q < im.length; q++) if (!im[q].complete) im[q].addEventListener('load', placeLaterBand);
 		}
-		if (s.elems.length) {
+		if (elems.length) {
 			var dl = el('div', 'kr-st-defs'), cap = el('div', 'kr-st-defcap');
 			cap.textContent = '구문 요소의 의미';
 			dl.appendChild(cap);
-			s.elems.forEach(function (name) {
+			elems.forEach(function (name) {
 				var one = el('div', 'kr-st-def');
 				if (!(D && D.fill && D.fill(one, name, descRanges))) {
 					var nm = el('code', 'kr-st-defname');
@@ -5822,6 +6227,10 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		}
 		bandDesc.scrollTop = 0;
 	}
+	function wideDesc() {
+		var Z = window.KR_CM && window.KR_CM.zoom;
+		if (Z && bandDesc && !bandDesc.hidden) Z.wide(bandDesc);
+	}
 
 	function toggleDesc() {
 		descOn = !descOn;
@@ -5832,11 +6241,11 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	}
 
 	// 띠의 자리 — 화면을 줄여 보는 동안(휴대폰)은 보이는 화면 아래에 같은 크기로(CSS 값을 화면 px로 적고 KR_VIEW.sync가 배율을
-	// 되돌림 — 길잡이 시트와 같은 방식), 그 밖에는 본문 칼럼 가운데 아래. 어느 쪽이든 좁은 화면의 호출 관계 띠와 길잡이 시트 위에 둔다.
+	// 되돌림), 그 밖에는 본문 칼럼 가운데 아래. 어느 쪽이든 좁은 화면의 호출 관계 띠 위에 둔다.
 	function placeBand() {
 		if (!band || !band.isConnected) return;
 		var V = window.KR_VIEW, s = V ? V.scale() : 1, vv = window.visualViewport, st = band.style, low, w, k, r;
-		var below = [sheetPanel(), guideSheet()];
+		var below = [sheetPanel()];
 		band.classList.toggle('kr-st-big', s !== 1 || !!(window.matchMedia && matchMedia('(pointer: coarse)').matches));
 		if (s !== 1 && vv && V) {
 			var svw = vv.width * s, svh = vv.height * s;
@@ -5850,6 +6259,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			st.width = Math.round(w) + 'px';
 			st.top = Math.round(Math.max(EDGE, low - band.offsetHeight)) + 'px';
 			V.sync(band);
+			afterPlace();
 			return;
 		}
 		if (V) V.sync(band);  // 배율이 1로 돌아왔으면 변환을 걷는다
@@ -5866,9 +6276,15 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		st.left = Math.round(left) + 'px';
 		st.width = Math.round(w) + 'px';
 		st.bottom = Math.round(vh - low) + 'px';
+		afterPlace();
+	}
+	// 띠를 놓은 뒤 — 상자 폭이 정해졌으니 넓은 표 표지를 다시 재고, 창·본문 크기가 바뀌었을 수 있으니 범위·덧표시 상자를 다시 놓는다.
+	function afterPlace() {
+		wideDesc();
+		placeSpans();
 	}
 	// 걸음 설명 상자 높이 상한 — 띠를 놓을 수 있는 높이(avail — 띠 아래 끝부터 위쪽 버튼 줄까지) × DESC_PART와 DESC_MAX 가운데 작은 쪽.
-	// 그래도 띠 위에 본문이 DESC_VIEW만큼 남지 않으면(좁은 창에 호출 관계 띠·길잡이 시트가 함께 떠 있을 때) 그만큼 남도록 더 줄인다(48px까지).
+	// 그래도 띠 위에 본문이 DESC_VIEW만큼 남지 않으면(좁은 창에 호출 관계 띠가 함께 떠 있을 때) 그만큼 남도록 더 줄인다(48px까지).
 	function descCap(avail) {
 		if (!bandDesc) return;
 		var cap = Math.min(DESC_MAX, avail * DESC_PART), base = band.offsetHeight - (bandDesc.hidden ? 0 : bandDesc.offsetHeight);
@@ -5882,16 +6298,15 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		if (v) {
 			window.addEventListener('resize', placeLaterBand);
 			doc.addEventListener('kr-view', placeLaterBand);
-			doc.addEventListener('kr-guide-card', placeLaterBand);
 			if (window.ResizeObserver && !bandRo) {
 				bandRo = new ResizeObserver(placeLaterBand);
 				bandRo.observe(band);
+				bandRo.observe(body);  // 본문 크기(그림·수식 로드, 장 접기)가 바뀌면 범위·덧표시 상자를 다시 놓는다
 				if (panel) bandRo.observe(panel);
 			}
 		} else {
 			window.removeEventListener('resize', placeLaterBand);
 			doc.removeEventListener('kr-view', placeLaterBand);
-			doc.removeEventListener('kr-guide-card', placeLaterBand);
 			if (bandRo) bandRo.disconnect();
 			bandRo = null;
 			if (bandFrame) { cancelAnimationFrame(bandFrame); bandFrame = 0; }
@@ -5906,9 +6321,10 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		}
 		stepOn = true;
 		if (stepBtn) stepBtn.setAttribute('aria-pressed', 'true');
+		paintStartBtn();
 	}
 
-	// 시작 — level 절에서 처음부터. 그 절에 함수 몸이 있으면 주 함수 몸, 아니면 절 몸의 머리에 선다.
+	// 시작 — level 절에서 처음부터. startBody가 고른 몸(주 함수 몸, 절 몸에 걸음 설명이 있거나 함수 몸이 없으면 절 몸)의 머리에 선다.
 	function stepStart(level) {
 		stepData();
 		var node = level != null ? G.byLevel.get(String(level)) : rootIdx >= 0 ? G.nodes[rootIdx] : null;
@@ -5950,6 +6366,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		watchBand(false);
 		if (band && band.isConnected) band.remove();
 		if (stepBtn) stepBtn.setAttribute('aria-pressed', 'false');
+		paintStartBtn();
 		return true;
 	}
 
@@ -5994,28 +6411,35 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		function box(x) { return { top: x.top, bottom: x.bottom, left: x.left, right: x.right }; }
 		if (r && r.el && r.el.isConnected) {
 			q = box(siteRect(r));
-			if (r.rows && r.range) cq = box(r.range.getBoundingClientRect());
+			if ((r.rows || r.span) && r.range) cq = box(r.range.getBoundingClientRect());
+			else if (r.span) { var mq = r.link ? r.link.getBoundingClientRect() : firstMarkRect(); if (mq) cq = box(mq); }
 		}
 		if (stepOn && bandDesc && !bandDesc.hidden && bandDesc.isConnected) dq = box(bandDesc.getBoundingClientRect());
 		return { on: stepOn, ask: !!ask, depth: stp.stack.length, done: stp.done, seen: stp.seen.size, hist: stp.hist.length,
 			stack: stp.stack.map(function (F) { return { key: F.b.key, name: bodyName(F.b), i: F.i, n: F.b.steps.length }; }),
 			choose: stp.choose ? stp.choose.cand.map(function (b) { return b.key; }) : null,
-			cur: s ? { type: s.type, f: s.f, into: s.into ? s.into.key : null, cand: s.cand ? s.cand.map(function (b) { return b.key; }) : null,
+			cur: s ? { type: s.type, f: s.f, df: s.df || null, into: s.into ? s.into.key : null, cand: s.cand ? s.cand.map(function (b) { return b.key; }) : null,
 				aux: s.aux, auxCall: !!s.auxCall, seen: !!(s.into && stp.seen.has(s.into.key)), inStack: !!(s.into && inStack(s.into)),
 				r0: s.type === 'rows' ? s.r0 + 1 : null, r1: s.type === 'rows' ? s.r1 + 1 : null, auto: s.type === 'rows' ? s.auto : null,
+				l0: s.type === 'lines' ? s.la : null, l1: s.type === 'lines' ? s.lb : null, block: s.type === 'block' ? s.note.k : null, via: s.via || null,
 				note: !!s.note, elems: s.elems ? s.elems.slice() : null, split: s.split || null } : null,
+			headNote: !!(!s && topF().b.headNote),
+			paint: { spans: spanShown.filter(function (x) { return x.span && x.box && x.box.style.display !== 'none'; }).length,
+				marks: spanShown.filter(function (x) { return !x.span; }).length,
+				descText: stepOn && bandDesc && !bandDesc.hidden ? bandDesc.textContent.length : 0,
+				descImgs: stepOn && bandDesc && !bandDesc.hidden ? bandDesc.querySelectorAll('.kr-st-note img').length : 0,
+				descTables: stepOn && bandDesc && !bandDesc.hidden ? bandDesc.querySelectorAll('.kr-st-note table').length : 0 },
 			site: q, call: cq, desc: dq, descOn: descOn, view: stepOn ? viewArea() : null };
 	}
 
-	// ---- 제목 옆 단추 — 걸음이 있는 절(시작 몸에 걸음이 하나 이상)의 제목 글 끝에 ▶ 단추(.kr-hstep)를 둔다. 누르면 패널의 ▶를 그
+	// ---- 제목 옆 단추 — 걸음이 있는 절(시작 몸에 걸음이 하나 이상이거나 머리 설명이 있음)의 제목 글 끝에 ▶ 단추(.kr-hstep)를 둔다. 누르면 패널의 ▶를 그
 	// 절에서 누른 것과 같다(stepClick). 패널을 켜지 않아도 쓴다.
 	//   어느 절에 둘지는 몸·걸음(stepData)을 만들어야 알므로, 문서를 연 뒤(load) 브라우저가 한가할 때 일을 셋으로 나눠 한다 — 그래프
 	//   (build), 몸·걸음(stepData), 단추 달기. 한 번에 하면 긴 일 하나가 되고, 나누면 사이사이에 브라우저가 화면을 그린다. 일마다
 	//   사람이 스크롤·휠·터치로 움직인 뒤 HEAD_QUIET 동안 조용해야 시작한다(움직이는 중에 긴 일이 끼어 스크롤이 멈칫하지 않게). 패널을
 	//   켜거나 단추를 눌러 먼저 만들어졌으면 그 단계는 건너뛴다.
 	//   단추에는 글자 노드가 없다(▶는 CSS 그림 — bilingual.css .kr-hstep). 그래서 제목을 복사해도 따라 나오지 않고, 한/영 전환·식별자
-	//   찾기·정의 팝업·그래프 수집·대목 주소가 글자로 세지 않는다(button이라 그 장치들의 건너뛰기 목록에도 듦). 단추를 달면 문서에
-	//   kr-head-tools 이벤트를 보내 길잡이 절 표지가 단추 뒤로 옮겨 앉게 한다.
+	//   찾기·정의 팝업·그래프 수집·대목 주소가 글자로 세지 않는다(button이라 그 장치들의 건너뛰기 목록에도 듦).
 	var HEAD_QUIET = 400;  // 제목 옆 단추를 준비하는 일을 시작하기 전에 스크롤·입력이 없어야 하는 시간(ms)
 	var heads = null, headMove = 0, headTimer = 0;
 	function headStir() { headMove = Date.now(); }
@@ -6042,7 +6466,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		heads = [];
 		for (var i = 0; i < G.nodes.length; i++) {
 			var n = G.nodes[i], b = startBody(n, true);
-			if (!b || !b.steps.length) continue;
+			if (!b || !(b.steps.length || b.headNote)) continue;
 			var t = '따라가기 — ' + (n.no ? n.no + ' ' : '') + n.title + '에서 시작해 호출 자리를 한 걸음씩 따라갑니다';
 			var x = button('kr-hstep', '', t);
 			x.setAttribute('data-kr-step', n.level);  // data-level은 절 제목을 찾는 선택자([data-level])에 걸리므로 쓰지 않는다
@@ -6056,7 +6480,6 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		window.removeEventListener('touchmove', headStir);
 		doc.addEventListener('kr-view', headHit);
 		headHit();
-		doc.dispatchEvent(new CustomEvent('kr-head-tools', { detail: { count: heads.length } }));
 	}
 	// 휴대폰은 고정 폭 레이아웃을 줄여 보이므로(window.KR_VIEW) 단추가 제목 글자와 함께 작아진다. 보이는 크기는 글자를 따르게 두고
 	// (단추 크기를 바꾸면 제목 줄이 다시 흐름), 흐름 밖의 누름 영역(::after)만 1/배율로 넓혀 줄여 본 화면에서도 누를 만하게 한다
@@ -6074,6 +6497,154 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		window.addEventListener('wheel', headStir, { passive: true });
 		window.addEventListener('touchmove', headStir, { passive: true });
 		if (doc.readyState === 'complete') headIdle(); else window.addEventListener('load', headIdle);
+	}
+
+	// ---- 출발점 목록 — 버튼 줄의 "따라가기" 버튼(#kr-st-toggle)이 연다(#kr-st-starts). 맨 위에 기억한 진행의 "이어서", 그 아래
+	// 주제마다 출발점(window.KR_STARTS = [{ title, items: [{ sec, hid, title, html }] }] — spec_kr.py build가 코덱 폴더의 starts.md로
+	// en.js에 씀), 맨 아래 "지금 보는 절에서 시작"이다. 출발점을 누르면 그 절에서 처음부터 시작한다(stepStart — startBody가 고른 몸,
+	// 없으면 절 몸). 목록 원천이 없는 코덱은 "이어서"와 "지금 보는 절에서 시작"만 있다. 시작할 걸음이 없는 절은 단추를 끈다.
+	// 버튼 줄(찾기 막대가 열려 있으면 그 아래) 아래 오른쪽에 화면 고정으로 뜨고(휴대폰은 화면 px로 적고 KR_VIEW.sync가 배율을
+	// 되돌림), 목록 밖을 누르거나 Esc·× 단추로 닫으며 찾기 막대가 열리면 닫는다. 버튼은 따라가기가 도는 동안
+	// 눌린 꼴(aria-pressed)이고 목록이 열려 있으면 aria-expanded다.
+	var START_W = 400;  // 목록 최대 폭
+	function paintStartBtn() {
+		if (!startBtn) return;
+		startBtn.setAttribute('aria-pressed', stepOn ? 'true' : 'false');
+		startBtn.setAttribute('aria-expanded', startList ? 'true' : 'false');
+	}
+	function startable(node) {
+		var b = node ? startBody(node, true) : null;
+		return !!(b && (b.steps.length || b.headNote));
+	}
+	function nowNode() {
+		build();
+		posDirty = true;
+		return currentNode();
+	}
+	function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+	function listBtn(cls, html, title, fn) {
+		var b = el('button', 'kr-st-litem' + (cls ? ' ' + cls : ''));
+		b.type = 'button';
+		b.innerHTML = html;
+		b.title = title;
+		b.addEventListener('click', fn);
+		return b;
+	}
+	function openStarts() {
+		closeStarts();
+		stepData();
+		var ST = Array.isArray(window.KR_STARTS) ? window.KR_STARTS : [];
+		startList = el('div');
+		startList.id = 'kr-st-starts';
+		startList.setAttribute('role', 'dialog');
+		startList.setAttribute('aria-label', '따라가기 출발점');
+		var head = el('div', 'kr-st-lhead'), tt = el('span', 'kr-st-ltitle');
+		tt.textContent = '따라가기';
+		head.appendChild(tt);
+		var x = button('kr-st-lclose', '×', '닫기 (Esc)');
+		x.addEventListener('click', closeStarts);
+		head.appendChild(x);
+		startList.appendChild(head);
+		var box = el('div', 'kr-st-lbody'), sv = stp || loadStep();
+		if (sv) {
+			var path = sv.stack.map(function (F) { return bodyName(F.b); }), F0 = sv.stack[sv.stack.length - 1];
+			var where = (path.length > 2 ? '… → ' : '') + path.slice(-2).join(' → ');
+			box.appendChild(listBtn('kr-st-resume', '<span class="kr-st-llabel">이어서</span> <span class="kr-st-lwhere">' + escHtml(where) +
+				'</span><span class="kr-st-lat">' + (sv.done ? '끝까지 본 자리' : F0.i < 0 ? '머리' : (F0.i + 1) + '번째 걸음') + '</span>',
+				'지난 자리에서 이어 갑니다', function () { closeStarts(); stepResume(sv); }));
+		}
+		ST.forEach(function (tp) {
+			var g = el('div', 'kr-st-topic'), gt = el('div', 'kr-st-ttitle');
+			gt.textContent = tp.title;
+			g.appendChild(gt);
+			(tp.items || []).forEach(function (it) {
+				var node = G.byId.get(it.hid) || null, ok = startable(node);
+				var b = listBtn('kr-st-start', '<span class="kr-st-lsec">§' + escHtml(it.sec) + '</span> <span class="kr-st-lname">' + escHtml(it.title) + '</span>' +
+					(it.html ? '<span class="kr-st-ldesc">' + it.html.replace(/<p>/g, '').replace(/<\/p>/g, ' ').trim() + '</span>' : ''),
+					ok ? '§' + it.sec + ' ' + it.title + '에서 처음부터 시작합니다' : '이 절에서 시작할 걸음이 없습니다',
+					function () { closeStarts(); stepStart(node.level); });
+				// 설명 글의 링크는 단추 안에서 누를 수 없게 글자로 둔다(단추 안 링크는 누름이 엇갈림)
+				var as = b.querySelectorAll('a');
+				for (var k = as.length - 1; k >= 0; k--) {
+					var sp = el('span');
+					while (as[k].firstChild) sp.appendChild(as[k].firstChild);
+					as[k].parentNode.replaceChild(sp, as[k]);
+				}
+				b.disabled = !ok;
+				g.appendChild(b);
+			});
+			box.appendChild(g);
+		});
+		var node = nowNode(), okNow = startable(node);
+		var nb = listBtn('kr-st-here', '<span class="kr-st-llabel">지금 보는 절에서 시작</span>' +
+			(node ? ' <span class="kr-st-lsec">§' + escHtml(node.no || node.level) + '</span> <span class="kr-st-lname">' + escHtml(node.title) + '</span>' : ''),
+			okNow ? '지금 보는 절에서 처음부터 시작합니다' : '지금 보는 절에는 따라갈 걸음이 없습니다',
+			function () { closeStarts(); stepStart(node.level); });
+		nb.disabled = !okNow;
+		box.appendChild(nb);
+		startList.appendChild(box);
+		window.KR_UI().appendChild(startList);
+		placeStarts();
+		paintStartBtn();
+	}
+	function closeStarts() {
+		if (!startList) return;
+		startList.remove();
+		startList = null;
+		paintStartBtn();
+	}
+	function placeStarts() {
+		if (!startList) return;
+		var V = window.KR_VIEW, s = V ? V.scale() : 1, vv = window.visualViewport, st = startList.style, top = EDGE, ids = ['kr-bar', 'kr-find'];
+		var follow = s !== 1 && vv && V;
+		for (var i = 0; i < ids.length; i++) {
+			var b = doc.getElementById(ids[i]);
+			if (!b || !b.getBoundingClientRect().height) continue;
+			top = Math.max(top, (V ? V.bottom(b) : b.getBoundingClientRect().bottom) + 6);
+		}
+		var vw = follow ? vv.width * s : de.clientWidth, vh = follow ? vv.height * s : window.innerHeight;
+		st.right = '14px';
+		st.top = Math.round(top) + 'px';
+		st.width = Math.round(Math.min(START_W, vw - 28)) + 'px';
+		st.maxHeight = Math.round(Math.max(140, vh - top - EDGE)) + 'px';
+		if (V) V.sync(startList);
+	}
+	function startsState() {
+		if (!startList) return { open: false };
+		var r = startList.getBoundingClientRect();
+		return { open: true, rect: { top: r.top, bottom: r.bottom, left: r.left, right: r.right },
+			resume: !!startList.querySelector('.kr-st-resume'),
+			topics: Array.prototype.map.call(startList.querySelectorAll('.kr-st-ttitle'), function (t) { return t.textContent; }),
+			items: Array.prototype.map.call(startList.querySelectorAll('.kr-st-start'), function (b) {
+				return { text: b.querySelector('.kr-st-lsec').textContent, disabled: b.disabled };
+			}),
+			here: (function (b) { return b ? { text: b.textContent, disabled: b.disabled } : null; })(startList.querySelector('.kr-st-here')) };
+	}
+	function initStarts() {
+		startBtn = doc.createElement('button');
+		startBtn.type = 'button';
+		startBtn.id = 'kr-st-toggle';
+		startBtn.textContent = '따라가기';
+		startBtn.title = '따라가기 — 출발점을 골라 호출 자리를 한 걸음씩 따라갑니다(이어서 · 주제별 출발점 · 지금 보는 절에서 시작)';
+		startBtn.addEventListener('click', function () { if (startList) closeStarts(); else openStarts(); });
+		paintStartBtn();
+		toolbar().appendChild(startBtn);
+		doc.addEventListener('pointerdown', function (e) {
+			if (!startList) return;
+			var t = e.target;
+			if (t && t.closest && t.closest('#kr-st-starts, #kr-st-toggle')) return;
+			closeStarts();
+		}, true);
+		// 창 캡처 단계 — 정의 팝업·찾기 막대·코멘트의 떠 있는 상자·크게 보기가 열려 있으면 그쪽이 Esc를 맡는다.
+		window.addEventListener('keydown', function (e) {
+			if (e.key !== 'Escape' || !startList) return;
+			if (doc.getElementById('kr-def-layer') || doc.getElementById('kr-find') || doc.getElementById('kr-cm-pop') ||
+				doc.getElementById('kr-cm-zoom')) return;
+			closeStarts();
+		}, true);
+		doc.addEventListener('kr-find-open', closeStarts);
+		doc.addEventListener('kr-view', placeStarts);
+		window.addEventListener('resize', placeStarts);
 	}
 
 	// ------------------------------------------------------------ 켜기·끄기
@@ -6184,6 +6755,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		btn.title = '호출 관계 — 지금 보고 있는 절을 호출하는 절과 그 절이 호출하는 절을 보입니다';
 		btn.addEventListener('click', function () { setOn(!on, false); });
 		toolbar().appendChild(btn);
+		initStarts();
 		showRef = readFlag(STORE_REF, true);
 		showAux = readFlag(STORE_AUX, false);
 		folded = readFlag(STORE_FOLD, false);
@@ -6195,8 +6767,6 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		doc.addEventListener('kr-lang', onLang);
 		doc.addEventListener('kr-find-open', function () { if (on) setTimeout(place, 0); });
 		doc.addEventListener('kr-find-close', function () { if (on) place(); });
-		// 길잡이 카드가 오른쪽 여백 아래쪽에 들고 나거나 크기가 바뀜 — 패널의 높이 상한을 다시 정한다(place).
-		doc.addEventListener('kr-guide-card', function () { if (on) place(); });
 		window.addEventListener('keydown', onEsc, true);
 		window.addEventListener('keydown', release, true);
 		window.addEventListener('wheel', release, { passive: true, capture: true });
@@ -6249,10 +6819,20 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 				return d.bodies.filter(function (b) { return level == null || b.sec.level === String(level); }).map(function (b) {
 					return { key: b.key, kind: b.kind, f: b.f, sec: b.sec.level, broken: !!b.broken, from: b.from, to: b.to, pre: !!b.cd,
 						text: level != null && b.cd ? b.cd.text.slice(b.from, b.to) : undefined,
-						rf: b.rf != null ? b.rf + 1 : null, rt: b.rt != null ? b.rt : null,
+						rf: b.rf != null ? b.rf + 1 : null, rt: b.rt != null ? b.rt : null, headNote: !!b.headNote,
 						steps: b.steps.map(function (s) {
 							var o = { type: s.type, f: s.f, into: s.into ? s.into.key : null, cand: s.cand ? s.cand.map(function (c) { return c.key; }) : null,
-								aux: s.aux, gi: s.cd ? s.cd.gi : null, off: s.type === 'fn' ? s.off : null, code: s.cd ? s.cd.text.slice(s.off, s.off + s.f.length) : null };
+								aux: s.aux, gi: s.cd ? s.cd.gi : null, off: s.type === 'fn' ? s.off : null,
+								code: s.cd && s.f && s.off != null ? s.cd.text.slice(s.off, s.off + s.f.length) : null };
+							if (s.type === 'lines' || s.type === 'block') {
+								o.via = s.via;
+								o.note = true;
+								o.split = s.split;
+								o.auxCall = s.auxCall;
+								if (s.type === 'lines') { o.l0 = s.la; o.l1 = s.lb; } else { o.block = s.note.k; o.n = s.note.n; o.u = s.note.u || null; }
+								if (level != null) o.text = spanText(s);
+							}
+							if (s.type === 'def') o.def = s.df;
 							if (s.type === 'rows') {
 								o.r0 = s.r0 + 1;
 								o.r1 = s.r1 + 1;
@@ -6267,20 +6847,24 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 						}) };
 				});
 			},
-			// 크기 — 몸 수(함수 몸은 코드 블록 안 preBodies·신택스 표 tableBodies로도), 걸음 수(종류별 fnSteps·callSteps·rowsSteps, 줄 범위
-			// 걸음은 호출 있음 rowsCall·없음 rowsPlain·걸음 설명 rowsNote·자동 rowsAuto·나눔 rowsSplit), 걸음 설명 수(notes)
+			// 크기 — 몸 수(함수 몸은 코드 블록 안 preBodies·신택스 표 tableBodies로도), 걸음 수(종류별 fnSteps·callSteps·rowsSteps·
+			// linesSteps·blockSteps·defSteps(정의 걸음), 신택스 표의 줄 범위 걸음은 호출 있음 rowsCall·없음 rowsPlain·걸음 설명 rowsNote·자동 rowsAuto·나눔
+			// rowsSplit, 범위 걸음이 실은 호출 carried), 머리 설명이 달린 몸 수(headNotes), 걸음 설명 수(notes)
 			stat: function () {
 				var d = stepData(), o = { fnBodies: 0, secBodies: 0, preBodies: 0, tableBodies: 0, steps: 0, fnSteps: 0, callSteps: 0, rowsSteps: 0,
+					linesSteps: 0, blockSteps: 0, defSteps: 0, carried: 0, headNotes: 0,
 					rowsCall: 0, rowsPlain: 0, rowsNote: 0, rowsAuto: 0, rowsSplit: 0, auxSteps: 0, withSteps: 0, broken: d.info.broken,
 					overlap: d.info.overlap, ambCode: d.amb.code, ambSec: d.amb.sec, notes: d.notes, multiDef: {}, ambFns: {} };
 				d.bodies.forEach(function (b) {
 					o[b.kind === 'fn' ? 'fnBodies' : 'secBodies']++;
 					if (b.kind === 'fn') o[b.cd ? 'preBodies' : 'tableBodies']++;
+					if (b.headNote) o.headNotes++;
 					o.steps += b.steps.length;
 					if (b.steps.length) o.withSteps++;
 					b.steps.forEach(function (s) {
 						o[s.type + 'Steps']++;
 						if (s.aux) o.auxSteps++;
+						if ((s.type === 'lines' || s.type === 'block') && s.via) o.carried++;
 						if (s.type !== 'rows') return;
 						o[s.f ? 'rowsCall' : 'rowsPlain']++;
 						o[s.note ? 'rowsNote' : 'rowsAuto']++;
@@ -6291,13 +6875,27 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 				G.fns.forEach(function (l, f) { if (l.length > 1) o.ambFns[f] = l.map(function (n) { return n.level; }); });
 				return o;
 			},
-			// 걸음 규칙 위반 — 걸음 설명의 표를 못 찾음(notFound)·표 밖(outOfTable)·겹침(overlap)·한 함수 몸 밖(outsideBody)·호출이
-			// 여럿(multiCall — 본문 문장으로만 대응한 함수까지 센 판정이라 build의 검사보다 넓음), 줄 범위 걸음이 몸 밖이거나(outOfBody)
-			// 서로 겹침(overlapStep — 같은 줄을 호출마다 나눈 걸음끼리는 제외), 걸음 줄들에 든 호출 수가 그 줄들의 걸음이 싣는 호출 수와
-			// 다름(callCount — 한 걸음에 호출 둘 이상이나 빠진 호출), 몸에서 걸음이 싣지 못한 호출(lostCall). splits는 한 줄에 호출이
-			// 여럿이라 호출마다 나눈 자동 걸음(위반 아님).
+			// 걸음 규칙 위반 — 걸음 설명의 대상을 못 찾음(notFound)·표 밖(outOfTable)·코드 블록 밖(outOfPre)·겹침(overlap)·한 몸 밖이거나
+			// 몸에 일부만 걸침(outsideBody)·호출이 여럿(multiCall — 본문 문장으로만 대응한 함수까지 센 판정이라 build의 검사보다 넓음)·블록
+			// 안에 함수 정의(defInBlock)·한 몸에 머리 설명 둘(dupHead)·함수 머리의 정의가 그 절에 여럿(ambiguousHead), 신택스 표의 줄 범위
+			// 걸음이 몸 밖이거나(outOfBody) 서로 겹침(overlapStep — 같은 줄을 호출마다 나눈 걸음끼리는 제외), 걸음 줄들에 든 호출 수가 그
+			// 줄들의 걸음이 싣는 호출 수와 다름(callCount — 한 걸음에 호출 둘 이상이나 빠진 호출), 몸에서 걸음이 싣지 못한 호출(lostCall —
+			// 몸마다, 그리고 body '*'는 모든 몸의 걸음이 실은 코드 호출 수와 문서의 코드 호출 수가 다름), 출발점 목록(window.KR_STARTS)의
+			// 절을 못 찾거나(startMissing) 그 절에서 시작할 걸음이 없음(startEmpty). splits는 한 줄에 호출이 여럿이라 호출마다 나눈 자동
+			// 걸음(위반 아님).
 			check: function () {
-				var d = stepData(), out = d.viol.slice(), rowsOfCall = new Map();
+				var d = stepData(), out = d.viol.slice(), rowsOfCall = new Map(), carried = 0;
+				d.bodies.forEach(function (b) { b.steps.forEach(function (s) { if (s.f) carried++; }); });
+				if (carried !== G.calls.length) out.push({ kind: 'lostCall', body: '*', calls: G.calls.length, inSteps: carried });
+				var ST = window.KR_STARTS, nStarts = 0;
+				(Array.isArray(ST) ? ST : []).forEach(function (tp) {
+					(tp.items || []).forEach(function (it) {
+						nStarts++;
+						var node = G.byId.get(it.hid), b = node ? startBody(node, true) : null;
+						if (!node) out.push({ kind: 'startMissing', sec: it.sec });
+						else if (!b || !(b.steps.length || b.headNote)) out.push({ kind: 'startEmpty', sec: it.sec });
+					});
+				});
 				G.calls.forEach(function (c) {
 					if (c.cd.grp.tagName !== 'TABLE') return;
 					if (!rowsOfCall.has(c.cd.grp)) rowsOfCall.set(c.cd.grp, []);
@@ -6316,7 +6914,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 						prev = s;
 					});
 				});
-				return { violations: out, splits: d.splits.slice(), notes: d.notes };
+				return { violations: out, splits: d.splits.slice(), notes: d.notes, starts: nStarts };
 			},
 			state: stepState,
 			start: function (level) { stepStart(level); return stepState(); },
@@ -6334,7 +6932,13 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			back: function () { return doBack(); },
 			pick: function (k) { return doPick(k); },
 			crumb: function (k) { return doCrumb(k); },
-			stop: function () { return stepStop(); }
+			stop: function () { return stepStop(); },
+			// 출발점 목록 — true면 열고 false면 닫은 뒤, 지금 목록(열림·이어서·주제·출발점·지금 절 단추)을 돌려준다
+			starts: function (open) {
+				if (open === true) openStarts();
+				else if (open === false) closeStarts();
+				return startsState();
+			}
 		};
 		stat.state = function () {
 			return { on: on, narrow: narrow, pinned: pinned, hold: hold, folded: folded, showRef: showRef, showAux: showAux, graph: graph, depth: depth,
@@ -6367,8 +6971,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 
 	var EDGE = 4;  // 뷰포트 오른쪽 끝 여백
 	var SEL = 'table, pre, mjx-container[display="true"]';
-	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-step, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
-		'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer';
+	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-step, #kr-st-starts, #kr-st-hl, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom';
 	var marked = [], timer = 0;
 	var stat = window.KR_WIDE = { count: 0, ms: 0 };
 
