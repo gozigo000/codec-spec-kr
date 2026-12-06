@@ -6006,9 +6006,22 @@ window.KR_MARK = window.KR_MARK || (function () {
 
 	function sheetPanel() { return panel && panel.isConnected && panel.classList.contains('kr-ch-sheet') ? panel : null; }
 
+	// 단추 아이콘 — 디버거의 걸음 아이콘 꼴(점 = 지금 걸음). 16×16, 선·채움 색은 글자색을 따른다. 이름은 title·aria-label이 말한다.
+	var STEP_ICON = {
+		back: '<path class="kr-st-fill" d="M11.5 3v10L4 8z"/>',
+		next: '<path class="kr-st-fill" d="M4.5 3v10L12 8z"/>',
+		over: '<path d="M2.5 9.5a5.6 5.6 0 0 1 10.6-2"/><path d="M13.6 3.6v4.2H9.4"/><circle class="kr-st-fill" cx="8" cy="12.6" r="1.4"/>',
+		into: '<path d="M8 1.5v7.3M4.9 5.9 8 9l3.1-3.1"/><circle class="kr-st-fill" cx="8" cy="12.6" r="1.4"/>',
+		out: '<path d="M8 9V1.7M4.9 4.8 8 1.7l3.1 3.1"/><circle class="kr-st-fill" cx="8" cy="12.6" r="1.4"/>',
+		stop: '<path d="M4 4l8 8M12 4l-8 8"/>'
+	};
 	function sbtn(act, text, title, cls) {
 		var b = button('kr-st-btn' + (cls ? ' ' + cls : ''), text, title);
 		b.setAttribute('data-act', act);
+		if (STEP_ICON[act]) {
+			b.classList.add('kr-st-ico');
+			b.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">' + STEP_ICON[act] + '</svg>';
+		}
 		return b;
 	}
 

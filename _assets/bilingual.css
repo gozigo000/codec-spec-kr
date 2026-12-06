@@ -925,6 +925,12 @@ button.kr-st-crumb:hover { background: rgba(49, 130, 206, .12); }
 .kr-st-btn:disabled { opacity: .4; cursor: default; }
 .kr-st-btn:disabled:hover { background: transparent; }
 .kr-st-btn.kr-st-main:disabled:hover { background: #2b6cb0; }
+/* 아이콘 단추 — 선은 글자색, .kr-st-fill만 채운다. 이름은 title·aria-label에 있다. */
+.kr-st-btn.kr-st-ico { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; padding: 2px 6px; }
+.kr-st-btn.kr-st-ico.kr-st-main { min-width: 40px; }
+.kr-st-ico svg { display: block; background: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.kr-st-ico svg .kr-st-fill { fill: currentColor; stroke-width: 1; }
+#kr-step.kr-st-big .kr-st-ico svg { width: 20px; height: 20px; }
 #kr-step.kr-st-big { font-size: 14px; }
 #kr-step.kr-st-big .kr-st-btn { min-width: 40px; min-height: 40px; padding: 4px 10px; font-size: 14px; }
 #kr-step.kr-st-big .kr-st-path { font-size: 13px; }
