@@ -5257,6 +5257,8 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		return { top: t + g, bottom: Math.max(t + g + 40, b - g) };
 	}
 
+	var scrollBody = null;  // 바로 앞 걸음을 보여 준 몸
+
 	function paintStep(scroll) {
 		clearPaint();
 		if (!stp || !stepOn || ask) return;
@@ -5283,9 +5285,12 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		if (q.width || q.height) {
 			var v = viewArea();
 			if (q.top < v.top || Math.min(q.bottom, q.top + 48) > v.bottom) {
-				window.scrollTo({ left: window.pageXOffset, top: window.pageYOffset + q.top - (v.top + (v.bottom - v.top) * STEP_AT), behavior: 'instant' });
+				// 같은 몸 안의 이동은 눈이 따라가도록 부드럽게 굴리고, 다른 몸으로 건너갈 때는 사이의 본문이 훑고 지나가지 않게 바로 옮긴다.
+				var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				window.scrollTo({ left: window.pageXOffset, top: window.pageYOffset + q.top - (v.top + (v.bottom - v.top) * STEP_AT), behavior: b === scrollBody && !calm ? 'smooth' : 'instant' });
 			}
 		}
+		scrollBody = b;
 		var sec = secOf(r.el);
 		if (sec && history.replaceState && location.hash !== '#' + sec.id) {
 			try { history.replaceState(history.state, '', '#' + sec.id); } catch (e) { /* 주소 갱신 불가 — 무시 */ }
