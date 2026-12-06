@@ -37,7 +37,8 @@
  * 목록(#kr-gd-list) — 버튼 줄 끝의 "길잡이" 버튼이 연다. 맨 위에 기억된 마지막 카드의 "이어서 보기", 그 아래 길잡이 → 회차 →
  *   주제다(카드 낱장은 펼치지 않음). 회차를 누르면 그 회차 첫 카드, 주제를 누르면 그 주제 첫 카드로 간다. 버튼 줄(찾기 막대가
  *   열려 있으면 그 아래) 아래 오른쪽에 화면 고정으로 뜨고, 목록 밖을 누르거나 Esc·× 단추로 닫는다. 찾기 막대가 열리면 닫는다.
- * 절 표지 — 카드 대상이 든 절의 제목 글 끝 옆에 작고 옅은 표지(.kr-gd-mark)를 늘 둔다(층 #kr-gd-layer 안 문서 좌표). 누르면 그
+ * 절 표지 — 카드 대상이 든 절의 제목 글 끝(따라가기 단추 .kr-hstep가 있으면 그 뒤) 옆에 작고 옅은 표지(.kr-gd-mark)를 늘 둔다(층
+ *   #kr-gd-layer 안 문서 좌표 — 단추는 문서를 연 뒤 한가할 때 달리므로 kr-head-tools 이벤트에 다시 놓음). 누르면 그
  *   절을 대상으로 하는 주제로 간다 — 주제가 하나면 그 주제에서 그 절을 가리키는 첫 카드로, 여럿이면 그 주제들만 담은 목록을 연다.
  *   창 크기·본문 크기·한/영 전환·화면 배율이 바뀌면 다시 놓는다(표지가 든 절 제목만 잼).
  * 주소 — `#guide={id}-{회차}`(회차 첫 카드)·`#guide={id}-{회차}.{카드}`(회차 안 카드 순번)로 열거나 주소가 그렇게 바뀌면 그
@@ -924,7 +925,8 @@
 		if (!layer) return;
 		var lr = layer.getBoundingClientRect(), s = scale(), size = Math.round(Math.max(MARK, MARK / s));
 		for (var i = 0; i < marks.length; i++) {
-			var m = marks[i], c = m.h.querySelector('.content') || m.h, rs = c.getClientRects(), st = m.el.style;
+			// 제목 글 끝 — 따라가기 단추(.kr-hstep — 제목 글 바로 뒤)가 있으면 그 뒤에 둔다(둘이 겹치지 않게)
+			var m = marks[i], c = m.h.querySelector('.kr-hstep') || m.h.querySelector('.content') || m.h, rs = c.getClientRects(), st = m.el.style;
 			if (!rs.length) { st.display = 'none'; continue; }
 			var r = rs[rs.length - 1];
 			st.display = '';
@@ -987,6 +989,7 @@
 		if (window.ResizeObserver) { bodyRo = new ResizeObserver(scheduleMarks); bodyRo.observe(body); }
 		window.addEventListener('resize', scheduleMarks);
 		window.addEventListener('load', scheduleMarks);
+		doc.addEventListener('kr-head-tools', scheduleMarks);  // 제목 옆 따라가기 단추가 달림(bilingual.js) — 표지를 단추 뒤로
 		doc.addEventListener('kr-lang', function () {
 			scheduleMarks();
 			if (cur) setTimeout(function () { unpaint(painted); paint(cText, painted); applyMarks(cur); }, 0);

@@ -117,9 +117,9 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	if (!EN || !body) return;
 
 	var STORE_KEY = 'kr-lang';
-	// 위치 기준으로 삼지 않는 떠 있는 것 — 버튼 줄·목차·화면 장치의 층과 패널(코멘트 포함)·원본 페이지의 떠 있는 안내 상자
+	// 위치 기준으로 삼지 않는 떠 있는 것 — 버튼 줄·목차·화면 장치의 층과 패널(코멘트 포함)·제목 옆 따라가기 단추·원본 페이지의 떠 있는 안내 상자
 	var SKIP_AT = '#kr-bar, #toc, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-step, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
-		'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer, .dfn-panel, .ref-hint';
+		'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer, .kr-hstep, .dfn-panel, .ref-hint';
 	var units = null, hosts = [], btn = null, anchorTimer = 0, anchorPrev = '';
 
 	function readStore() { try { return localStorage.getItem(STORE_KEY) === 'en' ? 'en' : 'ko'; } catch (e) { return 'ko'; } }
@@ -2714,10 +2714,11 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	var GAP = 6;       // 버튼 줄과 막대 사이
 	var IDENT = /^[A-Za-z_][A-Za-z0-9_]*$/;
 	var WORD_CH = /[A-Za-z0-9_]/;
-	// 세지 않는 곳 — 목차·장치 자신(버튼 줄·찾기 막대·영문 병기 상자·호출 관계 패널·코멘트 상자·길잡이 카드·목록·절 표지)·문서의
-	// 단추·떠 있는 안내 상자 등. 코멘트 상자·길잡이 카드의 글은 해설이라 본문의 출현이 아니고, 켜고 끔에 따라 건수가 달라지지 않게 뺀다.
+	// 세지 않는 곳 — 목차·장치 자신(버튼 줄·찾기 막대·영문 병기 상자·호출 관계 패널·코멘트 상자·길잡이 카드·목록·절 표지·제목 옆
+	// 따라가기 단추)·문서의 단추·떠 있는 안내 상자 등. 코멘트 상자·길잡이 카드의 글은 해설이라 본문의 출현이 아니고, 켜고 끔에 따라
+	// 건수가 달라지지 않게 뺀다.
 	var EXCLUDE = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, #kr-step, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
-		'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer, ' +
+		'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer, .kr-hstep, ' +
 		'script, style, noscript, template, button, .dfn-panel, .ref-hint, [hidden], mjx-assistive-mml';
 	// 더블클릭해도 찾지 않는 곳 — 링크(첫 클릭이 이동함)·조작부·목차·장치(세지 않는 장치 글에서 찾기를 열면 누른 출현이 목록에 없음)
 	var NO_DBL = 'a, button, input, select, textarea, label, #toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-callh, #kr-step, ' +
@@ -3194,7 +3195,9 @@ window.KR_ADDR = window.KR_ADDR || (function () {
  *   그래서 좁은 화면의 띠가 떠 있는 상자를 가리지 않는다. Esc는 떠 있는 상자·그림 크게 보기가 열려 있으면 그쪽이 먼저 받는다.
  *   길잡이 카드와는 함께 켜진다 — 카드가 여백 아래쪽에 떠 있으면(window.KR_GUIDE.sideTop()) 넓은 화면 패널의 아래 끝을 카드 위로
  *   올리고(그래도 MIN_H는 둠 — 그때는 카드가 패널 위에 겹쳐 뜸), 카드가 들고 나거나 크기가 바뀌면(kr-guide-card) 다시 놓는다.
- * 따라가기 — 지금 절 줄의 ▶로 그 절에서 시작해 호출 자리를 디버거처럼 한 걸음씩 따라간다(띠 #kr-step, 몸·걸음은 stepData).
+ * 따라가기 — 지금 절 줄의 ▶, 또는 본문 절 제목 옆의 ▶(걸음이 있는 절만 — 제목 옆 단추 주석)로 그 절에서 시작해 호출 자리를 디버거처럼
+ *   한 걸음씩 따라간다(띠 #kr-step, 몸·걸음은 stepData). 패널과 따로 돈다 — 패널이 꺼진 채로 시작·진행·끝내기가 되고, 패널을 켜고
+ *   꺼도 따라가기는 이어지며 띠만 다시 놓는다(bandFollow).
  *   신택스 표로 된 함수 몸의 걸음은 연속한 표 줄들이다 — 걸음 설명(window.KR_CM.steps)이 덮는 줄은 그 범위, 나머지는 자동 규칙
  *   (rowSteps 위 주석). 줄 범위 걸음이면 띠 맨 위 상자에 걸음 설명과 든 구문 요소의 정의를 싣는다(renderDesc — "설명" 단추로 접고
  *   폄, 기억). 걸음 설명은 코멘트 데이터 파일에 들지만 코멘트 단추와 무관하게 쓰이고, 걸음 설명이 없는 코덱(AV1)은 자동 규칙만 쓴다.
@@ -3238,7 +3241,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 	var EN = window.KR_EN || {};
 	var HL = !!(window.CSS && CSS.highlights && typeof Highlight === 'function');
 	var SKIP = '#toc, #kr-bar, #kr-find, #kr-bi-layer, #kr-def-layer, #kr-callh, #kr-step, #kr-cm-layer, #kr-cm-pop, #kr-cm-zoom, ' +
-		'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer';
+		'#kr-gd-card, #kr-gd-zoom, #kr-gd-list, #kr-gd-layer, .kr-hstep';
 	var BLOCK = 'p, li, td, th, dd, dt, figcaption, caption, blockquote';
 	var BLOCK_TAG = /^(?:P|LI|TD|TH|DD|DT|DIV|FIGCAPTION|CAPTION|BLOCKQUOTE|SECTION|BODY|UL|OL|TABLE|TR|PRE)$/;
 	var NO_FN = /^4(?:\.|$)/;  // 함수 대응에서 빼는 장(표기 규약)
@@ -5103,7 +5106,8 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			hosts.forEach(function (h, k) { rank.set(h, k); });
 			b.steps.sort(function (x, y) { return rank.get(hostEl(x)) - rank.get(hostEl(y)) || atOf(x) - atOf(y); });
 		});
-		SD = { G: G, bodies: bodies, byKey: byKey, fnOf: fnOf, secBody: secBody, info: info, amb: amb, total: total,
+		SD = { G: G, bodies: bodies, byKey: byKey, fnOf: fnOf, secBody: secBody, secPeek: function (node) { return secB.get(node.i) || null; },
+			info: info, amb: amb, total: total,
 			viol: viol, splits: splits, notes: notes.all.length,
 			sig: bodies.length + ':' + total + ':' + G.nodes.length };
 		return SD;
@@ -5337,10 +5341,12 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		return b || null;
 	}
 
-	// 절에서 시작할 몸 — 그 절에 함수 몸이 있으면 주 함수(보조 함수가 아닌 것 가운데 문서 순서로 첫째, 없으면 첫 함수)의 몸, 아니면 절 몸
-	function startBody(node) {
+	// 절에서 시작할 몸 — 그 절에 함수 몸이 있으면 주 함수(보조 함수가 아닌 것 가운데 문서 순서로 첫째, 없으면 첫 함수)의 몸, 아니면 절 몸.
+	// peek이면 절 몸을 새로 만들지 않는다(없으면 null — 걸음이 있는 절 몸은 stepData가 이미 만들어 둠). 제목 옆 단추를 가릴 때 몸 수가
+	// 늘지 않게.
+	function startBody(node, peek) {
 		var fl = SD.bodies.filter(function (b) { return b.kind === 'fn' && b.sec === node; });
-		if (!fl.length) return SD.secBody(node);
+		if (!fl.length) return peek ? SD.secPeek(node) : SD.secBody(node);
 		fl.sort(function (x, y) { return x.head.el === y.head.el ? x.from - y.from : docCmp(x.head.el, y.head.el); });
 		var aux = G.auxAt.get(node.i);
 		for (var k = 0; k < fl.length; k++) if (!aux || !aux.has(fl[k].f)) return fl[k];
@@ -5924,10 +5930,11 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		moved(true);
 		return true;
 	}
-	// 패널의 따라가기 단추 — 기억한 진행(이 화면에서 멈춘 것, 아니면 저장한 것)이 있으면 "이어서 / 처음부터"를 묻고, 없으면 지금 절에서 시작한다.
-	function stepClick() {
+	// 따라가기 단추 — 기억한 진행(이 화면에서 멈춘 것, 아니면 저장한 것)이 있으면 "이어서 / 처음부터"를 묻고, 없으면 그 절에서 시작한다.
+	// level이 있으면 그 절(제목 옆 단추), 없으면 패널의 지금 절(패널 단추).
+	function stepClick(level) {
 		stepData();
-		var node = rootIdx >= 0 ? G.nodes[rootIdx] : null, sv = stp || loadStep();
+		var node = level != null ? G.byLevel.get(String(level)) || null : rootIdx >= 0 ? G.nodes[rootIdx] : null, sv = stp || loadStep();
 		if (!sv) { if (node) stepStart(node.level); return; }
 		clearPaint();
 		ask = { saved: sv, node: node };
@@ -6000,6 +6007,75 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			site: q, call: cq, desc: dq, descOn: descOn, view: stepOn ? viewArea() : null };
 	}
 
+	// ---- 제목 옆 단추 — 걸음이 있는 절(시작 몸에 걸음이 하나 이상)의 제목 글 끝에 ▶ 단추(.kr-hstep)를 둔다. 누르면 패널의 ▶를 그
+	// 절에서 누른 것과 같다(stepClick). 패널을 켜지 않아도 쓴다.
+	//   어느 절에 둘지는 몸·걸음(stepData)을 만들어야 알므로, 문서를 연 뒤(load) 브라우저가 한가할 때 일을 셋으로 나눠 한다 — 그래프
+	//   (build), 몸·걸음(stepData), 단추 달기. 한 번에 하면 긴 일 하나가 되고, 나누면 사이사이에 브라우저가 화면을 그린다. 일마다
+	//   사람이 스크롤·휠·터치로 움직인 뒤 HEAD_QUIET 동안 조용해야 시작한다(움직이는 중에 긴 일이 끼어 스크롤이 멈칫하지 않게). 패널을
+	//   켜거나 단추를 눌러 먼저 만들어졌으면 그 단계는 건너뛴다.
+	//   단추에는 글자 노드가 없다(▶는 CSS 그림 — bilingual.css .kr-hstep). 그래서 제목을 복사해도 따라 나오지 않고, 한/영 전환·식별자
+	//   찾기·정의 팝업·그래프 수집·대목 주소가 글자로 세지 않는다(button이라 그 장치들의 건너뛰기 목록에도 듦). 단추를 달면 문서에
+	//   kr-head-tools 이벤트를 보내 길잡이 절 표지가 단추 뒤로 옮겨 앉게 한다.
+	var HEAD_QUIET = 400;  // 제목 옆 단추를 준비하는 일을 시작하기 전에 스크롤·입력이 없어야 하는 시간(ms)
+	var heads = null, headMove = 0, headTimer = 0;
+	function headStir() { headMove = Date.now(); }
+	function headIdle() {
+		if (headTimer || heads) return;
+		headTimer = window.requestIdleCallback ? requestIdleCallback(headWork) : setTimeout(headWork, 200);
+	}
+	function headWork() {
+		headTimer = 0;
+		var wait = HEAD_QUIET - (Date.now() - headMove);
+		if (wait > 0) { headTimer = setTimeout(function () { headTimer = 0; headIdle(); }, wait); return; }
+		if (!G) { build(); headIdle(); return; }
+		if (!SD || SD.G !== G) { stepData(); headIdle(); return; }
+		requestAnimationFrame(attachHeads);
+	}
+	function onHeadClick(e) {
+		e.preventDefault();
+		e.stopPropagation();
+		stepClick(this.getAttribute('data-kr-step'));
+	}
+	function attachHeads() {
+		if (heads) return;
+		stepData();
+		heads = [];
+		for (var i = 0; i < G.nodes.length; i++) {
+			var n = G.nodes[i], b = startBody(n, true);
+			if (!b || !b.steps.length) continue;
+			var t = '따라가기 — ' + (n.no ? n.no + ' ' : '') + n.title + '에서 시작해 호출 자리를 한 걸음씩 따라갑니다';
+			var x = button('kr-hstep', '', t);
+			x.setAttribute('data-kr-step', n.level);  // data-level은 절 제목을 찾는 선택자([data-level])에 걸리므로 쓰지 않는다
+			x.addEventListener('click', onHeadClick);
+			var c = n.el.querySelector('.content');
+			if (c && c.parentNode === n.el) n.el.insertBefore(x, c.nextSibling); else n.el.appendChild(x);
+			heads.push(x);
+		}
+		window.removeEventListener('scroll', headStir);
+		window.removeEventListener('wheel', headStir);
+		window.removeEventListener('touchmove', headStir);
+		doc.addEventListener('kr-view', headHit);
+		headHit();
+		doc.dispatchEvent(new CustomEvent('kr-head-tools', { detail: { count: heads.length } }));
+	}
+	// 휴대폰은 고정 폭 레이아웃을 줄여 보이므로(window.KR_VIEW) 단추가 제목 글자와 함께 작아진다. 보이는 크기는 글자를 따르게 두고
+	// (단추 크기를 바꾸면 제목 줄이 다시 흐름), 흐름 밖의 누름 영역(::after)만 1/배율로 넓혀 줄여 본 화면에서도 누를 만하게 한다
+	// (bilingual.css --kr-hs). 배율이 바뀔 때만 단추마다 값을 적는다 — kr-view는 화면을 옮길 때마다 오고, 뿌리에 적으면 문서 전체의
+	// 스타일을 다시 계산한다.
+	var headK = 1;
+	function headHit() {
+		var s = window.KR_VIEW ? window.KR_VIEW.scale() : 1, k = Math.round(Math.max(1, 1 / s) * 20) / 20;
+		if (!heads || k === headK) return;
+		headK = k;
+		for (var i = 0; i < heads.length; i++) heads[i].style.setProperty('--kr-hs', String(k));
+	}
+	function initHeads() {
+		window.addEventListener('scroll', headStir, { passive: true });
+		window.addEventListener('wheel', headStir, { passive: true });
+		window.addEventListener('touchmove', headStir, { passive: true });
+		if (doc.readyState === 'complete') headIdle(); else window.addEventListener('load', headIdle);
+	}
+
 	// ------------------------------------------------------------ 켜기·끄기
 
 	function onScroll() { schedule(); }
@@ -6049,6 +6125,15 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		window.addEventListener('resize', onResize);
 		window.addEventListener('hashchange', onHash);
 		schedule();
+		bandFollow(true);
+	}
+
+	// 따라가기 중에 패널을 켜고 끔 — 따라가기는 그대로 두고, 띠를 좁은 화면의 패널 띠 위(또는 화면 아래)에 다시 놓는다. 띠의
+	// ResizeObserver가 패널 크기 변화(접기·펴기·펼침)도 따르게 패널을 넣고 뺀다.
+	function bandFollow(v) {
+		if (!stepOn || !panel) return;
+		if (bandRo) { if (v) bandRo.observe(panel); else bandRo.unobserve(panel); }
+		placeLaterBand();
 	}
 
 	function disconnect() {
@@ -6063,8 +6148,8 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 		window.removeEventListener('hashchange', onHash);
 		unflash();
 		setHold(false);
-		stepStop();  // 따라가기는 패널에서 시작하므로 패널과 함께 닫는다(진행은 기억)
 		if (panel && panel.parentNode) panel.remove();
+		bandFollow(false);  // 따라가기는 제목 옆 단추로도 시작하고 패널 없이 걷으므로 끝내지 않는다
 	}
 
 	function setOn(v, lazy) {
@@ -6236,7 +6321,12 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 			state: stepState,
 			start: function (level) { stepStart(level); return stepState(); },
 			resume: function () { stepResume(null); return stepState(); },
-			click: function () { stepClick(); return stepState(); },
+			click: function (level) { stepClick(level); return stepState(); },
+			// 제목 옆 따라가기 단추가 달린 절 번호(아직 달지 않았으면 null), now면 기다리지 않고 바로 단다
+			heads: function (now) {
+				if (now) attachHeads();
+				return heads ? heads.map(function (x) { return x.getAttribute('data-kr-step'); }) : null;
+			},
 			next: function () { return doNext(); },
 			over: function () { return doOver(); },
 			into: function () { return doInto(); },
@@ -6251,6 +6341,7 @@ window.KR_ADDR = window.KR_ADDR || (function () {
 				root: G && rootIdx >= 0 ? G.nodes[rootIdx].level : null };
 		};
 		if (readFlag(STORE_KEY, false)) setOn(true, true);
+		initHeads();
 	}
 
 	init();

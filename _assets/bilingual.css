@@ -728,6 +728,60 @@ a.kr-ch-lbl:hover { text-decoration: underline; }
 .kr-ch-stepbtn:hover { background: rgba(49, 130, 206, .22); }
 .kr-ch-rootrow .kr-ch-stepbtn[aria-pressed="true"] { color: #fff; background: #2b6cb0; border-color: #2c5282; }
 #kr-callh.kr-ch-side .kr-ch-steplbl { display: none; }
+/* 제목 옆 따라가기 단추 — 걸음이 있는 절의 제목 글 바로 뒤에 둔 작은 둥근 ▶(bilingual.js 제목 옆 단추). 제목 글과 같은 줄에 흐르고,
+ * 크기는 제목 글자에 맞추되 위아래 한계(clamp)를 두어 h2가 커도 튀지 않고 h6이 작아도 누를 만하다. ▶는 글자가 아니라 그린 삼각형
+ * (::before의 clip-path)이라 제목을 복사해도 따라 나오지 않고 글꼴(안드로이드의 그림 문자 ▶)에 흔들리지 않는다. 평소에는 옅게
+ * 두어 제목 읽기를 덜 방해하고(§ 고리와 같은 방식), 가리키거나 초점이 오면 짙어진다. 손가락 누름 기기에서는 hover가 없으므로 늘
+ * 짙고, 보이는 원보다 넓은 누름 영역(::after)을 둔다 — 영역은 흐름 밖이라 제목 줄 높이를 바꾸지 않는다. 길잡이 절 표지는 이
+ * 단추 뒤에 놓인다(guide.js). */
+.kr-hstep {
+	position: relative;
+	display: inline-block;
+	box-sizing: border-box;
+	width: clamp(15px, .82em, 21px);
+	height: clamp(15px, .82em, 21px);
+	margin: 0 0 0 .4em;
+	padding: 0;
+	vertical-align: middle;
+	top: -.06em;
+	color: #2b6cb0;
+	background: rgba(49, 130, 206, .1);
+	border: 1px solid rgba(43, 108, 176, .45);
+	border-radius: 50%;
+	opacity: .7;
+	cursor: pointer;
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-tap-highlight-color: transparent;
+	transition: opacity .15s, background-color .15s;
+}
+.kr-hstep::before {
+	content: "";
+	position: absolute;
+	left: 37%;
+	top: 28%;
+	width: 34%;
+	height: 44%;
+	background: currentColor;
+	clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.kr-hstep:hover,
+.kr-hstep:focus-visible { opacity: 1; background: rgba(49, 130, 206, .22); }
+@media (hover: none) and (pointer: coarse) {
+	.kr-hstep { width: clamp(20px, .9em, 24px); height: clamp(20px, .9em, 24px); opacity: .9; }
+	/* 누름 영역 — 휴대폰에서 줄여 보는 동안은 --kr-hs(1/배율, bilingual.js headHit)만큼 넓힌다 */
+	.kr-hstep::after {
+		content: "";
+		position: absolute;
+		left: calc(-10px * var(--kr-hs, 1));
+		right: calc(-10px * var(--kr-hs, 1));
+		top: calc(-8px * var(--kr-hs, 1));
+		bottom: calc(-8px * var(--kr-hs, 1));
+	}
+}
+@media print {
+	.kr-hstep { display: none !important; }
+}
 /* 지금 걸음 — 코드 속 함수 이름은 바탕색(하이라이트 kr-step-site), 링크·절 제목은 테두리(.kr-step-site — outline이라 배치가
  * 바뀌지 않음). 지금 몸의 범위 — 코드 블록 안 함수는 옅은 바탕(kr-step-body), 구문 표·절 제목은 왼쪽 막대(.kr-step-body). 걸음을
  * 옮기거나 끝낼 때까지 그대로 둔다(bilingual.js 따라가기). */
