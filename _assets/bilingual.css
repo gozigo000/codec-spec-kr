@@ -744,6 +744,22 @@ table.kr-step-body {
 	outline: 2px solid rgba(49, 130, 206, .4);
 	outline-offset: -2px;
 }
+/* 줄 범위 걸음 — 신택스 표의 그 줄들에 옅은 바탕, 첫 칸에 왼쪽 막대, 첫 줄 위·끝 줄 아래에 선(칸의 안쪽 그림자라 배치가 바뀌지
+ * 않음). 호출이 있으면 그 함수 이름 글자는 걸음 바탕(kr-step-site)이 위에 덮인다. 그림자 세 겹을 변수로 나눠 첫 줄·끝 줄·첫 칸이
+ * 겹치는 칸에서도 함께 나오게 한다. */
+tr.kr-step-row > td,
+tr.kr-step-row > th {
+	--kr-sl: 0 0 0 transparent;
+	--kr-sa: 0 0 0 transparent;
+	--kr-sz: 0 0 0 transparent;
+	background-color: rgba(255, 166, 0, .14) !important;
+	box-shadow: var(--kr-sl), var(--kr-sa), var(--kr-sz);
+}
+tr.kr-step-row > :first-child { --kr-sl: inset 3px 0 0 rgba(214, 120, 0, .85); }
+tr.kr-step-row-a > td,
+tr.kr-step-row-a > th { --kr-sa: inset 0 1px 0 rgba(214, 120, 0, .6); }
+tr.kr-step-row-z > td,
+tr.kr-step-row-z > th { --kr-sz: inset 0 -1px 0 rgba(214, 120, 0, .6); }
 /* 띠 — 화면 고정, 자리·폭은 bilingual.js가 정한다(데스크톱은 본문 칼럼 가운데 아래, 좁은 창은 호출 관계 띠·길잡이 시트 위,
  * 휴대폰은 보이는 화면 아래에 같은 크기). z-index는 호출 관계 패널(30) 위·길잡이 카드(40) 아래 — 겹치는 자리에 두지 않으므로
  * 차례는 만일을 위한 것이다. 손가락 기기(.kr-st-big)는 단추를 40px로 키운다. */
@@ -857,8 +873,70 @@ button.kr-st-crumb:hover { background: rgba(49, 130, 206, .12); }
 #kr-step.kr-st-big { font-size: 14px; }
 #kr-step.kr-st-big .kr-st-btn { min-width: 40px; min-height: 40px; padding: 4px 10px; font-size: 14px; }
 #kr-step.kr-st-big .kr-st-path { font-size: 13px; }
+.kr-st-rows { flex: none; color: #b7791f; font-variant-numeric: tabular-nums; }
+/* 지나온 길 줄 — 왼쪽은 지나온 길, 오른쪽 끝은 걸음 설명 단추(단추 줄보다 작게 — 휴대폰 폭에서 단추 줄이 넘치지 않게 여기 둠) */
+.kr-st-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.kr-st-top .kr-st-path { flex: 1 1 auto; }
+.kr-st-btn.kr-st-descbtn { min-height: 22px; padding: 0 7px; font-size: 11.5px; line-height: 20px; }
+.kr-st-btn.kr-st-descbtn[hidden] { display: none; }
+.kr-st-btn.kr-st-descbtn[aria-pressed="true"] { color: #975a16; background: rgba(236, 201, 75, .2); border-color: #d69e2e; }
+#kr-step.kr-st-big .kr-st-btn.kr-st-descbtn { min-width: 0; min-height: 32px; padding: 0 10px; font-size: 13px; }
+/* 걸음 설명 상자 — 띠 맨 위. 높이 상한은 bilingual.js가 style.maxHeight로 정하고(띠를 놓을 수 있는 높이의 일부) 넘치는 글은 상자
+ * 안에서 스크롤한다. 글(.kr-st-note)은 코멘트 상자와 같은 HTML이지만 코멘트 스타일시트가 없는 화면도 있어 여기서 꼴을 정한다.
+ * 정의(.kr-st-defs)는 정의 팝업과 같은 복제본이라 원본 스타일시트의 6장 규칙이 그대로 적용되고, 넓은 표는 상자 안에서 가로 스크롤. */
+.kr-st-desc {
+	overflow: auto;
+	overscroll-behavior: contain;
+	margin: -2px -4px 2px;
+	padding: 4px 8px 6px;
+	font-size: 13px;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+	background: #fffcf2;
+	border: 1px solid #f0e2b6;
+	border-radius: 6px;
+}
+.kr-st-desc[hidden] { display: none; }
+#kr-step.kr-st-big .kr-st-desc { font-size: 14px; }
+.kr-st-note p { margin: .2em 0; }
+.kr-st-note ol,
+.kr-st-note ul { margin: .2em 0; padding-left: 1.35em; }
+.kr-st-note li { margin: .15em 0; }
+.kr-st-note .kr-cm-kind,
+.kr-st-defcap {
+	margin: 6px 0 1px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .02em;
+	color: #b7791f;
+}
+.kr-st-note .kr-cm-part:first-child .kr-cm-kind { margin-top: 2px; }
+.kr-st-desc code {
+	font-size: .92em;
+	padding: 0 .15em;
+	background: rgba(0, 0, 0, .04);
+	border-radius: 3px;
+}
+.kr-st-desc a { color: #2b6cb0; }
+.kr-st-note .kr-cm-table { margin: .35em 0; overflow-x: auto; }
+.kr-st-note .kr-cm-table table { margin: 0; border-collapse: collapse; font-size: .94em; }
+.kr-st-note .kr-cm-table th,
+.kr-st-note .kr-cm-table td { padding: 2px 6px; border: 1px solid #e2d6b0; overflow-wrap: normal; }
+.kr-st-note .kr-cm-fig { margin: 4px 0 2px; }
+.kr-st-note .kr-cm-fig img { max-width: 100%; height: auto; }
+.kr-st-note .kr-cm-cap { font-size: 12px; color: #718096; }
+.kr-st-note + .kr-st-defs { margin-top: 6px; padding-top: 2px; border-top: 1px dashed #e8d8a8; }
+.kr-st-def { margin: 2px 0 6px; }
+.kr-st-def .kr-def-src { font-size: 11.5px; color: #718096; }
+.kr-st-def .kr-def-src a { color: #718096; }
+.kr-st-def .kr-def-content { overflow-x: auto; overflow-wrap: normal; }
+.kr-st-def .kr-def-content > :first-child { margin-top: 0; }
+.kr-st-def .kr-def-content > :last-child { margin-bottom: 0; }
+.kr-st-def .kr-def-content p { margin: .2em 0; }
 @media print {
 	#kr-step { display: none !important; }
+	tr.kr-step-row > td,
+	tr.kr-step-row > th { background-color: transparent !important; box-shadow: none; }
 	::highlight(kr-step-site),
 	::highlight(kr-step-body) { background-color: transparent; }
 	.kr-step-site, table.kr-step-body { outline: 0 !important; }
