@@ -5699,14 +5699,19 @@ window.KR_MARK = window.KR_MARK || (function () {
 		}
 	}
 	function unseen(b) { return !stp.seen.has(b.key) && !inStack(b); }
+	// "다음"이 지금 걸음에서 들어가는가(들어갈 곳을 묻는 것 포함) — 아니면 "다음"과 "건너가기"가 같은 일을 한다.
+	function nextEnters(s) {
+		return !!(s && shownStep(s) && canEnter(s) && (s.into ? unseen(s.into) : s.cand.some(unseen)));
+	}
 	function doNext() {
 		return op(function () {
 			if (stp.done) return false;
 			if (stp.choose) return advance();  // 고르는 중에 다시 누르면 들어가지 않고 다음 걸음
 			var s = curStep();
-			if (s && shownStep(s) && canEnter(s)) {
-				if (s.into && unseen(s.into)) { enter(s.into); return true; }
-				if (s.cand && s.cand.some(unseen)) { stp.choose = s; return 'ask'; }
+			if (nextEnters(s)) {
+				if (s.into) { enter(s.into); return true; }
+				stp.choose = s;
+				return 'ask';
 			}
 			return advance();
 		});
@@ -6025,7 +6030,7 @@ window.KR_MARK = window.KR_MARK || (function () {
 		bandB.desc = sbtn('desc', '설명', '걸음 설명 — 이 걸음의 해설과 든 구문 요소의 정의를 띠 위쪽 상자에 보이거나 접습니다', 'kr-st-descbtn');
 		bandB.back = sbtn('back', '◀', '이전 — 한 걸음 되돌립니다 (B)');
 		bandB.next = sbtn('next', '다음 ▶', '다음 걸음 (N) — 지금 걸음이 부르는 곳을 아직 안 봤으면 들어가고, 아니면 같은 곳의 다음 걸음, 끝이면 부른 자리로 나옵니다', 'kr-st-main');
-		bandB.over = sbtn('over', '건너가기', '건너가기 (O) — 들어가지 않고 같은 곳의 다음 걸음으로 갑니다');
+		bandB.over = sbtn('over', '건너가기', '건너가기 (O) — 들어가지 않고 같은 곳의 다음 걸음으로 갑니다. "다음"이 들어갈 걸음에서만 켜집니다');
 		bandB.into = sbtn('into', '들어가기', '들어가기 (I) — 지금 걸음이 부르는 곳으로 들어갑니다(이미 본 곳이어도)');
 		bandB.out = sbtn('out', '나오기', '나오기 (U) — 부른 자리로 돌아갑니다');
 		bandB.stop = sbtn('stop', '×', '끝내기 (Q) — 진행은 기억합니다');
@@ -6153,7 +6158,8 @@ window.KR_MARK = window.KR_MARK || (function () {
 		if (stp.done) stepTag(bandWhat, '끝', 'kr-st-end', '처음 곳의 끝까지 왔습니다');
 		bandB.back.disabled = !stp.hist.length;
 		bandB.next.disabled = stp.done && !stp.choose;
-		bandB.over.disabled = stp.done && !stp.choose;
+		// 건너가기 단추는 "다음"과 하는 일이 다를 때만 켠다 — "다음"이 들어갈 걸음이거나 들어갈 곳을 고르는 중일 때.
+		bandB.over.disabled = !(stp.choose || (!stp.done && nextEnters(s)));
 		bandB.into.disabled = !(s && canEnter(s));
 		bandB.out.disabled = stp.stack.length < 2;
 		if (stp.choose) {
