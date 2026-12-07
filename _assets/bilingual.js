@@ -5637,6 +5637,33 @@ window.KR_MARK = window.KR_MARK || (function () {
 		return pick;
 	}
 
+	// 본문 없는 절의 첫 하위 절 — 절 제목 바로 다음 요소(장 내용을 감싼 div.section-content는 풀어서 봄)가 문서 차례로 다음 절의
+	// 제목이고 그 절이 하위 절(번호가 이 절 번호 + '.'로 시작)이면 그 절, 아니면 null. 그런 절(AV1 7.14 → 7.14.1)은 제목만 있고
+	// 내용이 모두 하위 절에 있으므로, 따라가기가 그 절 몸에 들어와 머리를 보인 뒤에는 첫 하위 절로 이어 걷는다(subBody).
+	function subNode(node) {
+		if (node.sub !== undefined) return node.sub;
+		var nx = G.nodes[node.i + 1] || null, e = node.el.nextElementSibling;
+		while (e && e.classList.contains('section-content')) e = e.firstElementChild;
+		node.sub = nx && e === nx.el && nx.level.lastIndexOf(node.level + '.', 0) === 0 ? nx : null;
+		return node.sub;
+	}
+	// 몸 b가 머리 다음에 이어 걸을 몸 — 걸음이 없는 절 몸이고 그 절이 본문 없는 절이면 첫 하위 절에서 시작할 몸(startBody — 그 하위
+	// 절의 제목 옆 단추가 시작할 몸과 같음), 아니면 null. peek이면 몸을 새로 만들지 않는다(startBody의 peek).
+	function subBody(b, peek) {
+		var n = b && b.kind === 'sec' && !b.steps.length ? subNode(b.sec) : null;
+		return n ? startBody(n, peek) : null;
+	}
+	// 절에서 시작하면 걸을 것이 있는가 — 시작 몸에 걸음이나 머리 글이 있거나, 본문 없는 절이면 첫 하위 절에 걸을 것이 있음(거듭).
+	// 제목 옆 단추·출발점 목록의 단추·check()의 startEmpty가 같은 판정을 쓴다.
+	function walkable(node) {
+		for (; node; node = subNode(node)) {
+			var b = startBody(node, true);
+			if (b && (b.steps.length || b.headNote)) return true;
+			if (b && b.kind !== 'sec') return false;
+		}
+		return false;
+	}
+
 	function topF() { return stp.stack[stp.stack.length - 1]; }
 	function curStep() { var F = topF(); return F.i >= 0 ? F.b.steps[F.i] : null; }
 	function shownStep(st) { return !!STEP_KINDS[st.type] && (showAux || !st.aux); }
@@ -5685,8 +5712,12 @@ window.KR_MARK = window.KR_MARK || (function () {
 		}
 	}
 	// 같은 몸의 다음 걸음 — 몸의 끝이면 나와서 부른 몸의 다음 걸음(거듭), 맨 바닥 몸의 끝이면 끝(done).
+	// 본문 없는 절의 몸(subBody)은 머리에 서 있을 때 첫 하위 절의 몸으로 들어간다 — 그 절의 내용이 하위 절에 있으므로 들어간 곳·본 곳을
+	// 가리지 않는다(재귀만 막음). 하위 절을 다 걸으면 나와서 걸음이 없는 그 절 몸도 바로 지나 부른 몸으로 돌아간다(맨 바닥이면 끝).
 	function advance() {
 		stp.choose = null;
+		var F0 = topF(), sb = F0.i < 0 && !stp.done ? subBody(F0.b) : null;
+		if (sb && !inStack(sb)) { enter(sb); return true; }
 		for (;;) {
 			var F = topF(), j = nextIdx(F.b, F.i);
 			if (j >= 0) { F.i = j; stp.done = false; return true; }
@@ -5734,11 +5765,14 @@ window.KR_MARK = window.KR_MARK || (function () {
 			return true;
 		});
 	}
+	// 나오기 — 부른 자리로. 나온 곳이 본문 없는 절의 몸(머리에서 하위 절로 이어 들어간 것)이면 그 몸도 걸을 것이 없으므로 거듭 나오고,
+	// 맨 바닥까지 그런 몸이면 끝(done)이다 — 머리에 남기면 "다음"이 같은 하위 절로 다시 들어간다.
 	function doOut() {
 		return op(function () {
 			if (stp.stack.length < 2) return false;
 			stp.stack.pop();
-			stp.done = false;
+			while (stp.stack.length > 1 && topF().i < 0 && subBody(topF().b)) stp.stack.pop();
+			stp.done = topF().i < 0 && !!subBody(topF().b);
 			stp.choose = null;
 			return true;
 		});
@@ -6135,7 +6169,8 @@ window.KR_MARK = window.KR_MARK || (function () {
 		w.lang = 'en';
 		var callText = s && s.f ? s.f + '( ) → ' + (s.into ? bodyName(s.into) : s.cand ? '대상 ' + s.cand.length + '곳' : '들어갈 곳 없음') :
 			s && s.via === 'call' ? '과정 호출 → ' + bodyName(s.into) : '';
-		if (!s) w.textContent = b.kind === 'fn' ? (b.sig || b.f + '( )') + ' 정의' : '절 제목';
+		var sub = !s && !stp.done ? subBody(b) : null;  // 본문 없는 절의 머리 — "다음"이 들어갈 하위 절을 보인다
+		if (!s) w.textContent = b.kind === 'fn' ? (b.sig || b.f + '( )') + ' 정의' : '절 제목' + (sub ? ' → 하위 절 ' + bodyName(sub) : '');
 		else if (s.type === 'call') w.textContent = '과정 호출 → ' + bodyName(s.into);
 		else if (s.type === 'def') w.textContent = (s.into.sig || s.df + '( )') + ' 정의 → ' + bodyName(s.into);
 		else if (s.type === 'rows') {
@@ -6456,7 +6491,8 @@ window.KR_MARK = window.KR_MARK || (function () {
 			site: q, call: cq, desc: dq, descOn: descOn, view: stepOn ? viewArea() : null };
 	}
 
-	// ---- 제목 옆 단추 — 걸음이 있는 절(시작 몸에 걸음이 하나 이상이거나 머리 설명이 있음)의 제목 글 끝에 ▶ 단추(.kr-hstep)를 둔다. 누르면 패널의 ▶를 그
+	// ---- 제목 옆 단추 — 걸음이 있는 절(walkable — 시작 몸에 걸음이 하나 이상이거나 머리 설명이 있음, 본문 없는 절은 이어 걷는 첫 하위 절이
+	// 그러함)의 제목 글 끝에 ▶ 단추(.kr-hstep)를 둔다. 누르면 패널의 ▶를 그
 	// 절에서 누른 것과 같다(stepClick). 패널을 켜지 않아도 쓴다.
 	//   어느 절에 둘지는 몸·걸음(stepData)을 만들어야 알므로, 문서를 연 뒤(load) 브라우저가 한가할 때 일을 셋으로 나눠 한다 — 그래프
 	//   (build), 몸·걸음(stepData), 단추 달기. 한 번에 하면 긴 일 하나가 되고, 나누면 사이사이에 브라우저가 화면을 그린다. 일마다
@@ -6489,8 +6525,8 @@ window.KR_MARK = window.KR_MARK || (function () {
 		stepData();
 		heads = [];
 		for (var i = 0; i < G.nodes.length; i++) {
-			var n = G.nodes[i], b = startBody(n, true);
-			if (!b || !(b.steps.length || b.headNote)) continue;
+			var n = G.nodes[i];
+			if (!walkable(n)) continue;
 			var t = '따라가기 — ' + (n.no ? n.no + ' ' : '') + n.title + '에서 시작해 호출 자리를 한 걸음씩 따라갑니다';
 			var x = button('kr-hstep', '', t);
 			x.setAttribute('data-kr-step', n.level);  // data-level은 절 제목을 찾는 선택자([data-level])에 걸리므로 쓰지 않는다
@@ -6537,8 +6573,7 @@ window.KR_MARK = window.KR_MARK || (function () {
 		startBtn.setAttribute('aria-expanded', startList ? 'true' : 'false');
 	}
 	function startable(node) {
-		var b = node ? startBody(node, true) : null;
-		return !!(b && (b.steps.length || b.headNote));
+		return !!node && walkable(node);
 	}
 	function nowNode() {
 		build();
@@ -6915,9 +6950,9 @@ window.KR_MARK = window.KR_MARK || (function () {
 				(Array.isArray(ST) ? ST : []).forEach(function (tp) {
 					(tp.items || []).forEach(function (it) {
 						nStarts++;
-						var node = G.byId.get(it.hid), b = node ? startBody(node, true) : null;
+						var node = G.byId.get(it.hid);
 						if (!node) out.push({ kind: 'startMissing', sec: it.sec });
-						else if (!b || !(b.steps.length || b.headNote)) out.push({ kind: 'startEmpty', sec: it.sec });
+						else if (!walkable(node)) out.push({ kind: 'startEmpty', sec: it.sec });
 					});
 				});
 				G.calls.forEach(function (c) {
