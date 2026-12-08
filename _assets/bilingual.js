@@ -5137,6 +5137,9 @@ window.KR_MARK = window.KR_MARK || (function () {
 	//     주 함수 정의 자리에 걸음 { type: 'def', df(함수 이름), at(정의 줄의 이름 글자), into(주 함수 몸) }을 더한다. 그런 절은 절 몸에서
 	//     시작하므로(startBody) 절 머리 글·문단·함수 밖 코드 줄을 문서 차례대로 걷다가 정의 자리에서 주 함수 몸으로 들어간다. 호출이
 	//     아니므로 코드 호출 수(check의 lostCall)에 들지 않는다(f는 null). 걸음 설명이 없는 절 몸에는 더하지 않는다.
+	//     정의 걸음은 걸음 설명을 달 수 없으므로(정의 줄은 범위 걸음의 몸 밖) 설명 상자에는 들어갈 주 함수 몸의 머리 설명을 보인다
+	//     (noteShown) — 함수에 들어가기 전에 그 함수의 개관·그림을 읽게 한다. 머리 설명이 없으면 상자도 없고, 그 머리 설명의
+	//     덧표시는 칠하지 않는다(몸의 머리에 섰을 때 칠함).
 	function stepData() {
 		build();
 		if (SD && SD.G === G) return SD;
@@ -5887,10 +5890,20 @@ window.KR_MARK = window.KR_MARK || (function () {
 		}
 		return null;
 	}
+	// 지금 자리의 걸음 설명 — 걸음이면 그 걸음의 것, 몸의 머리면 머리 설명. 덧표시(paintMarks)는 이것만 칠한다.
 	function noteNow() {
 		if (!stp || ask) return null;
 		var F = topF(), s = curStep();
 		return s ? s.note || null : F.b.headNote || null;
+	}
+	// 설명 상자에 보일 글 — noteNow에 더해, 정의 걸음은 제 걸음 설명이 없으므로 들어갈 주 함수 몸의 머리 설명을 보인다
+	// (stepData 머리 주석의 정의 걸음). 그 머리 설명의 덧표시는 칠하지 않는다 — 아직 몸에 들어가지 않았고, 덧표시는 몸의
+	// 머리에 섰을 때 칠한다.
+	function noteShown() {
+		var n = noteNow();
+		if (n || !stp || ask) return n;
+		var s = curStep();
+		return (s && s.type === 'def' && s.into && s.into.headNote) || null;
 	}
 	function markEl(e, cls) {
 		if (!e || e.nodeType !== 1) return;
@@ -6247,7 +6260,7 @@ window.KR_MARK = window.KR_MARK || (function () {
 		var KI = window.KR_IDENT, D = window.KR_DEF;
 		if (KI && KI.unpaint) KI.unpaint(descRanges); else descRanges.length = 0;
 		bandDesc.textContent = '';
-		var note = noteNow(), elems = s && s.type === 'rows' ? s.elems : [];
+		var note = noteShown(), elems = s && s.type === 'rows' ? s.elems : [];
 		var has = !!(note || elems.length);
 		bandB.desc.disabled = !has;
 		bandB.desc.hidden = !!ask;  // 묻는 중(지난 따라가기)에는 감춤
@@ -6483,6 +6496,8 @@ window.KR_MARK = window.KR_MARK || (function () {
 				l0: s.type === 'lines' ? s.la : null, l1: s.type === 'lines' ? s.lb : null, block: s.type === 'block' ? s.note.k : null, via: s.via || null,
 				note: !!s.note, elems: s.elems ? s.elems.slice() : null, split: s.split || null } : null,
 			headNote: !!(!s && topF().b.headNote),
+			// 설명 상자에 뜬 글의 출처 — 'step' 걸음 설명 · 'head' 몸의 머리 설명 · 'def' 정의 걸음이 보이는 주 함수 몸의 머리 설명 · null 없음
+			shown: (function () { var n = noteShown(); return !n ? null : n === noteNow() ? (s ? 'step' : 'head') : 'def'; })(),
 			paint: { spans: spanShown.filter(function (x) { return x.span && x.box && x.box.style.display !== 'none'; }).length,
 				marks: spanShown.filter(function (x) { return !x.span; }).length,
 				descText: stepOn && bandDesc && !bandDesc.hidden ? bandDesc.textContent.length : 0,
