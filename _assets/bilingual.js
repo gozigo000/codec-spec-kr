@@ -5972,6 +5972,93 @@ window.KR_MARK = window.KR_MARK || (function () {
 
 	var scrollBody = null;  // 바로 앞 걸음을 보여 준 몸
 
+	// ---- 걸음 굴림 — 같은 몸 안의 걸음 이동은 창을 requestAnimationFrame으로 직접 굴린다(프레임마다 behavior: 'instant'로 위치를
+	// 적음). 브라우저의 behavior: 'smooth'는 OS의 애니메이션 효과가 꺼져 있으면 크롬이 굴리지 않고 한 번에 옮기기 때문이다. 굴림은
+	// ease-out(3차)이고 시간은 거리에 따라 GLIDE_MIN~GLIDE_MAX다. prefers-reduced-motion은 보지 않는다 — 꾸밈이 아니라 걸음 사이에서
+	// 눈이 자리를 잃지 않게 하는 이동이고, 짧게 한 방향으로만 감속한다.
+	//   굴리는 중에 다음 걸음이 오면 지금 위치에서 새 목표로 다시 굴린다(보이는지는 굴리던 목표 위치에서 재므로 연달아 누른 걸음도
+	//   한 걸음씩 간 것과 같은 자리에 선다). 사람이 창을 굴리면(glideHand) 그 자리에서 멈춰 사람에게 넘긴다. 다른 코드나 브라우저가
+	//   창을 옮겨(찾기·스크롤 막대 끌기·스크롤 고정) 위치가 직전에 적은 값과 달라져도 멈춘다 — 옛 목표로 끌고 가면 그쪽이 맞춘 자리를
+	//   깨므로. 한/영 전환은 굴림을 끊고, 전환의 자리 지키기가 끝난 뒤 걸음 자리가 보이는 자리 밖이면 바로 옮겨 놓는다(onLang).
+	//   같은 몸이라도 거리가 창 높이의 GLIDE_FAR배를 넘으면 굴리지 않고 바로 옮긴다 — 긴 거리를 짧은 시간에 굴리면 본문이 훑고 지나가
+	//   눈이 따라가지 못하므로. 목표는 문서 끝에서 갈 수 있는 값으로 자르고, 굴림은 시간이 다 되면 끝난다.
+	var GLIDE_MIN = 200, GLIDE_MAX = 400, GLIDE_PX = 0.2;  // 최소·최대 시간(ms), 거리 1px마다 더하는 시간(ms)
+	var GLIDE_FAR = 3;  // 이보다 먼 거리(창 높이의 배수)는 같은 몸이어도 바로 옮김
+	var glide = null;  // 굴리는 중 — { from, to, t0, dur, at: 직전에 적고 읽은 위치, raf }
+	function maxY() {
+		var se = doc.scrollingElement || de, vv = window.visualViewport;
+		return Math.max(0, se.scrollHeight - (vv ? Math.min(vv.height, window.innerHeight) : window.innerHeight));
+	}
+	function glideStop() {
+		if (!glide) return;
+		cancelAnimationFrame(glide.raf);
+		glide = null;
+	}
+	// 굴림이 살아 있는지 — 다른 것이 창을 옮겼으면 여기서 멈춘다
+	function glideLive() {
+		if (glide && Math.abs(window.pageYOffset - glide.at) > 1) glideStop();
+		return !!glide;
+	}
+	function jumpY(y) {
+		glideStop();
+		window.scrollTo({ left: window.pageXOffset, top: y, behavior: 'instant' });
+	}
+	function glideTo(y) {
+		glideStop();
+		var from = window.pageYOffset, to = Math.max(0, Math.min(Math.round(y), maxY())), dist = Math.abs(to - from);
+		if (dist < 1) return;
+		glide = { from: from, to: to, t0: performance.now(), dur: Math.min(GLIDE_MAX, GLIDE_MIN + dist * GLIDE_PX), at: from, raf: 0 };
+		glide.raf = requestAnimationFrame(glideFrame);
+	}
+	function glideFrame(now) {
+		var g = glide;
+		if (!g || !glideLive()) return;
+		var k = Math.max(0, Math.min(1, (now - g.t0) / g.dur)), e = 1 - Math.pow(1 - k, 3);
+		window.scrollTo({ left: window.pageXOffset, top: k >= 1 ? g.to : g.from + (g.to - g.from) * e, behavior: 'instant' });
+		g.at = window.pageYOffset;
+		if (k >= 1) glide = null;
+		else g.raf = requestAnimationFrame(glideFrame);
+	}
+	// 사람의 스크롤 입력 — 창을 굴리는 입력이면 굴림을 멈춘다. 창을 굴리지 않는 입력은 멈추지 않는다: 단추·입력 칸 위의 Space(단추를
+	// 누름 — 띠의 "다음" 단추면 이어 오는 걸음이 굴림을 이어 받음), 안쪽 스크롤 상자(띠의 설명 상자·패널·팝업)가 받는 휠·스크롤 키,
+	// 스크롤 막대 밖의 마우스 누름, 띠·단추 위나 안쪽 스크롤 상자 안에서 시작한 터치. 그런 터치가 끌어 창을 굴리면 위치가 직전에 적은
+	// 값과 달라져 굴림이 멈춘다(glideLive).
+	var PRESS_EL = 'button, summary, select, input, textarea, [contenteditable], [role="button"], [role="tab"], [role="checkbox"], [role="menuitem"]';
+	var TAP_EL = PRESS_EL + ', a[href], label';
+	// t에서 위로 안쪽 스크롤 상자가 dir 쪽(1 아래 · -1 위 · 0 어느 쪽이든)으로 굴림을 받는지 — 더 굴릴 수 있거나, 끝에 닿았어도
+	// overscroll-behavior로 창에 넘기지 않으면 받는다
+	function innerTakes(t, dir) {
+		for (var p = t && t.nodeType === 1 ? t : t && t.parentElement; p && p !== body && p !== de; p = p.parentElement) {
+			if (p.scrollHeight <= p.clientHeight + 1) continue;
+			var cs = getComputedStyle(p);
+			if (!/auto|scroll/.test(cs.overflowY)) continue;
+			if (!dir || (dir > 0 ? p.scrollTop + p.clientHeight < p.scrollHeight - 1 : p.scrollTop > 0)) return true;
+			if (cs.overscrollBehaviorY && cs.overscrollBehaviorY !== 'auto') return true;
+		}
+		return false;
+	}
+	var KEY_DIR = { ArrowDown: 1, PageDown: 1, End: 1, ' ': 1, Spacebar: 1, ArrowUp: -1, PageUp: -1, Home: -1 };
+	function glideHand(e) {
+		if (!glide) return;
+		var t = e.target, el = t && t.nodeType === 1 ? t : null;
+		if (e.type === 'keydown') {
+			if (!NAV_KEY.test(e.key) || (el && el.closest('input, textarea, select, [contenteditable]'))) return;
+			var space = e.key === ' ' || e.key === 'Spacebar';
+			if (space && el && el.closest(PRESS_EL)) return;
+			if (innerTakes(el, space && e.shiftKey ? -1 : KEY_DIR[e.key] || 0)) return;
+		} else if (e.type === 'wheel') {
+			if (!e.deltaY || innerTakes(el, e.deltaY > 0 ? 1 : -1)) return;
+		} else if (e.type === 'pointerdown') {
+			if (e.pointerType === 'touch' || (t !== de && t !== doc && e.button !== 1)) return;  // 스크롤 막대(문서 뿌리)·가운데 단추 자동 스크롤만
+		} else if (e.type === 'touchstart') {
+			if (el && ((band && band.contains(el)) || el.closest(TAP_EL) || innerTakes(el, 0))) return;
+		}
+		glideStop();
+	}
+	function shiftY(q, d) {
+		return { top: q.top - d, bottom: q.bottom - d, left: q.left, right: q.right, width: q.width, height: q.height };
+	}
+
 	function paintStep(scroll) {
 		clearPaint();
 		if (!stp || !stepOn || ask) return;
@@ -6014,7 +6101,9 @@ window.KR_MARK = window.KR_MARK || (function () {
 		if (hold) setHold(false);  // ×N으로 호출 자리를 보던 중이면 패널이 다시 절을 따라가게
 		scrollInside(r);
 		if (spanShown.length) placeSpans();  // 가로 스크롤로 자를 폭이 바뀌었을 수 있음
-		var q = siteRect(r);
+		// 굴리는 중이면 자리가 보이는지는 굴림의 목표 위치에서 잰다(off — 목표까지 남은 거리)
+		var off = glideLive() ? glide.to - window.pageYOffset : 0;
+		var q = shiftY(siteRect(r), off), near = scroll !== 'jump' && b === scrollBody;
 		if (q.width || q.height) {
 			var v = viewArea(), H = v.bottom - v.top, y = null;
 			if (r.rows || r.span) {
@@ -6025,16 +6114,19 @@ window.KR_MARK = window.KR_MARK || (function () {
 					else {
 						y = v.top;
 						var cq = r.range ? r.range.getBoundingClientRect() : r.link ? r.link.getBoundingClientRect() : firstMarkRect();
+						if (cq) cq = shiftY(cq, off);
 						if (cq && cq.height && cq.bottom - q.top > H) { q = cq; y = v.top + H * STEP_AT; }
 					}
 				}
 			} else if (q.top < v.top || Math.min(q.bottom, q.top + 48) > v.bottom) y = v.top + H * STEP_AT;
-			if (y != null) {
-				// 같은 몸 안의 이동은 눈이 따라가도록 부드럽게 굴리고, 다른 몸으로 건너갈 때는 사이의 본문이 훑고 지나가지 않게 바로 옮긴다.
-				var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-				window.scrollTo({ left: window.pageXOffset, top: window.pageYOffset + q.top - y, behavior: b === scrollBody && !calm ? 'smooth' : 'instant' });
-			}
-		}
+			// 같은 몸 안의 이동은 눈이 따라가도록 굴리고(glideTo), 다른 몸으로 건너갈 때·창 높이의 GLIDE_FAR배보다 멀 때·scroll이
+			// 'jump'일 때는 사이의 본문이 훑고 지나가지 않게 바로 옮긴다. 바로 옮길 때 굴리던 것이 있으면 끊는다 — 새 자리가 굴리던 목표
+			// 위치에서 보이면(y 없음) 그 목표 위치로 바로 옮긴다.
+			var at = window.pageYOffset + off, to = y != null ? at + q.top - y : at;
+			if (near && y != null && Math.abs(to - window.pageYOffset) > window.innerHeight * GLIDE_FAR) near = false;
+			if (!near) { if (y != null || glide) jumpY(to); }
+			else if (y != null) glideTo(to);
+		} else if (!near && glide) jumpY(glide.to);
 		scrollBody = b;
 		var sec = secOf(r.el);
 		if (sec && history.replaceState && location.hash !== '#' + sec.id) {
@@ -6404,6 +6496,7 @@ window.KR_MARK = window.KR_MARK || (function () {
 		stp = { stack: [], seen: new Set(), hist: [], done: false, choose: null };
 		enter(startBody(node));
 		ask = null;
+		scrollBody = null;  // 시작·이어서의 첫 걸음은 바로 옮긴다(따라가기 밖에서 창이 어디 있었든)
 		showBand();
 		moved(true);
 		return true;
@@ -6414,6 +6507,7 @@ window.KR_MARK = window.KR_MARK || (function () {
 		if (!sv) return false;
 		stp = sv;
 		ask = null;
+		scrollBody = null;
 		showBand();
 		moved(true);
 		return true;
@@ -6432,6 +6526,8 @@ window.KR_MARK = window.KR_MARK || (function () {
 	}
 	function stepStop() {
 		if (!stepOn) return false;
+		glideStop();
+		scrollBody = null;
 		stepOn = false;
 		ask = null;
 		clearPaint();
@@ -6503,7 +6599,7 @@ window.KR_MARK = window.KR_MARK || (function () {
 				descText: stepOn && bandDesc && !bandDesc.hidden ? bandDesc.textContent.length : 0,
 				descImgs: stepOn && bandDesc && !bandDesc.hidden ? bandDesc.querySelectorAll('.kr-st-note img').length : 0,
 				descTables: stepOn && bandDesc && !bandDesc.hidden ? bandDesc.querySelectorAll('.kr-st-note table').length : 0 },
-			site: q, call: cq, desc: dq, descOn: descOn, view: stepOn ? viewArea() : null };
+			site: q, call: cq, desc: dq, descOn: descOn, view: stepOn ? viewArea() : null, glide: glide ? glide.to : null };
 	}
 
 	// ---- 제목 옆 단추 — 걸음이 있는 절(walkable — 시작 몸에 걸음이 하나 이상이거나 머리 설명이 있음, 본문 없는 절은 이어 걷는 첫 하위 절이
@@ -6730,7 +6826,12 @@ window.KR_MARK = window.KR_MARK || (function () {
 		posDirty = true;
 		unflash();
 		relayout();
+		// 굴리는 중이었으면 끊는다 — 전환이 본문 높이를 바꾸므로 옛 목표가 맞지 않는다. 이 이벤트 뒤에 전환의 자리 지키기(keepAnchor)가
+		// 창을 옮기므로, 그다음 차례에 걸음 자리가 보이는 자리 밖이면 바로 옮겨 놓는다.
+		var cut = !!glide;
+		glideStop();
 		if (stepOn) paintStep(false);  // 번역 단위의 링크 노드가 바뀌었으므로 걸음 자리를 다시 되짚어 칠한다
+		if (cut && stepOn && !ask) setTimeout(function () { if (stepOn && !ask) paintStep('jump'); }, 0);
 		// 걸음 설명 상자의 정의는 지금 언어의 DOM에서 복제한 것이라 다시 싣는다(정의 색인이 같은 이벤트로 버려진 뒤에)
 		if (stepOn && !ask) setTimeout(function () { if (stepOn && !ask) { renderBand(); placeBand(); } }, 0);
 	}
@@ -6886,6 +6987,10 @@ window.KR_MARK = window.KR_MARK || (function () {
 		};
 		stat.rebuild = function () { stepStop(); stp = SD = null; G = null; pos = null; posDirty = true; build(); shownIdx = -2; schedule(); return stat.buildMs; };
 		window.addEventListener('keydown', onStepKey);
+		window.addEventListener('keydown', glideHand, true);
+		window.addEventListener('wheel', glideHand, { passive: true, capture: true });
+		window.addEventListener('touchstart', glideHand, { passive: true, capture: true });
+		doc.addEventListener('pointerdown', glideHand, true);
 		// 따라가기 확인용 — bodies(): 몸과 걸음, stat(): 크기, check(): 걸음 규칙 위반, state(): 지금 상태, 조작 함수(돌려주는 값은 바뀌었는지)
 		window.KR_STEP = {
 			bodies: function (level) {  // level을 주면 그 절의 몸만, 코드 블록 안 함수 몸은 본문 글자(text)도
