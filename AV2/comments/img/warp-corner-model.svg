@@ -1,0 +1,178 @@
+<svg viewBox="0 0 420 160" width="420" height="160" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #ffffff">
+<style>
+.step { display: none }
+.step:target { display: inline }
+text { font-size: 12px; fill: #1f2328 }
+.mut { fill: #5d6470 }
+.b { font-weight: 700 }
+.num { font-size: 11px; font-weight: 700; fill: #5d6470; text-anchor: middle }
+.org { fill: #a85400 }
+.blk { fill: #ffffff; stroke: #1f2328; stroke-width: 1.2 }
+.cell { fill: #ecf0f5; stroke: #9aa3ae; stroke-width: 1 }
+.now { fill: #ffecc9; stroke: #d67800; stroke-width: 2.4 }
+.alt { fill: #fff7e6; stroke: #d67800; stroke-width: 1.6; stroke-dasharray: 4 3 }
+.pt { fill: #2f5f8f; stroke: #ffffff; stroke-width: 1.5 }
+.ptn { fill: #d67800; stroke: #ffffff; stroke-width: 1.5 }
+.rp { fill: #ffffff; stroke: #d67800; stroke-width: 2 }
+.mv { fill: none; stroke: #2f5f8f; stroke-width: 1.8; marker-end: url(#ab) }
+.mvn { fill: none; stroke: #d67800; stroke-width: 2.6; marker-end: url(#ao) }
+.quad { fill: none; stroke: #7a4b00; stroke-width: 1.6; stroke-dasharray: 4 3 }
+.eh { fill: none; stroke: #d67800; stroke-width: 3.2 }
+.ev { fill: none; stroke: #d67800; stroke-width: 3.2; stroke-dasharray: 7 3 }
+.x { fill: none; stroke: #d67800; stroke-width: 2.6 }
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L6 3L0 6Z" fill="#2f5f8f"/></marker>
+<marker id="ao" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L6 3L0 6Z" fill="#d67800"/></marker>
+<g id="pts"><circle class="pt" cx="36" cy="34" r="3"/><circle class="pt" cx="124" cy="34" r="3"/><circle class="pt" cx="36" cy="122" r="3"/></g>
+<g id="mvs"><path class="mv" d="M36 34L45 44"/><path class="mv" d="M124 34L144 46"/><path class="mv" d="M36 122L40 138"/></g>
+<path id="quad" class="quad" d="M45 44L144 46L139 140L40 138Z"/>
+<g id="rps"><circle class="rp" cx="45" cy="44" r="3.4"/><circle class="rp" cx="144" cy="46" r="3.4"/><circle class="rp" cx="40" cy="138" r="3.4"/></g>
+</defs>
+<rect width="420" height="160" fill="#ffffff"/>
+<rect class="blk" x="36" y="34" width="88" height="88"/>
+<text class="mut" x="84" y="104" text-anchor="middle">현재 블록</text>
+<rect class="cell" x="14" y="12" width="22" height="22"/><text class="num" x="25" y="27">0</text>
+<rect class="cell" x="102" y="12" width="22" height="22"/><text class="num" x="113" y="27">1</text>
+<rect class="cell" x="14" y="100" width="22" height="22"/><text class="num" x="25" y="115">2</text>
+
+<g id="ov" class="step">
+<use xlink:href="#quad"/><use xlink:href="#mvs"/><use xlink:href="#pts"/>
+<rect class="cell" x="172" y="14" width="13" height="13"/><text x="194" y="25">MV를 읽는 이웃 4×4 (0, 1, 2)</text>
+<circle class="pt" cx="178.5" cy="46" r="3"/><text x="194" y="50">CornerPts — 블록 코너</text>
+<path class="mv" d="M171 71L186 71"/><text x="194" y="75">CornerMvs — 그 이웃의 MV</text>
+<path class="quad" d="M171 96L187 96"/><text x="194" y="100" class="b" style="fill: #7a4b00">refPts가 정한 모양</text>
+<text x="171" y="128" class="mut">refPts = CornerPts + CornerMvs</text>
+<text x="171" y="147" class="mut">세 점의 이동 → 6파라미터 모델</text>
+</g>
+
+<g id="c0" class="step">
+<rect class="alt" x="37" y="12" width="21" height="21"/>
+<rect class="now" x="14" y="12" width="22" height="22"/><text class="num org" x="25" y="27">0</text>
+<circle class="ptn" cx="36" cy="34" r="3.6"/>
+<text x="171" y="24" class="mut">CornersFound = 0</text>
+<text x="171" y="46" class="b">첫째: warp_corner( −1, −1, iter )</text>
+<rect class="now" x="172" y="60" width="13" height="13"/><text x="194" y="71">좌상단 대각 이웃 (−1, −1)</text>
+<rect class="alt" x="172" y="84" width="13" height="13"/><text x="194" y="95">iter = 1이면 MV는 한 칸 우측에서</text>
+<circle class="ptn" cx="178.5" cy="115" r="3.6"/><text x="194" y="119">코너 점은 어느 쪽이든 좌상단 코너</text>
+</g>
+
+<g id="c1" class="step">
+<rect class="alt" x="125" y="12" width="21" height="21"/>
+<rect class="now" x="102" y="12" width="22" height="22"/><text class="num org" x="113" y="27">1</text>
+<circle class="ptn" cx="124" cy="34" r="3.6"/>
+<text x="171" y="24" class="b">둘째: warp_corner( −1, bw4 − 1, iter )</text>
+<rect class="now" x="172" y="38" width="13" height="13"/><text x="194" y="49">상단 줄의 마지막 열 (−1, bw4 − 1)</text>
+<rect class="alt" x="172" y="62" width="13" height="13"/><text x="194" y="73">iter = 1이면 MV는 한 칸 우측에서</text>
+<circle class="ptn" cx="178.5" cy="93" r="3.6"/><text x="194" y="97">코너 점은 어느 쪽이든 우상단 코너</text>
+</g>
+
+<g id="c2" class="step">
+<rect class="now" x="14" y="100" width="22" height="22"/><text class="num org" x="25" y="115">2</text>
+<circle class="ptn" cx="36" cy="122" r="3.6"/>
+<text x="171" y="24" class="b">셋째: warp_corner( bh4 − 1, −1, 0 )</text>
+<rect class="now" x="172" y="38" width="13" height="13"/><text x="194" y="49">좌측 열의 마지막 줄 (bh4 − 1, −1)</text>
+<circle class="ptn" cx="178.5" cy="69" r="3.6"/><text x="194" y="73">코너 점은 좌하단 코너</text>
+<text x="171" y="97" class="mut">셋째 인자가 늘 0 —</text>
+<text x="171" y="115" class="mut">다시 시도(iter = 1)해도 같은 칸</text>
+</g>
+
+<g id="n3" class="step">
+<circle class="pt" cx="36" cy="34" r="3"/><circle class="pt" cx="36" cy="122" r="3"/>
+<path class="x" d="M105 15L121 31M121 15L105 31"/>
+<circle cx="124" cy="34" r="3.4" style="fill: #ffffff; stroke: #9aa3ae; stroke-width: 1.5; stroke-dasharray: 2 2"/>
+<text x="171" y="24" class="b">CornersFound != 3 → 끝</text>
+<path class="x" d="M173 39L185 51M185 39L173 51"/><text x="194" y="49">예: 코너 1을 얻지 못함</text>
+<text x="194" y="67" class="mut">(CornersFound = 2)</text>
+<text x="171" y="97" class="mut">세 코너 점이 다 있어야</text>
+<text x="171" y="115" class="mut">6파라미터 모델이 정해진다</text>
+</g>
+
+<g id="ref" class="step">
+<use xlink:href="#quad"/><use xlink:href="#mvs"/><use xlink:href="#pts"/><use xlink:href="#rps"/>
+<circle class="rp" cx="178.5" cy="20" r="3.4"/><text x="194" y="24" class="b">refPts[n] — 옮긴 점</text>
+<text x="171" y="48">= ( CornerPts[n] &lt;&lt; 16 )</text>
+<text x="171" y="66">+ ( CornerMvs[n] &lt;&lt; 13 )</text>
+<text x="171" y="90" class="mut">샘플 × 2¹⁶, 1/8 샘플 × 2¹³</text>
+<text x="171" y="108" class="mut">→ 둘 다 1/65536 샘플 단위</text>
+<text x="171" y="138" class="mut">세 MV가 같은지도 본다 (allMvsSame)</text>
+</g>
+
+<g id="same" class="step">
+<path class="quad" d="M48 44L136 44L136 132L48 132Z"/>
+<path class="mvn" d="M36 34L48 44"/><path class="mvn" d="M124 34L136 44"/><path class="mvn" d="M36 122L48 132"/>
+<use xlink:href="#pts"/>
+<text x="171" y="24" class="b">allMvsSame == 1 → 끝</text>
+<path class="mvn" d="M171 44L186 44"/><text x="194" y="48">세 코너의 MV가 모두 같음</text>
+<path class="quad" d="M171 68L187 68"/><text x="194" y="72">모양이 그대로 — 평행 이동뿐</text>
+<text x="171" y="104" class="mut">refPts에 음수가 하나라도 있어도</text>
+<text x="171" y="122" class="mut">모델을 만들지 않고 끝낸다</text>
+</g>
+
+<g id="slope" class="step">
+<use xlink:href="#quad"/>
+<path class="eh" d="M45 44L144 46"/><path class="ev" d="M45 44L40 138"/>
+<use xlink:href="#rps"/>
+<text class="num org" x="45" y="59" style="text-anchor: start" dx="7">0</text><text class="num org" x="151" y="60">1</text><text class="num org" x="51" y="152">2</text>
+<path class="eh" d="M171 20L187 20"/><text x="194" y="24" class="b">refPts[1] − refPts[0]</text>
+<text x="194" y="42">÷ 너비 (&gt;&gt; widthLog2)</text>
+<text x="194" y="60" class="org b">→ p2 (x 성분), p4 (y 성분)</text>
+<path class="ev" d="M169 88L188 88"/><text x="194" y="92" class="b">refPts[2] − refPts[0]</text>
+<text x="194" y="110">÷ 높이 (&gt;&gt; heightLog2)</text>
+<text x="194" y="128" class="org b">→ p3 (x 성분), p5 (y 성분)</text>
+</g>
+
+<g id="trans" class="step">
+<use xlink:href="#quad"/>
+<path class="mvn" d="M36 34L45 44"/>
+<circle class="pt" cx="36" cy="34" r="3"/><circle class="rp" cx="45" cy="44" r="3.4"/>
+<text x="171" y="24" class="b">평행 이동 계수 wmmat0, wmmat1</text>
+<circle class="pt" cx="178.5" cy="44" r="3"/><text x="194" y="48">(x0, y0) = CornerPts[0]</text>
+<circle class="rp" cx="178.5" cy="66" r="3.4"/><text x="194" y="70">refPts[0] — 모델이 옮길 자리</text>
+<text x="171" y="98">wmmat0 = refPts[0][1] − p2·x0 − p3·y0</text>
+<text x="171" y="116">wmmat1 = refPts[0][0] − p4·x0 − p5·y0</text>
+<text x="171" y="142" class="mut">다듬기 전의 p2…p5로 구한다</text>
+</g>
+
+<g id="reduce" class="step">
+<use xlink:href="#quad"/>
+<path d="M45 44L141 48L137 138L41 134Z" style="fill: none; stroke: #d67800; stroke-width: 2.2"/>
+<text x="171" y="24" class="b">reduce_warp_model( wmmat )</text>
+<text x="171" y="46">p2 − 1, p3, p4, p5 − 1을 (1.0 = 2¹⁶)</text>
+<text x="171" y="66">① ±(2¹⁵ − 64) 안으로 자르고</text>
+<text x="171" y="84">② 64의 배수로 반올림 (눈금 1/1024)</text>
+<path class="quad" d="M171 106L187 106"/><text x="194" y="110" class="mut">다듬기 전</text>
+<path d="M256 106L272 106" style="fill: none; stroke: #d67800; stroke-width: 2.2"/><text x="279" y="110" class="org b">다듬은 뒤 (예)</text>
+<text x="171" y="138" class="mut">wmmat[0], wmmat[1]은 건드리지 않음</text>
+</g>
+
+<g id="clamp" class="step">
+<use xlink:href="#quad"/>
+<path class="mvn" d="M36 34L45 44"/><circle class="pt" cx="36" cy="34" r="3"/>
+<text x="171" y="24" class="b">wmmat[0], wmmat[1] — 자르기만</text>
+<text x="171" y="46">Clip3( −2²⁷, 2²⁷ − 64, wmmat0 )</text>
+<text x="171" y="64">Clip3( −2²⁷, 2²⁷ − 64, wmmat1 )</text>
+<path d="M176 100L404 100" style="stroke: #9aa3ae; stroke-width: 1.2"/>
+<path d="M206 100L374 100" style="stroke: #d67800; stroke-width: 5"/>
+<path d="M206 91L206 109M374 91L374 109" style="stroke: #a85400; stroke-width: 2"/>
+<path d="M290 95L290 105" style="stroke: #5d6470; stroke-width: 1.2"/>
+<text x="206" y="126" text-anchor="middle">−2²⁷</text><text x="290" y="126" text-anchor="middle" class="mut">0</text><text x="374" y="126" text-anchor="middle">2²⁷ − 64</text>
+<circle cx="396" cy="100" r="3" style="fill: #ffffff; stroke: #5d6470; stroke-width: 1.5"/>
+<path d="M396 93C392 82 380 82 376 91" style="fill: none; stroke: #d67800; stroke-width: 1.8; marker-end: url(#ao)"/>
+<text x="171" y="148" class="mut">get_warp_translation은 거치지 않음</text>
+</g>
+
+<g id="ins" class="step">
+<use xlink:href="#quad"/><use xlink:href="#mvs"/><use xlink:href="#pts"/>
+<text x="171" y="24" class="b">코너 모델 wmmat → warp 후보 목록</text>
+<rect x="171" y="40" width="54" height="26" rx="3" style="fill: #ffecc9; stroke: #d67800; stroke-width: 2"/><text x="198" y="57" text-anchor="middle" class="org b">wmmat</text>
+<path class="mvn" d="M229 53L250 53"/>
+<rect class="cell" x="256" y="40" width="36" height="26" style="fill: #ffffff"/><rect class="cell" x="292" y="40" width="36" height="26" style="fill: #ffffff"/><rect class="cell" x="328" y="40" width="36" height="26" style="fill: #ffffff"/><rect class="cell" x="364" y="40" width="36" height="26" style="fill: #ffffff"/>
+<rect x="256" y="40" width="36" height="26" style="fill: #ffecc9; stroke: #d67800; stroke-width: 2.4"/>
+<text class="num org" x="274" y="57">0</text><text class="num" x="310" y="57">1</text><text class="num" x="346" y="57">2</text><text class="num" x="382" y="57">3</text>
+<text x="256" y="84" class="mut">WarpParamStack</text>
+<text x="171" y="110">늘 첫 칸 [0] — NumWarpFound 0 → 1</text>
+<text x="171" y="128" class="mut">목록이 비어 있을 때만 코너 모델을</text>
+<text x="171" y="146" class="mut">만든다 (삽입 규칙은 §7.12.2.11)</text>
+</g>
+</svg>

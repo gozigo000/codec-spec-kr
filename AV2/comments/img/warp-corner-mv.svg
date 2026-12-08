@@ -1,0 +1,78 @@
+<svg viewBox="0 0 420 160" width="420" height="160" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #ffffff">
+<style>
+.step { display: none }
+.step:target { display: inline }
+text { font-size: 12px; fill: #1f2328 }
+.mut { fill: #5d6470 }
+.b { font-weight: 700 }
+.mid { text-anchor: middle }
+.org { fill: #a85400 }
+.blk { fill: #ffffff; stroke: #1f2328; stroke-width: 1.2 }
+.wb { fill: #dfeaf5; stroke: #2f5f8f; stroke-width: 1.4 }
+.frm { fill: #f6f8fa; stroke: #9aa3ae; stroke-width: 1.2 }
+.lim { fill: #fff7e6; stroke: #d67800; stroke-width: 1.8; stroke-dasharray: 3 2 }
+.pt { fill: #2f5f8f; stroke: #ffffff; stroke-width: 1.5 }
+.rp { fill: #ffffff; stroke: #d67800; stroke-width: 2 }
+.mv { fill: none; stroke: #2f5f8f; stroke-width: 1.8; marker-end: url(#ab) }
+.mvn { fill: none; stroke: #d67800; stroke-width: 2.6; marker-end: url(#ao) }
+.leg { fill: none; stroke: #9aa3ae; stroke-width: 1.2; stroke-dasharray: 2 2 }
+.rng { fill: none; stroke: #d67800; stroke-width: 2.2; marker-start: url(#as); marker-end: url(#ao) }
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L6 3L0 6Z" fill="#2f5f8f"/></marker>
+<marker id="ao" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L6 3L0 6Z" fill="#d67800"/></marker>
+<marker id="as" viewBox="0 0 6 6" refX="1" refY="3" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M6 0L0 3L6 6Z" fill="#d67800"/></marker>
+</defs>
+<rect width="420" height="160" fill="#ffffff"/>
+<rect class="wb" x="12" y="12" width="80" height="58"/>
+<text class="mid" x="52" y="38" style="fill: #2f5f8f">warp 이웃</text>
+<text class="mid" x="52" y="55" style="fill: #2f5f8f">모델 mat</text>
+<path class="blk" d="M92 150L92 70L178 70"/>
+<text class="mut mid" x="138" y="138">현재 블록</text>
+<path class="leg" d="M92 70L124 70L124 97"/>
+<path class="mv" d="M92 70L124 97"/>
+<circle class="pt" cx="92" cy="70" r="3.2"/>
+
+<g id="xy" class="step">
+<path class="mvn" d="M92 70L122 95.5"/>
+<circle class="pt" cx="92" cy="70" r="3.2"/><circle class="rp" cx="125" cy="98" r="3.4"/>
+<text x="99" y="62">(x, y)</text><text x="110" y="116">(x′, y′)</text>
+<text x="190" y="24" class="b">모델로 옮긴 자리 − 원래 자리</text>
+<circle class="pt" cx="197.5" cy="42" r="3.2"/><text x="213" y="46">(x, y) = (posCol, posRow) * MI_SIZE</text>
+<circle class="rp" cx="197.5" cy="64" r="3.4"/><text x="213" y="68">x′ = mat[2]·x + mat[3]·y + mat[0]</text>
+<text x="213" y="86">y′ = mat[4]·x + mat[5]·y + mat[1]</text>
+<path class="mvn" d="M190 106L205 106"/><text x="213" y="110">xc = x′ − (x &lt;&lt; 16)</text>
+<text x="213" y="128">yc = y′ − (y &lt;&lt; 16)</text>
+<text x="190" y="151" class="mut">1/65536 단위 — 뒤 줄이 1/8 샘플로</text>
+</g>
+
+<g id="row" class="step">
+<path d="M124 70L124 93" style="fill: none; stroke: #d67800; stroke-width: 3.2; marker-end: url(#ao)"/>
+<text x="130" y="88" class="b org">mv[0]</text>
+<text x="190" y="24" class="b">mv[0] = clamp_mv_row( mv[0] )</text>
+<rect class="frm" x="200" y="56" width="104" height="60"/><text class="mut" x="206" y="72">프레임</text>
+<rect class="lim" x="246" y="34" width="14" height="14"/><rect class="lim" x="246" y="124" width="14" height="14"/>
+<path class="rng" d="M253 51L253 121"/>
+<rect class="blk" x="262" y="80" width="14" height="14"/>
+<text x="314" y="46" class="b org">low</text><text x="340" y="46">위쪽 끝</text>
+<text x="314" y="80" class="mut">프레임 밖으로</text>
+<text x="314" y="96" class="mut">MV_BORDER</text>
+<text x="314" y="112" class="mut">(16샘플)까지</text>
+<text x="314" y="136" class="b org">high</text><text x="345" y="136">아래쪽 끝</text>
+<text x="190" y="154" class="mut">세로 성분을 low ~ high로 자른다</text>
+</g>
+
+<g id="col" class="step">
+<path d="M92 70L120 70" style="fill: none; stroke: #d67800; stroke-width: 3.2; marker-end: url(#ao)"/>
+<text x="97" y="62" class="b org">mv[1]</text>
+<text x="190" y="24" class="b">mv[1] = clamp_mv_col( mv[1] )</text>
+<rect class="frm" x="232" y="40" width="140" height="62"/><text class="mut" x="238" y="56">프레임</text>
+<rect class="lim" x="210" y="64" width="14" height="14"/><rect class="lim" x="380" y="64" width="14" height="14"/>
+<path class="rng" d="M227 71L377 71"/>
+<rect class="blk" x="286" y="76" width="14" height="14"/>
+<text x="217" y="94" class="b org mid">low</text><text x="387" y="94" class="b org mid">high</text>
+<text x="190" y="120" class="mut">프레임 좌측·우측 밖으로</text>
+<text x="190" y="136" class="mut">MV_BORDER (16샘플)까지 — 가로 성분을</text>
+<text x="190" y="152" class="mut">low ~ high로 자른다</text>
+</g>
+</svg>

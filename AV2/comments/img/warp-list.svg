@@ -1,0 +1,182 @@
+<svg viewBox="0 0 380 140" width="380" height="140" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #ffffff">
+  <style>
+    .step { display: none }
+    .step:target { display: inline }
+    text { font-size: 12px; fill: #1f2328 }
+    .s { font-size: 11px }
+    .g { fill: #5d6470 }
+    .b { font-weight: 700 }
+    .n { font-weight: 700; fill: #7a4b00 }
+    .m { text-anchor: middle }
+    .e { text-anchor: end }
+    .box { fill: #ffffff; stroke: #9aa3ae; stroke-width: 1 }
+    .opt { fill: #ffffff; stroke: #9aa3ae; stroke-width: 1; stroke-dasharray: 3 2 }
+    .cell { fill: #ecf0f5; stroke: #9aa3ae; stroke-width: 1 }
+    .blk { fill: #ffffff; stroke: #1f2328; stroke-width: 1.2 }
+    .hl { fill: #ffecc9; stroke: #d67800; stroke-width: 2.2 }
+    .alt { fill: #ffffff; stroke: #d67800; stroke-width: 1.8; stroke-dasharray: 3 2 }
+    .done { fill: #dbe7f3; stroke: #2f5f8f; stroke-width: 1 }
+    .cover { fill: #ffffff }
+    .row { fill: #ffecc9 }
+    .bar { fill: #d67800 }
+    .arr { fill: none; stroke: #d67800; stroke-width: 2 }
+    .arrd { fill: none; stroke: #d67800; stroke-width: 2; stroke-dasharray: 4 3 }
+    .head { fill: #d67800 }
+    .dot { fill: #2f5f8f }
+    .ln { fill: none; stroke: #9aa3ae; stroke-width: 1 }
+    .mv { fill: none; stroke: #2f5f8f; stroke-width: 1.8 }
+    .cmp { fill: none; stroke: #9aa3ae; stroke-width: 1.4; stroke-dasharray: 3 2 }
+  </style>
+  <rect x="0" y="0" width="380" height="140" fill="#ffffff"/>
+  <rect x="4" y="6" width="70" height="24" rx="12" class="box"/>
+  <text x="39" y="22" class="m"><tspan class="n">1</tspan> 코너 모델</text>
+  <rect x="79.5" y="6" width="70" height="24" rx="12" class="box"/>
+  <text x="114.5" y="22" class="m"><tspan class="n">2</tspan> 이웃 모델</text>
+  <rect x="155" y="6" width="70" height="24" rx="12" class="box"/>
+  <text x="190" y="22" class="m"><tspan class="n">3</tspan> 뱅크</text>
+  <rect x="230.5" y="6" width="70" height="24" rx="12" class="box"/>
+  <text x="265.5" y="22" class="m"><tspan class="n">4</tspan> 전역 모델</text>
+  <rect x="306" y="6" width="70" height="24" rx="12" class="box"/>
+  <text x="341" y="22" class="m"><tspan class="n">5</tspan> 항등 ×2</text>
+  <text x="4" y="76" class="b">WarpParamStack</text>
+  <text x="4" y="91" class="s g">들어간 수는</text>
+  <text x="4" y="104" class="s g">NumWarpFound</text>
+  <rect x="124" y="62" width="50" height="32" rx="3" class="box"/>
+  <text x="149" y="82.5" class="m g">항등</text>
+  <text x="149" y="108" class="s m g">[0]</text>
+  <rect x="180" y="62" width="50" height="32" rx="3" class="box"/>
+  <text x="205" y="82.5" class="m g">항등</text>
+  <text x="205" y="108" class="s m g">[1]</text>
+  <rect x="236" y="62" width="50" height="32" rx="3" class="box"/>
+  <text x="261" y="82.5" class="m g">항등</text>
+  <text x="261" y="108" class="s m g">[2]</text>
+  <rect x="292" y="62" width="50" height="32" rx="3" class="box"/>
+  <text x="317" y="82.5" class="m g">항등</text>
+  <text x="317" y="108" class="s m g">[3]</text>
+  <text x="4" y="132" class="s g">1 → 5 순서로 들어가고, 4칸이 차면 뒤 것은 버림(중복 검사 없음)</text>
+  <g id="init" class="step">
+    <rect x="124" y="62" width="50" height="32" rx="3" class="hl"/>
+    <text x="149" y="82.5" class="m b">항등</text>
+    <rect x="180" y="62" width="50" height="32" rx="3" class="hl"/>
+    <text x="205" y="82.5" class="m b">항등</text>
+    <rect x="236" y="62" width="50" height="32" rx="3" class="hl"/>
+    <text x="261" y="82.5" class="m b">항등</text>
+    <rect x="292" y="62" width="50" height="32" rx="3" class="hl"/>
+    <text x="317" y="82.5" class="m b">항등</text>
+    <rect x="0" y="116" width="380" height="24" class="cover"/>
+    <text x="4" y="132" class="b">NumWarpFound = 0 — 네 칸을 모두 항등 모델로 채우고 시작</text>
+  </g>
+  <g id="corner" class="step">
+    <rect x="4" y="6" width="70" height="24" rx="12" class="hl"/>
+    <text x="39" y="22" class="m b"><tspan class="n">1</tspan> 코너 모델</text>
+    <rect x="124" y="62" width="50" height="32" rx="3" class="hl"/>
+    <text x="149" y="82.5" class="m b">코너</text>
+    <path d="M39 31L138.2 58.4" class="arr"/><path d="M144 60L137.3 61.6L139.1 55.2Z" class="head"/>
+    <rect x="0" y="116" width="380" height="24" class="cover"/>
+    <text x="4" y="132" class="b">코너 모델이 만들어지면 [0]에 — NumWarpFound = 1</text>
+  </g>
+  <g id="corner2" class="step">
+    <rect x="4" y="6" width="70" height="24" rx="12" class="hl"/>
+    <text x="39" y="22" class="m b"><tspan class="n">1</tspan> 코너 모델</text>
+    <rect x="124" y="62" width="50" height="32" rx="3" class="alt"/>
+    <text x="149" y="82.5" class="m b">코너?</text>
+    <path d="M39 31L138.2 58.4" class="arrd"/><path d="M144 60L137.3 61.6L139.1 55.2Z" class="head"/>
+    <rect x="0" y="116" width="380" height="24" class="cover"/>
+    <text x="4" y="132" class="b">NumWarpFound = 0이고 bw4 ≤ 16이면 iter = 1로 한 번 더</text>
+  </g>
+  <g id="nbr" class="step">
+    <rect x="79.5" y="6" width="70" height="24" rx="12" class="hl"/>
+    <text x="114.5" y="22" class="m b"><tspan class="n">2</tspan> 이웃 모델</text>
+    <rect x="124" y="62" width="50" height="32" rx="3" class="done"/>
+    <text x="149" y="82.5" class="m">코너</text>
+    <rect x="180" y="62" width="50" height="32" rx="3" class="hl"/>
+    <text x="205" y="82.5" class="m b">이웃</text>
+    <path d="M114.5 31L199.3 58.2" class="arr"/><path d="M205 60L198.3 61.3L200.3 55Z" class="head"/>
+    <rect x="0" y="116" width="380" height="24" class="cover"/>
+    <text x="4" y="132" class="b">같은 참조를 쓴 warp 이웃의 모델을 그대로 다음 칸에</text>
+  </g>
+  <g id="insert" class="step">
+    <rect x="124" y="62" width="50" height="32" rx="3" class="done"/>
+    <text x="149" y="82.5" class="m">앞 후보</text>
+    <rect x="180" y="62" width="50" height="32" rx="3" class="hl"/>
+    <text x="205" y="82.5" class="m b">params</text>
+    <text x="205" y="46" class="m b">params</text>
+    <path d="M205 49L205 55" class="arr"/><path d="M205 60L202.2 55L207.8 55Z" class="head"/>
+    <rect x="0" y="116" width="380" height="24" class="cover"/>
+    <text x="4" y="132" class="b">NumWarpFound 자리에 쓰고 +1 — 이미 4이면 버림</text>
+  </g>
+  <g id="bank" class="step">
+    <rect x="155" y="6" width="70" height="24" rx="12" class="hl"/>
+    <text x="190" y="22" class="m b"><tspan class="n">3</tspan> 뱅크</text>
+    <rect x="124" y="62" width="50" height="32" rx="3" class="done"/>
+    <text x="149" y="82.5" class="m">코너</text>
+    <rect x="180" y="62" width="50" height="32" rx="3" class="done"/>
+    <text x="205" y="82.5" class="m">이웃</text>
+    <rect x="236" y="62" width="50" height="32" rx="3" class="hl"/>
+    <text x="261" y="82.5" class="m b">뱅크</text>
+    <path d="M190 31L255.4 57.7" class="arr"/><path d="M261 60L254.2 60.8L256.7 54.7Z" class="head"/>
+    <rect x="0" y="116" width="380" height="24" class="cover"/>
+    <text x="4" y="132" class="b">RefFrame[0]의 warp 뱅크를 최근 것부터, 칸이 찰 때까지</text>
+  </g>
+  <g id="gm" class="step">
+    <rect x="230.5" y="6" width="70" height="24" rx="12" class="hl"/>
+    <text x="265.5" y="22" class="m b"><tspan class="n">4</tspan> 전역 모델</text>
+    <rect x="124" y="62" width="50" height="32" rx="3" class="done"/>
+    <text x="149" y="82.5" class="m">코너</text>
+    <rect x="180" y="62" width="50" height="32" rx="3" class="done"/>
+    <text x="205" y="82.5" class="m">이웃</text>
+    <rect x="236" y="62" width="50" height="32" rx="3" class="done"/>
+    <text x="261" y="82.5" class="m">뱅크</text>
+    <rect x="292" y="62" width="50" height="32" rx="3" class="hl"/>
+    <text x="317" y="82.5" class="m b">전역</text>
+    <path d="M265.5 31L311.8 57.1" class="arr"/><path d="M317 60L310.2 59.9L313.4 54.2Z" class="head"/>
+    <rect x="0" y="116" width="380" height="24" class="cover"/>
+    <text x="4" y="132" class="b">gm_params[ref] — 전역 모델의 종류는 보지 않고 넣는다</text>
+  </g>
+  <g id="ident" class="step">
+    <rect x="306" y="6" width="70" height="24" rx="12" class="hl"/>
+    <text x="341" y="22" class="m b"><tspan class="n">5</tspan> 항등 ×2</text>
+    <rect x="124" y="62" width="50" height="32" rx="3" class="done"/>
+    <text x="149" y="82.5" class="m">코너</text>
+    <rect x="180" y="62" width="50" height="32" rx="3" class="done"/>
+    <text x="205" y="82.5" class="m">이웃</text>
+    <rect x="236" y="62" width="50" height="32" rx="3" class="done"/>
+    <text x="261" y="82.5" class="m">뱅크</text>
+    <rect x="292" y="62" width="50" height="32" rx="3" class="done"/>
+    <text x="317" y="82.5" class="m">전역</text>
+    <path d="M362 31L362 48" class="arr"/><path d="M362 54L358.7 48L365.3 48Z" class="head"/>
+    <path d="M356 60L368 72M368 60L356 72" class="arr"/>
+    <text x="362" y="88" class="s m b">버림</text>
+    <rect x="0" y="116" width="380" height="24" class="cover"/>
+    <text x="4" y="132" class="b">4칸이 찼으면 버림 — 덜 찼으면 NumWarpFound만 늘어남</text>
+  </g>
+  <g id="default" class="step">
+    <rect x="306" y="6" width="70" height="24" rx="12" class="hl"/>
+    <text x="341" y="22" class="m b"><tspan class="n">5</tspan> 항등 ×2</text>
+    <rect x="0" y="34" width="380" height="106" class="cover"/>
+    <text x="4" y="50" class="b">Default_Warp_Params — 항등 모델</text>
+    <rect x="34" y="58" width="48" height="26" rx="3" class="cell"/>
+    <text x="58" y="76" class="m g">0</text>
+    <text x="58" y="96" class="s m g">p0</text>
+    <rect x="87" y="58" width="48" height="26" rx="3" class="cell"/>
+    <text x="111" y="76" class="m g">0</text>
+    <text x="111" y="96" class="s m g">p1</text>
+    <rect x="140" y="58" width="48" height="26" rx="3" class="hl"/>
+    <text x="164" y="76" class="m b">1.0</text>
+    <text x="164" y="96" class="s m g">p2</text>
+    <rect x="193" y="58" width="48" height="26" rx="3" class="cell"/>
+    <text x="217" y="76" class="m g">0</text>
+    <text x="217" y="96" class="s m g">p3</text>
+    <rect x="246" y="58" width="48" height="26" rx="3" class="cell"/>
+    <text x="270" y="76" class="m g">0</text>
+    <text x="270" y="96" class="s m g">p4</text>
+    <rect x="299" y="58" width="48" height="26" rx="3" class="hl"/>
+    <text x="323" y="76" class="m b">1.0</text>
+    <text x="323" y="96" class="s m g">p5</text>
+    <path d="M34 101L34 105L135 105L135 101" class="ln"/>
+    <text x="84.5" y="118" class="s m">평행 이동 = 0</text>
+    <path d="M140 101L140 105L347 105L347 101" class="ln"/>
+    <text x="243.5" y="118" class="s m">단위 행렬 (1.0 = 1 &lt;&lt; 16)</text>
+    <text x="4" y="134" class="s g">모든 위치를 제자리에 두는 모델</text>
+  </g>
+</svg>

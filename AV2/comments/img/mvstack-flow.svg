@@ -1,0 +1,312 @@
+<svg viewBox="0 0 380 150" width="380" height="150" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #ffffff">
+  <style>
+    .step { display: none }
+    .step:target { display: inline }
+    text { font-size: 12px; fill: #1f2328 }
+    .s { font-size: 11px }
+    .g { fill: #5d6470 }
+    .b { font-weight: 700 }
+    .n { font-weight: 700; fill: #7a4b00 }
+    .m { text-anchor: middle }
+    .e { text-anchor: end }
+    .box { fill: #ffffff; stroke: #9aa3ae; stroke-width: 1 }
+    .opt { fill: #ffffff; stroke: #9aa3ae; stroke-width: 1; stroke-dasharray: 3 2 }
+    .cell { fill: #ecf0f5; stroke: #9aa3ae; stroke-width: 1 }
+    .blk { fill: #ffffff; stroke: #1f2328; stroke-width: 1.2 }
+    .hl { fill: #ffecc9; stroke: #d67800; stroke-width: 2.2 }
+    .alt { fill: #ffffff; stroke: #d67800; stroke-width: 1.8; stroke-dasharray: 3 2 }
+    .done { fill: #dbe7f3; stroke: #2f5f8f; stroke-width: 1 }
+    .cover { fill: #ffffff }
+    .row { fill: #ffecc9 }
+    .bar { fill: #d67800 }
+    .arr { fill: none; stroke: #d67800; stroke-width: 2 }
+    .arrd { fill: none; stroke: #d67800; stroke-width: 2; stroke-dasharray: 4 3 }
+    .head { fill: #d67800 }
+    .dot { fill: #2f5f8f }
+    .ln { fill: none; stroke: #9aa3ae; stroke-width: 1 }
+    .mv { fill: none; stroke: #2f5f8f; stroke-width: 1.8 }
+    .cmp { fill: none; stroke: #9aa3ae; stroke-width: 1.4; stroke-dasharray: 3 2 }
+  </style>
+  <rect x="0" y="0" width="380" height="150" fill="#ffffff"/>
+  <rect x="6" y="6" width="58" height="34" rx="3" class="box"/>
+  <text x="12" y="19" class="s n">1–3</text>
+  <text x="35" y="34" class="m">준비</text>
+  <rect x="68" y="6" width="58" height="34" rx="3" class="box"/>
+  <text x="74" y="19" class="s n">4–5</text>
+  <text x="97" y="34" class="m">코너 모델</text>
+  <circle cx="118" cy="15" r="3.5" class="dot"/>
+  <rect x="130" y="6" width="58" height="34" rx="3" class="opt"/>
+  <text x="136" y="19" class="s n">6</text>
+  <text x="159" y="34" class="m">시간 먼저</text>
+  <rect x="192" y="6" width="58" height="34" rx="3" class="box"/>
+  <text x="198" y="19" class="s n">7–10</text>
+  <text x="221" y="34" class="m">가까운 넷</text>
+  <circle cx="242" cy="15" r="3.5" class="dot"/>
+  <rect x="254" y="6" width="58" height="34" rx="3" class="box"/>
+  <text x="260" y="19" class="s n">11–12</text>
+  <text x="283" y="34" class="m">바깥 둘</text>
+  <circle cx="304" cy="15" r="3.5" class="dot"/>
+  <rect x="316" y="6" width="58" height="34" rx="3" class="opt"/>
+  <text x="322" y="19" class="s n">13</text>
+  <text x="345" y="34" class="m">시간</text>
+  <rect x="6" y="46" width="58" height="34" rx="3" class="box"/>
+  <text x="12" y="59" class="s n">14</text>
+  <text x="35" y="74" class="m">좌상단</text>
+  <circle cx="56" cy="55" r="3.5" class="dot"/>
+  <rect x="68" y="46" width="58" height="34" rx="3" class="box"/>
+  <text x="74" y="59" class="s n">15–16</text>
+  <text x="97" y="74" class="m">좌측 −3열</text>
+  <circle cx="118" cy="55" r="3.5" class="dot"/>
+  <rect x="130" y="46" width="58" height="34" rx="3" class="box"/>
+  <text x="136" y="59" class="s n">17–18</text>
+  <text x="159" y="74" class="m">정렬</text>
+  <rect x="192" y="46" width="58" height="34" rx="3" class="box"/>
+  <text x="198" y="59" class="s n">19–21</text>
+  <text x="221" y="74" class="m">보충</text>
+  <rect x="254" y="46" width="58" height="34" rx="3" class="box"/>
+  <text x="260" y="59" class="s n">22</text>
+  <text x="283" y="74" class="m">추가 검색</text>
+  <circle cx="304" cy="55" r="3.5" class="dot"/>
+  <rect x="316" y="46" width="58" height="34" rx="3" class="box"/>
+  <text x="322" y="59" class="s n">23</text>
+  <text x="345" y="74" class="m">클램프</text>
+  <circle cx="12" cy="100" r="3.5" class="dot"/>
+  <text x="22" y="104">warp 후보 목록에도 후보를 넣는 단계</text>
+  <rect x="6" y="113" width="12" height="10" rx="2" class="opt"/>
+  <text x="22" y="122">시간 스캔 — 6과 13 가운데 한 곳에서만</text>
+  <text x="6" y="142" class="s g">번호는 §7.12.2의 단계 번호</text>
+  <g id="gm0" class="step">
+    <rect x="6" y="6" width="58" height="34" rx="3" class="hl"/>
+    <text x="12" y="19" class="s n">1–3</text>
+    <text x="35" y="34" class="m b">준비</text>
+    <rect x="0" y="84" width="380" height="66" class="cover"/>
+    <text x="8" y="104" class="b">GlobalMvs[0] ← 목록 0 참조의 전역 MV</text>
+    <text x="8" y="123">전역 MV 구하기 §7.12.2.1</text>
+    <text x="8" y="142" class="s g">뒤의 추가 검색(단계 22)이 전역 MV 후보로 쓴다</text>
+  </g>
+  <g id="gm1" class="step">
+    <rect x="6" y="6" width="58" height="34" rx="3" class="hl"/>
+    <text x="12" y="19" class="s n">1–3</text>
+    <text x="35" y="34" class="m b">준비</text>
+    <rect x="0" y="84" width="380" height="66" class="cover"/>
+    <text x="8" y="104" class="b">GlobalMvs[1] ← 목록 1 참조의 전역 MV</text>
+    <text x="8" y="123">isCompound = 1(복합 예측)일 때만</text>
+    <text x="8" y="142" class="s g">전역 MV 구하기 §7.12.2.1</text>
+  </g>
+  <g id="ut" class="step">
+    <rect x="130" y="6" width="58" height="34" rx="3" class="hl"/>
+    <text x="136" y="19" class="s n">6</text>
+    <text x="159" y="34" class="m b">시간 먼저</text>
+    <rect x="316" y="6" width="58" height="34" rx="3" class="hl"/>
+    <text x="322" y="19" class="s n">13</text>
+    <text x="345" y="34" class="m b">시간</text>
+    <rect x="0" y="84" width="380" height="66" class="cover"/>
+    <rect x="6" y="89" width="131.3" height="18" rx="9" class="hl"/>
+    <text x="71.7" y="102" class="s m b">use_ref_frame_mvs</text>
+    <rect x="142.3" y="89" width="134" height="18" rx="9" class="hl"/>
+    <text x="209.3" y="102" class="s m b">인트라 블록 복사 아님</text>
+    <rect x="281.3" y="89" width="73.6" height="18" rx="9" class="hl"/>
+    <text x="318.1" y="102" class="s m b">참조 ≠ TIP</text>
+    <rect x="6" y="111" width="188.1" height="18" rx="9" class="hl"/>
+    <text x="100.1" y="124" class="s m b">두 참조가 다름 또는 skip_mode</text>
+    <text x="8" y="144" class="b">모두 참 → useTemporal = 1: 시간 스캔을 한다(6 또는 13)</text>
+  </g>
+  <g id="utf1" class="step">
+    <rect x="130" y="6" width="58" height="34" rx="3" class="hl"/>
+    <text x="136" y="19" class="s n">6</text>
+    <text x="159" y="34" class="m b">시간 먼저</text>
+    <rect x="0" y="84" width="380" height="66" class="cover"/>
+    <rect x="6" y="89" width="106.3" height="18" rx="9" class="hl"/>
+    <text x="59.1" y="102" class="s m b">재정렬 ≠ ALWAYS</text>
+    <rect x="117.3" y="89" width="131.3" height="18" rx="9" class="hl"/>
+    <text x="182.9" y="102" class="s m b">use_ref_frame_mvs</text>
+    <rect x="253.6" y="89" width="66" height="18" rx="9" class="hl"/>
+    <text x="286.6" y="102" class="s m b">단일 참조</text>
+    <rect x="6" y="111" width="66" height="18" rx="9" class="box"/>
+    <text x="39" y="124" class="s m g">인터 참조</text>
+    <rect x="77" y="111" width="73.6" height="18" rx="9" class="box"/>
+    <text x="113.8" y="124" class="s m g">참조 ≠ TIP</text>
+    <rect x="155.6" y="111" width="128.9" height="18" rx="9" class="box"/>
+    <text x="220.1" y="124" class="s m g">앞·뒤 참조 한쪽 없음</text>
+    <rect x="289.5" y="111" width="59.8" height="18" rx="9" class="box"/>
+    <text x="319.4" y="124" class="s m g">거리 ≤ 2</text>
+    <text x="8" y="144" class="b">모두 참 → useTemporalFirst = 1: 단계 6에서, 아니면 13에서</text>
+  </g>
+  <g id="utf2" class="step">
+    <rect x="130" y="6" width="58" height="34" rx="3" class="hl"/>
+    <text x="136" y="19" class="s n">6</text>
+    <text x="159" y="34" class="m b">시간 먼저</text>
+    <rect x="0" y="84" width="380" height="66" class="cover"/>
+    <rect x="6" y="89" width="106.3" height="18" rx="9" class="box"/>
+    <text x="59.1" y="102" class="s m g">재정렬 ≠ ALWAYS</text>
+    <rect x="117.3" y="89" width="131.3" height="18" rx="9" class="box"/>
+    <text x="182.9" y="102" class="s m g">use_ref_frame_mvs</text>
+    <rect x="253.6" y="89" width="66" height="18" rx="9" class="box"/>
+    <text x="286.6" y="102" class="s m g">단일 참조</text>
+    <rect x="6" y="111" width="66" height="18" rx="9" class="hl"/>
+    <text x="39" y="124" class="s m b">인터 참조</text>
+    <rect x="77" y="111" width="73.6" height="18" rx="9" class="box"/>
+    <text x="113.8" y="124" class="s m g">참조 ≠ TIP</text>
+    <rect x="155.6" y="111" width="128.9" height="18" rx="9" class="box"/>
+    <text x="220.1" y="124" class="s m g">앞·뒤 참조 한쪽 없음</text>
+    <rect x="289.5" y="111" width="59.8" height="18" rx="9" class="box"/>
+    <text x="319.4" y="124" class="s m g">거리 ≤ 2</text>
+    <text x="8" y="144" class="b">모두 참 → useTemporalFirst = 1: 단계 6에서, 아니면 13에서</text>
+  </g>
+  <g id="utf3" class="step">
+    <rect x="130" y="6" width="58" height="34" rx="3" class="hl"/>
+    <text x="136" y="19" class="s n">6</text>
+    <text x="159" y="34" class="m b">시간 먼저</text>
+    <rect x="0" y="84" width="380" height="66" class="cover"/>
+    <rect x="6" y="89" width="106.3" height="18" rx="9" class="box"/>
+    <text x="59.1" y="102" class="s m g">재정렬 ≠ ALWAYS</text>
+    <rect x="117.3" y="89" width="131.3" height="18" rx="9" class="box"/>
+    <text x="182.9" y="102" class="s m g">use_ref_frame_mvs</text>
+    <rect x="253.6" y="89" width="66" height="18" rx="9" class="box"/>
+    <text x="286.6" y="102" class="s m g">단일 참조</text>
+    <rect x="6" y="111" width="66" height="18" rx="9" class="box"/>
+    <text x="39" y="124" class="s m g">인터 참조</text>
+    <rect x="77" y="111" width="73.6" height="18" rx="9" class="hl"/>
+    <text x="113.8" y="124" class="s m b">참조 ≠ TIP</text>
+    <rect x="155.6" y="111" width="128.9" height="18" rx="9" class="hl"/>
+    <text x="220.1" y="124" class="s m b">앞·뒤 참조 한쪽 없음</text>
+    <rect x="289.5" y="111" width="59.8" height="18" rx="9" class="box"/>
+    <text x="319.4" y="124" class="s m g">거리 ≤ 2</text>
+    <text x="8" y="144" class="b">모두 참 → useTemporalFirst = 1: 단계 6에서, 아니면 13에서</text>
+  </g>
+  <g id="utf4" class="step">
+    <rect x="130" y="6" width="58" height="34" rx="3" class="hl"/>
+    <text x="136" y="19" class="s n">6</text>
+    <text x="159" y="34" class="m b">시간 먼저</text>
+    <rect x="0" y="84" width="380" height="66" class="cover"/>
+    <rect x="6" y="89" width="106.3" height="18" rx="9" class="box"/>
+    <text x="59.1" y="102" class="s m g">재정렬 ≠ ALWAYS</text>
+    <rect x="117.3" y="89" width="131.3" height="18" rx="9" class="box"/>
+    <text x="182.9" y="102" class="s m g">use_ref_frame_mvs</text>
+    <rect x="253.6" y="89" width="66" height="18" rx="9" class="box"/>
+    <text x="286.6" y="102" class="s m g">단일 참조</text>
+    <rect x="6" y="111" width="66" height="18" rx="9" class="box"/>
+    <text x="39" y="124" class="s m g">인터 참조</text>
+    <rect x="77" y="111" width="73.6" height="18" rx="9" class="box"/>
+    <text x="113.8" y="124" class="s m g">참조 ≠ TIP</text>
+    <rect x="155.6" y="111" width="128.9" height="18" rx="9" class="box"/>
+    <text x="220.1" y="124" class="s m g">앞·뒤 참조 한쪽 없음</text>
+    <rect x="289.5" y="111" width="59.8" height="18" rx="9" class="hl"/>
+    <text x="319.4" y="124" class="s m b">거리 ≤ 2</text>
+    <text x="8" y="144" class="b">모두 참 → useTemporalFirst = 1: 단계 6에서, 아니면 13에서</text>
+  </g>
+  <g id="t6" class="step">
+    <rect x="130" y="6" width="58" height="34" rx="3" class="hl"/>
+    <text x="136" y="19" class="s n">6</text>
+    <text x="159" y="34" class="m b">시간 먼저</text>
+    <rect x="0" y="84" width="380" height="66" class="cover"/>
+    <text x="8" y="104" class="b">시간 스캔 §7.12.2.7 — 공간 이웃보다 먼저</text>
+    <text x="8" y="123">useTemporal = 1이고 useTemporalFirst = 1인 블록</text>
+    <text x="8" y="142" class="s g">MV stack에만 넣는다 — warp 후보 목록에는 넣지 않음</text>
+  </g>
+  <g id="t13" class="step">
+    <rect x="316" y="6" width="58" height="34" rx="3" class="hl"/>
+    <text x="322" y="19" class="s n">13</text>
+    <text x="345" y="34" class="m b">시간</text>
+    <rect x="0" y="84" width="380" height="66" class="cover"/>
+    <text x="8" y="104" class="b">시간 스캔 §7.12.2.7 — 좌상단 앞에서</text>
+    <text x="8" y="123">useTemporal = 1이고 useTemporalFirst = 0인 블록</text>
+    <text x="8" y="142" class="s g">MV stack에만 넣는다 — warp 후보 목록에는 넣지 않음</text>
+  </g>
+  <g id="sort" class="step">
+    <rect x="130" y="46" width="58" height="34" rx="3" class="hl"/>
+    <text x="136" y="59" class="s n">17–18</text>
+    <text x="159" y="74" class="m b">정렬</text>
+    <rect x="0" y="84" width="380" height="66" class="cover"/>
+    <rect x="8" y="92" width="36" height="22" rx="2" class="cell"/>
+    <text x="26" y="107" class="s m g">w 3</text>
+    <rect x="48" y="92" width="36" height="22" rx="2" class="cell"/>
+    <text x="66" y="107" class="s m g">w 5</text>
+    <rect x="88" y="92" width="36" height="22" rx="2" class="hl"/>
+    <text x="106" y="107" class="s m b">w 9</text>
+    <rect x="128" y="92" width="36" height="22" rx="2" class="cell"/>
+    <text x="146" y="107" class="s m g">w 4</text>
+    <path d="M106 121Q106 130 97 130L35 130Q26 130 26 121" class="arr"/>
+    <path d="M26 115L29.5 121.5L22.5 121.5Z" class="head"/>
+    <path d="M106 115L109.5 121.5L102.5 121.5Z" class="head"/>
+    <text x="172" y="102" class="b">가중치 w가 가장 높은 후보를</text>
+    <text x="172" y="119" class="b">맨 앞 후보와 맞바꾼다 §7.12.2.19</text>
+    <text x="8" y="145" class="s g">useSort = 1일 때 — 대상은 가까운 이웃에서 찾은 numNearest개</text>
+  </g>
+  <g id="derc" class="step">
+    <rect x="192" y="46" width="58" height="34" rx="3" class="hl"/>
+    <text x="198" y="59" class="s n">19–21</text>
+    <text x="221" y="74" class="m b">보충</text>
+    <rect x="0" y="84" width="380" height="66" class="cover"/>
+    <rect x="6" y="89" width="120" height="36" rx="3" class="hl"/>
+    <text x="13" y="103" class="s n">19</text>
+    <text x="34" y="103" class="b">파생 후보</text>
+    <text x="13" y="119" class="s">isCompound = 1</text>
+    <rect x="130" y="89" width="120" height="36" rx="3" class="box"/>
+    <text x="137" y="103" class="s n">20</text>
+    <text x="158" y="103">MV 뱅크</text>
+    <text x="137" y="119" class="s g">enable_refmvbank</text>
+    <rect x="254" y="89" width="120" height="36" rx="3" class="box"/>
+    <text x="261" y="103" class="s n">21</text>
+    <text x="282" y="103">파생 후보</text>
+    <text x="261" y="119" class="s g">isCompound = 0</text>
+    <text x="8" y="144" class="s g">§7.12.2.22 — 복합 예측은 뱅크보다 파생 후보를 먼저</text>
+  </g>
+  <g id="bank" class="step">
+    <rect x="192" y="46" width="58" height="34" rx="3" class="hl"/>
+    <text x="198" y="59" class="s n">19–21</text>
+    <text x="221" y="74" class="m b">보충</text>
+    <rect x="0" y="84" width="380" height="66" class="cover"/>
+    <rect x="6" y="89" width="120" height="36" rx="3" class="box"/>
+    <text x="13" y="103" class="s n">19</text>
+    <text x="34" y="103">파생 후보</text>
+    <text x="13" y="119" class="s g">isCompound = 1</text>
+    <rect x="130" y="89" width="120" height="36" rx="3" class="hl"/>
+    <text x="137" y="103" class="s n">20</text>
+    <text x="158" y="103" class="b">MV 뱅크</text>
+    <text x="137" y="119" class="s">enable_refmvbank</text>
+    <rect x="254" y="89" width="120" height="36" rx="3" class="box"/>
+    <text x="261" y="103" class="s n">21</text>
+    <text x="282" y="103">파생 후보</text>
+    <text x="261" y="119" class="s g">isCompound = 0</text>
+    <text x="8" y="144" class="s g">§7.12.2.21 — 자리가 남은 스택을 MV 뱅크로</text>
+  </g>
+  <g id="ders" class="step">
+    <rect x="192" y="46" width="58" height="34" rx="3" class="hl"/>
+    <text x="198" y="59" class="s n">19–21</text>
+    <text x="221" y="74" class="m b">보충</text>
+    <rect x="0" y="84" width="380" height="66" class="cover"/>
+    <rect x="6" y="89" width="120" height="36" rx="3" class="box"/>
+    <text x="13" y="103" class="s n">19</text>
+    <text x="34" y="103">파생 후보</text>
+    <text x="13" y="119" class="s g">isCompound = 1</text>
+    <rect x="130" y="89" width="120" height="36" rx="3" class="box"/>
+    <text x="137" y="103" class="s n">20</text>
+    <text x="158" y="103">MV 뱅크</text>
+    <text x="137" y="119" class="s g">enable_refmvbank</text>
+    <rect x="254" y="89" width="120" height="36" rx="3" class="hl"/>
+    <text x="261" y="103" class="s n">21</text>
+    <text x="282" y="103" class="b">파생 후보</text>
+    <text x="261" y="119" class="s">isCompound = 0</text>
+    <text x="8" y="144" class="s g">§7.12.2.22 — 단일 예측은 뱅크 다음에 파생 후보</text>
+  </g>
+  <g id="extra" class="step">
+    <rect x="254" y="46" width="58" height="34" rx="3" class="hl"/>
+    <text x="260" y="59" class="s n">22</text>
+    <text x="283" y="74" class="m b">추가 검색</text>
+    <circle cx="304" cy="55" r="3.5" class="dot"/>
+    <rect x="0" y="84" width="380" height="66" class="cover"/>
+    <text x="8" y="104" class="b">추가 검색 §7.12.2.20</text>
+    <text x="8" y="123">MV stack 마무리 + 덜 찬 warp 후보 목록 채우기</text>
+    <text x="8" y="142" class="s g">warp 후보 목록: 뱅크 → 전역 모델 → 항등 ×2</text>
+  </g>
+  <g id="clamp" class="step">
+    <rect x="316" y="46" width="58" height="34" rx="3" class="hl"/>
+    <text x="322" y="59" class="s n">23</text>
+    <text x="345" y="74" class="m b">클램프</text>
+    <rect x="0" y="84" width="380" height="66" class="cover"/>
+    <text x="8" y="104" class="b">클램프 §7.12.2.23</text>
+    <text x="8" y="123">use_intrabc = 0일 때 스택의 모든 후보 MV를 자른다</text>
+    <text x="8" y="142" class="s g">세로 성분 clamp_mv_row, 가로 성분 clamp_mv_col</text>
+  </g>
+</svg>

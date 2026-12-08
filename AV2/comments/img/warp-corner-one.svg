@@ -1,0 +1,145 @@
+<svg viewBox="0 0 420 160" width="420" height="160" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #ffffff">
+<style>
+.step { display: none }
+.step:target { display: inline }
+text { font-size: 12px; fill: #1f2328 }
+.mut { fill: #5d6470 }
+.b { font-weight: 700 }
+.num { font-size: 11px; font-weight: 700; fill: #5d6470; text-anchor: middle }
+.mid { text-anchor: middle }
+.org { fill: #a85400 }
+.blk { fill: #ffffff; stroke: #1f2328; stroke-width: 1.2 }
+.cell { fill: #ecf0f5; stroke: #9aa3ae; stroke-width: 1 }
+.now { fill: #ffecc9; stroke: #d67800; stroke-width: 2.4 }
+.alt { fill: #fff7e6; stroke: #d67800; stroke-width: 1.8; stroke-dasharray: 4 3 }
+.wb { fill: #dfeaf5; stroke: #2f5f8f; stroke-width: 1.4 }
+.pt { fill: #2f5f8f; stroke: #ffffff; stroke-width: 1.5 }
+.ptn { fill: #d67800; stroke: #ffffff; stroke-width: 1.5 }
+.mv { fill: none; stroke: #2f5f8f; stroke-width: 1.8; marker-end: url(#ab) }
+.mvn { fill: none; stroke: #d67800; stroke-width: 2.6; marker-end: url(#ao) }
+.go { fill: none; stroke: #a85400; stroke-width: 1.6; marker-end: url(#ag) }
+.sb { fill: none; stroke: #1f2328; stroke-width: 3.4 }
+.x { fill: none; stroke: #d67800; stroke-width: 2.6 }
+</style>
+<defs>
+<marker id="ab" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L6 3L0 6Z" fill="#2f5f8f"/></marker>
+<marker id="ao" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L6 3L0 6Z" fill="#d67800"/></marker>
+<marker id="ag" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L6 3L0 6Z" fill="#a85400"/></marker>
+</defs>
+<rect width="420" height="160" fill="#ffffff"/>
+<text class="num" x="24" y="17">−1</text><text class="num" x="52" y="17">MiCol</text><text class="num" x="80" y="17">+1</text><text class="num" x="108" y="17">+2</text><text class="num" x="136" y="17">+3</text><text class="num" x="164" y="17">+4</text>
+<rect class="cell" x="10" y="24" width="28" height="28"/><rect class="cell" x="38" y="24" width="28" height="28"/><rect class="cell" x="66" y="24" width="28" height="28"/><rect class="cell" x="94" y="24" width="28" height="28"/><rect class="cell" x="122" y="24" width="28" height="28"/><rect class="cell" x="150" y="24" width="28" height="28"/>
+<path class="blk" d="M38 140L38 52L150 52L150 140"/>
+<path d="M38 140L150 140" style="stroke: #9aa3ae; stroke-width: 1; stroke-dasharray: 3 3"/>
+<text class="mut mid" x="94" y="110">현재 블록</text>
+<text class="mut mid" x="94" y="128">bw4 = 4</text>
+
+<g id="ov" class="step">
+<rect class="now" x="122" y="24" width="28" height="28"/>
+<path class="mvn" d="M150 52L170 68"/><circle class="ptn" cx="150" cy="52" r="3.8"/>
+<text x="190" y="24" class="b">코너 한 곳 — 예: 우상단 코너</text>
+<rect class="now" x="191" y="38" width="13" height="13"/><text x="213" y="49">이웃 4×4 칸 (mvRow, mvCol)</text>
+<circle class="ptn" cx="197.5" cy="69" r="3.8"/><text x="213" y="73">CornerPts — 칸의 우하단 꼭짓점</text>
+<path class="mvn" d="M190 93L205 93"/><text x="213" y="97">CornerMvs — 그 점의 MV</text>
+<text x="190" y="125" class="mut">warp 이웃이면 그 모델로 계산하고</text>
+<text x="190" y="143" class="mut">아니면 그 칸의 SubMvs를 쓴다</text>
+</g>
+
+<g id="pos" class="step">
+<rect class="alt" x="151" y="24" width="27" height="28"/>
+<rect class="now" x="122" y="24" width="28" height="28"/>
+<path class="go" d="M138 38L162 38"/>
+<text x="190" y="24">mvRow = MiRow + deltaRow</text>
+<rect class="now" x="191" y="36" width="13" height="13"/><text x="213" y="47">mvCol = MiCol + deltaCol</text>
+<text x="213" y="65" class="mut">코너 점을 정하는 칸</text>
+<rect class="alt" x="191" y="78" width="13" height="13"/><text x="213" y="89">deltaCol += adjustCol</text>
+<text x="213" y="107" class="mut">MV를 읽는 열만 밀린다</text>
+<text x="190" y="135" class="mut">예: 우상단 코너를 다시 시도</text>
+<text x="190" y="151" class="mut">(deltaCol = 3, adjustCol = 1)</text>
+</g>
+
+<g id="sb" class="step">
+<rect class="alt" x="94" y="24" width="27" height="28"/>
+<rect class="now" x="122" y="24" width="28" height="28"/>
+<path class="go" d="M134 38L110 38"/>
+<path class="sb" d="M4 52L184 52"/>
+<text class="b mid" x="94" y="70">▲ superblock</text><text class="b mid" x="94" y="86">위 경계</text>
+<text x="190" y="24" class="b">위 경계 너머의 상단 이웃이면</text>
+<rect class="alt" x="191" y="36" width="13" height="13"/><text x="213" y="47">mvCol2 — 각각 내려 더한 열</text>
+<text x="190" y="69">= ( MiCol − (MiCol &amp; 1) )</text>
+<text x="190" y="87">+ ( deltaCol − (deltaCol &amp; 1) )</text>
+<text x="190" y="111" class="mut">예: MiCol 짝수, deltaCol = 3 → +2</text>
+<text x="190" y="135" class="mut">그 밖에는 밀린 열 그대로:</text>
+<text x="190" y="151" class="mut">mvCol2 = MiCol + deltaCol</text>
+</g>
+
+<g id="skip" class="step">
+<rect x="30" y="54" width="152" height="92" fill="#ffffff"/>
+<path class="blk" d="M38 140L38 52L94 52L94 140"/>
+<path d="M38 140L94 140" style="stroke: #9aa3ae; stroke-width: 1; stroke-dasharray: 3 3"/>
+<text class="mut mid" x="66" y="110">현재 블록</text>
+<text class="mut mid" x="66" y="128">bw4 = 2</text>
+<rect class="alt" x="39" y="24" width="27" height="28"/>
+<rect class="now" x="10" y="24" width="28" height="28"/>
+<path class="go" d="M22 38L46 38"/>
+<path class="x" d="M56 29L74 47M74 29L56 47" transform="translate(-13 0)"/>
+<path class="sb" d="M4 52L184 52"/>
+<text class="b" x="100" y="72">▲ superblock</text><text class="b" x="113" y="88">위 경계</text>
+<text x="190" y="24" class="b">이 코너는 건너뛴다 (즉시 종료)</text>
+<text x="190" y="46">isSbBorder == 1</text>
+<text x="190" y="64">deltaCol == 0 (민 뒤의 값)</text>
+<text x="190" y="82">Num_4x4_Blocks_Wide[ MiSize ] &lt;= 2</text>
+<text x="190" y="111" class="mut">예: 너비 8 블록의 좌상단 코너를</text>
+<text x="190" y="127" class="mut">다시 시도 (deltaCol = −1 + 1 = 0)</text>
+<path class="x" d="M192 137L202 147M202 137L192 147"/><text x="213" y="147" class="mut">블록 첫 열의 상단 칸</text>
+</g>
+
+<g id="ref" class="step">
+<rect class="now" x="122" y="24" width="28" height="28"/>
+<text class="b org mid" x="136" y="43" style="font-size: 14px">?</text>
+<text x="190" y="24" class="b">칸 (mvRow, mvCol2) — ref = 0, 1 순</text>
+<text x="190" y="46">① is_inside( mvRow, mvCol2 ) == 1</text>
+<text x="190" y="64">② RefFrames[…][ref]가 기록됨</text>
+<text x="190" y="82">③ IsInters[…] == 1</text>
+<text x="190" y="100">④ RefFrames[…][ref] == RefFrame[0]</text>
+<text x="190" y="127" class="mut">[…] = [mvRow][mvCol2]</text>
+<text x="190" y="145" class="mut">넷이 다 맞는 첫 ref로 코너를 정한다</text>
+</g>
+
+<g id="pts" class="step">
+<rect class="now" x="122" y="24" width="28" height="28"/>
+<path d="M150 52L150 8M150 52L184 52" style="stroke: #d67800; stroke-width: 1.2; stroke-dasharray: 2 2"/>
+<circle cx="150" cy="52" r="7.5" style="fill: none; stroke: #d67800; stroke-width: 1.6"/><circle class="ptn" cx="150" cy="52" r="3.8"/>
+<text x="190" y="24" class="b">CornerPts[CornersFound]</text>
+<text x="190" y="46">[0] = (mvRow + 1) * MI_SIZE — y</text>
+<text x="190" y="64">[1] = (mvCol + 1) * MI_SIZE — x</text>
+<circle class="ptn" cx="197.5" cy="87" r="3.8"/><text x="213" y="91">칸 (mvRow, mvCol)의 우하단 꼭짓점</text>
+<text x="213" y="109" class="mut">= 현재 블록의 코너 (샘플 단위)</text>
+<text x="190" y="143" class="mut">밀기 전의 열 mvCol로 정한다</text>
+</g>
+
+<g id="warp" class="step">
+<path d="M94 24L94 52L150 52L150 24Z" style="fill: #dfeaf5; stroke: none"/><path d="M94 24L94 52L150 52L150 24" style="fill: none; stroke: #2f5f8f; stroke-width: 1.4"/><path d="M94 24L150 24" style="fill: none; stroke: #2f5f8f; stroke-width: 1.4; stroke-dasharray: 3 3"/>
+<rect x="122" y="24" width="28" height="28" style="fill: none; stroke: #d67800; stroke-width: 2.4"/>
+<path class="mvn" d="M150 52L172 70"/><circle class="ptn" cx="150" cy="52" r="3.8"/>
+<text x="190" y="24" class="b">warp 이웃 — 모델로 MV를 계산</text>
+<rect class="wb" x="191" y="36" width="13" height="13"/><text x="213" y="47">MotionModes[…] &gt;= LOCALWARP</text>
+<path class="mvn" d="M190 69L205 69"/><text x="213" y="73">CornerMvs[CornersFound] =</text>
+<text x="190" y="91">get_warp_motion_vector_xy_pos( … )</text>
+<text x="190" y="111" class="mut">모델 WarpParams[…][ref], 코너 점 자리</text>
+<text x="190" y="127" class="mut">예: 너비 8인 warp 이웃(위로 이어짐)</text>
+<text x="190" y="143" class="b org">ref &gt; 0이면 코너로 쓰지 않고 끝낸다</text>
+</g>
+
+<g id="sub" class="step">
+<rect class="now" x="122" y="24" width="28" height="28"/>
+<path class="mv" d="M128 31L143 44"/>
+<path class="mvn" d="M150 52L172 71"/><circle class="ptn" cx="150" cy="52" r="3.8"/>
+<text x="190" y="24" class="b">warp 이웃이 아님 — 저장된 MV 그대로</text>
+<path class="mv" d="M190 43L205 43"/><text x="213" y="47">SubMvs[mvRow][mvCol2][ref]</text>
+<path class="mvn" d="M190 67L205 67"/><text x="213" y="71">CornerMvs[CornersFound]</text>
+<text x="190" y="103">CornersFound++ 하고 끝낸다</text>
+<text x="190" y="127" class="mut">warp 이웃에서 모델로 MV를 구한</text>
+<text x="190" y="143" class="mut">뒤에도 같다</text>
+</g>
+</svg>

@@ -1,0 +1,414 @@
+<svg viewBox="0 0 380 132" width="380" height="132" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #ffffff">
+  <style>
+    .step { display: none }
+    .step:target { display: inline }
+    text { font-size: 12px; fill: #1f2328 }
+    .s { font-size: 11px }
+    .g { fill: #5d6470 }
+    .b { font-weight: 700 }
+    .n { font-weight: 700; fill: #7a4b00 }
+    .m { text-anchor: middle }
+    .e { text-anchor: end }
+    .box { fill: #ffffff; stroke: #9aa3ae; stroke-width: 1 }
+    .opt { fill: #ffffff; stroke: #9aa3ae; stroke-width: 1; stroke-dasharray: 3 2 }
+    .cell { fill: #ecf0f5; stroke: #9aa3ae; stroke-width: 1 }
+    .blk { fill: #ffffff; stroke: #1f2328; stroke-width: 1.2 }
+    .hl { fill: #ffecc9; stroke: #d67800; stroke-width: 2.2 }
+    .alt { fill: #ffffff; stroke: #d67800; stroke-width: 1.8; stroke-dasharray: 3 2 }
+    .done { fill: #dbe7f3; stroke: #2f5f8f; stroke-width: 1 }
+    .cover { fill: #ffffff }
+    .row { fill: #ffecc9 }
+    .bar { fill: #d67800 }
+    .arr { fill: none; stroke: #d67800; stroke-width: 2 }
+    .arrd { fill: none; stroke: #d67800; stroke-width: 2; stroke-dasharray: 4 3 }
+    .head { fill: #d67800 }
+    .dot { fill: #2f5f8f }
+    .ln { fill: none; stroke: #9aa3ae; stroke-width: 1 }
+    .mv { fill: none; stroke: #2f5f8f; stroke-width: 1.8 }
+    .cmp { fill: none; stroke: #9aa3ae; stroke-width: 1.4; stroke-dasharray: 3 2 }
+  </style>
+  <rect x="0" y="0" width="380" height="132" fill="#ffffff"/>
+  <rect x="5" y="6" width="70" height="26" rx="3" class="box"/>
+  <text x="40" y="23.5" class="m"><tspan class="n">1</tspan> 클램프</text>
+  <text x="40" y="49" class="s m g">늘</text>
+  <rect x="80" y="6" width="70" height="26" rx="3" class="box"/>
+  <text x="115" y="23.5" class="m"><tspan class="n">2</tspan> 전역 MV</text>
+  <text x="115" y="49" class="s m g">스택이 덜 찼고</text>
+  <text x="115" y="63" class="s m g">IBC가 아닐 때</text>
+  <rect x="155" y="6" width="70" height="26" rx="3" class="box"/>
+  <text x="190" y="23.5" class="m"><tspan class="n">3</tspan> 섞은 후보</text>
+  <text x="190" y="49" class="s m g">너비·높이가</text>
+  <text x="190" y="63" class="s m g">32보다 클 때</text>
+  <rect x="230" y="6" width="70" height="26" rx="3" class="box"/>
+  <text x="265" y="23.5" class="m"><tspan class="n">4</tspan> warp 목록</text>
+  <text x="265" y="49" class="s m g">DeriveWrl</text>
+  <text x="265" y="63" class="s m g">= 1일 때</text>
+  <rect x="305" y="6" width="70" height="26" rx="3" class="box"/>
+  <text x="340" y="23.5" class="m"><tspan class="n">5</tspan> IBC 후보</text>
+  <text x="340" y="49" class="s m g">use_intrabc</text>
+  <text x="340" y="63" class="s m g">= 1일 때</text>
+  <text x="6" y="94">MV stack RefStackMv를 마무리하고(1~3·5)</text>
+  <text x="6" y="111">warp 후보 목록을 채운다(4: 뱅크 → 전역 모델 → 항등 ×2)</text>
+  <g id="cr" class="step">
+    <rect x="5" y="6" width="70" height="26" rx="3" class="hl"/>
+    <text x="40" y="23.5" class="m b"><tspan class="n">1</tspan> 클램프</text>
+    <rect x="0" y="36" width="380" height="96" class="cover"/>
+    <path d="M62 118L62 62" class="arr"/>
+    <path d="M62 62L132 62" class="cmp"/>
+    <path d="M62 118L128 65.2" class="mv"/>
+    <path d="M132 62L124.8 64.4L128.2 68.8Z" fill="#2f5f8f"/>
+    <circle cx="62" cy="118" r="2.5" fill="#2f5f8f"/>
+    <text x="56" y="94" class="s e b">세로</text>
+    <text x="97" y="56" class="s m g">가로</text>
+    <text x="108" y="104" class="s g">MV</text>
+    <text x="160" y="66" class="b">clamp_mv_row §5.20.9.4</text>
+    <text x="160" y="86">스택의 후보마다 세로 성분 [0]을</text>
+    <text x="160" y="103">프레임 둘레의 허용 범위로 자른다</text>
+    <text x="160" y="123" class="s g">RefStackMv[idx][list][0]</text>
+  </g>
+  <g id="cc" class="step">
+    <rect x="5" y="6" width="70" height="26" rx="3" class="hl"/>
+    <text x="40" y="23.5" class="m b"><tspan class="n">1</tspan> 클램프</text>
+    <rect x="0" y="36" width="380" height="96" class="cover"/>
+    <path d="M62 118L62 62" class="cmp"/>
+    <path d="M62 62L132 62" class="arr"/>
+    <path d="M62 118L128 65.2" class="mv"/>
+    <path d="M132 62L124.8 64.4L128.2 68.8Z" fill="#2f5f8f"/>
+    <circle cx="62" cy="118" r="2.5" fill="#2f5f8f"/>
+    <text x="56" y="94" class="s e g">세로</text>
+    <text x="97" y="56" class="s m b">가로</text>
+    <text x="108" y="104" class="s g">MV</text>
+    <text x="160" y="66" class="b">clamp_mv_col §5.20.9.5</text>
+    <text x="160" y="86">스택의 후보마다 가로 성분 [1]을</text>
+    <text x="160" y="103">프레임 둘레의 허용 범위로 자른다</text>
+    <text x="160" y="123" class="s g">RefStackMv[idx][list][1]</text>
+  </g>
+  <g id="mix" class="step">
+    <rect x="155" y="6" width="70" height="26" rx="3" class="hl"/>
+    <text x="190" y="23.5" class="m b"><tspan class="n">3</tspan> 섞은 후보</text>
+    <rect x="0" y="36" width="380" height="96" class="cover"/>
+    <text x="37" y="53" class="s m g">후보 0</text>
+    <rect x="8" y="58" width="28" height="22" class="cell"/>
+    <text x="22" y="73" class="s m g">세로</text>
+    <rect x="38" y="58" width="28" height="22" class="cell"/>
+    <text x="52" y="73" class="s m g">가로</text>
+    <text x="101" y="53" class="s m g">후보 1</text>
+    <rect x="72" y="58" width="28" height="22" class="cell"/>
+    <text x="86" y="73" class="s m g">세로</text>
+    <rect x="102" y="58" width="28" height="22" class="cell"/>
+    <text x="116" y="73" class="s m g">가로</text>
+    <text x="165" y="53" class="s m g">후보 2</text>
+    <rect x="136" y="58" width="28" height="22" class="cell"/>
+    <text x="150" y="73" class="s m g">세로</text>
+    <rect x="166" y="58" width="28" height="22" class="cell"/>
+    <text x="180" y="73" class="s m g">가로</text>
+    <path d="M197 69L206 69" class="arr"/><path d="M211 69L206 71.8L206 66.2Z" class="head"/>
+    <text x="294" y="53" class="s m g">새 후보 — 스택 끝에</text>
+    <rect x="214" y="58" width="79" height="22" class="hl"/>
+    <text x="253.5" y="73" class="s m b">세로 ← yCand</text>
+    <rect x="295" y="58" width="79" height="22" class="hl"/>
+    <text x="334.5" y="73" class="s m b">가로 ← xCand</text>
+    <text x="8" y="99" class="b">후보 yCand의 세로 성분 + 후보 xCand의 가로 성분</text>
+    <text x="8" y="114" class="s g">스택이 찼으면 넣지 않는다</text>
+    <text x="8" y="128" class="s g">PruneCount &lt; 16이면 같은 후보가 있을 때도 넣지 않는다</text>
+  </g>
+  <g id="m01" class="step">
+    <rect x="155" y="6" width="70" height="26" rx="3" class="hl"/>
+    <text x="190" y="23.5" class="m b"><tspan class="n">3</tspan> 섞은 후보</text>
+    <rect x="0" y="36" width="380" height="96" class="cover"/>
+    <text x="37" y="53" class="s m g">후보 0</text>
+    <rect x="8" y="58" width="28" height="22" class="hl"/>
+    <text x="22" y="73" class="s m b">세로</text>
+    <rect x="38" y="58" width="28" height="22" class="cell"/>
+    <text x="52" y="73" class="s m g">가로</text>
+    <text x="101" y="53" class="s m g">후보 1</text>
+    <rect x="72" y="58" width="28" height="22" class="cell"/>
+    <text x="86" y="73" class="s m g">세로</text>
+    <rect x="102" y="58" width="28" height="22" class="hl"/>
+    <text x="116" y="73" class="s m b">가로</text>
+    <text x="165" y="53" class="s m g">후보 2</text>
+    <rect x="136" y="58" width="28" height="22" class="cell"/>
+    <text x="150" y="73" class="s m g">세로</text>
+    <rect x="166" y="58" width="28" height="22" class="cell"/>
+    <text x="180" y="73" class="s m g">가로</text>
+    <path d="M197 69L206 69" class="arr"/><path d="M211 69L206 71.8L206 66.2Z" class="head"/>
+    <text x="294" y="53" class="s m g">새 후보 — 스택 끝에</text>
+    <rect x="214" y="58" width="79" height="22" class="hl"/>
+    <text x="253.5" y="73" class="s m b">세로 ← 후보 0</text>
+    <rect x="295" y="58" width="79" height="22" class="hl"/>
+    <text x="334.5" y="73" class="s m b">가로 ← 후보 1</text>
+    <text x="8" y="99" class="b">(yCand, xCand) = (0, 1) — 후보가 2개 이상일 때</text>
+    <text x="8" y="114" class="s g">스택이 찼으면 넣지 않는다</text>
+    <text x="8" y="128" class="s g">PruneCount &lt; 16이면 같은 후보가 있을 때도 넣지 않는다</text>
+  </g>
+  <g id="m10" class="step">
+    <rect x="155" y="6" width="70" height="26" rx="3" class="hl"/>
+    <text x="190" y="23.5" class="m b"><tspan class="n">3</tspan> 섞은 후보</text>
+    <rect x="0" y="36" width="380" height="96" class="cover"/>
+    <text x="37" y="53" class="s m g">후보 0</text>
+    <rect x="8" y="58" width="28" height="22" class="cell"/>
+    <text x="22" y="73" class="s m g">세로</text>
+    <rect x="38" y="58" width="28" height="22" class="hl"/>
+    <text x="52" y="73" class="s m b">가로</text>
+    <text x="101" y="53" class="s m g">후보 1</text>
+    <rect x="72" y="58" width="28" height="22" class="hl"/>
+    <text x="86" y="73" class="s m b">세로</text>
+    <rect x="102" y="58" width="28" height="22" class="cell"/>
+    <text x="116" y="73" class="s m g">가로</text>
+    <text x="165" y="53" class="s m g">후보 2</text>
+    <rect x="136" y="58" width="28" height="22" class="cell"/>
+    <text x="150" y="73" class="s m g">세로</text>
+    <rect x="166" y="58" width="28" height="22" class="cell"/>
+    <text x="180" y="73" class="s m g">가로</text>
+    <path d="M197 69L206 69" class="arr"/><path d="M211 69L206 71.8L206 66.2Z" class="head"/>
+    <text x="294" y="53" class="s m g">새 후보 — 스택 끝에</text>
+    <rect x="214" y="58" width="79" height="22" class="hl"/>
+    <text x="253.5" y="73" class="s m b">세로 ← 후보 1</text>
+    <rect x="295" y="58" width="79" height="22" class="hl"/>
+    <text x="334.5" y="73" class="s m b">가로 ← 후보 0</text>
+    <text x="8" y="99" class="b">(yCand, xCand) = (1, 0) — 후보가 2개 이상일 때</text>
+    <text x="8" y="114" class="s g">스택이 찼으면 넣지 않는다</text>
+    <text x="8" y="128" class="s g">PruneCount &lt; 16이면 같은 후보가 있을 때도 넣지 않는다</text>
+  </g>
+  <g id="m02" class="step">
+    <rect x="155" y="6" width="70" height="26" rx="3" class="hl"/>
+    <text x="190" y="23.5" class="m b"><tspan class="n">3</tspan> 섞은 후보</text>
+    <rect x="0" y="36" width="380" height="96" class="cover"/>
+    <text x="37" y="53" class="s m g">후보 0</text>
+    <rect x="8" y="58" width="28" height="22" class="hl"/>
+    <text x="22" y="73" class="s m b">세로</text>
+    <rect x="38" y="58" width="28" height="22" class="cell"/>
+    <text x="52" y="73" class="s m g">가로</text>
+    <text x="101" y="53" class="s m g">후보 1</text>
+    <rect x="72" y="58" width="28" height="22" class="cell"/>
+    <text x="86" y="73" class="s m g">세로</text>
+    <rect x="102" y="58" width="28" height="22" class="cell"/>
+    <text x="116" y="73" class="s m g">가로</text>
+    <text x="165" y="53" class="s m g">후보 2</text>
+    <rect x="136" y="58" width="28" height="22" class="cell"/>
+    <text x="150" y="73" class="s m g">세로</text>
+    <rect x="166" y="58" width="28" height="22" class="hl"/>
+    <text x="180" y="73" class="s m b">가로</text>
+    <path d="M197 69L206 69" class="arr"/><path d="M211 69L206 71.8L206 66.2Z" class="head"/>
+    <text x="294" y="53" class="s m g">새 후보 — 스택 끝에</text>
+    <rect x="214" y="58" width="79" height="22" class="hl"/>
+    <text x="253.5" y="73" class="s m b">세로 ← 후보 0</text>
+    <rect x="295" y="58" width="79" height="22" class="hl"/>
+    <text x="334.5" y="73" class="s m b">가로 ← 후보 2</text>
+    <text x="8" y="99" class="b">(yCand, xCand) = (0, 2) — 후보가 3개 이상일 때</text>
+    <text x="8" y="114" class="s g">스택이 찼으면 넣지 않는다</text>
+    <text x="8" y="128" class="s g">PruneCount &lt; 16이면 같은 후보가 있을 때도 넣지 않는다</text>
+  </g>
+  <g id="m20" class="step">
+    <rect x="155" y="6" width="70" height="26" rx="3" class="hl"/>
+    <text x="190" y="23.5" class="m b"><tspan class="n">3</tspan> 섞은 후보</text>
+    <rect x="0" y="36" width="380" height="96" class="cover"/>
+    <text x="37" y="53" class="s m g">후보 0</text>
+    <rect x="8" y="58" width="28" height="22" class="cell"/>
+    <text x="22" y="73" class="s m g">세로</text>
+    <rect x="38" y="58" width="28" height="22" class="hl"/>
+    <text x="52" y="73" class="s m b">가로</text>
+    <text x="101" y="53" class="s m g">후보 1</text>
+    <rect x="72" y="58" width="28" height="22" class="cell"/>
+    <text x="86" y="73" class="s m g">세로</text>
+    <rect x="102" y="58" width="28" height="22" class="cell"/>
+    <text x="116" y="73" class="s m g">가로</text>
+    <text x="165" y="53" class="s m g">후보 2</text>
+    <rect x="136" y="58" width="28" height="22" class="hl"/>
+    <text x="150" y="73" class="s m b">세로</text>
+    <rect x="166" y="58" width="28" height="22" class="cell"/>
+    <text x="180" y="73" class="s m g">가로</text>
+    <path d="M197 69L206 69" class="arr"/><path d="M211 69L206 71.8L206 66.2Z" class="head"/>
+    <text x="294" y="53" class="s m g">새 후보 — 스택 끝에</text>
+    <rect x="214" y="58" width="79" height="22" class="hl"/>
+    <text x="253.5" y="73" class="s m b">세로 ← 후보 2</text>
+    <rect x="295" y="58" width="79" height="22" class="hl"/>
+    <text x="334.5" y="73" class="s m b">가로 ← 후보 0</text>
+    <text x="8" y="99" class="b">(yCand, xCand) = (2, 0) — 후보가 3개 이상일 때</text>
+    <text x="8" y="114" class="s g">스택이 찼으면 넣지 않는다</text>
+    <text x="8" y="128" class="s g">PruneCount &lt; 16이면 같은 후보가 있을 때도 넣지 않는다</text>
+  </g>
+  <g id="m12" class="step">
+    <rect x="155" y="6" width="70" height="26" rx="3" class="hl"/>
+    <text x="190" y="23.5" class="m b"><tspan class="n">3</tspan> 섞은 후보</text>
+    <rect x="0" y="36" width="380" height="96" class="cover"/>
+    <text x="37" y="53" class="s m g">후보 0</text>
+    <rect x="8" y="58" width="28" height="22" class="cell"/>
+    <text x="22" y="73" class="s m g">세로</text>
+    <rect x="38" y="58" width="28" height="22" class="cell"/>
+    <text x="52" y="73" class="s m g">가로</text>
+    <text x="101" y="53" class="s m g">후보 1</text>
+    <rect x="72" y="58" width="28" height="22" class="hl"/>
+    <text x="86" y="73" class="s m b">세로</text>
+    <rect x="102" y="58" width="28" height="22" class="cell"/>
+    <text x="116" y="73" class="s m g">가로</text>
+    <text x="165" y="53" class="s m g">후보 2</text>
+    <rect x="136" y="58" width="28" height="22" class="cell"/>
+    <text x="150" y="73" class="s m g">세로</text>
+    <rect x="166" y="58" width="28" height="22" class="hl"/>
+    <text x="180" y="73" class="s m b">가로</text>
+    <path d="M197 69L206 69" class="arr"/><path d="M211 69L206 71.8L206 66.2Z" class="head"/>
+    <text x="294" y="53" class="s m g">새 후보 — 스택 끝에</text>
+    <rect x="214" y="58" width="79" height="22" class="hl"/>
+    <text x="253.5" y="73" class="s m b">세로 ← 후보 1</text>
+    <rect x="295" y="58" width="79" height="22" class="hl"/>
+    <text x="334.5" y="73" class="s m b">가로 ← 후보 2</text>
+    <text x="8" y="99" class="b">(yCand, xCand) = (1, 2) — 후보가 3개 이상일 때</text>
+    <text x="8" y="114" class="s g">스택이 찼으면 넣지 않는다</text>
+    <text x="8" y="128" class="s g">PruneCount &lt; 16이면 같은 후보가 있을 때도 넣지 않는다</text>
+  </g>
+  <g id="m21" class="step">
+    <rect x="155" y="6" width="70" height="26" rx="3" class="hl"/>
+    <text x="190" y="23.5" class="m b"><tspan class="n">3</tspan> 섞은 후보</text>
+    <rect x="0" y="36" width="380" height="96" class="cover"/>
+    <text x="37" y="53" class="s m g">후보 0</text>
+    <rect x="8" y="58" width="28" height="22" class="cell"/>
+    <text x="22" y="73" class="s m g">세로</text>
+    <rect x="38" y="58" width="28" height="22" class="cell"/>
+    <text x="52" y="73" class="s m g">가로</text>
+    <text x="101" y="53" class="s m g">후보 1</text>
+    <rect x="72" y="58" width="28" height="22" class="cell"/>
+    <text x="86" y="73" class="s m g">세로</text>
+    <rect x="102" y="58" width="28" height="22" class="hl"/>
+    <text x="116" y="73" class="s m b">가로</text>
+    <text x="165" y="53" class="s m g">후보 2</text>
+    <rect x="136" y="58" width="28" height="22" class="hl"/>
+    <text x="150" y="73" class="s m b">세로</text>
+    <rect x="166" y="58" width="28" height="22" class="cell"/>
+    <text x="180" y="73" class="s m g">가로</text>
+    <path d="M197 69L206 69" class="arr"/><path d="M211 69L206 71.8L206 66.2Z" class="head"/>
+    <text x="294" y="53" class="s m g">새 후보 — 스택 끝에</text>
+    <rect x="214" y="58" width="79" height="22" class="hl"/>
+    <text x="253.5" y="73" class="s m b">세로 ← 후보 2</text>
+    <rect x="295" y="58" width="79" height="22" class="hl"/>
+    <text x="334.5" y="73" class="s m b">가로 ← 후보 1</text>
+    <text x="8" y="99" class="b">(yCand, xCand) = (2, 1) — 후보가 3개 이상일 때</text>
+    <text x="8" y="114" class="s g">스택이 찼으면 넣지 않는다</text>
+    <text x="8" y="128" class="s g">PruneCount &lt; 16이면 같은 후보가 있을 때도 넣지 않는다</text>
+  </g>
+  <g id="bv" class="step">
+    <rect x="305" y="6" width="70" height="26" rx="3" class="hl"/>
+    <text x="340" y="23.5" class="m b"><tspan class="n">5</tspan> IBC 후보</text>
+    <rect x="0" y="36" width="380" height="96" class="cover"/>
+    <rect x="130" y="96" width="16" height="16" class="blk"/>
+    <text x="138" y="126" class="s m g">현재 블록</text>
+    <rect x="130" y="42" width="16" height="16" class="opt"/>
+    <text x="138" y="54" class="s m b g">1</text>
+    <text x="192" y="56" class="s e n">1</text>
+    <text x="198" y="56">위: superblock 높이</text>
+    <rect x="44" y="96" width="16" height="16" class="opt"/>
+    <text x="52" y="108" class="s m b g">2</text>
+    <text x="192" y="75" class="s e n">2</text>
+    <text x="198" y="75">왼쪽: superblock 너비 + 지연</text>
+    <rect x="130" y="80" width="16" height="16" class="opt"/>
+    <text x="138" y="92" class="s m b g">3</text>
+    <text x="192" y="94" class="s e n">3</text>
+    <text x="198" y="94">위: 블록 높이</text>
+    <rect x="114" y="96" width="16" height="16" class="opt"/>
+    <text x="122" y="108" class="s m b g">4</text>
+    <text x="192" y="113" class="s e n">4</text>
+    <text x="198" y="113">왼쪽: 블록 너비</text>
+  </g>
+  <g id="b1" class="step">
+    <rect x="305" y="6" width="70" height="26" rx="3" class="hl"/>
+    <text x="340" y="23.5" class="m b"><tspan class="n">5</tspan> IBC 후보</text>
+    <rect x="0" y="36" width="380" height="96" class="cover"/>
+    <rect x="130" y="96" width="16" height="16" class="blk"/>
+    <text x="138" y="126" class="s m g">현재 블록</text>
+    <rect x="130" y="42" width="16" height="16" class="hl"/>
+    <text x="138" y="54" class="s m n">1</text>
+    <rect x="176" y="43.5" width="200" height="17" class="row"/>
+    <rect x="176" y="43.5" width="3" height="17" class="bar"/>
+    <text x="192" y="56" class="s e n">1</text>
+    <text x="198" y="56" class="b">위: superblock 높이</text>
+    <rect x="44" y="96" width="16" height="16" class="opt"/>
+    <text x="52" y="108" class="s m b g">2</text>
+    <text x="192" y="75" class="s e n">2</text>
+    <text x="198" y="75">왼쪽: superblock 너비 + 지연</text>
+    <rect x="130" y="80" width="16" height="16" class="opt"/>
+    <text x="138" y="92" class="s m b g">3</text>
+    <text x="192" y="94" class="s e n">3</text>
+    <text x="198" y="94">위: 블록 높이</text>
+    <rect x="114" y="96" width="16" height="16" class="opt"/>
+    <text x="122" y="108" class="s m b g">4</text>
+    <text x="192" y="113" class="s e n">4</text>
+    <text x="198" y="113">왼쪽: 블록 너비</text>
+    <path d="M123 93L123 56" class="arr"/><path d="M123 51L125.8 56L120.2 56Z" class="head"/>
+  </g>
+  <g id="b2" class="step">
+    <rect x="305" y="6" width="70" height="26" rx="3" class="hl"/>
+    <text x="340" y="23.5" class="m b"><tspan class="n">5</tspan> IBC 후보</text>
+    <rect x="0" y="36" width="380" height="96" class="cover"/>
+    <rect x="130" y="96" width="16" height="16" class="blk"/>
+    <text x="138" y="126" class="s m g">현재 블록</text>
+    <rect x="130" y="42" width="16" height="16" class="opt"/>
+    <text x="138" y="54" class="s m b g">1</text>
+    <text x="192" y="56" class="s e n">1</text>
+    <text x="198" y="56">위: superblock 높이</text>
+    <rect x="44" y="96" width="16" height="16" class="hl"/>
+    <text x="52" y="108" class="s m n">2</text>
+    <rect x="176" y="62.5" width="200" height="17" class="row"/>
+    <rect x="176" y="62.5" width="3" height="17" class="bar"/>
+    <text x="192" y="75" class="s e n">2</text>
+    <text x="198" y="75" class="b">왼쪽: superblock 너비 + 지연</text>
+    <rect x="130" y="80" width="16" height="16" class="opt"/>
+    <text x="138" y="92" class="s m b g">3</text>
+    <text x="192" y="94" class="s e n">3</text>
+    <text x="198" y="94">위: 블록 높이</text>
+    <rect x="114" y="96" width="16" height="16" class="opt"/>
+    <text x="122" y="108" class="s m b g">4</text>
+    <text x="192" y="113" class="s e n">4</text>
+    <text x="198" y="113">왼쪽: 블록 너비</text>
+    <path d="M127 89L58 89" class="arr"/><path d="M53 89L58 86.2L58 91.8Z" class="head"/>
+  </g>
+  <g id="b3" class="step">
+    <rect x="305" y="6" width="70" height="26" rx="3" class="hl"/>
+    <text x="340" y="23.5" class="m b"><tspan class="n">5</tspan> IBC 후보</text>
+    <rect x="0" y="36" width="380" height="96" class="cover"/>
+    <rect x="130" y="96" width="16" height="16" class="blk"/>
+    <text x="138" y="126" class="s m g">현재 블록</text>
+    <rect x="130" y="42" width="16" height="16" class="opt"/>
+    <text x="138" y="54" class="s m b g">1</text>
+    <text x="192" y="56" class="s e n">1</text>
+    <text x="198" y="56">위: superblock 높이</text>
+    <rect x="44" y="96" width="16" height="16" class="opt"/>
+    <text x="52" y="108" class="s m b g">2</text>
+    <text x="192" y="75" class="s e n">2</text>
+    <text x="198" y="75">왼쪽: superblock 너비 + 지연</text>
+    <rect x="130" y="80" width="16" height="16" class="hl"/>
+    <text x="138" y="92" class="s m n">3</text>
+    <rect x="176" y="81.5" width="200" height="17" class="row"/>
+    <rect x="176" y="81.5" width="3" height="17" class="bar"/>
+    <text x="192" y="94" class="s e n">3</text>
+    <text x="198" y="94" class="b">위: 블록 높이</text>
+    <rect x="114" y="96" width="16" height="16" class="opt"/>
+    <text x="122" y="108" class="s m b g">4</text>
+    <text x="192" y="113" class="s e n">4</text>
+    <text x="198" y="113">왼쪽: 블록 너비</text>
+  </g>
+  <g id="b4" class="step">
+    <rect x="305" y="6" width="70" height="26" rx="3" class="hl"/>
+    <text x="340" y="23.5" class="m b"><tspan class="n">5</tspan> IBC 후보</text>
+    <rect x="0" y="36" width="380" height="96" class="cover"/>
+    <rect x="130" y="96" width="16" height="16" class="blk"/>
+    <text x="138" y="126" class="s m g">현재 블록</text>
+    <rect x="130" y="42" width="16" height="16" class="opt"/>
+    <text x="138" y="54" class="s m b g">1</text>
+    <text x="192" y="56" class="s e n">1</text>
+    <text x="198" y="56">위: superblock 높이</text>
+    <rect x="44" y="96" width="16" height="16" class="opt"/>
+    <text x="52" y="108" class="s m b g">2</text>
+    <text x="192" y="75" class="s e n">2</text>
+    <text x="198" y="75">왼쪽: superblock 너비 + 지연</text>
+    <rect x="130" y="80" width="16" height="16" class="opt"/>
+    <text x="138" y="92" class="s m b g">3</text>
+    <text x="192" y="94" class="s e n">3</text>
+    <text x="198" y="94">위: 블록 높이</text>
+    <rect x="114" y="96" width="16" height="16" class="hl"/>
+    <text x="122" y="108" class="s m n">4</text>
+    <rect x="176" y="100.5" width="200" height="17" class="row"/>
+    <rect x="176" y="100.5" width="3" height="17" class="bar"/>
+    <text x="192" y="113" class="s e n">4</text>
+    <text x="198" y="113" class="b">왼쪽: 블록 너비</text>
+  </g>
+</svg>
