@@ -5050,12 +5050,13 @@ window.KR_MARK = window.KR_MARK || (function () {
 		}
 	}
 
-	// 사람이 스크롤하면(휠·터치·키·스크롤 막대·주소 이동) 호출 자리 보기를 끝내고 다시 절을 따라간다.
+	// 사람이 스크롤하면(휠·터치·키·스크롤 막대·주소 이동) 호출 자리 보기를 끝내고 다시 절을 따라간다. 따라가기 중의 걸음 키(화살표 등 —
+	// stepKeyAct)는 창을 굴리지 않으므로 스크롤로 치지 않는다(걸음이 옮겨 가면 paintStep이 따로 놓는다).
 	var NAV_KEY = /^(?:PageUp|PageDown|ArrowUp|ArrowDown|Home|End| |Spacebar)$/;
 	function release(e) {
 		if (!hold) return;
 		var t = e.target;
-		if (e.type === 'keydown' && (!NAV_KEY.test(e.key) || (t && t.closest && t.closest('input, textarea, select, [contenteditable]')))) return;
+		if (e.type === 'keydown' && (!NAV_KEY.test(e.key) || stepKeyAct(e) || (t && t.closest && t.closest('input, textarea, select, [contenteditable]')))) return;
 		if (e.type === 'pointerdown' && t !== de && t !== doc) return;
 		if ((e.type === 'wheel' || e.type === 'touchmove') && panel && t && t.nodeType === 1 && panel.contains(t)) return;
 		setHold(false);
@@ -5084,7 +5085,9 @@ window.KR_MARK = window.KR_MARK || (function () {
 	var DESC_MAX = 260;    // 걸음 설명 상자 높이 상한(px)
 	var DESC_PART = 0.35;  // 걸음 설명 상자 높이 상한 = 띠를 놓을 수 있는 높이 × 이 값(둘 가운데 작은 쪽 — 좁은 창에서 본문 자리를 남기려고)
 	var DESC_VIEW = 140;   // 걸음 설명 상자를 펴도 띠 위에 남기는 본문 높이(px)
-	var STEP_KEYS = { KeyN: 'next', KeyO: 'over', KeyI: 'into', KeyU: 'out', KeyB: 'back', KeyQ: 'stop' };
+	var STEP_KEYS = { KeyN: 'next', KeyO: 'over', KeyI: 'into', KeyU: 'out', KeyB: 'back', KeyQ: 'stop' };  // e.code — 자판 배열과 무관
+	// 화살표·Tab도 걸음 키(e.key — 숫자 키패드의 화살표도 같음). 위·아래는 띠 단추 아이콘(들어가기 ↓·나오기 ↑)과 같은 방향이다.
+	var STEP_NAV = { ArrowRight: 'next', ArrowLeft: 'back', ArrowDown: 'into', ArrowUp: 'out', Tab: 'over' };
 	var HIST_MAX = 2000;   // 되돌리기 기록 상한(메모리)
 	var HIST_SAVE = 200;   // 저장하는 되돌리기 기록 상한(localStorage가 커지지 않게)
 	var BAND_W = 720;      // 띠 폭 상한
@@ -6042,7 +6045,8 @@ window.KR_MARK = window.KR_MARK || (function () {
 		if (!glide) return;
 		var t = e.target, el = t && t.nodeType === 1 ? t : null;
 		if (e.type === 'keydown') {
-			if (!NAV_KEY.test(e.key) || (el && el.closest('input, textarea, select, [contenteditable]'))) return;
+			// 따라가기의 걸음 키(화살표 등)는 창을 굴리지 않는다 — 다음 걸음이 굴림을 이어 받는다
+			if (!NAV_KEY.test(e.key) || stepKeyAct(e) || (el && el.closest('input, textarea, select, [contenteditable]'))) return;
 			var space = e.key === ' ' || e.key === 'Spacebar';
 			if (space && el && el.closest(PRESS_EL)) return;
 			if (innerTakes(el, space && e.shiftKey ? -1 : KEY_DIR[e.key] || 0)) return;
@@ -6180,11 +6184,11 @@ window.KR_MARK = window.KR_MARK || (function () {
 		var bs = el('div', 'kr-st-btns');
 		// 걸음 설명 단추는 지나온 길 줄의 오른쪽 끝 — 단추 줄에 두면 휴대폰 폭에서 끝 단추가 밀려난다
 		bandB.desc = sbtn('desc', '설명', '걸음 설명 — 이 걸음의 해설과 든 구문 요소의 정의를 띠 위쪽 상자에 보이거나 접습니다', 'kr-st-descbtn');
-		bandB.back = sbtn('back', '◀', '이전 — 한 걸음 되돌립니다 (B)');
-		bandB.next = sbtn('next', '다음 ▶', '다음 걸음 (N) — 지금 걸음이 부르는 곳을 아직 안 봤으면 들어가고, 아니면 같은 곳의 다음 걸음, 끝이면 부른 자리로 나옵니다', 'kr-st-main');
-		bandB.over = sbtn('over', '건너가기', '건너가기 (O) — 들어가지 않고 같은 곳의 다음 걸음으로 갑니다. "다음"이 들어갈 걸음에서만 켜집니다');
-		bandB.into = sbtn('into', '들어가기', '들어가기 (I) — 지금 걸음이 부르는 곳으로 들어갑니다(이미 본 곳이어도)');
-		bandB.out = sbtn('out', '나오기', '나오기 (U) — 부른 자리로 돌아갑니다');
+		bandB.back = sbtn('back', '◀', '이전 (B, ←) — 한 걸음 되돌립니다');
+		bandB.next = sbtn('next', '다음 ▶', '다음 걸음 (N, →) — 지금 걸음이 부르는 곳을 아직 안 봤으면 들어가고, 아니면 같은 곳의 다음 걸음, 끝이면 부른 자리로 나옵니다', 'kr-st-main');
+		bandB.over = sbtn('over', '건너가기', '건너가기 (O, Tab) — 들어가지 않고 같은 곳의 다음 걸음으로 갑니다. "다음"이 들어갈 걸음에서만 켜집니다');
+		bandB.into = sbtn('into', '들어가기', '들어가기 (I, ↓) — 지금 걸음이 부르는 곳으로 들어갑니다(이미 본 곳이어도)');
+		bandB.out = sbtn('out', '나오기', '나오기 (U, ↑) — 부른 자리로 돌아갑니다');
 		bandB.stop = sbtn('stop', '×', '끝내기 (Q) — 진행은 기억합니다');
 		['back', 'next', 'over', 'into', 'out', 'stop'].forEach(function (k) { bs.appendChild(bandB[k]); });
 		bandRow.appendChild(inf);
@@ -6564,12 +6568,19 @@ window.KR_MARK = window.KR_MARK || (function () {
 		if (b && !b.disabled) stepAct(b.getAttribute('data-act'), +b.getAttribute('data-k'));
 	}
 
-	// 키 — 따라가기 중(묻는 중이 아닐 때)이고 입력 칸에 초점이 없을 때 수식 키 없는 N·O·I·U·B·Q(자판 배열과 무관하게 e.code로 봄)
+	// 키 — 따라가기 중(묻는 중이 아닐 때)이고 입력 칸에 초점이 없을 때 수식 키 없는 N·O·I·U·B·Q와 화살표·Tab. 이 키의 동작 이름을
+	// 돌려준다(걸음 키가 아니면 null). Shift가 붙으면 받지 않으므로 Shift+Tab은 초점을 되돌리는 키로 남는다. 누르고 있으면 자동 반복되는
+	// 대로 걸음을 거듭 옮긴다. 굴림(glideHand)·호출 자리 보기(release)도 이 판정으로 걸음 키를 사람의 스크롤 키로 치지 않는다.
+	function stepKeyAct(e) {
+		if (!stepOn || ask || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.isComposing) return null;
+		var a = STEP_KEYS[e.code] || STEP_NAV[e.key], t = e.target;
+		if (!a || (t && t.closest && t.closest('input, textarea, select, [contenteditable]'))) return null;
+		return a;
+	}
 	function onStepKey(e) {
-		if (!stepOn || ask || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.isComposing) return;
-		var a = STEP_KEYS[e.code], t = e.target;
-		if (!a || (t && t.closest && t.closest('input, textarea, select, [contenteditable]'))) return;
-		e.preventDefault();
+		var a = stepKeyAct(e);
+		if (!a) return;
+		e.preventDefault();  // 창 스크롤·초점 이동을 막는다
 		stepAct(a);
 	}
 
